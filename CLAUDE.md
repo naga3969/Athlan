@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -26,12 +26,13 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 
 ## 2. Routine d'une séance
 
+0. **Vérifier qu'aucune autre séance ne tourne.** Plusieurs séances peuvent être lancées en même temps (planifiée + manuelle). Liste les branches distantes : `git ls-remote --heads origin 'claude/*'`, puis pour chacune la date de son dernier commit. Une branche `claude/*` modifiée il y a **moins de 2 heures** et **sans PR** (vérifie avec l'API GitHub publique : `https://api.github.com/repos/naga3969/athlan/pulls?state=all`) signale une séance en cours : dans ce cas, n'entreprends aucune tâche, termine par un résumé d'une ligne (« séance en cours sur <branche>, je m'arrête »).
 1. **Mettre en place l'environnement** (voir § 6), puis `tools/check.sh` sur `main` : tout doit passer avant de commencer.
 2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`, et les fichiers de `notes/` modifiés depuis la dernière séance (`git log` sur `notes/`).
 3. **Retours d'Antoine d'abord** : commentaires sur les PR ouvertes (via `gh` ou l'API GitHub si disponibles, sinon ce qu'il a recopié dans `INBOX.md`). Une PR commentée passe avant toute nouvelle tâche : corrige-la sur sa branche.
 4. **Trier l'INBOX** (§ 4).
 5. **Choisir UNE tâche** : la première tâche non faite du jalon en cours dans `ROADMAP.md`, sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
-6. **La réaliser** sur une branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`), depuis `main` à jour.
+6. **Réserver puis réaliser** : crée la branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`) depuis `main` à jour et **pousse-la immédiatement** avec un premier commit (la tâche cochée « en cours » dans `ROADMAP.md`), pour qu'une autre séance la voie. Puis réalise la tâche dessus.
 7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige.
 8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
    Si aucun outil de la séance ne permet d'ouvrir une PR, pousse la branche et donne à Antoine le lien `https://github.com/naga3969/athlan/compare/main...<branche>?expand=1`, avec le texte du gabarit prêt à coller.
