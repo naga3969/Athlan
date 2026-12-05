@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -44,8 +44,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
   *Fait (PR claude/m1-sols) : pavés de ≈ 6 px usés, quelques-uns manquants ; terre tassée avec cailloux ombrés et paille ; ornières tracées par le shader dans le sens du chemin, bande d'herbe au milieu ; herbe en touffes ; fleurs alpines (blanches, jaunes, gentianes, roses) par plages ; 4 tests. À vérifier par Antoine : densité des fleurs, ornières sur les chemins.*
   *Reste pour plus tard : ornières dans les virages et en diagonale (D-015).*
-- [ ] M1-3 *(en cours, claude/m1-falaises)* **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
+- [x] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
+  *Fait (PR claude/m1-falaises) : lettre `%` dessinée par le shader du sol (face de roche ≈ 46 px, dessus de plateau herbeux, arête, ombre et éboulis au pied, ressauts, flancs) ; gros rocher moussu `G` ; plateau au nord de la carte de test avec une gorge pour le ruisseau et un éperon à l'ouest ; 7 tests. À vérifier par Antoine : hauteur de la face, allure de la gorge, rochers.*
+  *Reste pour plus tard : une cascade là où le ruisseau sort de la gorge ; un sentier pour monter sur le plateau (plusieurs niveaux de hauteur, D-017).*
 - [ ] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.

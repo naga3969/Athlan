@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.4.0
+# Légende des cartes — version 0.5.0
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -12,8 +12,11 @@ Les lignes qui commencent par `#` sont des commentaires.
 | `#` | pavés | `assets/terrains/cobble.png` |
 | `~` | eau dormante (mare) | `assets/terrains/water.png`, animée par le shader du sol |
 | `>` `<` `^` `v` | eau courante, le caractère donne le sens du courant (est, ouest, nord, sud) | idem |
+| `%` | falaise (haut plateau rocheux) | `assets/terrains/cliff_face.png` et `cliff_top.png`, assemblées par le shader du sol |
 
 Un chemin de terre (`:`) long dans un sens et large de 2 à 4 cases dans l'autre reçoit des **ornières** dans son sens, tracées par le shader ; pas d'ornières aux croisements ni sur les petites taches. L'herbe (`.`) reçoit des fleurs par plages, sans rien à écrire dans la carte.
+
+**Falaises** (`%`) : chaque colonne de `%` est un morceau de plateau vu en trois-quarts. Le shader dessine la **face de roche** (≈ 46 px, soit 3 cases) en bas de la colonne, le **dessus du plateau** (herbe et dalles) au-dessus, une ombre et des cailloux au pied, un flanc clair à gauche et sombre à droite quand le plateau s'arrête. Une colonne de `%` doit faire **au moins 4 cases** de haut, sauf si elle touche le haut de la carte (elle continue alors au-delà). Un pied en escalier d'une colonne à l'autre fait un ressaut de la paroi. On ne traverse pas une falaise ; des arbres peuvent être posés sur le plateau (calque objets).
 
 L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres terrains ; le shader ajoute des hauts-fonds clairs côté eau et une berge mouillée côté terre. Le héros ne peut pas démarrer dans l'eau.
 
@@ -30,6 +33,7 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `P` | épicéa | environ 4 personnages de haut |
 | `M` | mélèze | plus clair et plus aéré que l'épicéa |
 | `R` | rocher | |
+| `G` | gros rocher moussu | ≈ 2,5 cases de large ; éboulis au pied d'une falaise ; on bute dessus |
 | `b` | buisson | |
 | `L` | lampadaire | s'allume au crépuscule |
 | `i` | roseaux | à poser sur la terre au bord de l'eau ; on passe à travers ; bougent au vent |

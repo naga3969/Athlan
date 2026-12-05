@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Ground
 extends ColorRect
 ## Rectangle couvrant la carte, dessiné par shaders/ground.gdshader.
@@ -50,6 +50,7 @@ func setup(map: MapData) -> void:
 		var gc: Dictionary = gd.get("colors", {})
 		for key: String in gc:
 			mat.set_shader_parameter(key, Color(gc[key]))
+	_setup_cliffs(map, mat)
 	mat.set_shader_parameter("map_cells", Vector2(map.width, map.height))
 	mat.set_shader_parameter("cell", float(map.cell))
 	mat.set_shader_parameter("tex_size", float(AssetsDB.manifest().get("terrain_texture", 128)))
@@ -58,3 +59,28 @@ func setup(map: MapData) -> void:
 		mat.set_shader_parameter("t%d" % i, load(t["albedo"]))
 		mat.set_shader_parameter("n%d" % i, load(t["normal"]))
 	material = mat
+
+
+## Falaises : carte des cases `%` (1 pixel = 1 case) et textures de face et de dessus.
+func _setup_cliffs(map: MapData, mat: ShaderMaterial) -> void:
+	var cd: Dictionary = AssetsDB.manifest().get("cliff", {})
+	var any := false
+	var img := Image.create(map.width, map.height, false, Image.FORMAT_R8)
+	for y in map.height:
+		for x in map.width:
+			var c := map.is_cliff(Vector2i(x, y))
+			any = any or c
+			img.set_pixel(x, y, Color(1.0 if c else 0.0, 0, 0))
+	mat.set_shader_parameter("has_cliff", any and not cd.is_empty())
+	if cd.is_empty():
+		return
+	mat.set_shader_parameter("cliff_map", ImageTexture.create_from_image(img))
+	mat.set_shader_parameter("cliff_face", load(cd["face"]))
+	mat.set_shader_parameter("cliff_face_n", load(cd["face_normal"]))
+	mat.set_shader_parameter("cliff_top", load(cd["top"]))
+	mat.set_shader_parameter("cliff_top_n", load(cd["top_normal"]))
+	mat.set_shader_parameter("face_size", Vector2(cd["face_size"][0], cd["face_size"][1]))
+	mat.set_shader_parameter("face_height", float(cd["face_height"]))
+	var cc: Dictionary = cd.get("colors", {})
+	for key: String in cc:
+		mat.set_shader_parameter(key, Color(cc[key]))

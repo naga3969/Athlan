@@ -1,4 +1,4 @@
-"""assetgen.props — version 0.3.0
+"""assetgen.props — version 0.4.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
@@ -83,6 +83,54 @@ def rock():
     base = mix(hx("rock_a"), hx("rock_b"), hash2(c.x >> 2, c.y >> 2, 150))
     _shade(c, m, base, -(dx + dy) * 0.45 + (hash2(c.x, c.y, 151) - 0.5) * 0.25, 3,
            np.sqrt(np.clip(1 - d, 0, 1)) * 3)
+    return c
+
+
+@prop("boulder", pivot=(20, 32), footprint=(-16, -9, 31, 10))
+def boulder():
+    """Gros rocher tombé de la falaise (M1-3) : trois masses soudées, à facettes,
+    arêtes claires en haut à gauche, chapeau de mousse, fissure, lichen, ombre portée."""
+    from terrain import _ramp
+    c = Canvas(42, 36)
+    c.drop_shadow(24, 31, 18, 4.5)
+    masses = [(19, 18, 15, 14), (29, 23, 9, 10), (10, 24, 8, 8)]  # (cx, cy, rx, ry)
+    hgt = np.zeros((c.h, c.w))
+    for mx, my, rx, ry in masses:
+        dx, dy = (c.x - mx) / rx, (c.y - my) / ry
+        hgt = np.maximum(hgt, np.sqrt(np.clip(1 - dx * dx - dy * dy, 0, 1)) * ry)
+    # facettes : chaque cellule de Voronoï est un plan incliné qui casse l'arrondi
+    from core import voronoi
+    d1, d2, cid, fx, fy = voronoi(c.x, c.y, 7, 500)
+    tilt_x = (hash2(cid, 1, 500) - 0.5) * 0.9
+    tilt_y = (hash2(cid, 2, 500) - 0.5) * 0.9
+    facet = (c.x - fx) * tilt_x + (c.y - fy) * tilt_y
+    body = (hgt > 0.6) & (c.y < 33)
+    hgt = np.where(body, hgt + facet * 0.5 + noise(c.x, c.y, 501, 3) * 0.6, 0)
+    edge = (d2 - d1) < 1.0
+    hgt = hgt - edge * 0.6
+    from core import relief
+    # relief() est positif là où la pente descend vers le haut-gauche : on l'inverse
+    l = -relief(hgt) * 0.3 - ((c.x - 19) / 15 + (c.y - 18) / 14) * 0.3 - 0.05
+    l = l - edge * 0.35 + np.where(edge & (np.roll(hgt, 1, 1) < hgt), 0.4, 0)
+    crack = body & (np.abs(c.x - 22 - (c.y - 12) * 0.35 - np.round(np.sin(c.y * 0.9))) < 0.6) & (c.y > 10) & (c.y < 26)
+    l = l - crack * 0.6
+    t = quant(np.clip(0.5 + l * 0.6, 0, 1), c.x, c.y, 5)
+    rgb = _ramp(t)
+    lich = (noise(c.x, c.y, 502, 3) > 0.68) & (l > -0.05)
+    rgb = np.where(lich[..., None], mix(rgb, hx("lichen"), 0.5), rgb)
+    c.paint(body, rgb, hgt)
+    # mousse sur le dessus (là où la pierre regarde le ciel), bord en touffes
+    top_edge = np.array([body[:, i].argmax() if body[:, i].any() else 99 for i in range(c.w)])
+    depth = c.y - top_edge[None, :]
+    moss_d = 3 + np.floor(noise(c.x, c.y * 0, 503, 3) * 4) - (np.abs(c.x - 19) > 11) * 3
+    moss = body & (depth >= 0) & (depth < moss_d)
+    ml = 0.25 - depth * 0.12 + (hash2(c.x, c.y, 504) - 0.5) * 0.3 - (c.x - 19) / 30
+    c.paint(moss, lit(mix(hx("moss"), hx("moss_light"), noise(c.x, c.y, 505, 2)), quant(ml, c.x, c.y, 3)), hgt + 0.5)
+    drip = body & (depth == np.floor(moss_d)) & (hash2(c.x, 0, 506) > 0.55)
+    c.paint(drip, lit(hx("moss"), np.full(c.x.shape, -0.3)), hgt + 0.3)
+    # contour sombre côté ombre (bas et droite)
+    out = body & ~(np.roll(body, -1, 0) & np.roll(body, -1, 1))
+    c.paint(out & (c.y > 14), lit(hx("cliff_1"), np.full(c.x.shape, -0.3)), hgt)
     return c
 
 
