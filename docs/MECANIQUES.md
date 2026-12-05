@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.2.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -25,4 +25,14 @@ Version : 0.1.0 — 2026-12-04
 
 ## Idées
 
--
+Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée » (tâches C-1 à C-6 de `ROADMAP.md`).
+
+| Idée | Ce qu'Antoine a demandé | Date | Tâche |
+|---|---|---|---|
+| Interactions | Interagir avec les objets et les PNJ | 2026-12-05 | C-6, puis M2 |
+| Inventaire | Avoir un inventaire | 2026-12-05 | C-6, puis M3 |
+| Caractéristiques | Préparer un système de caractéristiques du personnage (elles pèsent sur le commerce) | 2026-12-05 | C-1 |
+| Combat | Plusieurs styles selon l'arme : épée, hache, arc, magie (une description détaillée de la magie va arriver) | 2026-12-05 | C-4 (attend Q4 et la note sur la magie) |
+| Commerce | Classique : le prix dépend de l'objet, de la réputation et des caractéristiques | 2026-12-05 | C-3 |
+| Réputation | Différente selon le lieu et selon la classe sociale : artisans, commerçants, bandits, soldats, clergé, noblesse | 2026-12-05 | C-2 |
+| Quêtes | On reçoit des quêtes ; affichage, repère sur la mini-carte, description, étapes, réussite | 2026-12-05 | C-5, puis M3 |

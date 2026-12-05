@@ -1,17 +1,19 @@
 # Feuille de route
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.2.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
 | Jalon | Résultat | État |
 |---|---|---|
-| **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | en relecture |
-| **M1 — Un écran** | L'auberge et ses abords, beaux et jouables | à découper |
-| **M2 — Vie** | PNJ, dialogues, interactions (porte, puits, coffre) | — |
-| **M3 — Systèmes** | Inventaire, quêtes, sauvegarde | — |
-| **M4 — Le cœur** | La mécanique centrale (voir Q2) | — |
+| **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
+| **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | en cours |
+| **M2 — Vie** | PNJ, dialogues, interactions avec les objets et les PNJ (porte, puits, coffre) | — |
+| **M3 — Systèmes** | Inventaire, quêtes (affichage, mini-carte, étapes), sauvegarde | — |
+| **M4 — Le cœur** | La mécanique centrale (voir Q2) : caractéristiques, combat, commerce, réputation | — |
 | **M5+ — Contenu** | Nouvelles zones avec les systèmes existants | — |
+
+Deux pistes de documentation avancent en parallèle (tâches indépendantes, utiles quand 2 PR attendent déjà une relecture) : **C — Conception** (rédaction des mécaniques) et **W — Monde** (structuration des notes d'Antoine).
 
 ## M0 — Fondations
 
@@ -20,17 +22,55 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 - [x] M0-3 Projet Godot : sol par shader, décors depuis le manifeste, héros, PNJ, profondeur, collisions, jour/nuit, lumières
 - [x] M0-4 Tests sans écran (10 tests) et captures automatiques
 - [x] M0-5 CI GitHub Actions : vérification, captures, export web vers GitHub Pages
-- [ ] M0-6 Premier passage de la CI sur GitHub et version web en ligne *(critère : lien Pages jouable)*
+- [x] M0-6 Premier passage de la CI sur GitHub et version web en ligne : https://naga3969.github.io/Athlan/ *(déploiement réussi le 2026-12-05 ; Antoine confirme en y jouant)*
 
-## M1 — Un écran (proposition de découpage, à affiner au démarrage)
+## M1 — L'auberge et l'entrée du village
 
-- [ ] M1-1 Eau : terrain animé par shader (mare), berges, roseaux
-- [ ] M1-2 Bâtiment modulaire : murs à colombages, fondations, porte (assets par morceaux assemblables)
-- [ ] M1-3 Toiture : tuiles moussues et chaume, toit masqué quand le héros passe derrière
-- [ ] M1-4 Carte de l'auberge et de ses abords (route, cour, écurie, puits, mare)
-- [ ] M1-5 Props de l'auberge : puits, charrette, bottes de foin, muret de pierre, enseigne
-- [ ] M1-6 Ambiance vivante : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages
-- [ ] M1-7 Passe de DA : relecture des captures contre `DA.md`, corrections
+Cadre (canon, INBOX du 2026-12-05 et `notes/Empire` § Geberg) : près d'un petit village du duché de Geberg, au pied des montagnes Moyard ; nature sauvage et fleurie, cours d'eau très purs ; architecture où pierre et bois se marient, toits végétalisés ; pins et mélèzes.
+Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières (eau, sols, végétation), puis les bâtiments, puis les cartes qui les assemblent, puis la vie et la passe finale.
+
+- [x] M1-0 Découpage de M1 avec les retours d'Antoine (INBOX du 2026-12-05)
+- [ ] M1-1 **Eau** : ruisseau et mare animés par shader (reflets, courant), berges, roseaux, galets.
+  *Fin : un ruisseau traverse la carte de test, il bouge, il ne se traverse pas à pied, captures jour / crépuscule / nuit.*
+- [ ] M1-2 **Passe de réalisme sur les sols et la végétation** (retour d'Antoine « trop naïf », référence Kingdom, voir Q5) : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines ; arbres refaits (pin, mélèze, feuillu) avec silhouettes découpées, plus de paliers de lumière, ombres portées au sol. Règles nouvelles proposées dans `DA.md` dans la même PR.
+  *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
+- [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
+  *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
+- [ ] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
+  *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
+- [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
+  *Fin : effet visible en jeu, test du masquage.*
+- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne, bancs.
+  *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
+- [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
+  *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
+- [ ] M1-8 **Entrée du village à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
+  *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
+- [ ] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
+  *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
+- [ ] M1-10 **Passe de DA** : relecture des captures contre `DA.md`, corrections.
+  *Fin : liste des écarts relevés et corrigés dans la PR.*
+
+## C — Conception (docs, proposées à Antoine avant tout code)
+
+Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à partir des idées d'Antoine (section « Idées »), avec les questions qui restent. Rien n'est codé avant validation.
+
+- [ ] C-1 **Caractéristiques** du personnage (base commune au combat, au commerce et à la réputation).
+- [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse).
+- [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
+- [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; la magie attend la description annoncée par Antoine. Dépend de Q4.
+- [ ] C-5 **Quêtes** : réception, affichage, repère sur la mini-carte, description, étapes, réussite.
+- [ ] C-6 **Interactions et inventaire** (préparation de M2 et M3).
+
+## W — Monde (structuration de `notes/`)
+
+`notes/Empire` (≈ 56 Ko) est découpé en fiches dans `docs/monde/`, sans toucher à la note d'origine. Les incohérences d'orthographe relevées deviennent des questions.
+
+- [ ] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
+- [ ] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
+- [ ] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
+- [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
+- [ ] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
 
 ## Plus tard (non planifié)
 
