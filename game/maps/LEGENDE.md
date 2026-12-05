@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.14.0
+# Légende des cartes — version 0.15.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -54,6 +54,7 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 | `j` | potager | planche de 3 × 2 cases, rangs de choux, poireaux et salades ; on marche dedans |
 | `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
 | `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
+| `x` | coffre de chêne | ≈ 1 case ; s'ouvre (E) et dit ce qu'il contient ; contenu propre dans la section `[contenus]` (sinon texte par défaut) |
 | `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
 | `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
@@ -73,5 +74,9 @@ Un objet est posé au milieu du bas de sa case : c'est son point de contact au s
 ## [reperes] (facultatif)
 
 Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (B). La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
+
+## [contenus] (facultatif)
+
+Une ligne par coffre, `x,y : texte` (case du coffre, à partir de 0) : ce que le coffre dit quand on l'ouvre. Sans ligne, il dit le texte par défaut (`tools/assetgen/interactions.py`). Espaces ordinaires : le jeu met les espaces insécables avant « : ; ! ? ». La carte est refusée si une ligne est mal écrite ou ne désigne pas une case de coffre.
 
 Pour ajouter un terrain ou un objet : le générer dans `tools/assetgen`, puis ajouter son caractère dans `game/scripts/map_data.gd` et ici.

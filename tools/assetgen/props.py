@@ -1,4 +1,4 @@
-"""assetgen.props — version 0.6.0
+"""assetgen.props — version 0.7.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
@@ -18,9 +18,12 @@ from core import Canvas, hash2, hx, lit, mix, noise, quant
 PROPS = {}
 
 
-def prop(name, pivot, footprint, light=None, solid=True, sway=0.0, flat=False):
+def prop(name, pivot, footprint, light=None, solid=True, sway=0.0, flat=False, opened=None):
+    """`opened` (facultatif) : fonction qui dessine l'objet ouvert (coffre, M2-4), même toile et
+    même pivot ; elle donne `<nom>_open.png` et l'entrée `open_texture` du manifeste."""
     def deco(fn):
-        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway, flat=flat)
+        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway, flat=flat,
+                           opened=opened)
         return fn
     return deco
 
@@ -235,6 +238,13 @@ def build():
             "flat": p["flat"],
             "top": int(np.argmax(c.a.max(axis=1) > 0)),  # rangs vides en haut de la toile
         }
+        if p["opened"] is not None:
+            o = p["opened"]()
+            assert (o.w, o.h) == (c.w, c.h), f"{name} : l'image ouverte doit avoir la taille de l'image fermée"
+            o.save(f"props/{name}_open.png", k=2.0)
+            entries[name]["open_texture"] = f"res://assets/props/{name}_open.png"
+            entries[name]["open_normal"] = f"res://assets/props/{name}_open_n.png"
+            entries[name]["open_top"] = int(np.argmax(o.a.max(axis=1) > 0))
         if name in interactions.PROPS:
             entries[name]["interact"] = dict(interactions.PROPS[name])
     return entries

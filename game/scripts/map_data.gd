@@ -1,4 +1,4 @@
-# version 0.12.0
+# version 0.13.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -6,6 +6,8 @@ extends RefCounted
 ## Format pensé pour être lu et modifié en diff, par un humain comme par Claude.
 ## Section facultative [reperes] : une ligne « Nom : x,y » par point d'intérêt (case), pour la
 ## téléportation du menu de débogage.
+## Section facultative [contenus] (M2-4) : une ligne « x,y : texte » par coffre, qui remplace le
+## contenu par défaut du manifeste pour le coffre de cette case.
 
 const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
@@ -37,6 +39,8 @@ const OBJECT_CHARS := {
 	"l": "wash_house", "j": "vegetable_patch", "k": "fence",
 	# rive du grand lac (M2-3b)
 	"s": "net_rack", "q": "boat",
+	# coffres (M2-4)
+	"x": "chest",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
@@ -62,6 +66,8 @@ var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, ce
 var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
 var spawn := Vector2i.ZERO
 var landmarks: Array[Dictionary] = []  ## repères nommés de la section [reperes] : {name, cell}
+var contents := {}  ## section [contenus] : case (Vector2i) → texte du coffre
+var id := ""  ## nom de la carte (fichier sans « .txt ») : sert aux faits retenus (coffre ouvert)
 var errors: PackedStringArray = []
 
 
@@ -71,7 +77,9 @@ static func load_file(path: String) -> MapData:
 		var m := MapData.new()
 		m.errors.append("Fichier de carte introuvable : " + path)
 		return m
-	return parse(f.get_as_text())
+	var m := parse(f.get_as_text())
+	m.id = path.get_file().get_basename()
+	return m
 
 
 static func parse(text: String) -> MapData:
@@ -87,6 +95,8 @@ static func parse(text: String) -> MapData:
 			continue
 		if current == "reperes" and line != "":
 			m._parse_landmark(line)
+		elif current == "contenus" and line != "":
+			m._parse_contents(line)
 		elif current in layers and line != "":
 			layers[current].append(line)
 	var rows: Array = layers["terrain"]
@@ -135,6 +145,7 @@ static func parse(text: String) -> MapData:
 	m._check_cliffs()
 	m._place_buildings()
 	m._check_landmarks()
+	m._check_contents()
 	return m
 
 
@@ -145,6 +156,28 @@ func _parse_landmark(line: String) -> void:
 		errors.append("Repère mal écrit (attendu « Nom : x,y ») : " + line)
 		return
 	landmarks.append({"name": parts[0].strip_edges(), "cell": Vector2i(int(xy[0]), int(xy[1]))})
+
+
+## « x,y : texte » ; le texte peut lui-même contenir des deux-points.
+func _parse_contents(line: String) -> void:
+	var parts := line.split(":", true, 1)
+	var xy := parts[0].split(",") if parts.size() == 2 else PackedStringArray()
+	if xy.size() != 2 or not xy[0].strip_edges().is_valid_int() or not xy[1].strip_edges().is_valid_int() \
+			or parts[1].strip_edges() == "":
+		errors.append("Contenu mal écrit (attendu « x,y : texte ») : " + line)
+		return
+	contents[Vector2i(int(xy[0]), int(xy[1]))] = Dialogue.typo(parts[1].strip_edges())
+
+
+## Un contenu doit désigner la case d'un objet qui s'ouvre (coffre).
+func _check_contents() -> void:
+	for c: Vector2i in contents:
+		var ok := false
+		for o in objects:
+			if o["cell"] == c and o["kind"] == "prop" and AssetsDB.prop(o["name"]).has("open_texture"):
+				ok = true
+		if not ok:
+			errors.append("Contenu pour la case %s : il n'y a pas de coffre sur cette case" % c)
 
 
 ## Un repère doit tomber sur une case où le héros peut se tenir.

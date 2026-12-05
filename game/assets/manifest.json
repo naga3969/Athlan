@@ -407,6 +407,38 @@
       "flat": false,
       "top": 5
     },
+    "chest": {
+      "texture": "res://assets/props/chest.png",
+      "normal": "res://assets/props/chest_n.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        21
+      ],
+      "footprint": [
+        -9,
+        -6,
+        18,
+        7
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "top": 5,
+      "open_texture": "res://assets/props/chest_open.png",
+      "open_normal": "res://assets/props/chest_open_n.png",
+      "open_top": 1,
+      "interact": {
+        "verb": "Ouvrir",
+        "open_verb": "Regarder",
+        "name": "Coffre",
+        "text": "Une couverture de laine pliée et trois chandelles de suif."
+      }
+    },
     "wash_house": {
       "texture": "res://assets/props/wash_house.png",
       "normal": "res://assets/props/wash_house_n.png",

@@ -1,4 +1,4 @@
-# version 0.12.0
+# version 0.12.1
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -74,6 +74,7 @@ func load_map(m: MapData) -> void:
 		if o["kind"] == "prop":
 			var p := Prop.new()
 			p.setup(o["name"])
+			p.place(m.id, o["cell"], str(m.contents.get(o["cell"], "")))
 			node = p
 		elif o["kind"] == "building":
 			var b := Building.new()

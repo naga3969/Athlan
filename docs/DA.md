@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.21.0 — 2026-12-05
+Version : 0.22.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -109,6 +109,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Abreuvoir** : un bloc de pierre creusé, eau qui reflète le ciel, filet d'eau tombant d'un tronc creusé sur un poteau, ronds dans l'eau, trace humide sur la face.
 - **Enseigne** : sur poteau à potence, panneau suspendu par deux chaînettes, fond rouge sombre écaillé (`sign_paint`), motif clair et simple (une chope) plutôt que des lettres illisibles.
 - **Muret de pierre sèche** : bas (≈ 12 px), trois rangs de pierres plates sans mortier, chaperon de dalles moussues ; il se raccorde case à case.
+- **Coffre** *(M2-4)* : chêne en planches horizontales, deux ferrures verticales cloutées, moraillon de laiton ; couvercle plat vu de trois-quarts. Ouvert, le couvercle se rabat en arrière (face intérieure plus sombre) et laisse voir un intérieur dans l'ombre avec un ballot de linge : l'image reste générique, c'est le texte qui dit le contenu.
 - Chaque prop pose une ombre portée en bas à droite et reste à l'échelle des personnages (banc à hauteur de genou, roue de charrette à hauteur de hanche).
 
 ## Village *(proposé en M1-8, à valider par la fusion de la PR)*

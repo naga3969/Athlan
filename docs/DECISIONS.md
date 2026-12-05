@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.24.0 — 2026-12-05
+Version : 0.25.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-036 — Coffres : état retenu comme un fait, contenu dans la carte (2026-12-05)
+- **État** : un coffre ouvert le reste pour la partie grâce au fait `ouvert:<carte>:x,y` (le même registre `Facts` que les dialogues, M2-3), et non par une simple variable du nœud : la carte sera rechargée dès qu'on entrera dans un intérieur (M2-5), et la sauvegarde (M3) écrira tous les faits d'un coup. Le nom de la carte vient du fichier (`MapData.id`).
+- **Contenu** : section facultative `[contenus]` de la carte (`x,y : texte`), à défaut le texte par défaut du manifeste (`interactions.py`). Un coffre = un texte propre sans créer un modèle par coffre ; Antoine peut écrire les siens dans la carte. Typographie automatique comme les dialogues.
+- **Générique** : tout décor dont le manifeste porte `open_texture` (fonction `opened=` du décorateur `@prop`) s'ouvre ainsi ; `open_verb` remplace le verbe une fois ouvert (« Ouvrir » → « Regarder »). L'interaction prévient la cible par `on_activate()` avant d'afficher le texte. Servira aux tonneaux, armoires, portes de placard.
+- **Placement provisoire** : le coffre de l'écurie est posé **devant** elle (l'intérieur n'existe pas encore) ; il rentrera dedans avec M2-6 ou l'intérieur de l'écurie.
+- À revoir : avec l'inventaire (M3), le contenu deviendra une liste d'objets à prendre, et le texte une description.
 
 ## D-035 — Grand lac : carte agrandie à l'ouest, ponton en terrain `=` (2026-12-05)
 - **Carte** : `auberge.txt` passe de 100 à 140 colonnes, ajoutées **à l'ouest** (le lac existant y était déjà, et l'est appartient à Crest-Ogel). Toutes les coordonnées anciennes (repères) sont décalées de 40. Les nouvelles colonnes ont été tracées par un petit script (ellipses déformées par du bruit), puis relues sur la vue d'ensemble ; le script n'est pas gardé : la carte texte reste la source.

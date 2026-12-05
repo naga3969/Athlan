@@ -1,7 +1,7 @@
-"""assetgen.courtyard — version 0.1.0
+"""assetgen.courtyard — version 0.2.0
 
 Props de la cour de l'auberge (M1-6) : puits, abreuvoir, bottes de foin, banc,
-enseigne sur poteau, charrette, muret de pierre sèche.
+enseigne sur poteau, charrette, muret de pierre sèche ; coffre qui s'ouvre (M2-4).
 
 Même convention que props.py : pivot = point de contact au sol, emprise relative au pivot.
 Lumière du haut-gauche, ombres froides, ombre portée en bas à droite.
@@ -357,4 +357,93 @@ def dry_wall():
     c.rgb[moss] = lit(mix(hx("moss"), hx("moss_light"), 0.5), _full(c, 0.15))[moss]
     tuft = (c.y == top - 1) & (hash2(c.x, 0, 687) > 0.8)
     c.paint(tuft, lit(hx("grass_b"), _full(c, 0.1)), 5.0)
+    return c
+
+
+# --- Coffre (M2-4) ----------------------------------------------------------------------------
+
+_CX0, _CW = 3, 18                                 # bord gauche et largeur du coffre
+
+
+def _chest_planks(c, mask, y0, l0, seed, hgt):
+    """Planches de chêne horizontales, joint sombre tous les 3 rangs, arête haute claire."""
+    grain = noise(c.x * 0.3, c.y * 2.5, seed, 1.5)
+    seam = ((c.y - y0) % 3 == 2)
+    base = mix(hx("wood_a"), hx("wood_b"), hash2(np.floor((c.y - y0) / 3), 0, seed))
+    l = l0 + (grain - 0.5) * 0.5 - seam * 0.35 - (c.x - _CX0) / _CW * 0.25
+    c.paint(mask, lit(base, quant(l, c.x, c.y, 4)), hgt)
+
+
+def _chest_bands(c, y0, y1, l0, hgt):
+    """Deux ferrures verticales, clous clairs."""
+    for bx in (_CX0 + 3, _CX0 + _CW - 5):
+        m = rect(c, bx, y0, 2, y1 - y0)
+        l = l0 + (c.x == bx) * 0.3 - (c.x == bx + 1) * 0.15
+        c.paint(m, lit(hx("iron"), quant(l, c.x, c.y, 3)), hgt)
+        c.paint(m & (c.x == bx) & ((c.y - y0) % 3 == 1), lit(hx("iron"), _full(c, l0 + 0.6)), hgt + 0.3)
+
+
+def _chest_body(c):
+    """Ombre et caisse du coffre (face avant), communes aux deux états."""
+    c.drop_shadow(_CX0 + _CW / 2 + 2, 20.5, _CW / 2 + 2, 2.6)
+    body = rect(c, _CX0, 13, _CW, 8)
+    _chest_planks(c, body, 13, -0.1, 701, 2.5)
+    c.paint(body & (c.y == 20), lit(hx("wood_dark"), _full(c, -0.3)), 2.0)      # pied dans l'ombre
+    c.paint(body & ((c.x == _CX0) | (c.x == _CX0 + _CW - 1)), lit(hx("wood_dark"), _full(c, -0.1)), 2.6)
+    _chest_bands(c, 13, 21, -0.05, 2.9)
+
+
+def _chest_lock(c, y0):
+    """Moraillon de laiton au milieu, trou de serrure sombre."""
+    lx = _CX0 + _CW // 2 - 2
+    plate = rect(c, lx, y0, 4, 4)
+    c.paint(plate, lit(hx("brass"), quant(0.25 - (c.x - lx) * 0.15 - (c.y - y0) * 0.1, c.x, c.y, 3)), 3.2)
+    c.paint(rect(c, lx + 1, y0 + 2, 2, 1), lit(hx("wood_dark"), _full(c, -0.7)), 2.8)
+
+
+def chest_open():
+    """Coffre ouvert : couvercle rabattu en arrière (face intérieure, plus sombre), intérieur creux,
+    un ballot de linge dedans. Le contenu exact est dit par le texte (carte ou manifeste)."""
+    c = Canvas(24, 24)
+    _chest_body(c)
+    # couvercle relevé : face intérieure vue de biais, raccourcie
+    lid = rect(c, _CX0, 1, _CW, 8)
+    _chest_planks(c, lid, 1, -0.4, 702, 3.5)
+    c.paint(lid & (c.y <= 2), lit(hx("wood_light"), _full(c, 0.15)), 3.8)       # chant du couvercle
+    c.paint(lid & ((c.x == _CX0) | (c.x == _CX0 + _CW - 1)), lit(hx("wood_dark"), _full(c, -0.2)), 3.4)
+    _chest_bands(c, 1, 9, -0.35, 3.6)
+    # ouverture : bords de la caisse clairs, intérieur dans l'ombre
+    rim = rect(c, _CX0, 9, _CW, 4)
+    inner = rect(c, _CX0 + 1, 10, _CW - 2, 3)
+    c.paint(rim, lit(hx("wood_light"), quant(0.3 - (c.x - _CX0) / _CW * 0.3, c.x, c.y, 3)), 3.0)
+    c.paint(inner, lit(hx("wood_dark"), _full(c, -0.6)), 1.0)
+    c.paint(inner & (c.y == 10), lit(hx("wood_dark"), _full(c, -0.85)), 0.8)    # ombre du bord arrière
+    # ballot de linge plié
+    bundle = rect(c, _CX0 + 3, 10, 7, 3) & ~rect(c, _CX0 + 3, 10, 1, 1)
+    lb = 0.15 - (c.x - _CX0 - 3) * 0.06 - (c.y == 12) * 0.3 + ((c.x - _CX0) % 3 == 0) * -0.15
+    c.paint(bundle, lit(hx("linen"), quant(lb, c.x, c.y, 3)), 1.8)
+    # trois chandelles debout
+    for k in range(3):
+        cx = _CX0 + 12 + k * 2
+        c.paint(rect(c, cx, 10, 1, 3), lit(hx("linen"), _full(c, 0.35 - k * 0.15)), 2.0)
+    _chest_lock(c, 13)
+    return c
+
+
+@prop("chest", pivot=(12, 21), footprint=(-9, -6, 18, 7), opened=chest_open)
+def chest():
+    """Coffre de chêne fermé (M2-4) : couvercle plat vu de trois-quarts, deux ferrures, moraillon
+    de laiton. S'ouvre en jeu (image `chest_open`) et reste ouvert."""
+    c = Canvas(24, 24)
+    _chest_body(c)
+    top = rect(c, _CX0, 5, _CW, 5)
+    _chest_planks(c, top, 5, 0.45, 703, 3.5)
+    c.paint(top & (c.y == 5), lit(hx("wood_light"), _full(c, 0.2)), 3.8)
+    band = rect(c, _CX0, 10, _CW, 3)
+    _chest_planks(c, band, 10, 0.05, 704, 3.2)
+    c.paint(band & (c.y == 12), lit(hx("wood_dark"), _full(c, -0.5)), 2.6)    # fente sous le couvercle
+    for m in (top, band):
+        c.paint(m & ((c.x == _CX0) | (c.x == _CX0 + _CW - 1)), lit(hx("wood_dark"), _full(c, -0.05)), 3.4)
+    _chest_bands(c, 5, 13, 0.1, 3.7)
+    _chest_lock(c, 11)
     return c

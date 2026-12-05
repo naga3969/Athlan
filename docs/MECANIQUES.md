@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.12.0 — 2026-12-05
+Version : 0.13.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -15,6 +15,7 @@ Version : 0.12.0 — 2026-12-05
 | Le temps qui passe | l'horloge tourne seule : 1 min réelle = 1 h de jeu ; le jour change à minuit (semaine de 7 jours numérotés, Q13) ; « Jour 3 — 14 h » en haut à droite ; suspendu par `paused` (dialogues), arrêté ou accéléré par le menu de débogage, arrêté pendant les captures | `scripts/day_night.gd`, `scripts/clock_hud.gd` | `test_temps.gd` |
 | Interagir | E ou clic gauche ; cible = objet ou PNJ le plus proche devant le héros (≤ 24 px, cône de 60°) ; invite « E Verbe » au-dessus ; boîte de texte (E, clic ou Échap pour refermer), héros immobile et temps suspendu pendant la lecture ; verbes et textes dans `tools/assetgen/interactions.py` → manifeste | `scripts/interaction.gd`, `scripts/interact_prompt.gd`, `scripts/text_box.gd`, `scripts/ui_style.gd` | `test_interaction.gd` |
 | Dialogues | E sur un PNJ qui a un fichier `game/dialogues/<nom>.txt` : répliques qui s'écrivent, descriptions, 2 à 4 réponses (haut / bas, chiffres, souris), passages, conditions `[si fait]`, faits retenus pour la partie (`~ retiens`) ; le temps s'arrête, le PNJ regarde le héros ; format dans `game/dialogues/LISEZMOI.md` (D-034). Premier dialogue : l'aubergiste *(répliques proposées, Q14)* | `scripts/dialogue.gd`, `scripts/facts.gd`, `scripts/text_box.gd`, `scripts/interaction.gd` | `test_dialogues.gd` |
+| Coffres | E ou clic : le coffre s'ouvre (image ouverte) et dit ce qu'il contient, sans inventaire ; il reste ouvert pour la partie, même si la carte est rechargée (fait `ouvert:<carte>:x,y`) ; verbe « Ouvrir » puis « Regarder » ; contenu par coffre dans la section `[contenus]` de la carte, sinon le texte du manifeste (D-036) | `scripts/prop.gd`, `scripts/map_data.gd`, `scripts/interaction.gd` | `test_coffres.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
@@ -56,9 +57,10 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - Le PNJ se tourne vers le héros et s'arrête de marcher tant que la conversation dure.
 - Hors champ pour M2 : portraits, compétences dans les choix (C-1), réputation (C-2).
 
-#### Coffres et objets (M2-4)
+#### Coffres et objets (M2-4) — **en place** (voir le tableau « En place »)
 - Un coffre s'ouvre (image ouverte / fermée) et dit ce qu'il contient. **Sans inventaire** en M2 : on lit « Une couverture de laine et trois chandelles », on ne prend rien encore (l'inventaire est M3).
-- Un coffre ouvert le reste pour la session (la sauvegarde arrive en M3).
+- Un coffre ouvert le reste pour la partie, même quand la carte est rechargée (la sauvegarde arrive en M3).
+- Chaque coffre peut avoir son propre contenu, écrit dans la carte (section `[contenus]`, voir `game/maps/LEGENDE.md`).
 
 #### Portes et intérieurs (M2-5, M2-6)
 - On entre par la **porte** (E ou en marchant dessus). L'intérieur est **une carte à part**, au même format texte, avec un court **fondu au noir** ; on ressort par la porte, devant le seuil (Q12).
