@@ -60,7 +60,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : effet visible en jeu, test du masquage.*
   *Fait (PR claude/m1-toitures) : deux formes (toit de face, pignon sur la rue) et deux matières (bardeaux lestés de pierres, toit végétalisé fleuri) ; auberge en bardeaux de face, maison en toit végétalisé à pignon ; le toit passe à 25 % quand le héros est derrière ou dedans ; 3 tests. À vérifier par Antoine : allure des deux toits, l'attribution des matières (inversable en une ligne), le fondu en passant derrière l'auberge.*
   *Reste pour plus tard : lucarnes sur le toit de l'auberge ; fumée de cheminée (M1-9).*
-- [ ] M1-5b **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
+- [ ] M1-5b *(en cours, claude/m1-maison-bois)* **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
   *Fin : modèle dans le manifeste et la planche d'aperçu, posé sur la grande carte à la place de la dépendance provisoire.*
 - [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
