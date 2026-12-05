@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Grande carte de l'auberge (M1-7) : carte par défaut, valide, d'un seul tenant.
 
@@ -16,7 +16,7 @@ func _carte() -> MapData:
 func _atteignables(m: MapData) -> Dictionary:
 	var blocked := {}
 	for o in m.objects:
-		if o["kind"] == "prop" and not (o["name"] in WALKABLE_PROPS):
+		if o["kind"] == "prop" and not (o["name"] in WALKABLE_PROPS) and AssetsDB.prop(o["name"]).get("solid", true):
 			blocked[o["cell"]] = true
 	var seen := {m.spawn: true}
 	var todo: Array[Vector2i] = [m.spawn]

@@ -1,4 +1,4 @@
-# version 0.14.0
+# version 0.15.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -41,6 +41,8 @@ const OBJECT_CHARS := {
 	"s": "net_rack", "q": "boat",
 	# coffres (M2-4)
 	"x": "chest",
+	# auvent devant une façade (M2-4c)
+	"u": "awning",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
@@ -53,6 +55,8 @@ const BUILDING_CHARS := {
 	"Y": "fisher_hut",
 	# auberge en complexe (M2-4b) : aile du dortoir des rouliers et de la remise
 	"D": "inn_annex",
+	# bâtiments qui cassent la ligne (M2-4c) : aile de la cuisine, en L devant l'auberge
+	"J": "inn_kitchen",
 }
 const SPAWN_CHAR := "@"
 
@@ -197,7 +201,8 @@ func points_of_interest() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"name": "Départ", "cell": spawn}]
 	var names := {"inn": "Auberge", "house": "Maison", "log_house": "Maison de bois", "stable": "Écurie", "barn": "Grange",
 		"cottage": "Chalet", "tall_house": "Maison haute", "shed_house": "Maison à appentis", "longhouse": "Longère",
-		"fisher_hut": "Cabane du pêcheur", "inn_annex": "Aile de l'auberge"}
+		"fisher_hut": "Cabane du pêcheur", "inn_annex": "Aile de l'auberge",
+		"inn_kitchen": "Cuisine de l'auberge"}
 	for o in objects:
 		if o["kind"] == "building":
 			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})

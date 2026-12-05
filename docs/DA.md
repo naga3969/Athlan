@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.23.0 — 2026-12-05
+Version : 0.24.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -23,6 +23,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Ombres froides, lumières chaudes** : l'ombre tire vers le violet-bleu (`shadow_tint`), la lumière vers le jaune pâle (`light_tint`). On ne fonce jamais en ajoutant du noir.
 - Éclairage peint en **paliers tramés** (trame de Bayer 4 × 4), 3 à 5 paliers par matière.
 - Chaque asset a une **normal map** : les lumières du jeu (soleil, lanternes) révèlent le relief en temps réel.
+- **Comment la lumière est faite** (question d'Antoine, INBOX du 2026-12-05 : « de vraies lumières, ou trois dessins différents ? ») : un seul dessin par objet, et de **vraies lumières calculées en temps réel** par Godot (D-005) : une **teinte d'ambiance** pour tout l'écran (`CanvasModulate`), un **soleil** directionnel venu du haut-gauche, et des **lumières ponctuelles** (fenêtres, lampadaires, lanterne du héros) qui s'allument au crépuscule ; les normal maps leur font accrocher le relief. Les heures sont continues : les captures « jour / crépuscule / nuit / aube » ne sont que quatre instants d'un même cycle. Ce qui reste peint : les ombres portées (au sol, sous les toits) et la vitre chaude d'une fenêtre éclairée ; les lumières ne projettent pas d'ombre.
 - Contour sombre **uniquement côté ombre** (bas et droite) pour les volumes organiques ; pas de contour noir uniforme.
 
 ## Couleurs et matières
@@ -105,10 +106,10 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 ## Échelle des bâtiments *(proposé en M2-4b, à valider par la fusion de la PR)*
 
 - **Une case dehors = une case dedans.** Le sol d'un intérieur (M2-5) a la taille de l'emprise du bâtiment (largeur × profondeur en cases) ; le mur du fond se dessine en plus, sur deux rangs, au-dessus (non praticable), et les murs de côté sont fins, pris sur le bord. Un étage a la même emprise que le rez-de-chaussée.
-- Repères, à l'échelle des personnages (2 cases de haut, porte de 31 px) : **une pièce se meuble à partir de 4 × 3 cases** (un lit, un coffre, une table et de quoi passer) ; une **salle commune** demande **7 × 6 cases** (comptoir, cheminée, quatre tables, deux cases de passage) ; une cuisine 4 × 6.
-- Gabarits : chalet et cabane 3 × 3 (une pièce) ; maison modeste 4 × 3 (une pièce et un coin) ; maison de notable 4 × 3 avec étage ; longère et maison à appentis 6 × 3 (logis et bûcher) ; écurie 5 × 3 (trois stalles) ; grange 6 × 4 ; **auberge 11 × 6** avec étage (salle commune 7 × 6 et cuisine 4 × 6 en bas, chambres en haut) ; **aile de l'auberge 6 × 4** (dortoir des rouliers 4 × 4, remise 2 × 4 pour une charrette).
+- Repères, à l'échelle des personnages (2 cases de haut, porte de 31 px) : **une pièce se meuble à partir de 4 × 3 cases** (un lit, un coffre, une table et de quoi passer) ; une **salle commune** demande **7 × 6 cases** (comptoir, cheminée, quatre tables, deux cases de passage) ; une cuisine 4 × 4 (avec sa grande cheminée). **Échelle 1 pour 1 confirmée par Antoine** (Q17).
+- Gabarits : chalet et cabane 3 × 3 (une pièce) ; maison modeste 4 × 3 (une pièce et un coin) ; maison de notable 4 × 3 avec étage ; longère et maison à appentis 6 × 3 (logis et bûcher) ; écurie 5 × 3 (trois stalles) ; grange 6 × 4 ; **auberge 11 × 6** avec étage (salle commune 7 × 6 et réserve, escalier et office 4 × 6 en bas, chambres en haut) ; **cuisine de l'auberge 4 × 4** en aile (M2-4c) ; **aile de l'auberge 6 × 4** (dortoir des rouliers 4 × 4, remise 2 × 4 pour une charrette).
 - Un bâtiment qui doit abriter plus grandit sur la carte : on n'agrandit pas l'intérieur au-delà de la façade (la convention « plus grand dedans que dehors » est abandonnée, D-037).
-- **L'auberge en complexe** : corps principal en pierre et colombages, aile en madriers à sa gauche (même alignement de façade, toit de face en bardeaux), écurie et grange à droite ; une seule cour pavée court devant le tout.
+- **L'auberge en complexe** : corps principal en pierre et colombages ; aile du dortoir et de la remise en madriers à sa gauche, **en retrait d'une case** (toit de face en bardeaux, auvent devant la porte du dortoir) ; **cuisine en L** qui avance vers la route devant la gauche du corps ; **porche** (auvent) devant la porte de l'auberge ; écurie tournée et avancée, puis la grange, à droite ; une seule cour pavée court devant le tout.
 
 ## Props de la cour *(proposé en M1-6, à valider par la fusion de la PR)*
 
@@ -130,7 +131,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 ### Village organique *(proposé en M1-8b, retour d'Antoine « moins carré, différentes hauteurs », à valider par la fusion de la PR)*
 
 - **Pas deux maisons voisines pareilles** : on alterne les hauteurs (plain-pied, un étage), les largeurs (3 à 6 cases) et les pentes de pignon (de 0,55 pour une longère basse à 1,45 pour une maison haute et étroite).
-- **Casser le rectangle** : un appentis bûcher accolé au pignon (toit à un seul pan qui descend vers l'extérieur, poteaux, bois de chauffage empilé) ; plus tard balcons, escaliers extérieurs, auvents.
+- **Casser le rectangle** : un appentis bûcher accolé au pignon (toit à un seul pan qui descend vers l'extérieur, poteaux, bois de chauffage empilé) ; plus tard balcons, escaliers extérieurs.
+
+### Casser la ligne *(proposé en M2-4c, retour d'Antoine « des avancées, des L vers l'avant, des auvents ; l'écurie pas forcément vue de face », à valider par la fusion de la PR)*
+
+- **Pas de façades en rang d'oignons** : dans un ensemble de bâtiments (le complexe de l'Aberu, une rue), les façades sont sur **trois lignes au moins** ; un ressaut d'une case suffit à faire lire deux volumes.
+- **L vers l'avant** : une aile vue par son pignon (plus profonde que large), posée **devant** la façade du corps principal, son fond contre elle ; son toit fuit vers l'arrière et rejoint le toit principal. On n'éclaire pas les fenêtres qu'elle cache. Exemple : la **cuisine de l'Aberu** (4 × 4, pierre et colombages comme le corps, **grande cheminée** de pierre sur le côté, Q17).
+- **Tourner les bâtiments utilitaires** : l'écurie, une grange, un atelier peuvent montrer leur **pignon** à la cour plutôt que leur long côté ; la porte est alors dans le pignon.
+- **Auvent** sur poteaux devant une porte ou un banc : pan de bardeaux lestés accroché sous l'étage (≈ 33 px), qui descend vers la cour jusqu'à l'égout (≈ 26 px, sous la tête d'un personnage debout : on passe dessous), deux poteaux de mélèze sur dés de pierre avec jambes de force, **abouts de chevrons** clairs sous l'égout et **ombre** franche sur le mur, qui font lire l'avancée ; la nuit, il reste sombre (les fenêtres derrière lui ne l'éclairent pas) et la lumière déborde sur le sol dessous.
 - **Ordre lâche** : les maisons ne s'alignent pas sur la route ; trois rangs de retrait au moins, des maisons au fond reliées par des chemins qui tournent ; ne jamais poser un bâtiment à moins de 9 cases devant un autre dans les mêmes colonnes (la façade et le toit du premier cacheraient le second).
 - Les toits restent ceux de Q11 : bardeaux ou végétalisé ; la pierre seulement pour les maisons riches (la maison haute est une maison de notable).
 

@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.12.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,14 +10,12 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-pour la peche : lorsque l'on est pret d'un point d'eau et que notre canne a peche est equipé. on peux pecher plusieur type de peche : peche au floteur ou peche au leurre. Quoi qu'il arrive il faut faire un lancer en chargant avec espace plus c'est charger plus on va loin puis si on a au floteur on appuie sur espace pour remonter quand le flotteur s'enfonce. quand c'est au leur il faut ramenne doucement la ligne avce espace (plus le coup appuie sur espace sont rapprocher plus on ramene vite la ligne) attention si on laisse tomber la ligne au fons cela casse le leurre, jusque a ce qu'il y est un ressitance signe que un poisson mordd. on fois que un poisson mord il faut ferrer le poisson en appuiant au moins 3 fois assez rapiddement sur espace. puis il faut ramener les poissons plus ou moins rapdiement avec des appuie sur espace sans casse la ligne on peux orienté la canne a droite ou a gauche avec les direction fleche ou zqsd. il faut toujours aller dans le sens inversse du poisson et le laisser ce fatiguer sans qu'il y ai trop de tensoin dans la ligne. Le floteur ou au leurre ne rapprote pas le meme possoin tout comme rivier lace nuit jour pluis soleil ou meme les region (je te laisse ameliorer et proposer des type de poisson avec des rareté).
-
-sur le designe des batiments il faut que tu apprenne a faire des batiment plus mon carré avec des avancement pour pas que la ville soit juste une ligne droit ou de batiment en L verre l'avant ou des auvent devant typiquement l'equrie peut ne pas etre vu de face.
-
-aussi j'ai l'impression que ce ne sont pas des vrais lumiere mais 3 different disgne avec un lumiere different c'est bien normal comme moyen de faire ? 
-
 ## Traité
 
+- 2026-12-05 — Pêche au flotteur ou au leurre : lancer chargé avec Espace, ferrer, ramener sans casser la ligne en orientant la canne à l'opposé du poisson ; poissons selon technique, eau, heure, temps, région ; espèces et rareté à proposer → MECANIQUES.md § Idées (« Pêche »), ROADMAP.md C-7a (fiche pêcheur) puis M4
+- 2026-12-05 — Bâtiments moins carrés : avancées, bâtiments en L vers l'avant, auvents devant, écurie pas forcément vue de face → ROADMAP.md M2-4c, faite dans la PR claude/m2-batiments-relief (DA.md § Bâtiments, DECISIONS.md D-038)
+- 2026-12-05 — « Ce ne sont pas de vraies lumières mais 3 dessins différents ? » → réponse dans la PR claude/m2-batiments-relief et ajoutée à DA.md § Lumière (« Comment la lumière est faite ») : ce sont de vraies lumières calculées en temps réel ; les trois captures ne sont que trois heures d'un cycle continu
+- 2026-12-05 — Q17 : échelle 1 pour 1, la description du complexe convient, forgeron pas trop loin pour les fers, grande cheminée et cuisine pour le métier de cuisinier → QUESTIONS.md Q17 (répondue), ROADMAP.md M2-4c (cuisine en aile en L), M2-4d (forge), M2-6 (cuisine meublée)
 - 2026-12-05 — Agrandir la carte pour avoir un grand lac en limite de carte, avec une cabane de pêcheur (et Q14 : « on va aussi agrandir le lac, de beaucoup ») → ROADMAP.md M2-3b (faite dans la PR claude/m2-grand-lac)
 - 2026-12-05 — Agrandir l'auberge pour en faire un complexe ; taille des maisons cohérente avec leur intérieur et le reste → ROADMAP.md M2-4b (avant les intérieurs), proposition dans QUESTIONS.md Q17
 - 2026-12-05 — « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift » → QUESTIONS.md Q16 (la règle « une séance = une tâche = une PR » vient de CLAUDE.md § 3 ; propositions de séances plus longues)
@@ -34,7 +32,3 @@ aussi j'ai l'impression que ce ne sont pas des vrais lumiere mais 3 different di
 - 2026-12-05 — VISION.md modifiée (lue) → MECANIQUES.md § Idées (compétences sans niveaux, origines, alchimie et forge, rencontres sur la route, camp et compagnons, ascension sociale, mort non définitive, histoires croisées, souris), ROADMAP.md C-1, C-5, C-7, C-8 et « Plus tard » (monde d'un seul tenant, son), QUESTIONS.md Q9 (son et musique) et Q10 (cases vides de VISION)
 - 2026-12-05 — Q7 : « Aberu » = ancien mot savoyard pour l'abreuvoir → QUESTIONS.md Q7 (répondue), docs/monde/glossaire.md, ROADMAP.md M1-6 (abreuvoir proposé)
 - 2026-12-05 — Q8 : pilier 3 écrit par Antoine dans VISION ; les histoires peuvent emmener ailleurs, ou on reste et on monte son commerce (plus tard) → QUESTIONS.md Q8 (répondue), MECANIQUES.md § Validées
-- 2026-12-05 — Q2 : liberté de rôle, l'exploration au centre, artisanat façon La Guilde 2 → QUESTIONS.md Q2 (répondue), MECANIQUES.md § Validées et idée « Artisanat », ROADMAP.md C-7, QUESTIONS.md Q8 (pilier 3 de VISION)
-- 2026-12-05 — Q3 : personnages plus grands → ROADMAP.md M1-1b (fait : 16 × 32), DA.md § Format
-- 2026-12-05 — Q4 : combat au tour par tour → MECANIQUES.md § Validées, ROADMAP.md C-4
-- 2026-12-05 — Q5 : Kingdom Two Crowns, arbres naïfs, effet « waouh », panoramas, ambiances variées → DA.md § Intentions, MECANIQUES.md idée « Panoramas », ROADMAP.md M1-2

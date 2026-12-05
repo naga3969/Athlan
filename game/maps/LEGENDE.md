@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.16.0
+# Légende des cartes — version 0.17.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -55,12 +55,14 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 | `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
 | `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
 | `x` | coffre de chêne | ≈ 1 case ; s'ouvre (E) et dit ce qu'il contient ; contenu propre dans la section `[contenus]` (sinon texte par défaut) |
+| `u` | auvent sur poteaux (M2-4c) | 3 cases de large, à poser sur la case juste devant une façade (devant une porte, un banc) ; on passe dessous |
 | `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
 | `A` | auberge (l'Aberu) | bâtiment de 11 × 6 cases (M2-4b) ; porte sur la 6e case (au milieu) ; ≈ 9 cases de haut avec le toit |
-| `D` | aile de l'auberge (madriers) | bâtiment de 6 × 4 cases : dortoir des rouliers (porte sur la 2e case) et remise à charrettes (porte charretière sur les 5e et 6e cases) ; à aligner sur la façade de l'auberge, à sa gauche |
+| `D` | aile de l'auberge (madriers) | bâtiment de 6 × 4 cases : dortoir des rouliers (porte sur la 2e case) et remise à charrettes (porte charretière sur les 5e et 6e cases) ; à sa gauche, la façade en retrait d'une case sur celle de l'auberge (M2-4c) |
+| `J` | cuisine de l'auberge (M2-4c) | aile de 4 × 4 cases vue par son pignon, pierre et colombages, grande cheminée ; à poser **devant** la façade de l'auberge, contre elle (son fond touche la façade) : elle forme un L qui avance vers la route |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
 | `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |
-| `E` | écurie (madriers) | bâtiment de 5 × 3 cases ; porte d'écurie au milieu |
+| `E` | écurie (madriers) | bâtiment de 3 × 5 cases, vu par son pignon (M2-4c) : porte d'écurie au milieu, trois stalles en profondeur |
 | `F` | grange à fenil (madriers) | bâtiment de 6 × 4 cases ; porte charretière sur les 3e et 4e cases, laisser un chemin de terre devant |
 | `Q` | chalet de plain-pied (madriers) | bâtiment de 3 × 3 cases, bas, toit végétalisé ; porte sur la 2e case |
 | `K` | maison haute (pierre et colombages) | bâtiment de 3 × 3 cases, étroit, pignon très pentu ; porte sur la 2e case ; ≈ 9 cases de haut avec le toit |

@@ -1,4 +1,4 @@
-"""assetgen.buildings — version 0.8.0
+"""assetgen.buildings — version 0.9.0
 
 Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
@@ -53,7 +53,8 @@ def wall_h(spec):
 
 
 def building(name, cells, ground, upper, lit=(), roof="front", material="shingle", roof_h=None,
-             chimney=None, seed=0, construction="stone", pitch=GABLE_PITCH_DEFAULT, lean_to=None):
+             chimney=None, seed=0, construction="stone", pitch=GABLE_PITCH_DEFAULT, lean_to=None,
+             big_chimney=False):
     side, n = lean_to or ("r", 0)
     assert side in ("l", "r") and n in (0, 1, 2), name
     body = cells[0] - n
@@ -67,7 +68,7 @@ def building(name, cells, ground, upper, lit=(), roof="front", material="shingle
     assert all(len(r) >= 2 for r in re.findall("C+", ground)), name   # porte charretière : 2 travées au moins
     spec = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit), roof=roof, material=material,
                 chimney=chimney, seed=seed, construction=construction, pitch=pitch,
-                lean_to=(side, n), body=body)
+                lean_to=(side, n), body=body, big_chimney=big_chimney)
     spec["roof_h"] = roof_h or roof_height(spec)
     BUILDINGS[name] = spec
 
@@ -893,19 +894,20 @@ def weights(c, x0, w, y, seed):
         k += 1
 
 
-def chimney(c, cx, foot, seed, h=18):
+def chimney(c, cx, foot, seed, h=18, w=9):
     """Cheminée de pierre posée sur le toit : souche en moellons, flanc droit dans l'ombre,
-    dalle de couverture, ombre portée sur le toit à droite."""
+    dalle de couverture, ombre portée sur le toit à droite. `w` et `h` plus grands pour la
+    grande cheminée d'une cuisine (M2-4c, Q17)."""
     top = foot - h
-    base_sh = rect(c, cx + 9, foot - 9, 4, 12) & (c.x - cx - 9 < (c.y - foot + 9) * 0.4 + 2)
+    base_sh = rect(c, cx + w, foot - 9, 4, 12) & (c.x - cx - w < (c.y - foot + 9) * 0.4 + 2)
     c.paint(base_sh, hx("drop_shadow"), alpha=0.4)
-    stack = rect(c, cx, top, 9, h)
-    masonry(c, cx, top, 9, h, seed)
-    c.paint(stack & (c.x >= cx + 7), lit(hx("stone_b"), np.full(c.x.shape, -0.45)), 3.0)
-    capm = rect(c, cx - 1, top - 2, 11, 2)
+    stack = rect(c, cx, top, w, h)
+    masonry(c, cx, top, w, h, seed)
+    c.paint(stack & (c.x >= cx + w - 2), lit(hx("stone_b"), np.full(c.x.shape, -0.45)), 3.0)
+    capm = rect(c, cx - 1, top - 2, w + 2, 2)
     c.paint(capm, lit(hx("stone_c"), np.where(c.y == top - 2, 0.35, -0.3)), 6.0)
-    c.paint(rect(c, cx + 2, top - 1, 5, 1), hx("timber_0"), 5.0)
-    return (cx + 4, top - 2)          # bouche de la cheminée : la fumée part de là (M1-9)
+    c.paint(rect(c, cx + 2, top - 1, w - 4, 1), hx("timber_0"), 5.0)
+    return (cx + w // 2, top - 2)     # bouche de la cheminée : la fumée part de là (M1-9)
 
 
 def roof_front(c, spec, L, seed):
@@ -996,7 +998,8 @@ def roof_gable(c, spec, L, seed):
     if spec["chimney"] is not None:
         cx = x0 + spec["chimney"] * CELL + 3
         sx = np.clip(1 - abs(cx + 4.5 - xc) / half, 0, 1)
-        return chimney(c, cx, int(round(y0 - rise * sx - depth * 0.55)) + 3, seed + 10)
+        cw, chh = (13, 24) if spec["big_chimney"] else (9, 18)
+        return chimney(c, cx, int(round(y0 - rise * sx - depth * 0.55)) + 3, seed + 10, h=chh, w=cw)
     return None
 
 
@@ -1063,17 +1066,23 @@ def build():
 
 # auberge en complexe (M2-4b, Q17) : corps principal de 11 × 6 cases, assez pour une salle commune
 # (comptoir, cheminée, quatre tables) et une cuisine à l'échelle des personnages (DA § Échelle).
-building("inn", cells=(11, 6), ground="fwfwfdfwfwf", upper="wfwfwfwfwfw", lit=(0, 2, 4, 6, 8, 103, 105, 107),
+# Les travées 0 à 3 sont cachées par l'aile de la cuisine (M2-4c) : pas de lumière derrière.
+building("inn", cells=(11, 6), ground="fwfwfdfwfwf", upper="wfwfwfwfwfw", lit=(4, 6, 8, 105, 107, 109),
          roof="front", material="shingle", roof_h=58, chimney=8, seed=7000)
 # aile de l'auberge (M2-4b) : dortoir des rouliers à gauche, remise à charrettes (porte charretière) à droite.
 building("inn_annex", cells=(6, 4), ground="fdfwCC", upper="wfwfss", lit=(0, 2, 101, 103),
          roof="front", material="shingle", chimney=1, seed=7050, construction="log")
+# aile de la cuisine (M2-4c, Q17) : en L, elle avance vers la route devant la gauche de l'auberge ;
+# vue par son pignon, pierre et colombages comme le corps principal, grande cheminée de cuisine.
+building("inn_kitchen", cells=(4, 4), ground="wfdf", upper="fwwf", lit=(1, 3, 100),
+         roof="gable", material="shingle", pitch=0.85, chimney=0, seed=7060, big_chimney=True)
 building("house", cells=(4, 3), ground="wdfw", upper="fwwf", lit=(2, 100),
          roof="gable", material="sod", chimney=2, seed=7100)
 # construction : « stone » (moellons et colombages, bâtiments riches) ou « log » (tout en madriers), Q11.
 building("log_house", cells=(4, 3), ground="fdwf", upper="fwwf", lit=(0, 103),
          roof="gable", material="shingle", chimney=1, seed=7200, construction="log")
-building("stable", cells=(5, 3), ground="wfDfw", upper="wwhww", lit=(),
+# écurie (M2-4c, retour d'Antoine) : tournée, vue par son pignon ; trois stalles en profondeur.
+building("stable", cells=(3, 5), ground="wDw", upper="whw", lit=(),
          roof="gable", material="sod", seed=7300, construction="log")
 # grange (M1-5c) : porte charretière sur deux travées, étage de fenil en planches à claire-voie.
 building("barn", cells=(6, 4), ground="wwCCwd", upper="shsshs", lit=(),

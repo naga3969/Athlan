@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.25.0 — 2026-12-05
+Version : 0.26.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-4c Des bâtiments qui cassent la ligne (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte, `main` vert (106 tests). INBOX triée : pêche → `MECANIQUES.md` § Idées et C-7a ; bâtiments en L, ressauts, auvents → M2-4c (retour d'Antoine, prioritaire sur M2-5) ; question « vraies lumières ? » → réponse dans `DA.md` § Lumière ; réponse à Q17 reportée (échelle 1 pour 1, forge près du complexe → M2-4d, grande cheminée et cuisine → cuisine en L et M2-6). Aile de la cuisine en L, écurie tournée, aile du dortoir en retrait, deux auvents ; 4 tests (110 au total). D-038.
+- Appris / piégeux : un pignon plus profond que large suffit à faire une aile en L sans murs de côté (son toit fuit vers le toit principal). Une `PointLight2D` éclaire tout ce qui est dans son rayon, même un toit posé devant elle : `light_mask` = 2 sur l'auvent et `range_item_cull_mask` = 1 | 2 sur le soleil et la lanterne. Les tests qui parcourent les cases bloquées doivent ignorer les décors non solides (`AssetsDB.prop(n)["solid"]`). `$GODOT` ne survit pas d'un appel de shell à l'autre : le réexporter à chaque commande. Un toit végétalisé se fond dans l'herbe à l'échelle 1 : c'est le zoom qui dit s'il est bien dessiné.
+- Prochaine étape : M2-4d (forge du maréchal-ferrant, Q17), puis M2-5 (portes et cartes d'intérieur).
 
 ## 2026-12-05 — M2-4 Coffres et M2-4b Auberge en complexe (séance planifiée, premier lot)
 - Fait : aucune séance en cours, aucune PR ouverte, INBOX vide, pas de nouvelle note, `main` vert (99 tests). Premier lot (Q16, option b) : coffres (image fermée et ouverte, « Ouvrir » puis « Regarder », ouvert pour la partie via le fait `ouvert:<carte>:x,y`, section `[contenus]` des cartes ; D-036) ; règle d'échelle « une case dehors = une case dedans », auberge 11 × 6, aile du dortoir et de la remise, cour prolongée (D-037). 7 tests (106 au total).
