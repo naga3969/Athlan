@@ -1,26 +1,20 @@
 # Questions ouvertes
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
-
-### Q9 — Son et musique (VISION § 13 : « naturel + musique, mais comment faire ? »)
-Trois voies, combinables, sans service payant :
-1. **Bibliothèques libres** : bruitages et ambiances (vent, ruisseau, oiseaux, pas) sous licence CC0, notés un par un dans `DECISIONS.md` ; c'est la voie la plus rapide pour des sons naturels crédibles.
-2. **Sons générés par code** (comme les images) : bien pour les petits bruits d'interface ou le vent, moins pour une ambiance riche.
-3. **Musique** : morceaux libres (CC0 ou CC-BY, crédités) en attendant, ou un compositeur un jour. Je ne peux pas composer de vraie musique de qualité moi-même.
-Je propose : 1 pour les ambiances naturelles, 3 (morceaux libres) pour la musique, au moment d'un jalon « Son » après M1. D'accord ?
-*Bloque : rien pour l'instant (le son est dans « Plus tard »).*
-
-Oui pour l'instant c'est pas la prio mais on va prendre du libre de droit 
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
 ## Répondues
+
+### Q9 — Son et musique
+Réponse (dans QUESTIONS.md, 2026-12-05) : « pour l'instant c'est pas la prio mais on va prendre du libre de droit ». Ambiances et bruitages libres (CC0), musique libre créditée, chaque licence notée dans `DECISIONS.md`.
+→ `DECISIONS.md` D-016, `ROADMAP.md` « Plus tard ».
 
 ### Q7 — Orthographe de l'auberge et du village
 Réponse (dans QUESTIONS.md, 2026-12-05) : « Aberu » est le nom de l'auberge, un **ancien mot savoyard pour l'abreuvoir**. Les graphies **l'Aberu** et **Crest-Ogel** ne sont pas contestées : je les retiens.

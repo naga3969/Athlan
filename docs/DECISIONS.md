@@ -1,8 +1,14 @@
 # Journal des décisions
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-016 — Son et musique libres de droits (2026-12-05)
+Réponse d'Antoine à Q9 : pas la priorité pour l'instant, mais le son et la musique viendront de bibliothèques libres de droits (ambiances naturelles et bruitages CC0, musique libre créditée). Chaque fichier sera noté avec sa licence dans ce journal au moment de son ajout. Le jalon « Son » reste dans « Plus tard ».
+
+## D-015 — Ornières et fleurs tracées par le shader du sol (2026-12-05)
+Une texture raccordable ne connaît pas le sens du chemin : des ornières peintes dedans iraient de travers sur un chemin vertical. Le shader du sol les trace donc lui-même : il reconnaît un chemin de terre à sa forme sur la carte (long dans un sens, 2 à 4 cases de large dans l'autre) et y creuse deux sillons espacés d'environ 14 px, avec une bande d'herbe au milieu ; rien aux croisements ni sur les petites taches de terre. Les fleurs sont un calque à part (`grass_detail.png`, 96 × 96) posé sur l'herbe par grandes plages : comme 96 ne divise pas 128, herbe et fleurs ne se répètent ensemble que tous les 384 px, ce qui cache le carrelage. Aucune nouvelle lettre de carte. À revoir si l'on veut des chemins en diagonale ou des ornières sur les pavés (il faudra alors un calque de chemins dans le fichier de carte).
 
 ## D-014 — Arbres en touffes sur des volumes, module à part (2026-12-05)
 Les arbres et buissons quittent `props.py` pour `tools/assetgen/trees.py`. Le feuillage est rendu comme un empilement de petites ellipses (« touffes ») posées sur des volumes simples (sphères pour un feuillu, étages pour un conifère), éclairées par la normale du volume puis colorées par une rampe de la palette. C'est ce qui donne des grappes de feuilles lisibles, à la manière des jeux de référence, là où le bruit de valeur donnait une boule uniforme. Les clés du manifeste `oak`, `pine` et `bush` sont gardées pour ne pas toucher aux cartes ; `P` désigne désormais un épicéa et `M` un mélèze. Les anciennes couleurs `leaf_a`, `leaf_b`, `pine_a`, `pine_b` sont retirées de la palette (plus utilisées). À revoir si le rendu des touffes devient trop lent (un arbre se génère en moins d'une seconde aujourd'hui).

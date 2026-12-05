@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-2b Sols plus réalistes (séance planifiée)
+- Fait : INBOX vide ; Q9 répondue par Antoine dans QUESTIONS.md (son libre de droits, pas prioritaire) → D-016. Sols refaits dans `tools/assetgen/terrain.py` : herbe en touffes, calque de fleurs alpines `grass_detail.png` (96 × 96), pavés de ≈ 6 px usés, terre avec cailloux ombrés et paille. Ornières et bande d'herbe centrale tracées par `ground.gdshader` dans le sens du chemin (D-015). 7 couleurs ajoutées à la palette (0.5.0). 4 tests (26 au total).
+- Appris / piégeux : un Voronoï raccordable n'exige pas une taille de cellule entière : `cs = 128 / 22` avec une période de 22 cellules se répète parfaitement. Une ornière ne peut pas vivre dans une texture raccordable (elle ignore le sens du chemin) : on la déduit de la forme du chemin sur la carte, dans le shader. Pour le normal map d'un sillon : paroi haute tournée vers le sud, donc y négatif en convention OpenGL.
+- Prochaine étape : M1-3 (relief de montagne : falaises et gros rochers en bord de carte).
 
 ## 2026-12-05 — M1-2a Arbres à l'échelle et plus réalistes (séance planifiée)
 - Fait : INBOX triée (VISION relue : idées reportées dans MECANIQUES, tâches C-1, C-5, C-7, nouvelle C-8 ; Q7 et Q8 répondues ; questions Q9 son et musique, Q10 cases vides de VISION). M1-2 découpée en M1-2a (arbres) et M1-2b (sols). Arbres refaits dans `tools/assetgen/trees.py` : feuillu, épicéa, mélèze (nouveau, `M`), buisson ; feuillage en touffes sur des volumes, rampes de 6 tons dans la palette, branches visibles, ombre portée projetée. Carte de test réarrangée. 3 tests (22 au total).

@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Ground
 extends ColorRect
 ## Rectangle couvrant la carte, dessiné par shaders/ground.gdshader.
@@ -36,6 +36,20 @@ func setup(map: MapData) -> void:
 		if t["name"] == MapData.WATER:
 			water_id = t["id"]
 	mat.set_shader_parameter("water_id", water_id)
+	# Terre battue (ornières) et herbe (calque de fleurs)
+	for t: Dictionary in AssetsDB.terrains():
+		if t["name"] == "grass":
+			mat.set_shader_parameter("grass_id", t["id"])
+		elif t["name"] == "dirt":
+			mat.set_shader_parameter("dirt_id", t["id"])
+	var gd: Dictionary = AssetsDB.manifest().get("ground", {})
+	if not gd.is_empty():
+		mat.set_shader_parameter("detail", load(gd["albedo"]))
+		mat.set_shader_parameter("detail_n", load(gd["normal"]))
+		mat.set_shader_parameter("detail_size", float(gd["size"]))
+		var gc: Dictionary = gd.get("colors", {})
+		for key: String in gc:
+			mat.set_shader_parameter(key, Color(gc[key]))
 	mat.set_shader_parameter("map_cells", Vector2(map.width, map.height))
 	mat.set_shader_parameter("cell", float(map.cell))
 	mat.set_shader_parameter("tex_size", float(AssetsDB.manifest().get("terrain_texture", 128)))

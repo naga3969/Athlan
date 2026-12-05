@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -59,6 +59,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Un **noyau sombre** sous le feuillage : les trous laissent voir l'ombre intérieure et des **branches**. Les étages d'un conifère recouvrent le haut de l'étage du dessous.
 - **Ombre portée** en forme de la couronne, projetée vers la droite, posée au pied de l'arbre, bords tramés.
 - Les arbres ne se balancent pas (le balancement par sommets déformerait aussi le tronc) ; l'animation du feuillage viendra avec l'ambiance vivante (M1-9).
+
+## Sols *(proposé en M1-2b, à valider par la fusion de la PR)*
+
+- **Herbe** : grandes plages de tons (plus sèche, plus drue) sous des centaines de **touffes** en éventail (3 à 6 brins), pied sombre, pointe claire sur une touffe sur deux ; les brins penchés vers la gauche prennent plus la lumière.
+- **Fleurs alpines** (`flower_*`) en **bouquets** d'une même espèce, par plages : prairie fleurie ici, herbe nue là. Un pixel par fleur (deux pour la gentiane, une petite étoile pour les blanches), tige sombre dessous, ombre d'un pixel en bas à droite. Ce sont les seules couleurs vives du sol.
+- **Pavés** : petits (≈ 6 px), arrondis et usés, poli clair d'un pixel au sommet de certains, contour sombre en bas à droite ; joints de terre et de mousse ; quelques pavés manquants laissent un creux de terre.
+- **Terre battue** : plages tassées plus claires, creux plus sombres, cailloux de 1 à 3 px avec leur ombre, brins de paille.
+- **Ornières** (`dirt_rut`, `dirt_ridge`) dans le sens du chemin : deux sillons d'environ 14 px d'écart, paroi haute (ou gauche) à l'ombre, paroi basse (ou droite) au soleil, interrompus par endroits ; une bande d'herbe clairsemée entre les roues.
 
 ## À éviter
 
