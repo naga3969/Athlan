@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-1b Personnages plus grands (séance planifiée)
+- Fait : INBOX triée (réponses d'Antoine à Q2 à Q6 : liberté de rôle et exploration au centre, héros plus grand, combat au tour par tour, Kingdom Two Crowns et effet « waouh », l'Aberu et Crest-Ogel). Tâche M1-1b insérée avant M1-2 (l'échelle des arbres dépend de celle des personnages) et réalisée : héros et aubergiste en 16 × 32, construits par membres, marche en 4 temps, ombre portée ; collisions et lanterne recalées ; 3 tests (19 au total). Règles « Personnages » et « Intentions » dans `DA.md`. Questions Q7 (graphies) et Q8 (pilier 3 de VISION).
+- Appris / piégeux : miroir gauche → droite à faire sur les pièces avant le modelé, sinon la lumière passe à droite. Pour tester la taille d'un sprite, ne compter que les pixels opaques (l'ombre portée est semi-transparente). Les tonneaux et caisses restent à l'échelle de l'ancien héros mais passent bien ; les arbres, eux, devront grandir en M1-2.
+- Prochaine étape : M1-2 (passe de réalisme : arbres d'abord, à l'échelle des nouveaux personnages).
 
 ## 2026-12-05 — M1-1 Eau (séance planifiée)
 - Fait : terrain eau (`~` dormante, `>` `<` `^` `v` courante) dessiné et animé par le shader du sol : courant par flow map, ridules, reflets en tirets, hauts-fonds et berge mouillée. Collision de l'eau fusionnée par ligne (`water_body.gd`). Nouveaux décors : roseaux (balancés au vent, traversables) et galets. Ruisseau et mare sur la carte de test. 6 tests de plus (16 au total). Règles « Eau » proposées dans `DA.md`. `check.sh` échoue maintenant sur une erreur de shader.

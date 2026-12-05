@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -34,7 +34,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : un ruisseau traverse la carte de test, il bouge, il ne se traverse pas à pied, captures jour / crépuscule / nuit.*
   *Fait (PR claude/m1-eau) : ruisseau du nord vers une mare, qui ressort à l'est ; à vérifier par Antoine : fluidité dans la version web.*
   *Reste pour plus tard : un pont ou un gué (le jour où la route doit franchir l'eau, sans doute en M1-7).*
-- [ ] M1-2 **Passe de réalisme sur les sols et la végétation** (retour d'Antoine « trop naïf », référence Kingdom, voir Q5) : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines ; arbres refaits (pin, mélèze, feuillu) avec silhouettes découpées, plus de paliers de lumière, ombres portées au sol. Règles nouvelles proposées dans `DA.md` dans la même PR.
+- [x] M1-1b **Personnages plus grands** (réponse d'Antoine à Q3) : héros et aubergiste redessinés en 16 × 32 px, plus détaillés (visage, mains, vêtements en matières), modelé à la lumière du haut-gauche, contour côté ombre seulement ; collisions et lanterne recalées.
+  *Fin : planche d'aperçu et captures avant / après ; marche dans les 4 directions ; tests verts ; `DA.md` § Format à jour.*
+  *Fait (PR claude/m1-personnages) : 16 × 32, marche en 4 temps, ombre portée ; 3 tests. À vérifier par Antoine en jouant : allure de la marche, lisibilité des visages.*
+- [ ] M1-2 **Passe de réalisme sur les sols et la végétation** (retour d'Antoine « trop naïf », référence Kingdom Two Crowns, Q5 : **les arbres d'abord**) : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines ; arbres refaits à l'échelle des personnages de 16 × 32 (pin, mélèze, feuillu) avec silhouettes découpées, plus de paliers de lumière, ombres portées au sol. Règles nouvelles proposées dans `DA.md` dans la même PR.
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
 - [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
@@ -42,11 +45,11 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
-- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne, bancs.
+- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, graphie Q7), bancs.
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
 - [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
-- [ ] M1-8 **Entrée du village à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
+- [ ] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
 - [ ] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
   *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
@@ -60,9 +63,10 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-1 **Caractéristiques** du personnage (base commune au combat, au commerce et à la réputation).
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse).
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
-- [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; la magie attend la description annoncée par Antoine. Dépend de Q4.
+- [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Quêtes** : réception, affichage, repère sur la mini-carte, description, étapes, réussite.
 - [ ] C-6 **Interactions et inventaire** (préparation de M2 et M3).
+- [ ] C-7 **Artisanat et métiers** (Q2 : pouvoir devenir artisan, référence *La Guilde 2*).
 
 ## W — Monde (structuration de `notes/`)
 

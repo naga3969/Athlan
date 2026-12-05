@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.5.0 — 2026-12-05
+Version : 0.6.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-013 — Personnages construits par membres, en 16 × 32 (2026-12-05)
+Après la réponse d'Antoine à Q3, les personnages passent de 12 × 22 à 16 × 32 px (case de 24 × 36). Plutôt que des grilles de lettres dessinées à la main (ingérables à cette taille et pour 4 temps de marche), le générateur pose des pièces (capsules, ellipses, trapèzes) aux points d'une pose, puis les modèle comme les décors. La vue de droite est le miroir des pièces de la vue de gauche, fait avant le modelé pour que la lumière reste en haut à gauche. Le nombre d'images de marche est lu dans le manifeste (`frames`). À revoir si on veut des personnages retouchés à la main : on pourrait alors partir des PNG générés.
 
 ## D-013 — L'eau dessinée par le shader du sol (2026-12-05)
 L'eau est un terrain comme les autres (`~` dormante, `>` `<` `^` `v` courante dans le sens indiqué), dessinée et animée par le shader du sol : même bord déformé que les autres terrains, sans tuiles de berge à dessiner. Le courant passe par une petite « flow map » (1 pixel = 1 case, filtrée pour tourner en douceur dans les coudes). L'eau bloque le héros par des rectangles de collision fusionnés par ligne (`scripts/water_body.gd`). Limite connue : le bord dessiné ondule de quelques pixels autour du bord de collision. À revoir si on veut des reflets d'objets (il faudrait un second rendu) ou des ponts (le pont devra retirer la collision de ses cases).

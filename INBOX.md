@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,18 +10,15 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--Q2 - le but serais justement d'etre libre de ce que l'on veux etre et donc avoir la possibilté la combat ne pas etre la solution a tout les probleme mais si l'on veux devenir un artisant on peux et avoir de mecanique la la Guilde 2. celui que l'on va faire le plus souvent c'est explorer que ce soit les differents lieu mais aussi les personage et leur histoire quel soit grande ou petit et c'est en ce mellant dans c'est histoire que l'on va combatre tisser de relation commercer voir les trois.
-
-Q3 - on peux le faire plus grand 
-
-Q4 - on va prendre du tour par tour ca premet des macanique de combat plus profonde
-
-Q5 - c'est exactement ca ma ref ou c'est les arbre que je trouvais naif. les graphisme doivent pouvoir faire des effet waouh quand on est dans certain zone (peut etre meme mettre de pannorama) car l'exploration est un element principal donc il faut pouvoir le recompenser avec cela que ce soit de grand paysage ou de petit coin au bord d'un ruisseau. Notre DA doit permettre de payasge varier et de ambiance varier ( c'est pourquoi je parlais de lumiere)
-
-Q6 - nous somme dans la region de geberg region montagnase avec de nombreux lac (style alpes) ce serais donc l'auberge de l'aberu et le village seras crest-ogel.
+-
 
 ## Traité
 
+- 2026-12-05 — Q2 : liberté de rôle, l'exploration au centre, artisanat façon La Guilde 2 → QUESTIONS.md Q2 (répondue), MECANIQUES.md § Validées et idée « Artisanat », ROADMAP.md C-7, QUESTIONS.md Q8 (pilier 3 de VISION)
+- 2026-12-05 — Q3 : personnages plus grands → ROADMAP.md M1-1b (fait : 16 × 32), DA.md § Format
+- 2026-12-05 — Q4 : combat au tour par tour → MECANIQUES.md § Validées, ROADMAP.md C-4
+- 2026-12-05 — Q5 : Kingdom Two Crowns, arbres naïfs, effet « waouh », panoramas, ambiances variées → DA.md § Intentions, MECANIQUES.md idée « Panoramas », ROADMAP.md M1-2
+- 2026-12-05 — Q6 : Geberg montagneuse et lacustre, auberge de l'Aberu, village de Crest-Ogel → docs/monde/glossaire.md, docs/monde/regions.md § Geberg, ROADMAP.md M1-6 et M1-8, QUESTIONS.md Q7 (graphies)
 - 2026-12-05 — Agrandir la carte de l'auberge et commencer un village à l'est → ROADMAP.md M1-7 et M1-8
 - 2026-12-05 — Interactions avec les objets et les PNJ → MECANIQUES.md § Idées, ROADMAP.md C-6 et M2
 - 2026-12-05 — Inventaire → MECANIQUES.md § Idées, ROADMAP.md C-6 et M3

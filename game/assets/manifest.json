@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "palette_version": "0.2.0",
+  "palette_version": "0.3.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -240,12 +240,12 @@
       "texture": "res://assets/characters/hero.png",
       "normal": "res://assets/characters/hero_n.png",
       "frame": [
-        16,
-        24
+        24,
+        36
       ],
       "pivot": [
-        8,
-        23
+        12,
+        34
       ],
       "directions": [
         "down",
@@ -253,18 +253,18 @@
         "right",
         "up"
       ],
-      "frames": 3
+      "frames": 5
     },
     "innkeeper": {
       "texture": "res://assets/characters/innkeeper.png",
       "normal": "res://assets/characters/innkeeper_n.png",
       "frame": [
-        16,
-        24
+        24,
+        36
       ],
       "pivot": [
-        8,
-        23
+        12,
+        34
       ],
       "directions": [
         "down",
@@ -272,7 +272,7 @@
         "right",
         "up"
       ],
-      "frames": 3
+      "frames": 5
     }
   }
 }
