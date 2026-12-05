@@ -9,7 +9,17 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--
+- augmenter un peux la Carte auberge et environ commencer un village plus a l'est
+- avoir de interaction avec les objet et le PNJ
+- avoir un inventaire
+- certain élément graphique sont encore trop naïf 
+- commencer la redaction des Mecanique
+- preparer les dossier de traville pour que je rajoute des element de l'univers dans le quel nous evoluons
+- prerper les mecanique de caractéristique, des combat, de commerce, de reputation et de quete
+    - Combat : plusieur type en fonction des arme epée hache arc magie (une grosse description arrive sur le magie)
+    - Commerce : classique prix en fonction de l'objet la réputations et les carateristique.
+    - Reputation : different en fonction de l'endroit et de la "classe social" (Artisant, commercant, bandit, soldat, clerger, noble)
+    - quete : on recoie des quete affiche mini carte descirption completion etaps etc. 
 
 ## Traité
 
