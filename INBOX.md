@@ -14,6 +14,8 @@ pour la peche : lorsque l'on est pret d'un point d'eau et que notre canne a pech
 
 sur le designe des batiments il faut que tu apprenne a faire des batiment plus mon carré avec des avancement pour pas que la ville soit juste une ligne droit ou de batiment en L verre l'avant ou des auvent devant typiquement l'equrie peut ne pas etre vu de face.
 
+aussi j'ai l'impression que ce ne sont pas des vrais lumiere mais 3 different disgne avec un lumiere different c'est bien normal comme moyen de faire ? 
+
 ## Traité
 
 - 2026-12-05 — Agrandir la carte pour avoir un grand lac en limite de carte, avec une cabane de pêcheur (et Q14 : « on va aussi agrandir le lac, de beaucoup ») → ROADMAP.md M2-3b (faite dans la PR claude/m2-grand-lac)
