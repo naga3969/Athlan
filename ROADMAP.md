@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.15.0 — 2026-12-05
+Version : 0.15.1 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -79,7 +79,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
   *Fait (PR claude/m1-crest-ogel) : sur `auberge.txt`, à l'est de la grange : deux maisons de bois et une maison de notable de part et d'autre de la route, chemins de terre jusqu'aux portes ; lavoir couvert `l` au bord de la route avec son terre-plein et un banc ; deux potagers `j` fermés de clôtures de piquets `k` ; un lampadaire ; repères « Crest-Ogel » dans le menu de débogage (B) ; 4 tests (71 au total). À vérifier par Antoine : l'échelle du lavoir à côté des maisons, la lisibilité des potagers, la distance entre la grange et le village (≈ 10 cases, peut-être trop près).*
   *Reste pour plus tard : clôtures nord-sud et angles (comme le muret, D-024) ; une fontaine sur la place du village (M5) ; le lavoir et les potagers sur le bac à sable.*
-- [ ] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
+- [ ] M1-9 **Ambiance vivante** *(en cours, branche claude/m1-ambiance)* : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
   *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
 - [ ] M1-10 **Passe de DA** : relecture des captures contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
