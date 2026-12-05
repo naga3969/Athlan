@@ -1,5 +1,5 @@
 {
-  "_version": "0.2.0",
+  "_version": "0.3.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -56,6 +56,21 @@
     "reed_head": "#5a3d27",
     "pebble_a": "#8b867b",
     "pebble_b": "#6d6a63",
-    "pebble_c": "#9a8f7c"
+    "pebble_c": "#9a8f7c",
+    "skin": "#d4a27c",
+    "hair_brown": "#5a4330",
+    "hair_grey": "#b8ab88",
+    "eye": "#2a1d16",
+    "hood_green": "#4f6042",
+    "cloak_green": "#45563c",
+    "leather": "#7a5a3a",
+    "leather_dark": "#4a3524",
+    "linen": "#d6cbb0",
+    "apron": "#b0a486",
+    "vest_red": "#7a3a32",
+    "trousers": "#4a3e30",
+    "trousers_dark": "#3e3a34",
+    "boots": "#3b2a1e",
+    "brass": "#a8864a"
   }
 }

@@ -1,35 +1,40 @@
 # Questions ouvertes
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q2 — Mécanique centrale
-Qu'est-ce qu'on fait le plus souvent dans ce jeu : explorer, combattre, commercer, tisser des relations, gérer l'auberge… ? C'est le pilier 3 de `VISION.md`.
-*Bloque : M4. Influence M2 et M3.*
-Élément de réponse (INBOX du 2026-12-05) : tu veux des caractéristiques, du combat, du commerce, de la réputation et des quêtes. Reste à savoir lequel est au centre : celui qu'on pratique le plus souvent.
+### Q7 — Orthographe de l'auberge et du village
+Tu as écrit « l'auberge de l'aberu » et « crest-ogel ». Je retiens **l'Aberu** et **Crest-Ogel** (majuscules, trait d'union). Est-ce bien ça ? « Aberu » est-il le nom d'une personne, d'un lieu, d'un mot gebergeois ?
+*Bloque : rien, la graphie est provisoire dans `docs/monde/glossaire.md` ; l'enseigne (M1-6) l'utilisera.*
 
-### Q3 — Résolution et taille du héros
-Le héros fait 12 × 22 px pour un écran de 640 × 360 (40 × 22 cases visibles). Te convient-il, ou le veux-tu plus grand et plus détaillé (16 × 32) ?
-*Bloque : rien tout de suite, mais plus on attend, plus ça coûte de changer.*
-Note (2026-12-05) : ton retour « plus réaliste » plaide pour des personnages plus grands et plus détaillés. L'idéal serait de trancher avant M1-2.
-
-### Q4 — Combat
-S'il y a du combat : en temps réel (façon Zelda) ou au tour par tour ?
-*Bloque : M4.*
-Élément de réponse (INBOX du 2026-12-05) : plusieurs styles selon l'arme (épée, hache, arc, magie). Reste le temps réel ou le tour par tour.
-
-### Q5 — Quel « Kingdom » comme référence de réalisme ?
-Tu écris que certains éléments sont trop naïfs et cites Kingdom. Je pense à **Kingdom Two Crowns** (pixel art, matières riches, lumière d'ambiance très travaillée, eau qui reflète), mais ce pourrait être **Kingdom Come: Deliverance** (réalisme médiéval en 3D, qui donnerait plutôt des références de bâtiments et de costumes). Lequel ? Et quels éléments te paraissent les plus naïfs (arbres, pavés, personnages, herbe) ?
-*Bloque : rien, je pars sur Kingdom Two Crowns pour M1-2 tant que tu ne réponds pas.*
-
-### Q6 — Noms du village et de l'auberge
-Le village à l'est de l'auberge (duché de Geberg) et l'auberge elle-même ont-ils un nom ?
-*Bloque : l'enseigne (M1-6) et les panneaux ; sans réponse, ils restent sans texte.*
+### Q8 — Pilier 3 de VISION.md
+Ta réponse à Q2 remplit le pilier 3, mais `VISION.md` est à toi. Proposition à recopier ou corriger : « **Libre d'être qui l'on veut** : on explore surtout, les lieux comme les gens et leurs histoires, grandes ou petites ; c'est en s'y mêlant qu'on combat, qu'on tisse des liens ou qu'on commerce. Le combat n'est pas la solution à tout : on peut aussi devenir artisan. »
+*Bloque : rien.*
 
 ## Répondues
+
+### Q2 — Mécanique centrale
+Réponse (INBOX du 2026-12-05) : être **libre de ce qu'on veut être** ; le combat n'est pas la solution à tout, on peut devenir artisan (référence : mécaniques de *La Guilde 2*). Ce qu'on fait le plus souvent : **explorer**, les lieux comme les personnages et leurs histoires, grandes ou petites ; c'est en se mêlant à ces histoires qu'on combat, tisse des relations, commerce, ou les trois.
+→ `MECANIQUES.md` § Validées, idée « Artisanat » (tâche C-7), question Q8 pour `VISION.md`.
+
+### Q3 — Résolution et taille du héros
+Réponse (INBOX du 2026-12-05) : « on peut le faire plus grand ».
+→ Personnages en **16 × 32 px** (tâche M1-1b, `DA.md` § Format).
+
+### Q4 — Combat
+Réponse (INBOX du 2026-12-05) : **au tour par tour**, qui permet des mécaniques de combat plus profondes.
+→ `MECANIQUES.md` § Validées, tâche C-4.
+
+### Q5 — Quel « Kingdom » comme référence de réalisme ?
+Réponse (INBOX du 2026-12-05) : « c'est exactement ça ma réf » (lu comme : **Kingdom Two Crowns**) ; ce sont **les arbres** qui paraissaient naïfs. Les graphismes doivent pouvoir faire un **effet « waouh »** dans certaines zones (peut-être des **panoramas**) : l'exploration est un élément principal, il faut la récompenser, par de grands paysages comme par de petits coins au bord d'un ruisseau. La DA doit permettre des **paysages et des ambiances variés** (d'où l'importance de la lumière).
+→ `DA.md` § Intentions, `MECANIQUES.md` idée « Panoramas », tâche M1-2 (arbres en priorité).
+
+### Q6 — Noms du village et de l'auberge
+Réponse (INBOX du 2026-12-05) : région de Geberg, **montagneuse avec de nombreux lacs** (style Alpes) ; l'auberge est **l'auberge de l'Aberu**, le village **Crest-Ogel** (graphies à confirmer, Q7).
+→ `docs/monde/glossaire.md`, `docs/monde/regions.md` § Geberg, tâches M1-6 et M1-8.
 
 ### Q1 — Nom du jeu
 Réponse (2026-12-05) : **Athlan**, nom du dépôt GitHub choisi par Antoine. Nom de travail, à confirmer.

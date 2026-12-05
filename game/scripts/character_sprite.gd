@@ -1,9 +1,9 @@
-# version 0.1.0
+# version 0.2.0
 class_name CharacterSprite
 extends Sprite2D
-## Planche de personnage : colonnes = repos / pas A / pas B, lignes = directions.
+## Planche de personnage : colonne 0 = repos, colonnes suivantes = temps de marche ; lignes = directions.
 
-const STEP_RATE := 7.0  ## pas par seconde
+const STEP_RATE := 10.0  ## images de marche par seconde
 
 var direction := "down"
 var walking := false
@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 
 func _refresh() -> void:
 	var row := maxi(_directions.find(direction), 0)
-	var col := 1 + (int(_t) % 2) if walking else 0
+	var col := 1 + (int(_t) % maxi(hframes - 1, 1)) if walking and hframes > 1 else 0
 	frame = row * hframes + col
 
 

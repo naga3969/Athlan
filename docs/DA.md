@@ -1,14 +1,21 @@
 # Direction artistique
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
 ## Format
 
 - Rendu interne **640 × 360**, agrandi en nombres entiers (×2 en 1280 × 720), filtrage au plus proche.
-- **Une case = 16 × 16 px.** Personnages : 12 × 22 px dans une case de 16 × 24.
+- **Une case = 16 × 16 px.** Personnages : **16 × 32 px** dans une case de 24 × 36, pieds au pivot (12, 34) (réponse d'Antoine à Q3).
 - Vue de dessus « trois-quarts » : on voit le dessus des objets et un peu leur face avant.
+
+## Intentions (Antoine, réponse à Q5)
+
+- Référence de réalisme : **Kingdom Two Crowns**. Ce qui paraissait naïf : **les arbres**.
+- L'exploration est au cœur du jeu : la DA doit la **récompenser par des effets « waouh »** dans certaines zones (peut-être des panoramas), qu'il s'agisse de grands paysages ou d'un petit coin au bord d'un ruisseau.
+- La DA doit permettre des **paysages et des ambiances variés** : la lumière en est l'outil principal.
+- Cadre de départ : Geberg, région montagneuse aux nombreux lacs, façon Alpes.
 
 ## Lumière
 
@@ -32,6 +39,16 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Reflets en tirets horizontaux** de 3 × 1 px (`water_glint`), rares sur l'eau dormante, plus nombreux et emportés par le courant sur l'eau courante.
 - L'eau bouge toujours un peu, même dormante ; le mouvement se fait par pixels entiers (pas de glissement flou).
 - Les bords de l'eau s'habillent de **roseaux** (qui bougent au vent, par pixels entiers) et de **galets**.
+
+## Personnages *(M1-1b, à valider par la fusion de la PR)*
+
+- Construits **membre par membre** (tête, tronc, bras, jambes, bottes) : une pose de marche se décrit par quelques points, un nouveau PNJ par ses matières (couleurs) et deux choix de silhouette (coiffure ou capuche, cape ou tablier).
+- Proportions d'adulte : tête d'environ 8 px sur 32, épaules d'environ 12 px.
+- **Modelé** par la même lumière que les décors : chaque matière bombée s'éclaire en haut à gauche ; 4 paliers tramés ; une pièce cachée derrière une autre s'assombrit à leur contact.
+- **Contour sombre en bas et à droite seulement** ; ombre portée ovale sous les pieds, décalée vers le bas-droite.
+- Le membre le plus éloigné (jambe ou bras du fond) est plus sombre.
+- Marche en **4 temps** (appui, passage, appui opposé, passage), 10 images par seconde ; le corps monte d'1 px au passage.
+- Visage lisible : yeux d'1 px, nez d'1 px de profil ; un détail distinctif par PNJ (moustache de l'aubergiste, capuche du héros).
 
 ## À éviter
 

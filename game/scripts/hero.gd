@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Hero
 extends CharacterBody2D
 ## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
@@ -17,18 +17,18 @@ func _ready() -> void:
 	add_child(sprite)
 	sprite.setup("hero")
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(8, 4)
+	shape.size = Vector2(10, 5)
 	var cs := CollisionShape2D.new()
 	cs.shape = shape
-	cs.position = Vector2(0, -2)
+	cs.position = Vector2(0, -2.5)
 	add_child(cs)
 	lantern = PointLight2D.new()
 	lantern.texture = AssetsDB.light_texture()
-	lantern.position = Vector2(5, -10)
+	lantern.position = Vector2(6, -13)
 	lantern.color = Color("#ffc070")
 	lantern.energy = 0.9
 	lantern.texture_scale = 0.7
-	lantern.height = 20.0
+	lantern.height = 24.0
 	lantern.enabled = false
 	lantern.add_to_group("hero_light")
 	add_child(lantern)
