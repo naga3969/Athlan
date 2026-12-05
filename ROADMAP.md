@@ -115,7 +115,7 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
 - [x] M2-0 Découpage de M2 et fiches de mécaniques proposées.
   *Fin : tâches M2-1 à M2-9 écrites avec leur critère de fin ; fiches « proposées » dans `MECANIQUES.md` et `DA.md` ; questions dans `QUESTIONS.md`.*
   *Fait (PR claude/m2-decoupage) : neuf tâches ; fiches « Vie du coin de monde » (temps, interaction, dialogues, coffres, portes et intérieurs, PNJ qui vivent) et « Interface » ; D-030, D-031 ; Q12 à Q14. À relire par Antoine : les fiches proposées (la fusion les valide), le format des dialogues (D-031).*
-- [ ] M2-1 **Le temps qui passe** : horloge qui tourne seule (1 min réelle = 1 h de jeu), jours de la semaine, affichage discret du jour et de l'heure, teinte d'aube propre ; le menu de débogage peut toujours l'arrêter ou l'accélérer ; les captures gardent une heure fixe.
+- [ ] M2-1 *(en cours)* **Le temps qui passe** : horloge qui tourne seule (1 min réelle = 1 h de jeu), jours de la semaine, affichage discret du jour et de l'heure, teinte d'aube propre ; le menu de débogage peut toujours l'arrêter ou l'accélérer ; les captures gardent une heure fixe.
   *Fin : test (l'heure avance, le jour change à minuit, l'arrêt marche) ; captures aube / jour / crépuscule / nuit.*
 - [ ] M2-2 **Interagir** : touche E et clic gauche, choix de la cible la plus proche devant le héros, invite « E Verbe » au-dessus ; verbes et textes d'examen déclarés au manifeste ; puits, abreuvoir, enseigne et lavoir examinables (une phrase chacun, dans une boîte simple). Police pixel générée par `assetgen` (`DA.md` § Interface).
   *Fin : test du choix de la cible (devant, la plus proche, rien au-delà d'une case et demie) ; captures de l'invite et d'un texte d'examen, jour et nuit.*
