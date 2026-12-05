@@ -57,7 +57,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Dépend de Q11 (orientation du faîtage).*
 - [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
-- [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
+- [ ] M1-7 *(en cours, branche claude/m1-grande-carte)* **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
 - [ ] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
