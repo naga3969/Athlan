@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.9.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -94,6 +94,12 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
   - **pignon** (toit à pignon sur la rue) : planches verticales sombres sous les rives, ombre du débord en haut, lucarne d'aération à lames, **croix de faîtage** (les deux planches de rive qui se croisent au sommet) ;
   - pan au soleil (gauche) plus clair que le pan à l'ombre (droite), le faîtage marque la limite ; cheminée de pierre avec dalle de couverture et ombre portée sur le toit.
 - **La pierre est un signe de richesse** (Antoine, Q11) : soubassement de pierre pour les bâtiments assez riches seulement ; les maisons modestes, granges et écuries sont **tout en bois** (madriers ou planches, du sol au toit).
+- **Maisons de madriers** *(proposé en M1-5b, à valider par la fusion de la PR)* :
+  - **madriers** de mélèze bruni (même rampe `timber` que les colombages) de 5 px (4 px de face, 1 px de joint) ; arête haute au soleil, dessous dans l'ombre, fil du bois, fentes de séchage ; joints calfeutrés de mousse, presque noirs ; sur les murs de plus de 3 cases, des aboutages décalés d'un rang à l'autre ;
+  - **angles assemblés à mi-bois** : un rang sur deux, le madrier de façade dépasse de 3 px ; l'autre rang montre l'**about** du madrier de côté (bois de bout clair, cernes, fente) : c'est ce qui fait lire « maison de bois » de loin ;
+  - **solin de pierre sèche** de 7 px sous les madriers (grosses pierres plates, sans mortier, moussues) ;
+  - deux étages séparés par la **sablière du plancher**, en saillie ; fenêtres à appui et linteau de bois au rez-de-chaussée, volets et géraniums à l'étage ; porte à poteaux de bois ;
+  - **écurie** : porte à deux vantaux superposés (celui du haut ouvert sur la pénombre et le foin du râtelier), **porte de fenil** à l'étage avec sa poutre de levage et du foin qui dépasse ; aucune fenêtre éclairée la nuit.
 
 ## À éviter
 

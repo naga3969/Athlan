@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.12.0 — 2026-12-05
+Version : 0.13.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-5b Maison tout en bois (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée. INBOX : menu de débogage sur B (fait, F1 et ² retirés). Construction `log` dans `buildings.py` : madriers de 5 px, angles assemblés à mi-bois (abouts et bois de bout), solin de pierre sèche, sablière du plancher, fenêtres et porte à bois apparents ; travées `D` (porte d'écurie à deux vantaux) et `h` (porte de fenil). Modèles `log_house` (`W`) et `stable` (`E`, 5 × 3) ; l'écurie remplace la maison provisoire sur la grande carte. Manifeste : `construction`. 4 tests (59 au total). D-022, règles « Maisons de madriers » dans `DA.md`.
+- Appris / piégeux : compter les rangs de madriers depuis le bas du mur, sinon le joint du bas tombe au hasard sur le solin. Deux fenêtres côte à côte à l'étage se marchent dessus (volets de 3 px de chaque côté) : laisser une travée pleine entre elles. Un vantail ouvert vu par la tranche, collé au jambage, se lit comme un défaut : vantail ouvert vers l'intérieur, invisible.
+- Prochaine étape : M1-5c (grange) ou M1-6 (props de l'auberge).
 
 ## 2026-12-05 — M1-5 Toitures (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Toits refaits dans `buildings.py` : formes `front` et `gable`, matières `shingle` (bardeaux de mélèze lestés de pierres) et `sod` (toit végétalisé fleuri), peintes en coordonnées de pan. Auberge : bardeaux de face ; maison : toit végétalisé à pignon (planches, lucarne d'aération, croix de faîtage). Manifeste : `roof_kind`, `roof_material`, `roof_rect`. `Building.roof_hides()` et fondu du toit à 25 % quand le héros est derrière ou dans l'emprise. 3 tests (55 au total). D-021, règles « Toitures » dans `DA.md`.

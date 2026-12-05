@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.6.1 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -12,7 +12,7 @@ Version : 0.6.0 — 2026-12-05
 | Collisions | emprise au sol de chaque décor (manifeste) | `scripts/prop.gd` | `test_monde.gd` |
 | Profondeur | tri par position des pieds (y-sort) | `scripts/main.gd` | `test_monde.gd` |
 | Jour / nuit | heure continue (0 à 24 h, temps arrêté par défaut), 3 moments repères, touche T ; lampes (18 h 30 – 7 h) et lanterne du héros (20 h 30 – 6 h) | `scripts/day_night.gd` | `test_monde.gd`, `test_debogage.gd` |
-| Menu de débogage | F1 ou ² : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
+| Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
 | Eau | mare et ruisseau infranchissables à pied ; roseaux et galets traversables | `scripts/water_body.gd`, `shaders/ground.gdshader` | `test_monde.gd`, `test_carte.gd` |

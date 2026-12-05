@@ -375,6 +375,7 @@
       ],
       "roof_kind": "front",
       "roof_material": "shingle",
+      "construction": "stone",
       "roof_rect": [
         -61,
         -121,
@@ -450,6 +451,7 @@
       ],
       "roof_kind": "gable",
       "roof_material": "sod",
+      "construction": "stone",
       "roof_rect": [
         -28,
         -125,
@@ -474,6 +476,101 @@
           "kind": "upper"
         }
       ]
+    },
+    "log_house": {
+      "texture": "res://assets/buildings/log_house.png",
+      "normal": "res://assets/buildings/log_house_n.png",
+      "roof": "res://assets/buildings/log_house_roof.png",
+      "roof_normal": "res://assets/buildings/log_house_roof_n.png",
+      "size": [
+        87,
+        142
+      ],
+      "pivot": [
+        31,
+        138
+      ],
+      "cells": [
+        4,
+        3
+      ],
+      "anchor": [
+        1,
+        2
+      ],
+      "footprint": [
+        -24,
+        -47,
+        64,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "shingle",
+      "construction": "log",
+      "roof_rect": [
+        -28,
+        -125,
+        72,
+        60
+      ],
+      "ground": "fdwf",
+      "upper": "fwwf",
+      "lights": [
+        {
+          "offset": [
+            -16,
+            -26
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            33,
+            -53
+          ],
+          "kind": "upper"
+        }
+      ]
+    },
+    "stable": {
+      "texture": "res://assets/buildings/stable.png",
+      "normal": "res://assets/buildings/stable_n.png",
+      "roof": "res://assets/buildings/stable_roof.png",
+      "roof_normal": "res://assets/buildings/stable_roof_n.png",
+      "size": [
+        103,
+        148
+      ],
+      "pivot": [
+        47,
+        144
+      ],
+      "cells": [
+        5,
+        3
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "footprint": [
+        -40,
+        -47,
+        80,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "sod",
+      "construction": "log",
+      "roof_rect": [
+        -44,
+        -132,
+        88,
+        67
+      ],
+      "ground": "wfDfw",
+      "upper": "wwhww",
+      "lights": []
     }
   }
 }

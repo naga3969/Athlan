@@ -1,12 +1,18 @@
-"""assetgen.buildings — version 0.2.0
+"""assetgen.buildings — version 0.3.0
 
-Bâtiments modulaires de Geberg (M1-4, toits M1-5) : « pierre et bois se marient ».
+Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b) : « pierre et bois se marient ».
+Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
+- `stone` : rez-de-chaussée en moellons, étage à colombages (auberge, maison de notable) ;
+- `log` : tout en madriers de mélèze assemblés aux angles, sur un solin de pierre sèche
+  (maisons modestes, écurie, grange).
 
 Un bâtiment se décrit en quelques lignes (voir BUILDINGS en bas du fichier) :
 - sa largeur et sa profondeur en cases (emprise au sol, collision),
 - la suite de ses **travées** (une travée = une case de large) pour chaque étage :
     rez-de-chaussée en pierre : `w` mur plein, `f` fenêtre, `d` porte ;
     étage à colombages : `w` mur (croix de Saint-André ou décharge), `f` fenêtre à volets et jardinière ;
+    en madriers (`log`) : mêmes lettres, plus `D` porte d'écurie à deux vantaux (haut ouvert)
+    au rez-de-chaussée et `h` porte de fenil (foin qui dépasse) à l'étage ;
 - les fenêtres éclairées la nuit (`lit`, indices de travées) ;
 - la forme du toit (`front` ou `gable`) et sa matière (`shingle` ou `sod`), voir « Toits ».
 
@@ -34,11 +40,14 @@ BUILDINGS = {}
 
 
 def building(name, cells, ground, upper, lit=(), roof="front", material="shingle", roof_h=None,
-             chimney=None, seed=0):
+             chimney=None, seed=0, construction="stone"):
     assert len(ground) == cells[0] and len(upper) == cells[0], name
     assert roof in ("front", "gable") and material in ("shingle", "sod"), name
+    assert construction in ("stone", "log"), name
+    assert set(ground) <= set("wfdD") and set(upper) <= set("wfh"), name
+    assert construction == "log" or not (set(ground + upper) & set("Dh")), name
     spec = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit), roof=roof, material=material,
-                chimney=chimney, seed=seed)
+                chimney=chimney, seed=seed, construction=construction)
     spec["roof_h"] = roof_h or roof_height(spec)
     BUILDINGS[name] = spec
 
@@ -151,7 +160,7 @@ def plaster(c, x0, y0, w, h, seed):
     c.paint(m, lit(base, quant(l, c.x, c.y, 3)), 3.0)
 
 
-def window(c, cx, top, w, h, upper, lit_window, seed, glass_mask):
+def window(c, cx, top, w, h, upper, lit_window, seed, glass_mask, wood=False):
     """Fenêtre à petits carreaux : embrasure, cadre, meneau, vitres (reflet de ciel le jour),
     appui de pierre (rez-de-chaussée) ou volets et jardinière fleurie (étage)."""
     x0 = cx - w // 2
@@ -203,6 +212,10 @@ def window(c, cx, top, w, h, upper, lit_window, seed, glass_mask):
                 else:
                     col, l = hx("leaf_3"), -0.1 - j * 0.1 + (i < 2) * 0.2
                 c.paint((c.x == fx) & (c.y == fy), lit(col, np.array(l)), 4.5)
+    elif wood:
+        # maison de bois : appui et linteau sont des madriers plus courts, qui débordent un peu
+        beam(c, rect(c, x0 - 2, top + h, w + 4, 2), "x", seed + 2, light=0.15)
+        beam(c, rect(c, x0 - 2, top - 3, w + 4, 2), "x", seed + 3)
     else:
         # appui de fenêtre en pierre, qui déborde un peu
         sill = rect(c, x0 - 2, top + h, w + 4, 2)
@@ -212,13 +225,17 @@ def window(c, cx, top, w, h, upper, lit_window, seed, glass_mask):
         beam(c, lint, "x", seed + 3)
 
 
-def door(c, cx, bottom, w, h, seed):
-    """Porte de planches : jambages de pierre taillée, linteau de bois, pentures de fer, anneau, seuil."""
+def door(c, cx, bottom, w, h, seed, wood=False):
+    """Porte de planches : jambages de pierre taillée (ou poteaux de bois dans une maison de madriers),
+    linteau de bois, pentures de fer, anneau, seuil."""
     x0 = cx - w // 2
     top = bottom - h
     # jambages
     for s in (-1, 1):
         jx = x0 - 2 if s < 0 else x0 + w
+        if wood:
+            beam(c, rect(c, jx, top, 2, h), "y", seed + 5 + s, light=0.1 if s < 0 else -0.2)
+            continue
         for k in range(0, h, 5):
             blk = rect(c, jx + (k // 5 % 2) * (-1 if s < 0 else 0), top + k, 2 + (k // 5 % 2), min(5, h - k) - 1)
             l = 0.3 - ((c.y - top - k) / 5) * 0.5 + (s > 0) * -0.25
@@ -280,6 +297,203 @@ def timber_frame(c, x0, y0, w, h, bays, seed, glass_mask, lit_bays):
             window(c, x0 + i * CELL + CELL // 2 + 1, y0 + 9, 8, 11, True, i in lit_bays, seed + 20 + i, glass_mask)
 
 
+# --- Madriers (M1-5b) ---------------------------------------------------------------------
+#
+# Maisons modestes, écurie et grange : murs de madriers de mélèze (troncs équarris posés à plat),
+# assemblés à mi-bois aux angles, où leurs abouts dépassent ; joints calfeutrés de mousse ;
+# un solin de pierre sèche les garde du sol humide. Le mélèze brunit au soleil : ton sombre et chaud.
+
+LOG_H = 5          # hauteur d'un madrier (4 px de face + 1 px de joint)
+LOG_OUT = 3        # dépassement des abouts aux angles
+PLINTH_H = 7       # solin de pierre sèche
+
+
+def log_wall(c, x0, y0, w, h, seed, light=0.0):
+    """Mur de madriers : rangs de LOG_H px comptés depuis le bas, arête haute au soleil, dessous
+    dans l'ombre, fil du bois, fentes de séchage, joints sombres moussus ; sur les murs longs,
+    des aboutages décalés d'un rang à l'autre. Les abouts des angles sont peints par log_corners."""
+    m = rect(c, x0, y0, w, h)
+    rel = (y0 + h - 1) - c.y
+    row = rel // LOG_H
+    r = rel % LOG_H                                  # 0 = joint (bas), LOG_H - 1 = arête haute
+    grain = noise(c.x * 0.22, c.y * 2.5, seed, 1.5)
+    tone = hash2(row, 0, seed)
+    l = light - 0.12 + (grain - 0.5) * 0.55 + (tone - 0.5) * 0.35
+    l = l + (r == LOG_H - 1) * 0.45 - (r == 1) * 0.4
+    # fentes de séchage : courts traits sombres au milieu du madrier
+    check = (r == 2) & (noise(c.x * 0.6, row * 7.0, seed + 1, 2) > 0.74)
+    l = l - check * 0.55
+    # aboutages : deux madriers bout à bout sur les murs de plus de 3 cases
+    butt = np.zeros(c.a.shape, bool)
+    if w > 3 * CELL:
+        pos = x0 + 12 + (hash2(row, 1, seed) * (w - 24)).astype(np.int64)
+        butt = (c.x == pos) & (r > 0)
+        l = l - butt * 0.6 + (c.x == pos + 1) * (r > 0) * 0.25
+    rgb = ramp_pick(ramp("timber", 5), l, c.x, c.y, 0.7)
+    # joint : calfeutrage de mousse sèche, presque noir, verdi par endroits
+    joint = r == 0
+    jcol = np.where((noise(c.x, row * 5.0, seed + 2, 3) > 0.55)[..., None],
+                    mix(hx("timber_0"), hx("moss"), 0.45), hx("timber_0"))
+    rgb = np.where(joint[..., None], jcol, rgb)
+    hgt = np.where(joint, 2.0, 3.6 - (r == 1) * 0.5 + (r == LOG_H - 1) * 0.3)
+    c.paint(m, rgb, hgt)
+
+
+def log_corners(c, x0, y0, w, h, seed):
+    """Angles assemblés à mi-bois : un rang sur deux, le madrier de façade dépasse de LOG_OUT px ;
+    l'autre rang montre l'about du madrier de côté (bois de bout clair, cernes, fente)."""
+    nrows = h // LOG_H
+    for side in (-1, 1):
+        edge = x0 if side < 0 else x0 + w
+        for k in range(nrows):
+            bot = y0 + h - 1 - k * LOG_H                # pixel du joint de ce rang
+            top = bot - LOG_H + 1
+            if k % 2 == 0:
+                # le madrier de façade continue au-delà de l'angle, bout coupé net
+                ex = edge - LOG_OUT if side < 0 else edge
+                m = rect(c, ex, top, LOG_OUT, LOG_H - 1)
+                l = np.where(c.y == top, 0.3, np.where(c.y == bot - 1, -0.45, -0.05))
+                l = l + (-0.35 if side > 0 else 0.1) * (c.x == (ex if side < 0 else ex + LOG_OUT - 1))
+                c.paint(m, ramp_pick(ramp("timber", 5), l + (hash2(k, side, seed) - 0.5) * 0.3, c.x, c.y, 0.6), 4.2)
+            else:
+                # about du madrier de côté, vu de face : bois de bout, plus clair, cernes
+                ex = edge - LOG_OUT - 1 if side < 0 else edge - 2
+                ew = LOG_OUT + 3
+                m = rect(c, ex, top, ew, LOG_H - 1)
+                cxe, cye = ex + ew / 2 - 0.5, top + (LOG_H - 1) / 2 - 0.5
+                d = np.hypot((c.x - cxe) * 0.8, c.y - cye)
+                ring = (np.floor(d * 1.4) % 2 == 1)
+                l = 0.2 - ((c.x - ex) / ew + (c.y - top) / LOG_H) * 0.5 - ring * 0.2
+                l = l - (side > 0) * 0.25
+                base = mix(hx("wood_light"), hx("timber_3"), 0.35 + hash2(k, side + 3, seed) * 0.3)
+                rgb = lit(base, quant(l, c.x, c.y, 3))
+                c.paint(m, rgb, 4.5)
+                # fente radiale et arête sombre du bas
+                split = m & (c.x == int(round(cxe))) & (c.y < int(round(cye)))
+                c.paint(split, hx("timber_1"), 4.0)
+                c.paint(m & (c.y == bot - 1), lit(hx("timber_1"), np.full(c.x.shape, -0.1)), 4.0)
+
+
+def plinth(c, x0, y0, w, h, seed):
+    """Solin de pierre sèche sous les madriers : grosses pierres plates, sans mortier."""
+    m = rect(c, x0 - 1, y0, w + 2, h)
+    d1, d2, cid, sx, sy = voronoi(c.x * 0.55, c.y * 1.4, 5.5, seed)
+    joint = (d2 - d1) < 1.1
+    u = (c.x * 0.55 - sx) / 5.5
+    v = (c.y * 1.4 - sy) / 5.5
+    base = np.where((hash2(cid, 1, seed) < 0.5)[..., None], hx("stone_a"), hx("stone_b"))
+    l = -(u + v) * 0.6 + 0.05 + (hash2(cid, 3, seed) - 0.5) * 0.3 - (c.y - y0) / h * 0.2
+    rgb = lit(base, quant(l, c.x, c.y, 4))
+    rgb = np.where(joint[..., None], lit(hx("timber_0"), np.full(c.x.shape, 0.1)), rgb)
+    moss = noise(c.x, c.y, seed + 5, 3) > 0.62
+    rgb = np.where((moss & ~joint)[..., None], mix(rgb, hx("moss"), 0.5), rgb)
+    # ombre portée par le premier madrier
+    rgb = np.where((c.y == y0)[..., None], mix(rgb, hx("shadow_tint"), 0.45), rgb)
+    c.paint(m, rgb, np.where(joint, 1.5, 3.0))
+
+
+def stable_door(c, cx, bottom, w, h, seed):
+    """Porte d'écurie à deux vantaux superposés : le vantail du bas fermé (planches, écharpe en Z),
+    celui du haut ouvert vers l'intérieur, sur la pénombre, où l'on devine le foin du râtelier."""
+    x0 = cx - w // 2
+    top = bottom - h
+    mid = top + h // 2 - 1
+    for s in (-1, 1):
+        jx = x0 - 2 if s < 0 else x0 + w
+        beam(c, rect(c, jx, top, 2, h), "y", seed + 5 + s, light=0.1 if s < 0 else -0.2)
+    beam(c, rect(c, x0 - 4, top - 3, w + 8, 3), "x", seed, light=0.05)
+    # haut ouvert : pénombre, foin sur le râtelier au fond, rayon de jour en haut à gauche
+    dark = rect(c, x0, top, w, mid - top)
+    c.paint(dark, mix(hx("timber_0"), hx("shadow_tint"), 0.3), 0.5)
+    hay = dark & (c.y > mid - 5) & (hash2(c.x, c.y, seed + 1) < 0.4 - (mid - c.y) * 0.08)
+    c.paint(hay, lit(hx("grass_dry"), np.full(c.x.shape, -0.55)), 1.0)
+    c.paint(rect(c, x0 + 2, top + 2, w - 4, 1), lit(hx("timber_1"), np.full(c.x.shape, -0.2)), 1.2)   # râtelier
+    # vantail du bas
+    leaf = rect(c, x0, mid, w, bottom - mid)
+    board = np.floor((c.x - x0) / 3)
+    base = mix(hx("wood_a"), hx("wood_b"), hash2(board, 0, seed + 3))
+    grain = noise(c.x * 3, c.y * 0.3, seed + 4, 1.5)
+    groove = ((c.x - x0) % 3 == 2)
+    l = 0.0 + (grain - 0.5) * 0.4 - groove * 0.45 + ((c.x - x0) % 3 == 0) * 0.15
+    c.paint(leaf, lit(base, quant(l, c.x, c.y, 4)), 2.2)
+    brace = leaf & (line_mask(c, x0 + 1, bottom - 3, x0 + w - 1, mid + 3, 2.2)
+                    | rect(c, x0, mid + 1, w, 2) | rect(c, x0, bottom - 4, w, 2))
+    beam(c, brace, "d", seed + 6, light=0.1)
+    # appui du vantail (on s'y accoude), verrou de fer
+    beam(c, rect(c, x0 - 1, mid - 1, w + 2, 2), "x", seed + 7, light=0.2)
+    c.paint(rect(c, x0 + w - 4, mid + 5, 3, 1), lit(hx("iron"), np.full(c.x.shape, 0.1)), 2.8)
+    # seuil de terre battue usé par les sabots : rien de plus que le gravier du pied de mur
+
+
+def hayloft_door(c, cx, top, w, h, seed):
+    """Porte de fenil à l'étage : planches, pentures, poulie au-dessus, foin qui dépasse du seuil."""
+    x0 = cx - w // 2
+    c.paint(rect(c, x0 - 1, top - 1, w + 2, h + 2), lit(hx("timber_1"), np.full(c.x.shape, -0.3)), 1.5)
+    leaf = rect(c, x0, top, w, h)
+    board = np.floor((c.x - x0) / 3)
+    base = mix(hx("wood_light"), hx("wood_a"), hash2(board, 0, seed))
+    groove = ((c.x - x0) % 3 == 2)
+    l = 0.0 + (noise(c.x * 3, c.y * 0.3, seed + 1, 1.5) - 0.5) * 0.4 - groove * 0.45
+    c.paint(leaf, lit(base, quant(l, c.x, c.y, 4)), 2.2)
+    strap = leaf & np.isin(c.y - top, [2, h - 3]) & (c.x < x0 + w - 2)
+    c.paint(strap, lit(hx("iron"), np.full(c.x.shape, 0.0)), 2.8)
+    # foin qui déborde du seuil et pend un peu
+    for i in range(-2, w + 2):
+        n = 2 + int(hash2(i, 0, seed + 2) * 3)
+        for j in range(n):
+            if hash2(i, j, seed + 3) < 0.25:
+                continue
+            col = hx("grass_dry") if hash2(i, j, seed + 4) < 0.7 else hx("reed_dry")
+            c.paint((c.x == x0 + i) & (c.y == top + h - 2 + j), lit(col, np.array(0.3 - j * 0.15 - (i > w // 2) * 0.2)), 4.5)
+    # poutre de levage au-dessus, avec sa poulie et sa corde
+    beam(c, rect(c, cx - 2, top - 5, 5, 3), "x", seed + 5, light=0.15)
+    c.paint(rect(c, cx, top - 2, 1, 6), lit(hx("reed_dry"), np.full(c.x.shape, -0.1)), 4.6)
+
+
+def log_storey(c, x0, y0, w, h, bays, seed, glass_mask, lit_bays, ground):
+    """Un étage en madriers : le mur, puis les ouvertures de chaque travée."""
+    log_wall(c, x0, y0, w, h, seed)
+    out = []
+    for i, b in enumerate(bays):
+        cx = x0 + i * CELL + CELL // 2
+        if b == "f":
+            if ground:
+                window(c, cx, y0 + h - 25, 8, 11, False, i in lit_bays, seed + 20 + i, glass_mask, wood=True)
+                if i in lit_bays:
+                    out.append((cx, y0 + h - 20, "ground"))
+            else:
+                window(c, cx + 1, y0 + 9, 8, 11, True, i in lit_bays, seed + 20 + i, glass_mask)
+                if i in lit_bays:
+                    out.append((cx + 1, y0 + 14, "upper"))
+        elif b == "d":
+            door(c, cx, y0 + h + PLINTH_H, 11, 31, seed + 40 + i, wood=True)
+        elif b == "D":
+            stable_door(c, cx, y0 + h + PLINTH_H, 12, 32, seed + 40 + i)
+        elif b == "h":
+            hayloft_door(c, cx, y0 + 7, 12, 16, seed + 40 + i)
+    return out
+
+
+def log_walls(c, spec, L, glass):
+    """Bâtiment tout en bois : solin, rez-de-chaussée et étage en madriers séparés par la
+    sablière du plancher, angles assemblés."""
+    seed = spec["seed"]
+    x0, w, top, py = L["x0"], L["w"], L["wall_top"], L["pivot"][1]
+    gy = py + 1 - GROUND_H
+    plinth(c, x0, py + 1 - PLINTH_H, w, PLINTH_H, seed + 90)
+    lights = log_storey(c, x0, gy, w, GROUND_H - PLINTH_H, spec["ground"], seed + 100, glass,
+                        set(i for i in spec["lit"] if i < 100), True)
+    lights += log_storey(c, x0, top, w, UPPER_H, spec["upper"], seed + 200, glass,
+                         {i - 100 for i in spec["lit"] if i >= 100}, False)
+    log_corners(c, x0, gy, w, GROUND_H - PLINTH_H, seed + 150)
+    log_corners(c, x0, top, w, UPPER_H - 3, seed + 250)
+    # sablière du plancher : poutre continue, un peu en saillie, ombre portée dessous
+    beam(c, rect(c, x0 - 2, gy - 3, w + 4, 3), "x", seed + 260, light=0.1)
+    c.paint(rect(c, x0, gy, w, 1) & ~glass, hx("drop_shadow"), alpha=0.35)
+    # porte : le seuil de pierre passe par-dessus le solin, comme pour la maison de pierre
+    return lights
+
+
 # --- Assemblage ---------------------------------------------------------------------------
 
 def layout(spec):
@@ -307,6 +521,9 @@ def walls(spec, L):
     c.paint(sh, hx("drop_shadow"), alpha=PAL["shading"]["drop_shadow_alpha"] * 1.2)
     glass = np.zeros(c.a.shape, bool)
     gy = py + 1 - GROUND_H
+    if spec["construction"] == "log":
+        lights = log_walls(c, spec, L, glass)
+        return finish_walls(c, spec, L), lights
     masonry(c, x0, gy, w, GROUND_H, seed + 100)
     quoins(c, x0, gy, GROUND_H, -1, seed + 110)
     quoins(c, x0 + w, gy, GROUND_H, 1, seed + 120)
@@ -325,6 +542,12 @@ def walls(spec, L):
     for i in spec["lit"]:
         if i >= 100:
             lights.append((x0 + (i - 100) * CELL + CELL // 2 + 1, top + 14, "upper"))  # centre de la vitre
+    return finish_walls(c, spec, L), lights
+
+
+def finish_walls(c, spec, L):
+    seed = spec["seed"]
+    x0, w, py = L["x0"], L["w"], L["pivot"][1]
     # bas du mur : le pied du mur s'assombrit au contact du sol
     foot = (c.a > 0) & (c.y >= py - 1) & (c.y <= py) & (c.x >= x0) & (c.x < x0 + w)
     c.rgb[foot] = mix(c.rgb[foot], hx("shadow_tint"), 0.25)
@@ -333,7 +556,7 @@ def walls(spec, L):
     grit &= c.a == 0
     gcol = np.where((hash2(c.x, c.y, seed + 31) > 0.7)[..., None], hx("dirt_pebble"), hx("dirt_b"))
     c.paint(grit, lit(gcol, np.where(c.y == py + 1, -0.35, -0.1)), 0.5)
-    return c, lights
+    return c
 
 
 # --- Toits (M1-5) -------------------------------------------------------------------------
@@ -574,6 +797,7 @@ def build():
             "footprint": [-(L["ax"] * CELL + CELL // 2), -(dc * CELL) + 1, wc * CELL, dc * CELL],
             "roof_kind": spec["roof"],
             "roof_material": spec["material"],
+            "construction": spec["construction"],
             # rectangle opaque du toit relatif au pivot : le jeu l'efface si le héros est dessous
             "roof_rect": [int(xs.min()) - px, int(ys.min()) - py, int(xs.max() - xs.min()) + 1,
                           int(ys.max() - ys.min()) + 1],
@@ -596,3 +820,8 @@ building("inn", cells=(7, 4), ground="fwfdfwf", upper="wfwfwfw", lit=(0, 2, 4, 1
          roof="front", material="shingle", roof_h=46, chimney=5, seed=7000)
 building("house", cells=(4, 3), ground="wdfw", upper="fwwf", lit=(2, 100),
          roof="gable", material="sod", chimney=2, seed=7100)
+# construction : « stone » (moellons et colombages, bâtiments riches) ou « log » (tout en madriers), Q11.
+building("log_house", cells=(4, 3), ground="fdwf", upper="fwwf", lit=(0, 103),
+         roof="gable", material="shingle", chimney=1, seed=7200, construction="log")
+building("stable", cells=(5, 3), ground="wfDfw", upper="wwhww", lit=(),
+         roof="gable", material="sod", seed=7300, construction="log")
