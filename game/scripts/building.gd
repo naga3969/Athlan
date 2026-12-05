@@ -1,15 +1,29 @@
-# version 0.1.0
+# version 0.2.0
 class_name Building
 extends StaticBody2D
 ## Bâtiment modulaire (M1-4), construit à partir de son entrée « buildings » du manifeste :
 ## murs (couleur + normal map), toit à part (pour pouvoir l'effacer en M1-5),
 ## collision sur toute l'emprise au sol, fenêtres éclairées à la tombée du jour.
 ## L'origine du nœud = le milieu bas de la case d'ancrage (cf. MapData) : elle règle le tri en profondeur.
+## Le toit s'efface (M1-5) quand le personnage suivi (`watched`, le héros) passe derrière ou dedans.
+
+## Opacité du toit quand le héros est dessous : assez pour deviner sa forme, assez peu pour voir le héros.
+const ROOF_HIDDEN_ALPHA := 0.25
+## Vitesse du fondu (opacité par seconde).
+const ROOF_FADE_SPEED := 4.0
+## Silhouette du héros relative à ses pieds (personnages de 16 × 32).
+const BODY := Rect2(-7, -30, 14, 30)
 
 var building_name := ""
 var walls: Sprite2D
 var roof: Sprite2D
 var lights: Array[PointLight2D] = []
+## Rectangle opaque du toit, relatif à l'origine du bâtiment (manifeste « roof_rect »).
+var roof_rect := Rect2()
+## Emprise au sol, relative à l'origine du bâtiment (manifeste « footprint »).
+var footprint := Rect2()
+## Personnage dont on suit la position pour effacer le toit (posé par main.gd).
+var watched: Node2D
 
 
 func setup(b_name: String) -> void:
@@ -22,7 +36,10 @@ func setup(b_name: String) -> void:
 	var offset := -Vector2(d["pivot"][0], d["pivot"][1])
 	walls = _sprite("Walls", d["texture"], d["normal"], offset)
 	roof = _sprite("Roof", d["roof"], d["roof_normal"], offset)
+	var rr: Array = d.get("roof_rect", [0, 0, 0, 0])
+	roof_rect = Rect2(rr[0], rr[1], rr[2], rr[3])
 	var fp: Array = d["footprint"]
+	footprint = Rect2(fp[0], fp[1], fp[2], fp[3])
 	var shape := RectangleShape2D.new()
 	shape.size = Vector2(fp[2], fp[3])
 	var cs := CollisionShape2D.new()
@@ -31,6 +48,24 @@ func setup(b_name: String) -> void:
 	add_child(cs)
 	for ld: Dictionary in d.get("lights", []):
 		_add_window_light(ld)
+
+
+## Vrai si un personnage dont les pieds sont en `feet` (coordonnées du parent) est caché par le toit :
+## sa silhouette touche le toit et il est derrière la façade, ou il est dans l'emprise (passe-muraille).
+func roof_hides(feet: Vector2) -> bool:
+	var local := feet - position
+	if local.y > 0.0:
+		return false
+	if footprint.has_point(local):
+		return true
+	return roof_rect.intersects(Rect2(local + BODY.position, BODY.size))
+
+
+func _process(delta: float) -> void:
+	if roof == null or watched == null or not is_instance_valid(watched):
+		return
+	var target := ROOF_HIDDEN_ALPHA if roof_hides(watched.position) else 1.0
+	roof.modulate.a = move_toward(roof.modulate.a, target, ROOF_FADE_SPEED * delta)
 
 
 func _sprite(n: String, tex: String, nrm: String, offset: Vector2) -> Sprite2D:

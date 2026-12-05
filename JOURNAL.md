@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.12.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-5 Toitures (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Toits refaits dans `buildings.py` : formes `front` et `gable`, matières `shingle` (bardeaux de mélèze lestés de pierres) et `sod` (toit végétalisé fleuri), peintes en coordonnées de pan. Auberge : bardeaux de face ; maison : toit végétalisé à pignon (planches, lucarne d'aération, croix de faîtage). Manifeste : `roof_kind`, `roof_material`, `roof_rect`. `Building.roof_hides()` et fondu du toit à 25 % quand le héros est derrière ou dans l'emprise. 3 tests (55 au total). D-021, règles « Toitures » dans `DA.md`.
+- Appris / piégeux : le pignon doit être dans l'image du toit, sinon il cache encore le héros quand le toit s'efface. Un héros dans l'emprise (passe-muraille) est caché par les murs, pas par le toit : test du rectangle d'emprise à part. Sur un pan de pignon, les rangs de bardeaux sont verticaux à l'écran (ils suivent l'égout, qui fuit vers l'arrière). Des pierres de lestage de la couleur des bardeaux disparaissent : pierre claire et ombre portée en bas à droite.
+- Prochaine étape : M1-5b (maison tout en bois, puis écurie et grange), qui réutilisera les deux formes de toit.
 
 ## 2026-12-05 — M1-4b Menu de débogage (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Menu `scripts/debug_menu.gd` (F1 ou ²) : heure (curseur, boutons jour / crépuscule / nuit), vitesse du temps, passe-muraille, vitesse du héros, « Aller à » (départ, bâtiments, repères), collisions, position et images/s. `DayNight` passe à une heure continue interpolée entre repères, les 3 moments redonnent exactement les teintes d'avant. Section `[reperes]` dans les cartes (5 repères sur `auberge.txt`). Options de capture `--hour`, `--debug`, `--collisions`. 8 tests (52 au total). D-020.
