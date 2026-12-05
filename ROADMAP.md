@@ -10,7 +10,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 |---|---|---|
 | **Phase I — Un coin de monde vivant** (l'auberge de l'Aberu et Crest-Ogel) | | |
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
-| **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | en cours |
+| **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
 | **M2 — Vie** | PNJ qui vivent (allées et venues, horaires), dialogues, interactions avec les objets et les PNJ (porte, puits, coffre) ; intérieurs de l'auberge | — |
 | **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde ; le temps qui passe tout seul (jour, nuit, jours de la semaine) | — |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
@@ -106,7 +106,11 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fait (PR claude/m1-passe-da) : six écarts relevés (`DA.md` § Passe de DA), trois corrigés : fumée trop fine et trop blanche (bouffées plus grosses, gris moyen), étoiles blanches collées en traits clairs lus comme des os (espacées, blanc cassé), lac qui scintillait de partout (reflets plus rares sur l'eau dormante) ; 1 test ajouté et 1 complété (80 au total). À vérifier par Antoine : la fumée en mouvement, l'herbe vue de près.*
   *Reste pour plus tard : ombre portée des bâtiments plus marquée, trous du mélèze, clairières dans la forêt du sud.*
 
-**M1 est terminé une fois cette PR fusionnée.** Prochaine étape proposée : découper M2 (Vie), ou avancer C-7a (métiers) en parallèle.
+M1 est terminé (PR #20 fusionnée).
+
+## M2 — Vie
+
+- [ ] M2-0 Découpage de M2 *(en cours, branche claude/m2-decoupage)*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 
