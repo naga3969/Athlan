@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.9.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -52,8 +52,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
   *Fait (PR claude/m1-batiment) : façade décrite par travées (`buildings.py`) ; auberge `A` (7 × 4 cases) et maison `H` (4 × 3) ; rez-de-chaussée en moellons avec chaînes d'angle, étage à colombages, fenêtres à volets et géraniums, porte à hauteur d'homme, seuil ; fenêtres éclairées au crépuscule et la nuit ; emprise réservée et contrôlée sur la carte ; toit provisoire à part ; 7 tests. À vérifier par Antoine : allure de la façade, échelle porte / héros, fenêtres la nuit.*
   *Reste pour plus tard : pignons et murs de côté (bâtiments vus de biais ou en angle) ; une porte qu'on ouvre (M2).*
-- [ ] M1-4b *(en cours, branche claude/m1-menu-debogage)* **Menu de débogage** (demande d'Antoine, INBOX du 2026-12-05, priorité haute) : une touche (F1) ouvre un panneau pour tester ce qui est en place, aussi dans la version web : heure du jour (curseur et boutons jour / crépuscule / nuit), vitesse du temps, passe-muraille, vitesse du héros, téléportation aux points d'intérêt de la carte, affichage des collisions.
+- [x] M1-4b **Menu de débogage** (demande d'Antoine, INBOX du 2026-12-05, priorité haute) : une touche (F1) ouvre un panneau pour tester ce qui est en place, aussi dans la version web : heure du jour (curseur et boutons jour / crépuscule / nuit), vitesse du temps, passe-muraille, vitesse du héros, téléportation aux points d'intérêt de la carte, affichage des collisions.
   *Fin : panneau utilisable en jeu et dans la version web, test du changement d'heure ; touches notées dans la PR.*
+  *Fait (PR claude/m1-menu-debogage) : F1 ou ² ; heure continue (curseur au quart d'heure, boutons des 3 moments), vitesse du temps (0 à 120 min/s), passe-muraille, vitesse du héros (×0,5 à ×4), « Aller à » (départ, bâtiments, repères `[reperes]` de la carte), collisions, position et images/s ; 8 tests. À vérifier par Antoine : F1 dans la version web (sinon ²), lisibilité du panneau.*
+  *Reste pour plus tard : une teinte d'aube propre (l'aube reprend celle du crépuscule) ; un cycle du temps qui tourne tout seul en jeu (mécanique à proposer).*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
   *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Q11 répondue : **toit de face** pour l'auberge (bâtiment important), **pignon** visible pour les maisons.*

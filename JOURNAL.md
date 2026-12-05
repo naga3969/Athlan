@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.10.0 — 2026-12-05
+Version : 0.11.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-4b Menu de débogage (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Menu `scripts/debug_menu.gd` (F1 ou ²) : heure (curseur, boutons jour / crépuscule / nuit), vitesse du temps, passe-muraille, vitesse du héros, « Aller à » (départ, bâtiments, repères), collisions, position et images/s. `DayNight` passe à une heure continue interpolée entre repères, les 3 moments redonnent exactement les teintes d'avant. Section `[reperes]` dans les cartes (5 repères sur `auberge.txt`). Options de capture `--hour`, `--debug`, `--collisions`. 8 tests (52 au total). D-020.
+- Appris / piégeux : quand un script ne compile pas (ici une inférence de type `:=` sur une expression `Variant`), les tests qui en dépendent s'affichent quand même « OK » : seul le filet de `check.sh` (recherche de `SCRIPT ERROR`) le voit. Les formes de collision ne se redessinent pas quand on change `debug_collisions_hint` en cours de jeu : appeler `queue_redraw()` sur chaque `CollisionShape2D`. À 640 × 360, les cases à cocher par défaut sont énormes : boutons à bascule à la place, police de 8.
+- Prochaine étape : M1-5 (toitures).
 
 ## 2026-12-05 — M1-7 Grande carte de l'auberge (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte. INBOX triée : Antoine demande d'agrandir la carte tout de suite pour voir le rendu (M1-7 avancée avant M1-5), des outils pour faciliter la suite, un menu de débogage (nouvelle tâche M1-4b, priorité haute) ; Q11 répondue (toit de face pour les bâtiments importants, pignon sinon ; pierre réservée aux bâtiments riches) → `DA.md`, M1-5 et nouvelle M1-5b (maison tout en bois). Carte `game/maps/auberge.txt` (100 × 50) devenue la carte par défaut : plateau et falaises, torrent et lac sans exutoire, auberge, cour, dépendance, route ouest-est, chemin du lac, forêt au sud, est laissé libre pour Crest-Ogel. `main.gd` : options `--map` et `--overview` ; outil `tools/carte.sh`. 4 tests (44 au total). D-019.
