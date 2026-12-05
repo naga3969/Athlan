@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,14 +10,13 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- il va falloir commencer la rédaction de mecanique de metier avec les different objet a recolter
-- la roadmap est courte il faut la revoir pour qu'elle aille plus loin avec un vision plus grande pour voir a plus long therme quitte a detail plus tard au fur et a mesure
-- il faut rendre le village plus organique avec des maison moins carré different hauteur etc.
 - 
-
 
 ## Traité
 
+- 2026-12-05 — Rendre le village plus organique, maisons moins carrées, différentes hauteurs → fait dans la PR claude/m1-village-organique (ROADMAP.md M1-8b, DA.md § Village organique, DECISIONS.md D-027)
+- 2026-12-05 — La roadmap est courte, la revoir avec une vision plus grande → ROADMAP.md refondue en trois phases jusqu'à M13 (DECISIONS.md D-028), dans la même PR
+- 2026-12-05 — Commencer la rédaction des mécaniques de métier avec les objets à récolter → MECANIQUES.md § Idées (« Métiers et ressources »), ROADMAP.md C-7a (prochaine tâche de la piste C) puis M4
 - 2026-12-05 — Mettre le menu sur une autre touche, B par exemple, c'est provisoire → fait dans la PR claude/m1-maison-bois (`autoload/inputs.gd`, DECISIONS.md D-022)
 - 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
 - 2026-12-05 — Faire des outils et assets qui facilitent les prochains développements → `tools/carte.sh` (vue d'ensemble d'une carte entière, DECISIONS.md D-019) ; les props de M1-6 suivront
@@ -35,6 +34,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Interactions avec les objets et les PNJ → MECANIQUES.md § Idées, ROADMAP.md C-6 et M2
 - 2026-12-05 — Inventaire → MECANIQUES.md § Idées, ROADMAP.md C-6 et M3
 - 2026-12-05 — Graphismes trop naïfs, plus réaliste, exemple Kingdom → ROADMAP.md M1-2 (passe de réalisme) et QUESTIONS.md Q5
-- 2026-12-05 — Commencer la rédaction des mécaniques → ROADMAP.md piste C (C-1 à C-6)
-- 2026-12-05 — Préparer les dossiers pour les éléments de l'univers → déjà en place : `notes/` (tes textes) et `docs/monde/` (fiches structurées), voir `notes/README.md`
-- 2026-12-05 — Caractéristiques, combat (épée, hache, arc, magie), commerce, réputation (lieu et classe sociale), quêtes → MECANIQUES.md § Idées, ROADMAP.md C-1 à C-5, QUESTIONS.md Q2 et Q4

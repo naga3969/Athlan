@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.17.0 — 2026-12-05
+Version : 0.18.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-8b Village plus organique (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte. INBOX triée (3 entrées) : village organique → cette tâche, prioritaire car retour sur le jalon en cours ; feuille de route refondue en trois phases jusqu'à M13 (D-028) ; métiers et ressources → C-7a, prochaine tâche de la piste C. Générateur : `upper=""` (plain-pied), `pitch` (pente du pignon), `lean_to` (appentis bûcher). Quatre modèles (`Q` chalet, `K` maison haute, `V` maison à appentis, `U` longère). Crest-Ogel : six maisons sur trois rangs de retrait, chemins qui tournent. 3 tests (79 au total). D-027, DA § Village organique.
+- Appris / piégeux : `tools/capture.sh x,y` **déplace le héros** à x,y : s'il tombe derrière un bâtiment, le toit de celui-ci s'efface sur la capture (ce n'est pas un défaut) ; viser la route. Un bâtiment cache tout ce qui est dans les 6 à 9 cases derrière lui, dans les mêmes colonnes : décaler les rangs de maisons en colonnes autant qu'en lignes. Le test de M1-8 vérifie la porte devant la case d'ancrage : pour les nouveaux modèles la porte peut être ailleurs, `_devant_la_porte()` de `test_village_organique.gd` calcule la vraie case.
+- Prochaine étape : M1-10 (passe de DA) ; ou C-7a (métiers et ressources) si deux PR attendent déjà.
 
 ## 2026-12-05 — M1-9 Ambiance vivante (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/ambient.py` : planche de fumée (4 bouffées), luciole, densité de nuages raccordable ; 5 couleurs à la palette (0.9.0) ; bouche de cheminée au manifeste (`chimney`). Jeu : `Ambience` (chef d'orchestre selon `DayNight.daylight`), `ChimneySmoke`, `Fireflies`, `shaders/cloud_shadows.gdshader`, `shaders/smoke.gdshader`, rafales d'herbe dans `ground.gdshader` ; bouton « Ambiance » du menu de débogage, option `--no-ambience`. 5 tests (76 au total). D-026, § « Ambiance vivante » dans `DA.md`.

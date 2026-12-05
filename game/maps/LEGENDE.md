@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.12.0
+# Légende des cartes — version 0.13.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, et l'entrée du village de Crest-Ogel à l'est, M1-8) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -55,10 +55,14 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |
 | `E` | écurie (madriers) | bâtiment de 5 × 3 cases ; porte d'écurie au milieu |
 | `F` | grange à fenil (madriers) | bâtiment de 6 × 4 cases ; porte charretière sur les 3e et 4e cases, laisser un chemin de terre devant |
+| `Q` | chalet de plain-pied (madriers) | bâtiment de 3 × 3 cases, bas, toit végétalisé ; porte sur la 2e case |
+| `K` | maison haute (pierre et colombages) | bâtiment de 3 × 3 cases, étroit, pignon très pentu ; porte sur la 2e case ; ≈ 9 cases de haut avec le toit |
+| `V` | maison à appentis (madriers) | bâtiment de 6 × 3 cases : maison de 4 cases et appentis bûcher de 2 cases à droite ; porte sur la 3e case |
+| `U` | longère basse à appentis (madriers) | bâtiment de 6 × 3 cases : appentis de 2 cases à gauche, logis de plain-pied de 4 cases ; porte sur la 6e case |
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
 
-**Bâtiments** (`A`, `H`, `W`, `E`, `F`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière. Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
+**Bâtiments** (`A`, `H`, `W`, `E`, `F`, `Q`, `K`, `V`, `U`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 2 à 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière, et ne pas poser d'objet ni de bâtiment dans les ≈ 6 à 9 cases qui sont derrière, dans les mêmes colonnes (ils seraient cachés). La porte n'est pas toujours sur la case d'ancrage (voir la colonne « Remarque »). Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
 
 ## [reperes] (facultatif)
 

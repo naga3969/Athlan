@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.6.1 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -35,7 +35,7 @@ Décisions d'Antoine (réponses aux questions), pas encore codées.
 
 ## Idées
 
-Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée » (tâches C-1 à C-6 de `ROADMAP.md`).
+Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée » (tâches C-1 à C-8 de `ROADMAP.md`).
 
 | Idée | Ce qu'Antoine a demandé | Date | Tâche |
 |---|---|---|---|
@@ -46,12 +46,13 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Commerce | Classique : le prix dépend de l'objet, de la réputation et des caractéristiques | 2026-12-05 | C-3 |
 | Réputation | Différente selon le lieu et selon la classe sociale : artisans, commerçants, bandits, soldats, clergé, noblesse | 2026-12-05 | C-2 |
 | Quêtes | On reçoit des quêtes ; affichage, repère sur la mini-carte, description, étapes, réussite | 2026-12-05 | C-5, puis M3 |
-| Artisanat | Pouvoir devenir artisan plutôt que combattant, avec des mécaniques à la *La Guilde 2* (métier, atelier, production, vente) | 2026-12-05 | C-7 |
+| Artisanat | Pouvoir devenir artisan plutôt que combattant, avec des mécaniques à la *La Guilde 2* (métier, atelier, production, vente) | 2026-12-05 | C-7a, C-7b, puis M4 et M10 |
 | Compétences | Nombreuses (forgeron, botanique, combat à une main, éloquence, vol, discrétion…) ; elles décident de ce qu'on peut faire et de la qualité de ce qu'on fait. Avec la réputation et les possessions, elles forment la progression | 2026-12-05 (VISION § 7) | C-1 |
 | Origines | Au départ, un choix limité de passés qui donnent les premières compétences | 2026-12-05 (VISION § 8) | C-1 |
-| Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7 |
+| Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7a, C-7b |
+| Métiers et ressources | Commencer à rédiger les mécaniques de métier, avec les différents objets à récolter | 2026-12-05 (INBOX) | C-7a (prochaine de la piste C), puis M4 |
 | Rencontres sur la route | Des bandits surgissent : on se bat, on paie, on les convainc, voire on les recrute ; les routes ont leurs dangers et leurs découvertes | 2026-12-05 (VISION § 5) | C-4, C-2 |
-| Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M5+ |
+| Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M12 |
 | Le camp et les compagnons | Le hub du jeu est « le camp », qui prend l'importance que le joueur lui donne ; le joueur voyage surtout seul, ses compagnons restent au camp, chez lui ou dans ses commerces | 2026-12-05 (VISION § 8 et 9) | C-8 |
 | Histoires | Plusieurs grandes histoires qu'on peut commencer à des endroits différents, des histoires secondaires et des petites ; elles se croisent ; les choix ont des conséquences. Sans doute l'élément principal | 2026-12-05 (VISION § 10) | C-5 |
 | Souris | Commandes au clavier et à la souris (aujourd'hui : clavier seul) | 2026-12-05 (VISION § 14) | M2 (interactions) |
