@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.14.0
+# Légende des cartes — version 0.16.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -54,8 +54,10 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 | `j` | potager | planche de 3 × 2 cases, rangs de choux, poireaux et salades ; on marche dedans |
 | `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
 | `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
+| `x` | coffre de chêne | ≈ 1 case ; s'ouvre (E) et dit ce qu'il contient ; contenu propre dans la section `[contenus]` (sinon texte par défaut) |
 | `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
-| `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
+| `A` | auberge (l'Aberu) | bâtiment de 11 × 6 cases (M2-4b) ; porte sur la 6e case (au milieu) ; ≈ 9 cases de haut avec le toit |
+| `D` | aile de l'auberge (madriers) | bâtiment de 6 × 4 cases : dortoir des rouliers (porte sur la 2e case) et remise à charrettes (porte charretière sur les 5e et 6e cases) ; à aligner sur la façade de l'auberge, à sa gauche |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
 | `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |
 | `E` | écurie (madriers) | bâtiment de 5 × 3 cases ; porte d'écurie au milieu |
@@ -68,10 +70,14 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
 
-**Bâtiments** (`A`, `H`, `W`, `E`, `F`, `Q`, `K`, `V`, `U`, `Y`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 2 à 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière, et ne pas poser d'objet ni de bâtiment dans les ≈ 6 à 9 cases qui sont derrière, dans les mêmes colonnes (ils seraient cachés). La porte n'est pas toujours sur la case d'ancrage (voir la colonne « Remarque »). Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
+**Bâtiments** (`A`, `D`, `H`, `W`, `E`, `F`, `Q`, `K`, `V`, `U`, `Y`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 2 à 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière, et ne pas poser d'objet ni de bâtiment dans les ≈ 6 à 9 cases qui sont derrière, dans les mêmes colonnes (ils seraient cachés). La porte n'est pas toujours sur la case d'ancrage (voir la colonne « Remarque »). Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
 
 ## [reperes] (facultatif)
 
 Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (B). La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
+
+## [contenus] (facultatif)
+
+Une ligne par coffre, `x,y : texte` (case du coffre, à partir de 0) : ce que le coffre dit quand on l'ouvre. Sans ligne, il dit le texte par défaut (`tools/assetgen/interactions.py`). Espaces ordinaires : le jeu met les espaces insécables avant « : ; ! ? ». La carte est refusée si une ligne est mal écrite ou ne désigne pas une case de coffre.
 
 Pour ajouter un terrain ou un objet : le générer dans `tools/assetgen`, puis ajouter son caractère dans `game/scripts/map_data.gd` et ici.

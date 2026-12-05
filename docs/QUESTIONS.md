@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.11.1 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -11,7 +11,7 @@ Tu demandes dans l'INBOX d'agrandir l'auberge pour en faire un complexe, et que 
 - **Règle d'échelle** : une case dehors = une case dedans. Une pièce se meuble à partir de 4 × 3 cases ; une salle commune avec comptoir, cheminée et quatre tables demande environ 10 × 6 cases. Les façades dehors grandissent en conséquence (les maisons modestes restent petites : une ou deux pièces).
 - **Le complexe de l'Aberu** autour de la cour pavée : le corps principal agrandi (salle commune et cuisine au rez-de-chaussée, chambres à l'étage, environ 11 × 6 cases), une aile en retour pour le dortoir des rouliers et la remise, l'écurie et la grange qui ferment la cour ; un porche d'entrée côté route.
 Ça te va ? Veux-tu autre chose dans le complexe (bains, brasserie, chapelle, forge de maréchal-ferrant) ?
-*Bloque : rien tout de suite ; M2-4b suivra cette proposition si tu ne dis rien d'autre.*
+*Appliqué dans la PR claude/m2-coffres (M2-4b, D-037) : auberge de 11 × 6, aile du dortoir et de la remise à sa gauche (de face : les ailes en retour attendent les murs de côté). Reste ouvert : veux-tu d'autres bâtiments dans le complexe ? Bloque : rien.*
 
 oui on peux essaye d'etre a l'echelle 1 pour 1 
 pour le complexe ta description est bien la forgerons pas trop loin pour les fers un grand cheminé et cusinie pour pouvoir exercé le metier de cuisiner

@@ -1,8 +1,8 @@
 # Feuille de route
 
-Version : 0.24.0 — 2026-12-05
+Version : 0.25.0 — 2026-12-05
 
-Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
+Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
 **Cap** (VISION, résumé) : un monde ouvert d'un seul tenant, très vaste, où l'on est libre de ce qu'on veut être — artisan, marchand, aventurier, chevalier, seigneur — et où l'on avance surtout en explorant et en se mêlant aux histoires des gens. On y va par cercles qui s'élargissent : **un coin de monde vivant** (l'auberge et Crest-Ogel), puis **une région** (Geberg), puis **l'Empire**. Les jalons lointains ne sont qu'esquissés : ils se précisent quand on s'en approche (refonte du 2026-12-05, demande d'Antoine, D-028).
 
@@ -131,10 +131,14 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : la carte se charge sans erreur, le ponton se parcourt à pied mais pas l'eau autour (test) ; vue d'ensemble de la carte et captures jour / crépuscule / nuit de la cabane.*
   *Fait (PR claude/m2-grand-lac) : carte de 140 × 50 (40 colonnes ajoutées à l'ouest), grand lac jusqu'au bord ouest ; `tools/assetgen/lake.py` (planches de ponton, barque, séchoir à filets), bâtiment `fisher_hut` (`Y`) ; terrain `=` (ponton praticable), décor `flat` ; textes d'examen de la barque et du séchoir *(proposés)* ; 4 tests (99 au total). D-035, `DA.md` § Rive du grand lac. À vérifier par Antoine : la taille et la forme du lac, l'emplacement de la cabane, marcher sur le ponton (repère « Le ponton » du menu B).*
   *Reste pour plus tard : pêcher (M4) ; ponton orienté est-ouest ; intérieur de la cabane (après M2-5).*
-- [ ] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.
+- [x] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.
   *Fin : test (fermé, ouvert, reste ouvert) ; captures.*
-- [ ] M2-4b **L'auberge en complexe, l'échelle des bâtiments** (INBOX, 2026-12-05) : agrandir l'auberge en un ensemble de bâtiments autour de la cour, et fixer une règle d'échelle pour que la taille des maisons dehors corresponde à leur intérieur et aux personnages. Proposition dans Q17 (non bloquante).
+  *Fait (PR claude/m2-coffres) : coffre de chêne généré (`courtyard.py`, image fermée et ouverte, `opened=` du décorateur `@prop`) ; « Ouvrir » puis « Regarder » ; ouvert pour la partie même si la carte est rechargée (fait `ouvert:<carte>:x,y`) ; section `[contenus]` des cartes pour un texte par coffre ; deux coffres sur `auberge.txt` (devant l'écurie, à la cabane du pêcheur) et un sur le bac à sable ; 4 tests (103 au total). D-036.*
+  *Reste pour plus tard : le coffre de l'écurie rentre à l'intérieur quand elle en aura un ; prendre les objets (inventaire, M3) ; son de grincement (M13).*
+- [x] M2-4b **L'auberge en complexe, l'échelle des bâtiments** (INBOX, 2026-12-05) : agrandir l'auberge en un ensemble de bâtiments autour de la cour, et fixer une règle d'échelle pour que la taille des maisons dehors corresponde à leur intérieur et aux personnages. Proposition dans Q17 (non bloquante).
   *Fin : règle d'échelle écrite dans `DA.md` ; auberge agrandie sur la carte ; captures. À faire avant M2-5 et M2-6, qui en dépendent.*
+  *Fait (PR claude/m2-coffres) : règle « une case dehors = une case dedans » et gabarits dans `DA.md` § Échelle des bâtiments ; auberge `A` passée de 7 × 4 à 11 × 6 cases (salle commune 7 × 6 et cuisine 4 × 6, chambres à l'étage) ; aile `D` (`inn_annex`, 6 × 4 en madriers : dortoir des rouliers et remise à charrettes) alignée à sa gauche ; cour pavée prolongée devant ; bac à sable dégagé ; 3 tests (106 au total). D-037.*
+  *Reste pour plus tard : aile en retour et porche côté route (il faut d'abord des murs de côté, voir M1-4) ; autres bâtiments du complexe selon la réponse à Q17.*
 - [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
   *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
 - [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit.

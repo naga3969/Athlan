@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.3.0
+"""assetgen.interactions — version 0.4.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -6,6 +6,8 @@ Un objet absent de cette table n'est pas interactif. Ajouter une ligne ici suffi
 un nouvel objet interactif, sans toucher au code du jeu (le manifeste porte l'entrée).
 
 Textes *(proposés)* : écrits par Claude, à corriger librement par Antoine (une ligne chacun).
+Objet qui s'ouvre (coffre, M2-4) : `verb` sert tant qu'il est fermé, `open_verb` une fois ouvert ;
+`text` dit ce qu'il contient (une carte peut le remplacer coffre par coffre, section [contenus]).
 `name` (facultatif) s'affiche en tête de la boîte, en couleur d'accent.
 Typographie : espace insécable (\u00a0) avant « : ; ! ? » et à l'intérieur des guillemets,
 pour que la boîte ne coupe jamais la ligne à cet endroit.
@@ -31,6 +33,12 @@ PROPS = {
     "boat": {
         "verb": "Examiner",
         "text": "Une barque à fond plat, goudronnée de frais. Deux avirons reposent sous les bancs, et l'odeur du poisson ne la quitte plus.",
+    },
+    "chest": {
+        "verb": "Ouvrir",
+        "open_verb": "Regarder",
+        "name": "Coffre",
+        "text": "Une couverture de laine pliée et trois chandelles de suif.",
     },
     "net_rack": {
         "verb": "Examiner",

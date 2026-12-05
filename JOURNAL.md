@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.24.0 — 2026-12-05
+Version : 0.25.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-4 Coffres et M2-4b Auberge en complexe (séance planifiée, premier lot)
+- Fait : aucune séance en cours, aucune PR ouverte, INBOX vide, pas de nouvelle note, `main` vert (99 tests). Premier lot (Q16, option b) : coffres (image fermée et ouverte, « Ouvrir » puis « Regarder », ouvert pour la partie via le fait `ouvert:<carte>:x,y`, section `[contenus]` des cartes ; D-036) ; règle d'échelle « une case dehors = une case dedans », auberge 11 × 6, aile du dortoir et de la remise, cour prolongée (D-037). 7 tests (106 au total).
+- Appris / piégeux : appeler une fonction qui n'existe pas (`AssetsDB.buildings()`) dans un test fait encore tourner le lanceur sans fin : avant `check.sh`, lancer `timeout 120 $GODOT --headless --path game -s res://tests/run_tests.gd` pour voir l'erreur. Un `rm -rf $D/*` est refusé par la séance : écrire les chemins en clair. Un coffre posé sous la couronne d'un chêne est invisible : regarder la capture avant de valider un emplacement. Le texte de la séance planifiée dit encore « UNE seule tâche » : j'ai suivi `CLAUDE.md` (un lot), comme Antoine l'a choisi en Q16.
+- Prochaine étape : M2-5 (portes et cartes d'intérieur), dont le premier intérieur suit la règle d'échelle (11 × 6 pour l'auberge).
 
 ## 2026-12-05 — M2-3b Le grand lac et la cabane du pêcheur (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte, `main` vert (95 tests). Réponses d'Antoine reportées (Q12 carte à part, Q13 calendrier lunaire, Q14 Crest-Ogel libre + forgeron + grand lac, Q15 il fusionne, Q16 option b → `CLAUDE.md` § 2-3 en « une séance = un lot = une PR »). INBOX triée : grand lac → cette tâche (M2-3b, retour d'Antoine prioritaire sur M2-4) ; auberge en complexe et échelle → M2-4b et Q17. Carte élargie de 40 colonnes à l'ouest, grand lac jusqu'au bord, ponton praticable (terrain `=`), barque, séchoir à filets, cabane du pêcheur ; 4 tests (99 au total). D-035.

@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -8,6 +8,12 @@ extends StaticBody2D
 ## se balance au vent (shaders/sway.gdshader). Un décor avec « interact » au manifeste
 ## (verbe, texte) rejoint le groupe « interactable » (M2-2, voir Interaction). Un décor « flat »
 ## (planches du ponton, M2-3b) est posé à plat : dessiné sous les personnages, quel que soit le tri.
+##
+## Objet qui s'ouvre (coffre, M2-4) : le manifeste porte `open_texture` et l'interaction
+## `open_verb`. La première activation l'ouvre (image ouverte) ; il le reste pour la partie, même
+## si la carte est rechargée : le fait « ouvert:<carte>:x,y » est retenu (Facts, M2-3), et la
+## sauvegarde (M3) l'écrira avec les autres faits. Son contenu vient de la section [contenus] de
+## la carte, sinon du texte du manifeste.
 
 const SWAY_SHADER := preload("res://shaders/sway.gdshader")
 
@@ -16,6 +22,10 @@ var light: PointLight2D
 ## Interaction déclarée au manifeste (verb, text, name) ; vide = décor inerte.
 var interact: Dictionary = {}
 var _data: Dictionary = {}
+var _sprite: Sprite2D
+## Fait qui retient l'ouverture (vide = objet sans état, ou pas encore placé sur une carte).
+var _open_fact := ""
+var is_open := false
 
 
 func setup(p_name: String) -> void:
@@ -29,9 +39,10 @@ func setup(p_name: String) -> void:
 	if d.get("flat", false):
 		z_index = -5
 	if d.get("interact") is Dictionary:
-		interact = d["interact"]
+		interact = (d["interact"] as Dictionary).duplicate()
 		add_to_group("interactable")
 	var spr := Sprite2D.new()
+	_sprite = spr
 	spr.centered = false
 	spr.texture = AssetsDB.canvas_texture(d["texture"], d["normal"])
 	spr.offset = -Vector2(d["pivot"][0], d["pivot"][1])
@@ -83,6 +94,40 @@ func _add_lights(d: Dictionary) -> void:
 			add_child(glow)
 
 
+func is_openable() -> bool:
+	return _data.has("open_texture")
+
+
+## Place l'objet sur une carte : `map_id` (nom de la carte), `cell` (sa case) et `contents`
+## (texte de la section [contenus], vide = texte du manifeste). Un objet déjà ouvert pendant la
+## partie revient ouvert.
+func place(map_id: String, cell: Vector2i, contents: String = "") -> void:
+	if not is_openable():
+		return
+	_open_fact = "ouvert:%s:%d,%d" % [map_id, cell.x, cell.y]
+	if contents != "":
+		interact["text"] = contents
+	if Facts.has(_open_fact):
+		open()
+
+
+## Ouvre l'objet : image ouverte, verbe « ouvert », fait retenu. Sans effet s'il l'est déjà.
+func open() -> void:
+	if not is_openable() or is_open:
+		return
+	is_open = true
+	_sprite.texture = AssetsDB.canvas_texture(_data["open_texture"], _data["open_normal"])
+	if interact.has("open_verb"):
+		interact["verb"] = interact["open_verb"]
+	if _open_fact != "":
+		Facts.remember(_open_fact)
+
+
+## Appelé par Interaction juste avant d'afficher le texte (E ou clic).
+func on_activate() -> void:
+	open()
+
+
 ## Emprise au sol en coordonnées du monde (sert à la portée d'interaction).
 func reach_rect() -> Rect2:
 	var fp: Array = _data.get("footprint", [-4, -4, 8, 4])
@@ -104,4 +149,6 @@ func prompt_anchor() -> Vector2:
 
 ## Rangs vides en haut de l'image (l'invite se pose sur l'objet, pas sur sa toile).
 func _top_margin() -> float:
+	if is_open:
+		return float(_data.get("open_top", _data.get("top", 0)))
 	return float(_data.get("top", 0))

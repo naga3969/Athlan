@@ -1,4 +1,4 @@
-"""assetgen.buildings — version 0.7.0
+"""assetgen.buildings — version 0.8.0
 
 Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
@@ -1061,8 +1061,13 @@ def build():
 # roof : « front » (toit de face, bâtiments importants) ou « gable » (pignon sur la rue), Q11.
 # material : « shingle » (bardeaux de mélèze lestés de pierres) ou « sod » (toit végétalisé fleuri).
 
-building("inn", cells=(7, 4), ground="fwfdfwf", upper="wfwfwfw", lit=(0, 2, 4, 103, 105),
-         roof="front", material="shingle", roof_h=46, chimney=5, seed=7000)
+# auberge en complexe (M2-4b, Q17) : corps principal de 11 × 6 cases, assez pour une salle commune
+# (comptoir, cheminée, quatre tables) et une cuisine à l'échelle des personnages (DA § Échelle).
+building("inn", cells=(11, 6), ground="fwfwfdfwfwf", upper="wfwfwfwfwfw", lit=(0, 2, 4, 6, 8, 103, 105, 107),
+         roof="front", material="shingle", roof_h=58, chimney=8, seed=7000)
+# aile de l'auberge (M2-4b) : dortoir des rouliers à gauche, remise à charrettes (porte charretière) à droite.
+building("inn_annex", cells=(6, 4), ground="fdfwCC", upper="wfwfss", lit=(0, 2, 101, 103),
+         roof="front", material="shingle", chimney=1, seed=7050, construction="log")
 building("house", cells=(4, 3), ground="wdfw", upper="fwwf", lit=(2, 100),
          roof="gable", material="sod", chimney=2, seed=7100)
 # construction : « stone » (moellons et colombages, bâtiments riches) ou « log » (tout en madriers), Q11.
