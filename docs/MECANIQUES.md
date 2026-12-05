@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.13.1 — 2026-12-05
+Version : 0.14.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -94,6 +94,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7a, C-7b |
 | Métiers : une mécanique propre à chacun | Chaque métier = une ou plusieurs compétences, avec une mécanique spécifique. **Botaniste** : toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques. **Pêcheur** : poissons selon le lieu, l'heure, le temps qu'il fait, l'appât. **Cuisinier** : recettes selon les aliments, plats qui donnent des bonus. **Alchimiste** : mécanique déjà pensée par Antoine, qu'il fournira, liée à la botanique. **Forgeron** : mécanique de forge inspirée de *Kingdom Come: Deliverance II*. **Chasseur** : traque, qualité des animaux. Aussi **mineur**, **tailleur**, **bijoutier** ; et en trouver d'autres | 2026-12-05 (INBOX) | C-7a, puis M4 ; l'alchimie attend le texte d'Antoine |
 | Métiers et ressources | Commencer à rédiger les mécaniques de métier, avec les différents objets à récolter | 2026-12-05 (INBOX) | C-7a (prochaine de la piste C), puis M4 |
+| Pêche : lancer, ferrer, fatiguer le poisson | Près de l'eau, canne équipée, deux pêches : **au flotteur** et **au leurre**. Toujours un **lancer chargé** (Espace maintenu : plus on charge, plus on va loin). Au flotteur : Espace quand le flotteur s'enfonce. Au leurre : on ramène par appuis sur Espace (plus ils sont rapprochés, plus on ramène vite) ; si le leurre touche le fond, il casse ; une résistance signale une touche. Puis **ferrer** (au moins 3 appuis rapides), et **ramener** par appuis sans casser la ligne, en orientant la canne à gauche ou à droite (flèches ou ZQSD) **à l'opposé du poisson** pour le fatiguer sans trop de tension. Les poissons diffèrent selon la technique, rivière ou lac, jour ou nuit, pluie ou soleil, la région ; Antoine me laisse proposer les espèces et leur rareté | 2026-12-05 (INBOX) | C-7a (fiche pêcheur, espèces *proposées*), puis M4 |
 | Calendrier lunaire | « Ce sera plus un calendrier lunaire » : les mois suivent les lunes (noms des lunes et des jours à proposer) | 2026-12-05 (Q13) | M3 ou plus tard (l'horloge de M2-1 affiche « Jour N » en attendant) |
 | Rencontres sur la route | Des bandits surgissent : on se bat, on paie, on les convainc, voire on les recrute ; les routes ont leurs dangers et leurs découvertes | 2026-12-05 (VISION § 5) | C-4, C-2 |
 | Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M12 |

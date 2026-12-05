@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.25.0 — 2026-12-05
+Version : 0.26.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -139,9 +139,13 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : règle d'échelle écrite dans `DA.md` ; auberge agrandie sur la carte ; captures. À faire avant M2-5 et M2-6, qui en dépendent.*
   *Fait (PR claude/m2-coffres) : règle « une case dehors = une case dedans » et gabarits dans `DA.md` § Échelle des bâtiments ; auberge `A` passée de 7 × 4 à 11 × 6 cases (salle commune 7 × 6 et cuisine 4 × 6, chambres à l'étage) ; aile `D` (`inn_annex`, 6 × 4 en madriers : dortoir des rouliers et remise à charrettes) alignée à sa gauche ; cour pavée prolongée devant ; bac à sable dégagé ; 3 tests (106 au total). D-037.*
   *Reste pour plus tard : aile en retour et porche côté route (il faut d'abord des murs de côté, voir M1-4) ; autres bâtiments du complexe selon la réponse à Q17.*
+- [ ] M2-4c **Des bâtiments qui cassent la ligne** (retour d'Antoine, INBOX du 2026-12-05, priorité haute ; Q17) — *en cours (PR claude/m2-batiments-relief)* : des façades qui avancent et reculent au lieu d'une seule ligne droite ; une aile en L qui vient vers l'avant (la cuisine de l'auberge, avec sa grande cheminée, Q17) ; l'écurie tournée, vue par son pignon ; des auvents sur poteaux devant les façades.
+  *Fin : règles écrites dans `DA.md` § Bâtiments ; le complexe de l'Aberu ne forme plus une ligne droite (aile en L, ressauts, auvent) ; test (emprises et cases bloquées des nouveaux modèles) ; captures jour / crépuscule / nuit et vue d'ensemble du complexe.*
+- [ ] M2-4d **La forge du maréchal-ferrant** (Q17 : « le forgeron pas trop loin pour les fers ») : petite forge ouverte sous un grand auvent, près du complexe de l'Aberu, côté route ; enclume, foyer et soufflet, fers pendus. Le forgeron lui-même arrive avec M2-8.
+  *Fin : forge générée et posée sur la carte ; captures jour / nuit (le foyer rougeoie la nuit).*
 - [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
   *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
-- [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit.
+- [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit ; la **cuisine** dans l'aile en L, avec une **grande cheminée** où l'on pourra exercer le métier de cuisinier (Q17).
   *Fin : planche d'aperçu du mobilier ; captures jour / nuit de la salle commune ; `DA.md` § Intérieurs proposé.*
 - [ ] M2-7 **Les PNJ se déplacent** : recherche de chemin sur la grille (bâtiments, eau, objets, héros), emploi du temps par PNJ (`game/pnj/*.txt` : heure → lieu → action), passage des portes, saut direct quand le PNJ est hors de vue ; l'aubergiste suit le sien (écurie le matin, salle commune le jour, chambre la nuit).
   *Fin : tests (chemin trouvé autour d'un bâtiment, arrivée à l'heure, passage d'une porte) ; capture ou GIF d'un trajet ; menu de débogage : afficher le chemin des PNJ.*
@@ -163,6 +167,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
   *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (texte d'Antoine à venir), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
+  *Pêche (INBOX du 2026-12-05) : la mécanique d'Antoine (lancer chargé, flotteur ou leurre, ferrer, fatiguer le poisson en tirant à l'opposé) est notée dans `MECANIQUES.md` § Idées ; la fiche pêcheur proposera les espèces et leur rareté (technique, eau, heure, temps, région).*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
 
