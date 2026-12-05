@@ -1,0 +1,211 @@
+{
+  "version": "0.1.0",
+  "palette_version": "0.1.0",
+  "cell": 16,
+  "terrain_texture": 128,
+  "terrains": {
+    "grass": {
+      "id": 0,
+      "albedo": "res://assets/terrains/grass.png",
+      "normal": "res://assets/terrains/grass_n.png"
+    },
+    "dirt": {
+      "id": 1,
+      "albedo": "res://assets/terrains/dirt.png",
+      "normal": "res://assets/terrains/dirt_n.png"
+    },
+    "cobble": {
+      "id": 2,
+      "albedo": "res://assets/terrains/cobble.png",
+      "normal": "res://assets/terrains/cobble_n.png"
+    }
+  },
+  "props": {
+    "barrel": {
+      "texture": "res://assets/props/barrel.png",
+      "normal": "res://assets/props/barrel_n.png",
+      "size": [
+        24,
+        26
+      ],
+      "pivot": [
+        9,
+        23
+      ],
+      "footprint": [
+        -7,
+        -5,
+        14,
+        6
+      ],
+      "light": null
+    },
+    "crate": {
+      "texture": "res://assets/props/crate.png",
+      "normal": "res://assets/props/crate_n.png",
+      "size": [
+        22,
+        22
+      ],
+      "pivot": [
+        9,
+        18
+      ],
+      "footprint": [
+        -8,
+        -9,
+        16,
+        10
+      ],
+      "light": null
+    },
+    "oak": {
+      "texture": "res://assets/props/oak.png",
+      "normal": "res://assets/props/oak_n.png",
+      "size": [
+        72,
+        66
+      ],
+      "pivot": [
+        34,
+        58
+      ],
+      "footprint": [
+        -4,
+        -4,
+        8,
+        5
+      ],
+      "light": null
+    },
+    "bush": {
+      "texture": "res://assets/props/bush.png",
+      "normal": "res://assets/props/bush_n.png",
+      "size": [
+        26,
+        22
+      ],
+      "pivot": [
+        12,
+        18
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null
+    },
+    "pine": {
+      "texture": "res://assets/props/pine.png",
+      "normal": "res://assets/props/pine_n.png",
+      "size": [
+        48,
+        70
+      ],
+      "pivot": [
+        18,
+        64
+      ],
+      "footprint": [
+        -3,
+        -3,
+        6,
+        4
+      ],
+      "light": null
+    },
+    "rock": {
+      "texture": "res://assets/props/rock.png",
+      "normal": "res://assets/props/rock_n.png",
+      "size": [
+        18,
+        13
+      ],
+      "pivot": [
+        8,
+        10
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null
+    },
+    "lamp_post": {
+      "texture": "res://assets/props/lamp_post.png",
+      "normal": "res://assets/props/lamp_post_n.png",
+      "size": [
+        18,
+        45
+      ],
+      "pivot": [
+        8,
+        41
+      ],
+      "footprint": [
+        -3,
+        -3,
+        6,
+        4
+      ],
+      "light": {
+        "offset": [
+          0,
+          -10
+        ],
+        "color": "#ffb45a",
+        "energy": 1.1,
+        "range": 120,
+        "glow_offset": [
+          0,
+          -33
+        ],
+        "glow_range": 22
+      }
+    }
+  },
+  "characters": {
+    "hero": {
+      "texture": "res://assets/characters/hero.png",
+      "normal": "res://assets/characters/hero_n.png",
+      "frame": [
+        16,
+        24
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 3
+    },
+    "innkeeper": {
+      "texture": "res://assets/characters/innkeeper.png",
+      "normal": "res://assets/characters/innkeeper_n.png",
+      "frame": [
+        16,
+        24
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 3
+    }
+  }
+}

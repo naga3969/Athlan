@@ -1,0 +1,83 @@
+"""assetgen.build — version 0.1.0
+
+Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
+
+    python tools/assetgen/build.py
+
+Sorties :
+- game/assets/**.png (+ *_n.png = normal maps)
+- game/assets/manifest.json (lu par le jeu)
+- docs/apercu_assets.png (planche de relecture)
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import characters  # noqa: E402
+import props  # noqa: E402
+import terrain  # noqa: E402
+from core import OUT, PAL, REPO  # noqa: E402
+
+VERSION = "0.1.0"
+
+
+def contact_sheet(manifest):
+    """Planche d'aperçu : terrains en 2x2 puis props et persos agrandis x3."""
+    bg = (52, 48, 44, 255)
+    tiles = []
+    for name in manifest["terrains"]:
+        t = Image.open(os.path.join(OUT, "terrains", f"{name}.png")).convert("RGBA")
+        big = Image.new("RGBA", (t.width * 2, t.height * 2))
+        for i in range(2):
+            for j in range(2):
+                big.paste(t, (i * t.width, j * t.height))
+        tiles.append(big)
+    sprites = []
+    for name in manifest["props"]:
+        sprites.append(Image.open(os.path.join(OUT, "props", f"{name}.png")).convert("RGBA"))
+    for name in manifest["characters"]:
+        sprites.append(Image.open(os.path.join(OUT, "characters", f"{name}.png")).convert("RGBA"))
+    sprites = [s.resize((s.width * 3, s.height * 3), Image.NEAREST) for s in sprites]
+    w = max(sum(t.width for t in tiles) + 16 * (len(tiles) + 1), sum(s.width for s in sprites) + 16 * (len(sprites) + 1))
+    h = max(t.height for t in tiles) + max(s.height for s in sprites) + 48
+    sheet = Image.new("RGBA", (w, h), bg)
+    x = 16
+    for t in tiles:
+        sheet.paste(t, (x, 16))
+        x += t.width + 16
+    x, y = 16, max(t.height for t in tiles) + 32
+    for s in sprites:
+        sheet.alpha_composite(s, (x, y))
+        x += s.width + 16
+    path = os.environ.get("ASSETGEN_SHEET") or os.path.join(REPO, "docs", "apercu_assets.png")
+    sheet.save(path, optimize=True)
+    return path
+
+
+def main():
+    manifest = {
+        "version": VERSION,
+        "palette_version": PAL["_version"],
+        "cell": PAL["pixel"]["cell"],
+        "terrain_texture": PAL["pixel"]["terrain_texture"],
+        "terrains": terrain.build(),
+        "props": props.build(),
+        "characters": characters.build(),
+    }
+    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    sheet = contact_sheet(manifest)
+    n = len(manifest["terrains"]) + len(manifest["props"]) + len(manifest["characters"])
+    print(f"assetgen {VERSION} : {n} assets générés -> {os.path.relpath(OUT, REPO)}")
+    print(f"aperçu : {os.path.relpath(sheet, REPO)}")
+
+
+if __name__ == "__main__":
+    np.seterr(all="ignore")
+    main()
