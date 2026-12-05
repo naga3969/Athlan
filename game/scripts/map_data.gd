@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -24,6 +24,9 @@ const OBJECT_CHARS := {
 	"R": "rock", "G": "boulder", "b": "bush", "L": "lamp_post", "i": "reeds", "o": "pebbles",
 }
 const NPC_CHARS := {"N": "innkeeper"}
+## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
+## (pour une largeur paire, la case juste à gauche du milieu). L'emprise s'en déduit (manifeste).
+const BUILDING_CHARS := {"A": "inn", "H": "house"}
 const SPAWN_CHAR := "@"
 
 var width := 0
@@ -33,7 +36,8 @@ var terrain := PackedByteArray()   ## identifiant de terrain par case (cf. manif
 var water := PackedByteArray()     ## 1 si la case est de l'eau (infranchissable à pied)
 var cliff := PackedByteArray()     ## 1 si la case est une falaise (infranchissable)
 var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dormante ou terre)
-var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc", name, cell: Vector2i}
+var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, cell: Vector2i}
+var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
 var spawn := Vector2i.ZERO
 var errors: PackedStringArray = []
 
@@ -91,6 +95,8 @@ static func parse(text: String) -> MapData:
 			var ch := row[x]
 			if ch in OBJECT_CHARS:
 				m.objects.append({"kind": "prop", "name": OBJECT_CHARS[ch], "cell": Vector2i(x, y)})
+			elif ch in BUILDING_CHARS:
+				m.objects.append({"kind": "building", "name": BUILDING_CHARS[ch], "cell": Vector2i(x, y)})
 			elif ch in NPC_CHARS:
 				m.objects.append({"kind": "npc", "name": NPC_CHARS[ch], "cell": Vector2i(x, y)})
 			elif ch == SPAWN_CHAR:
@@ -100,7 +106,51 @@ static func parse(text: String) -> MapData:
 	if m.spawn.x < m.width and m.spawn.y < m.height and m.is_cliff(m.spawn):
 		m.errors.append("Le héros démarre dans une falaise (case %s)" % m.spawn)
 	m._check_cliffs()
+	m._place_buildings()
 	return m
+
+
+## Emprise d'un bâtiment en cases, depuis sa case d'ancrage.
+static func building_rect(b_name: String, anchor: Vector2i) -> Rect2i:
+	var d := AssetsDB.building(b_name)
+	if d.is_empty():
+		return Rect2i(anchor, Vector2i.ONE)
+	return Rect2i(anchor - Vector2i(d["anchor"][0], d["anchor"][1]), Vector2i(d["cells"][0], d["cells"][1]))
+
+
+## Réserve les cases des bâtiments et signale ce qui ne va pas : bâtiment hors de la carte,
+## posé sur l'eau ou une falaise, chevauchant un autre bâtiment, ou objet pris dans ses murs.
+func _place_buildings() -> void:
+	occupied.resize(width * height)
+	occupied.fill(0)
+	var bounds := Rect2i(0, 0, width, height)
+	for o in objects:
+		if o["kind"] != "building":
+			continue
+		if AssetsDB.building(o["name"]).is_empty():
+			errors.append("Bâtiment sans asset : %s" % o["name"])
+			continue
+		var r := building_rect(o["name"], o["cell"])
+		if not bounds.encloses(r):
+			errors.append("Bâtiment %s hors de la carte (cases %s)" % [o["name"], r])
+			continue
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				var c := Vector2i(x, y)
+				if is_blocked(c):
+					errors.append("Bâtiment %s posé sur l'eau ou une falaise (case %s)" % [o["name"], c])
+				if occupied[y * width + x] == 1:
+					errors.append("Deux bâtiments se chevauchent (case %s)" % c)
+				occupied[y * width + x] = 1
+	for o in objects:
+		if o["kind"] != "building" and is_occupied(o["cell"]):
+			errors.append("Objet %s pris dans un bâtiment (case %s)" % [o["name"], o["cell"]])
+	if spawn.x < width and spawn.y < height and is_occupied(spawn):
+		errors.append("Le héros démarre dans un bâtiment (case %s)" % spawn)
+
+
+func is_occupied(c: Vector2i) -> bool:
+	return occupied.size() == width * height and occupied[c.y * width + c.x] == 1
 
 
 ## Une falaise trop basse n'a pas la place de montrer sa face : on le signale.

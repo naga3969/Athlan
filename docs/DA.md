@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -76,6 +76,17 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Arête** claire au bord du plateau, touffes d'herbe qui débordent sur le haut de la face ; **ombre et cailloux au pied** ; flanc gauche clair, flanc droit sombre et ombre portée à sa droite (lumière du haut-gauche).
 - Le pied de falaise n'est **jamais droit** : relevé de quelques pixels par endroits, en escalier d'une colonne à l'autre (ressauts).
 - **Gros rochers** moussus (`G`) tombés au pied : masses soudées à facettes, chapeau de mousse, même rampe que la falaise.
+
+## Bâtiments *(proposé en M1-4, à valider par la fusion de la PR)*
+
+- Style de Geberg : **la pierre en bas, le bois en haut**. Rez-de-chaussée en **moellons irréguliers** hourdés à la chaux (`mortar_lime`), pied humide et moussu, **chaînes d'angle** en grosses pierres taillées ; étage en **colombages** de mélèze bruni (rampe `timber_0` à `timber_4`) sur un **enduit à la chaux** ocre clair (`plaster_a`, `plaster_b`), sali sous les bois.
+- Une façade se compose **par travées d'une case** (16 px) : au rez-de-chaussée mur plein, fenêtre ou porte ; à l'étage pan de bois (croix de Saint-André ou décharge) ou fenêtre. Poteau à chaque travée, sablières en haut et en bas.
+- **Échelle** : rez-de-chaussée de 38 px, étage de 30 px ; **porte à hauteur d'homme** (31 px pour des personnages de 32).
+- **Fenêtres** à petits carreaux (meneau en croix), dans une embrasure sombre ; le jour, vitre sombre avec un **reflet de ciel** en biais (`glass_sky`). Au rez-de-chaussée, appui de pierre et linteau de bois ; à l'étage, **volets ouverts** et **jardinière de géraniums** (`geranium`, couleur vive de point d'intérêt).
+- **Fenêtres éclairées** à la tombée du jour : vitre chaude (`window_dim`, `window_lit`) qui brille, lumière qui déborde sur le mur et le sol devant le rez-de-chaussée. Pas toutes : une maison vivante a des pièces sombres.
+- **Porte** de planches verticales sur deux traverses, pentures de fer et anneau, jambages de pierre, **seuil** qui avance sur le sol.
+- Le débord du toit jette une **ombre** sur le haut de l'étage ; le bâtiment jette une **ombre portée** au sol, à sa droite ; une **bande de terre et de gravier** au pied du mur (l'herbe n'y pousse pas).
+- Le toit est une image à part (bardeaux de mélèze grisés, cheminée de pierre) : **provisoire en M1-4**, refait en M1-5.
 
 ## À éviter
 

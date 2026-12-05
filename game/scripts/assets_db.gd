@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name AssetsDB
 extends RefCounted
 ## Accès au manifeste produit par tools/assetgen (game/assets/manifest.json).
@@ -22,6 +22,10 @@ static func manifest() -> Dictionary:
 
 static func prop(prop_name: String) -> Dictionary:
 	return manifest().get("props", {}).get(prop_name, {})
+
+
+static func building(building_name: String) -> Dictionary:
+	return manifest().get("buildings", {}).get(building_name, {})
 
 
 static func character(char_name: String) -> Dictionary:

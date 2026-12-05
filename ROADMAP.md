@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -48,10 +48,13 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
   *Fait (PR claude/m1-falaises) : lettre `%` dessinée par le shader du sol (face de roche ≈ 46 px, dessus de plateau herbeux, arête, ombre et éboulis au pied, ressauts, flancs) ; gros rocher moussu `G` ; plateau au nord de la carte de test avec une gorge pour le ruisseau et un éperon à l'ouest ; 7 tests. À vérifier par Antoine : hauteur de la face, allure de la gorge, rochers.*
   *Reste pour plus tard : une cascade là où le ruisseau sort de la gorge ; un sentier pour monter sur le plateau (plusieurs niveaux de hauteur, D-017).*
-- [ ] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
+- [x] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
+  *Fait (PR claude/m1-batiment) : façade décrite par travées (`buildings.py`) ; auberge `A` (7 × 4 cases) et maison `H` (4 × 3) ; rez-de-chaussée en moellons avec chaînes d'angle, étage à colombages, fenêtres à volets et géraniums, porte à hauteur d'homme, seuil ; fenêtres éclairées au crépuscule et la nuit ; emprise réservée et contrôlée sur la carte ; toit provisoire à part ; 7 tests. À vérifier par Antoine : allure de la façade, échelle porte / héros, fenêtres la nuit.*
+  *Reste pour plus tard : pignons et murs de côté (bâtiments vus de biais ou en angle) ; une porte qu'on ouvre (M2).*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
+  *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Dépend de Q11 (orientation du faîtage).*
 - [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
 - [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.

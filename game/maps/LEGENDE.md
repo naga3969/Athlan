@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.5.0
+# Légende des cartes — version 0.6.0
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -38,7 +38,11 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `L` | lampadaire | s'allume au crépuscule |
 | `i` | roseaux | à poser sur la terre au bord de l'eau ; on passe à travers ; bougent au vent |
 | `o` | galets | à plat sur la berge ; on passe dessus |
+| `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
+| `H` | maison | bâtiment de 4 × 3 cases |
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
+
+**Bâtiments** (`A`, `H`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière. Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
 
 Pour ajouter un terrain ou un objet : le générer dans `tools/assetgen`, puis ajouter son caractère dans `game/scripts/map_data.gd` et ici.
