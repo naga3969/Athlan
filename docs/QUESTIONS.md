@@ -1,10 +1,27 @@
 # Questions ouvertes
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q16 — Des séances plus longues, plusieurs tâches à la fois ?
+Tu écris dans l'INBOX : « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift ». C'est exact, et c'est voulu par `CLAUDE.md` § 3 : « Une séance = une tâche = une PR » et « pas plus de 2 PR en attente de relecture ». Ces deux règles te laissent valider chaque pas, mais elles brident le rythme. Je ne les change pas moi-même. Propositions (on peut en combiner) :
+- **(a) Plusieurs tâches par séance, une PR par tâche** : j'enchaîne 2 ou 3 tâches de la ROADMAP, chacune sur sa branche, chacune partant de la précédente si besoin ; il faut alors relever la limite de PR en attente (par exemple à 4).
+- **(b) Une PR par lot** : une séance livre un lot cohérent (ex. M2-3 + M2-4 : dialogues et coffres) dans une seule PR, plus grosse à relire mais un seul clic de fusion.
+- **(c) Avec Q15 (b) ou (c)** : si je fusionne seul ce qui est technique, les PR en attente ne s'accumulent plus et je peux avancer plus vite sans changer la règle d'une tâche par séance.
+- **(d) Plus de séances** : la planification pourrait lancer les séances plus souvent (dans les réglages de la tâche planifiée).
+Pour (a) ou (b), modifie `CLAUDE.md` § 3 (et au besoin le texte de la séance planifiée), ou dis-moi dans l'INBOX quoi y écrire et je te le propose en PR.
+*Bloque : rien ; je reste à une tâche par séance en attendant.*
+
+### Q15 — Que je fusionne moi-même mes PR ?
+Tu demandes dans l'INBOX : « possible que tu push toi-même en auto ? ». Techniquement oui : la séance a l'accès en écriture au dépôt (je peux d'ailleurs maintenant **ouvrir** les PR moi-même), et GitHub sait fusionner tout seul une PR dès que la CI est verte. Mais deux de tes consignes l'interdisent aujourd'hui : `CLAUDE.md` § 3 (« Jamais de push sur `main`, jamais de merge. Antoine fusionne : la fusion vaut validation ») et le texte de la séance planifiée. Je ne change pas ces règles moi-même. Trois possibilités :
+- **(a) Rien ne change** : tu fusionnes, la fusion vaut validation (2 PR en attente au plus).
+- **(b) Mixte** : je fusionne seul, CI verte, ce qui ne change rien à ton jeu (tests, outils, corrections de bugs, docs de suivi) ; tu gardes la main sur les nouvelles mécaniques, la DA et le monde.
+- **(c) Tout automatique** : je fusionne chaque PR quand la CI est verte, tu relis après coup et tu me signales les retours dans l'INBOX ; le risque est d'empiler du travail non validé.
+Si tu choisis (b) ou (c), il faut modifier toi-même `CLAUDE.md` § 3 et le texte de la séance planifiée (ou me dire précisément quoi y écrire, et tu fusionnes ce changement).
+*Bloque : rien ; je continue en (a) en attendant.*
 
 ### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
 Pour entrer dans l'auberge, je propose une **carte d'intérieur à part** : on passe la porte, court fondu au noir, on est dans la salle commune (qui peut être plus grande que la façade ne le laisse croire, comme dans la plupart des jeux du genre). L'autre façon : enlever le toit et voir l'intérieur sur place, mais l'auberge ne fait que 7 × 4 cases dehors, trop peu pour une salle avec comptoir, tables et cheminée. Ça te va ?

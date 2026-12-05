@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.21.0 — 2026-12-05
+Version : 0.22.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-2 Interagir (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, pas de nouvelle note. INBOX triée (« push toi-même en auto ? » → Q15). Police pixel générée (`tools/assetgen/ui.py` → BMFont `assets/ui/pixel_font.fnt`, 11 px, accents français), planche de bois et cartouche de touche ; table `tools/assetgen/interactions.py` → manifeste. Jeu : `Interaction` (choix de la cible, E, clic, Échap), `InteractPrompt`, `TextBox`, `UiStyle` ; horloge passée à la police pixel ; options `--face` et `--interact` des captures, `tools/capture.sh` les transmet. 5 tests (90 au total). D-033.
+- Appris / piégeux : dans une carte texte, une ligne qui commence par `#` est un **commentaire**, même dans le calque terrain : une carte de test toute en pavés est vide (utiliser `:`). Godot importe un `.fnt` BMFont texte tel quel (`font_data_bmfont`) ; la police a une taille fixe, il faut lui donner exactement `font_size` = 11. `Viewport.get_canvas_transform()` donne la conversion monde → écran pour placer une interface au-dessus d'un objet ; en GDScript typé, le produit `Transform2D * Vector2` doit être annoté (`var p: Vector2 = …`).
+- Prochaine étape : M2-3 (dialogues : la boîte de texte sert de base, texte qui s'écrit et choix de réponses).
 
 ## 2026-12-05 — M2-1 Le temps qui passe (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, pas de nouvelle note. INBOX triée (liste des métiers → `MECANIQUES.md` § Idées et précisions de C-7a). L'horloge tourne seule (1 min réelle = 1 h), jour qui change à minuit, « Jour N — H h » en haut à droite, aube propre (quatrième moment), boutons Arrêt / Normal / ×30 dans le menu de débogage, temps arrêté en capture, `aube.png` ajoutée par `tools/capture.sh`. 5 tests (85 au total). D-032.

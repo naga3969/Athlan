@@ -1,4 +1,4 @@
-"""assetgen.characters — version 0.2.0
+"""assetgen.characters — version 0.3.0
 
 Personnages de 16 x 32 px (case de 24 x 36), construits membre par membre.
 
@@ -13,6 +13,7 @@ Pivot aux pieds (12, 34).
 """
 import numpy as np
 
+import interactions
 from core import PAL, box_blur, grid, hx, lit, mix, normal_map, quant, save_png
 
 FRAME = (24, 36)
@@ -293,4 +294,6 @@ def build():
             "directions": DIRECTIONS,
             "frames": n,
         }
+        if name in interactions.CHARACTERS:
+            entries[name]["interact"] = dict(interactions.CHARACTERS[name])
     return entries

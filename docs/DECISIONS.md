@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.21.0 — 2026-12-05
+Version : 0.22.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-033 — Interagir : police BMFont générée, interactions dans assetgen, cible par emprise au sol (2026-12-05)
+- **Police** : glyphes dessinés à la main dans `tools/assetgen/ui.py` (majuscule 7 px, minuscule 5 px, jambage 2 px, 2 rangs d'accents au-dessus des majuscules), accents composés par programme (base + accent), exportés en planche PNG + fichier **BMFont texte** (`assets/ui/pixel_font.fnt`), format que Godot importe nativement en `FontFile` : pas de greffon, pas de police externe à licencier. Lettres blanches, colorées par le jeu ; l'ombre d'un pixel est dessinée par le jeu (et non cuite dans la planche) pour garder la couleur libre (nom en accent). `verify.py` compare aussi les `.fnt`.
+- **Interactions** : verbe et texte de chaque objet ou personnage dans une table `tools/assetgen/interactions.py`, recopiée au manifeste (`interact`) ; le jeu ne connaît aucun texte en dur. Un objet devient interactif par une ligne, comme demandé par la fiche (MECANIQUES § Interagir). Les textes longs et les dialogues iront dans `game/dialogues/` (D-031, M2-3).
+- **Cible** : distance mesurée du centre de l'emprise du héros au **rectangle d'emprise au sol** de l'objet (et non à son pivot) : le lavoir de 4 cases se vise par n'importe quel côté. « Devant » = cône de 60° autour du regard ; au contact (3 px) on accepte même de côté. Au clic, la condition de regard tombe (le héros se tourne vers l'objet), la portée reste.
+- **Interface** : invite et boîte dessinées à la main (`_draw`) avec une planche de bois en neuf morceaux (`assets/ui/panel.png`), sur un calque à part (non assombri la nuit). Espaces insécables dans les textes (avant « : ; ! ? », dans les guillemets) : la boîte ne coupe pas la ligne à cet endroit.
+- À revoir : si la police paraît trop petite ou trop serrée en jouant (tout est dans `ui.py`), ou si la manette arrive (M13 : une autre lettre dans le cartouche).
 
 ## D-032 — L'horloge qui tourne seule : réglages et choix techniques (2026-12-05)
 - **Vitesse** : 1 minute réelle = 1 heure de jeu (`DayNight.NORMAL_SPEED`), comme dans la fiche validée ; une ligne à changer si c'est trop rapide en jouant.
