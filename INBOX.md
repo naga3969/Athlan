@@ -10,6 +10,10 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+agrandire la carte pour avoir un lac (un limite de la carte actuel avec cabane de pecheure. 
+
+il faut aussi agrandire l'auberge pour avoir un complex aussi il faut que la grandeur des maison soit assez cohrente avec leur interieur et le reste des elements. 
+
 ## Traité
 
 - 2026-12-05 — « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift » → QUESTIONS.md Q16 (la règle « une séance = une tâche = une PR » vient de CLAUDE.md § 3 ; propositions de séances plus longues)
