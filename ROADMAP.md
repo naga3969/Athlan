@@ -44,7 +44,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
   *Fait (PR claude/m1-sols) : pavés de ≈ 6 px usés, quelques-uns manquants ; terre tassée avec cailloux ombrés et paille ; ornières tracées par le shader dans le sens du chemin, bande d'herbe au milieu ; herbe en touffes ; fleurs alpines (blanches, jaunes, gentianes, roses) par plages ; 4 tests. À vérifier par Antoine : densité des fleurs, ornières sur les chemins.*
   *Reste pour plus tard : ornières dans les virages et en diagonale (D-015).*
-- [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
+- [ ] M1-3 *(en cours, claude/m1-falaises)* **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
 - [ ] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
