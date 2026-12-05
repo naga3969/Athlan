@@ -1,20 +1,21 @@
-"""assetgen.buildings — version 0.1.0
+"""assetgen.buildings — version 0.2.0
 
-Bâtiments modulaires de Geberg (M1-4) : « pierre et bois se marient ».
+Bâtiments modulaires de Geberg (M1-4, toits M1-5) : « pierre et bois se marient ».
 
 Un bâtiment se décrit en quelques lignes (voir BUILDINGS en bas du fichier) :
 - sa largeur et sa profondeur en cases (emprise au sol, collision),
 - la suite de ses **travées** (une travée = une case de large) pour chaque étage :
     rez-de-chaussée en pierre : `w` mur plein, `f` fenêtre, `d` porte ;
     étage à colombages : `w` mur (croix de Saint-André ou décharge), `f` fenêtre à volets et jardinière ;
-- les fenêtres éclairées la nuit (`lit`, indices de travées).
+- les fenêtres éclairées la nuit (`lit`, indices de travées) ;
+- la forme du toit (`front` ou `gable`) et sa matière (`shingle` ou `sod`), voir « Toits ».
 
 Chaque morceau (maçonnerie, chaîne d'angle, pan de bois, fenêtre, porte, seuil) est une fonction
 qui peint dans la toile : on assemble une façade comme un jeu de construction.
 Le générateur produit trois images par bâtiment :
 - `buildings/<nom>.png` (+ normal map) : les murs ;
-- `buildings/<nom>_roof.png` (+ normal map) : le toit, à part pour pouvoir l'effacer quand le héros
-  passe derrière (M1-5). Le toit de M1-4 est **provisoire** : bardeaux simples, refaits en M1-5.
+- `buildings/<nom>_roof.png` (+ normal map) : le toit (pignon compris), à part pour que le jeu
+  l'efface quand le héros passe derrière.
 Lumière peinte du haut-gauche, comme partout (DA.md).
 """
 import numpy as np
@@ -32,10 +33,14 @@ CHIMNEY = 12      # place au-dessus du faîtage pour la cheminée
 BUILDINGS = {}
 
 
-def building(name, cells, ground, upper, lit=(), roof_h=None, chimney=None, seed=0):
+def building(name, cells, ground, upper, lit=(), roof="front", material="shingle", roof_h=None,
+             chimney=None, seed=0):
     assert len(ground) == cells[0] and len(upper) == cells[0], name
-    BUILDINGS[name] = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit),
-                           roof_h=roof_h or cells[1] * 11, chimney=chimney, seed=seed)
+    assert roof in ("front", "gable") and material in ("shingle", "sod"), name
+    spec = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit), roof=roof, material=material,
+                chimney=chimney, seed=seed)
+    spec["roof_h"] = roof_h or roof_height(spec)
+    BUILDINGS[name] = spec
 
 
 def ramp(prefix, n):
@@ -331,51 +336,219 @@ def walls(spec, L):
     return c, lights
 
 
-def roof(spec, L):
-    """Toit provisoire (M1-5 le refera) : pan de bardeaux de mélèze grisés, rives,
-    faîtage, débord qui jette son ombre sur le haut du mur, cheminée de pierre."""
-    seed = spec["seed"] + 500
-    c = Canvas(L["cw"], L["ch"])
+# --- Toits (M1-5) -------------------------------------------------------------------------
+#
+# Deux formes (Antoine, Q11) :
+# - `front` : toit de face, faîtage parallèle à la façade (bâtiments importants : l'auberge) ;
+# - `gable` : pignon sur la rue, faîtage perpendiculaire à la façade (les autres maisons).
+# Deux matières (notes/Empire § Geberg : « toits végétalisés », pins et mélèzes) :
+# - `shingle` : bardeaux de mélèze grisés par le temps, lestés de pierres sur des perches ;
+# - `sod` : toit végétalisé, herbe drue et fleurs alpines, retenu par des rondins à l'égout.
+# Chaque pan reçoit des coordonnées propres (u le long de l'égout, v de l'égout vers le faîtage,
+# en pixels) : une matière se peint de la même façon sur un toit de face ou sur un pan de pignon.
+
+GABLE_PITCH = 0.8      # montée du pignon par pixel de demi-largeur
+GABLE_DEPTH = 0.6      # profondeur apparente d'une case (vue de dessus inclinée)
+OVERHANG = 4           # débord du toit à pignon de chaque côté
+
+
+def roof_height(spec):
+    """Hauteur du toit au-dessus du haut des murs, sans la cheminée."""
+    wc, dc = spec["cells"]
+    if spec["roof"] == "gable":
+        half = wc * CELL / 2 + OVERHANG
+        return int(round(half * GABLE_PITCH + dc * CELL * GABLE_DEPTH)) + 3
+    return dc * 11 + 2
+
+
+def shingles(c, m, u, v, l0, vmax, seed):
+    """Bardeaux de mélèze : rangs de 4 px parallèles à l'égout, bardeaux de largeur inégale.
+    Le bas de chaque rang (l'about) prend la lumière, le haut est dans l'ombre de l'about du rang
+    supérieur. Bois grisé, quelques bardeaux neufs plus roux, lichen ; mousse près de l'égout."""
+    vi = np.floor(v).astype(np.int64)
+    row = vi // 4
+    r = vi % 4                                   # 0 = about, 3 = sous le rang du dessus
+    off = hash2(row, 0, seed) * 9
+    wid = 4 + (hash2(row, 1, seed) > 0.5)
+    uu = u + off
+    sid = row * 1009 + np.floor(uu / wid).astype(np.int64)
+    joint = (np.floor(uu) % wid) == 0
+    tone = hash2(sid, 2, seed)
+    l = l0 + (tone - 0.5) * 0.45 + (r == 0) * 0.22 - (r == 3) * 0.5 - joint * 0.35 + (v / vmax) * 0.12
+    rgb = ramp_pick(ramp("shingle", 5), l, c.x, c.y, 0.6)
+    fresh = hash2(sid, 3, seed) < 0.025
+    rgb = np.where(fresh[..., None], mix(rgb, lit(hx("wood_b"), quant(l * 0.8 - 0.1, c.x, c.y, 3)), 0.6), rgb)
+    lich = (noise(u, v, seed + 1, 4) > 0.68) & (r < 3)
+    rgb = np.where(lich[..., None], mix(rgb, hx("lichen"), 0.35), rgb)
+    moss = noise(u, v, seed + 2, 4) > 0.6 + v / vmax * 0.6
+    rgb = np.where(moss[..., None], mix(rgb, hx("moss"), 0.55), rgb)
+    c.paint(m, rgb, 3.0 + r * 0.25)
+
+
+FLOWERS = ("flower_white", "flower_yellow", "flower_blue", "flower_pink")
+
+
+def sod(c, m, u, v, l0, vmax, seed):
+    """Toit végétalisé : herbe drue en touffes (petites cellules éclairées du haut-gauche),
+    plus sèche vers le faîtage, fleurs alpines semées par plages."""
+    d1, d2, cid, sx, sy = voronoi(c.x * 1.0, c.y * 1.3, 3.0, seed)
+    du = (c.x - sx) / 3.0
+    dv = (c.y * 1.3 - sy) / 3.0
+    gap = (d2 - d1) < 0.45
+    l = l0 + 0.05 - (du + dv) * 0.4 + (hash2(cid, 1, seed) - 0.5) * 0.3 - gap * 0.4
+    dry = noise(c.x, c.y, seed + 2, 6) * 0.6 + v / vmax * 0.45
+    base = np.where((hash2(cid, 2, seed) < 0.5)[..., None], hx("grass_a"), hx("grass_b"))
+    base = mix(base, hx("grass_dry"), np.clip(dry - 0.55, 0, 1) * 1.6)
+    base = np.where(gap[..., None], hx("grass_clump"), base)
+    rgb = lit(base, quant(l, c.x, c.y, 4))
+    tip = ~gap & (du + dv < -0.55)
+    rgb = np.where(tip[..., None], lit(hx("grass_blade_tip"), np.full(c.x.shape, l0)), rgb)
+    patch = noise(c.x, c.y, seed + 3, 7)
+    flower = (patch > 0.55) & (hash2(cid, 4, seed) < 0.35) & (np.abs(du) < 0.25) & (np.abs(dv) < 0.25)
+    kind = np.floor(noise(c.x, c.y, seed + 5, 9) * 3.99).astype(np.int64)
+    for i, name in enumerate(FLOWERS):
+        f = flower & (kind == i)
+        rgb = np.where(f[..., None], lit(hx(name), np.full(c.x.shape, 0.15 + l0 * 0.5)), rgb)
+    c.paint(m, rgb, 3.0 + (~gap) * 1.0 + tip * 0.5)
+
+
+MATERIALS = {"shingle": shingles, "sod": sod}
+
+
+def weights(c, x0, w, y, seed):
+    """Perche de lestage et ses pierres rondes, posées en travers d'un toit de bardeaux."""
+    beam(c, rect(c, x0, y, w, 2), "x", seed, light=0.05)
+    x = x0 + 2 + int(hash2(y, 0, seed) * 5)
+    k = 0
+    while x < x0 + w - 8:
+        sw = 5 + int(hash2(k, 1, seed) * 3)
+        sh_ = 4 + (hash2(k, 4, seed) > 0.6)
+        cx, cy = x + sw / 2 - 0.5, y + 1 - sh_ / 2
+        # ombre portée de la pierre sur les bardeaux, en bas à droite
+        shadow = (((c.x - cx - 1.5) / (sw / 2)) ** 2 + ((c.y - cy - 1.5) / (sh_ / 2)) ** 2 < 1)
+        c.paint(shadow, hx("drop_shadow"), alpha=0.55)
+        blob = ((c.x + 0.5 - cx - 0.5) / (sw / 2)) ** 2 + ((c.y + 0.5 - cy - 0.5) / (sh_ / 2)) ** 2 < 1
+        du, dv = (c.x - cx) / (sw / 2), (c.y - cy) / (sh_ / 2)
+        l = 0.35 - (du + dv) * 0.55 + (hash2(c.x, c.y, seed + k) - 0.5) * 0.15
+        base = mix(hx("stone_c"), hx("rock_a"), hash2(k, 2, seed))
+        c.paint(blob, lit(base, quant(l, c.x, c.y, 4)), 5.5 - (du * du + dv * dv))
+        x += sw + 3 + int(hash2(k, 3, seed) * 8)
+        k += 1
+
+
+def chimney(c, cx, foot, seed, h=18):
+    """Cheminée de pierre posée sur le toit : souche en moellons, flanc droit dans l'ombre,
+    dalle de couverture, ombre portée sur le toit à droite."""
+    top = foot - h
+    base_sh = rect(c, cx + 9, foot - 9, 4, 12) & (c.x - cx - 9 < (c.y - foot + 9) * 0.4 + 2)
+    c.paint(base_sh, hx("drop_shadow"), alpha=0.4)
+    stack = rect(c, cx, top, 9, h)
+    masonry(c, cx, top, 9, h, seed)
+    c.paint(stack & (c.x >= cx + 7), lit(hx("stone_b"), np.full(c.x.shape, -0.45)), 3.0)
+    capm = rect(c, cx - 1, top - 2, 11, 2)
+    c.paint(capm, lit(hx("stone_c"), np.where(c.y == top - 2, 0.35, -0.3)), 6.0)
+    c.paint(rect(c, cx + 2, top - 1, 5, 1), hx("timber_0"), 5.0)
+
+
+def roof_front(c, spec, L, seed):
+    """Toit de face : un seul pan, de l'égout (bas) au faîtage (haut), rives de chaque côté."""
     x0, w, top = L["x0"] - 5, L["w"] + 10, L["wall_top"]
     eave = top + 3
-    rtop = eave - L["roof_h"]
+    rh = L["roof_h"]
+    rtop = eave - rh
     # ombre du débord sur le haut du mur
     sh = (c.x >= L["x0"]) & (c.x < L["x0"] + L["w"]) & (c.y > eave) & (c.y <= eave + 4 + (hash2(c.x, 0, seed) > 0.5))
     c.paint(sh, hx("drop_shadow"), alpha=0.45)
     plane = rect(c, x0, rtop, w, eave - rtop + 1)
-    row = np.floor((c.y - rtop) / 4).astype(np.int64)
-    off = hash2(row, 0, seed) * 6
-    sx = np.floor((c.x + off) / 4.5).astype(np.int64)
-    sid = row * 997 + sx
-    in_row = (c.y - rtop) % 4
-    edge_l = np.floor(c.x + off) % 4.5 < 1
-    tone = hash2(sid, 1, seed)
-    l = 0.05 + (tone - 0.5) * 0.5 - (in_row == 0) * 0.45 + (in_row == 1) * 0.2 - edge_l * 0.3
-    l = l + (1 - (c.y - rtop) / L["roof_h"]) * 0.15
-    rgb = ramp_pick(ramp("shingle", 5), l, c.x, c.y, 0.6)
-    lich = (noise(c.x, c.y, seed + 1, 4) > 0.66) & (in_row > 0)
-    rgb = np.where(lich[..., None], mix(rgb, hx("lichen"), 0.35), rgb)
-    moss = (noise(c.x, c.y, seed + 2, 5) > 0.7) & (c.y > eave - 14)
-    rgb = np.where(moss[..., None], mix(rgb, hx("moss"), 0.5), rgb)
-    c.paint(plane, rgb, 3.0 + (in_row / 4.0))
-    # rives et bordure d'égout
+    u = c.x.astype(np.float64)
+    v = (eave - c.y).astype(np.float64)
+    MATERIALS[spec["material"]](c, plane, u, v, 0.05, rh, seed)
+    if spec["material"] == "shingle":
+        for k, frac in enumerate((0.3, 0.68)):
+            weights(c, x0 + 3, w - 6, eave - int(frac * rh), seed + 20 + k)
+    # rives, bordure d'égout et faîtage
     beam(c, rect(c, x0, rtop, 2, eave - rtop + 1), "y", seed + 3, light=0.15)
     beam(c, rect(c, x0 + w - 2, rtop, 2, eave - rtop + 1), "y", seed + 4, light=-0.25)
     beam(c, rect(c, x0, eave - 1, w, 2), "x", seed + 5, light=-0.2)
-    beam(c, rect(c, x0, rtop, w, 3), "x", seed + 6, light=0.2)   # faîtage
+    beam(c, rect(c, x0, rtop, w, 3), "x", seed + 6, light=0.2)
     if spec["chimney"] is not None:
-        cx = L["x0"] + spec["chimney"] * CELL + 3
-        stack = rect(c, cx, rtop - 9, 9, 18)
-        masonry(c, cx, rtop - 9, 9, 18, seed + 7)
-        c.paint(stack & (c.x >= cx + 7), lit(hx("stone_b"), np.full(c.x.shape, -0.45)), 3.0)
-        capm = rect(c, cx - 1, rtop - 11, 11, 2)
-        c.paint(capm, lit(hx("stone_c"), np.where(c.y == rtop - 11, 0.35, -0.3)), 6.0)
-        hole = rect(c, cx + 2, rtop - 10, 5, 1)
-        c.paint(hole, hx("timber_0"), 5.0)
-        base_sh = rect(c, cx + 9, rtop - 2, 4, 14) & (c.x - cx - 9 < (c.y - rtop + 2) * 0.4 + 2)
-        c.paint(base_sh, hx("drop_shadow"), alpha=0.4)
-    return c
+        chimney(c, L["x0"] + spec["chimney"] * CELL + 3, rtop + 9, seed + 7)
 
+
+def roof_gable(c, spec, L, seed):
+    """Toit à pignon sur la rue : deux pans vus de dessus (gauche au soleil, droit à l'ombre),
+    séparés par le faîtage qui fuit vers l'arrière ; devant, le pignon en planches sous les rives."""
+    wc, dc = spec["cells"]
+    xl, xr = L["x0"] - OVERHANG, L["x0"] + L["w"] + OVERHANG
+    xc = (xl + xr) / 2
+    half = (xr - xl) / 2
+    y0 = L["wall_top"]                          # égout : haut des murs
+    rise = half * GABLE_PITCH
+    depth = dc * CELL * GABLE_DEPTH
+    px = c.x + 0.5
+    s = np.clip(1 - np.abs(px - xc) / half, 0, 1)   # 0 à l'égout, 1 au faîtage
+    yf = y0 - rise * s                              # rive avant
+    yb = yf - depth                                 # rive arrière (silhouette)
+    inx = (c.x >= xl) & (c.x < xr)
+    left = px < xc
+    plane = inx & (c.y >= np.floor(yb)) & (c.y <= yf + 2)
+    u = (yf - c.y)
+    v = s * half * 1.3
+    paint = MATERIALS[spec["material"]]
+    paint(c, plane & left, u, v, 0.2, half * 1.3, seed)
+    paint(c, plane & ~left, u, v, -0.5, half * 1.3, seed + 1)
+    # faîtage : le pan à l'ombre commence par une ligne plus sombre
+    ridge = plane & ~left & (px - xc < 1.5)
+    c.rgb[ridge] = mix(c.rgb[ridge], hx("shadow_tint"), 0.3)
+    if spec["material"] == "sod":
+        # rondins qui retiennent la terre à l'égout, de chaque côté
+        beam(c, inx & (c.x < xl + 2) & (c.y >= yb - 1) & (c.y <= yf + 2), "y", seed + 2, light=0.1)
+        beam(c, inx & (c.x >= xr - 2) & (c.y >= yb - 1) & (c.y <= yf + 2), "y", seed + 3, light=-0.3)
+        # brins d'herbe qui dépassent de la silhouette
+        blade = inx & (c.x > xl + 1) & (c.x < xr - 2) & (c.y < np.floor(yb)) & (c.y >= np.floor(yb) - 2)
+        blade &= hash2(c.x, 0, seed + 4) < np.where(c.y == np.floor(yb) - 1, 0.45, 0.15)
+        c.paint(blade, lit(hx("grass_blade_tip"), np.where(left, 0.1, -0.3)), 4.5)
+    else:
+        beam(c, inx & (np.abs(px - xc) < 1.6) & (c.y >= yb) & (c.y <= yf), "y", seed + 2, light=0.0)
+        c.paint(inx & (c.y >= np.floor(yb)) & (c.y < np.floor(yb) + 1), lit(hx("timber_1"), np.full(c.x.shape, -0.2)), 3.0)
+    # pignon : planches verticales sous les rives, ombre du débord en haut, lucarne d'aération
+    x0, w = L["x0"], L["w"]
+    gable = (c.x >= x0) & (c.x < x0 + w) & (c.y > yf + 2) & (c.y < y0)
+    board = np.floor((c.x - x0) / 3)
+    base = mix(hx("wood_a"), hx("wood_b"), hash2(board, 0, seed + 5) * 0.8)
+    grain = noise(c.x * 3, c.y * 0.3, seed + 6, 1.5)
+    groove = ((c.x - x0) % 3 == 2)
+    l = -0.05 + (grain - 0.5) * 0.35 - groove * 0.4 + ((c.x - x0) % 3 == 0) * 0.12
+    l = l - (c.y <= yf + 6) * 0.45
+    c.paint(gable, lit(base, quant(l, c.x, c.y, 4)), 2.5 - groove * 0.4)
+    vx, vy = int(round(xc)) - 3, int(round(y0 - rise * 0.55))
+    c.paint(rect(c, vx - 1, vy - 1, 8, 9), lit(hx("timber_2"), np.where(c.y == vy - 1, 0.2, -0.1)), 3.2)
+    vent = rect(c, vx, vy, 6, 7)
+    slat = vent & ((c.y - vy) % 2 == 0)
+    c.paint(vent, hx("timber_0"), 1.0)
+    c.paint(slat, lit(hx("wood_b"), np.where(c.y == vy, -0.5, 0.0)), 1.8)
+    # rives avant (planches de rive) et croix de faîtage
+    verge = inx & (c.y >= yf) & (c.y <= yf + 2)
+    beam(c, verge & left, "d", seed + 7, light=0.15)
+    beam(c, verge & ~left, "d", seed + 8, light=-0.15)
+    ax, ay = xc, y0 - rise
+    cross = line_mask(c, ax - 5, ay + 3, ax + 3, ay - 5, 2.2) | line_mask(c, ax + 5, ay + 3, ax - 3, ay - 5, 2.2)
+    beam(c, cross, "d", seed + 9, light=0.05)
+    if spec["chimney"] is not None:
+        cx = x0 + spec["chimney"] * CELL + 3
+        sx = np.clip(1 - abs(cx + 4.5 - xc) / half, 0, 1)
+        chimney(c, cx, int(round(y0 - rise * sx - depth * 0.55)) + 3, seed + 10)
+
+
+def roof(spec, L):
+    """Toit : une image à part des murs, que le jeu efface quand le héros passe derrière."""
+    seed = spec["seed"] + 500
+    c = Canvas(L["cw"], L["ch"])
+    if spec["roof"] == "gable":
+        roof_gable(c, spec, L, seed)
+    else:
+        roof_front(c, spec, L, seed)
+    return c
 
 def build():
     entries = {}
@@ -385,6 +558,7 @@ def build():
         c.save(f"buildings/{name}.png", k=1.5)
         r = roof(spec, L)
         r.save(f"buildings/{name}_roof.png", k=1.5)
+        ys, xs = np.nonzero(r.a >= 0.99)        # toit opaque (sans les ombres portées)
         px, py = L["pivot"]
         wc, dc = spec["cells"]
         entries[name] = {
@@ -398,6 +572,11 @@ def build():
             "anchor": [L["ax"], dc - 1],
             # emprise au sol relative au pivot : toutes les cases du bâtiment
             "footprint": [-(L["ax"] * CELL + CELL // 2), -(dc * CELL) + 1, wc * CELL, dc * CELL],
+            "roof_kind": spec["roof"],
+            "roof_material": spec["material"],
+            # rectangle opaque du toit relatif au pivot : le jeu l'efface si le héros est dessous
+            "roof_rect": [int(xs.min()) - px, int(ys.min()) - py, int(xs.max() - xs.min()) + 1,
+                          int(ys.max() - ys.min()) + 1],
             "ground": spec["ground"],
             "upper": spec["upper"],
             "lights": [
@@ -410,7 +589,10 @@ def build():
 # --- Catalogue ----------------------------------------------------------------------------
 # lit : indices des travées éclairées la nuit ; rez-de-chaussée = 0.., étage = 100..
 
+# roof : « front » (toit de face, bâtiments importants) ou « gable » (pignon sur la rue), Q11.
+# material : « shingle » (bardeaux de mélèze lestés de pierres) ou « sod » (toit végétalisé fleuri).
+
 building("inn", cells=(7, 4), ground="fwfdfwf", upper="wfwfwfw", lit=(0, 2, 4, 103, 105),
-         roof_h=46, chimney=5, seed=7000)
+         roof="front", material="shingle", roof_h=46, chimney=5, seed=7000)
 building("house", cells=(4, 3), ground="wdfw", upper="fwwf", lit=(2, 100),
-         roof_h=36, chimney=0, seed=7100)
+         roof="gable", material="sod", chimney=2, seed=7100)

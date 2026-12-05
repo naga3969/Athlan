@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -86,8 +86,13 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Fenêtres éclairées** à la tombée du jour : vitre chaude (`window_dim`, `window_lit`) qui brille, lumière qui déborde sur le mur et le sol devant le rez-de-chaussée. Pas toutes : une maison vivante a des pièces sombres.
 - **Porte** de planches verticales sur deux traverses, pentures de fer et anneau, jambages de pierre, **seuil** qui avance sur le sol.
 - Le débord du toit jette une **ombre** sur le haut de l'étage ; le bâtiment jette une **ombre portée** au sol, à sa droite ; une **bande de terre et de gravier** au pied du mur (l'herbe n'y pousse pas).
-- Le toit est une image à part (bardeaux de mélèze grisés, cheminée de pierre) : **provisoire en M1-4**, refait en M1-5.
+- Le toit est une image à part, qui **s'efface** (25 % d'opacité) quand le héros passe derrière ou dedans.
 - **Orientation des toits** (Antoine, Q11) : les **bâtiments importants** (auberge, maison de notable) montrent leur **toit de face** (faîtage parallèle à la façade) ; les autres montrent leur **pignon**.
+- **Toitures** *(proposé en M1-5, à valider par la fusion de la PR)* :
+  - **bardeaux de mélèze** grisés par le temps : rangs de 4 px, bardeaux de 4 à 5 px de large, about clair et dessous du rang dans l'ombre, rares bardeaux neufs plus bruns, lichen, mousse près de l'égout ; **lestés de pierres rondes** posées sur deux perches en travers du toit ;
+  - **toit végétalisé** : herbe drue en touffes, plus sèche vers le faîtage, fleurs alpines par plages (mêmes couleurs que les prés), brins qui dépassent de la silhouette, rondins de rive à l'égout ;
+  - **pignon** (toit à pignon sur la rue) : planches verticales sombres sous les rives, ombre du débord en haut, lucarne d'aération à lames, **croix de faîtage** (les deux planches de rive qui se croisent au sommet) ;
+  - pan au soleil (gauche) plus clair que le pan à l'ombre (droite), le faîtage marque la limite ; cheminée de pierre avec dalle de couverture et ombre portée sur le toit.
 - **La pierre est un signe de richesse** (Antoine, Q11) : soubassement de pierre pour les bâtiments assez riches seulement ; les maisons modestes, granges et écuries sont **tout en bois** (madriers ou planches, du sol au toit).
 
 ## À éviter
