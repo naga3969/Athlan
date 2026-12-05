@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.5.0 — 2026-12-05
+Version : 0.5.1 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -40,7 +40,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
 - [x] M1-2a **Arbres à l'échelle et plus réalistes** (retour d'Antoine « trop naïf », référence Kingdom Two Crowns, Q5 : **les arbres d'abord**) : feuillu, épicéa et nouveau mélèze (`M`) de 3 à 4 personnages de haut, feuillage en touffes posées sur des volumes, branches visibles dans les trous, ombre portée en forme de couronne ; buisson refait de la même façon. Règles « Arbres » proposées dans `DA.md`.
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
   *Fait (PR claude/m1-arbres) : 3 tests. À vérifier par Antoine : allure des trois arbres, contraste du feuillage la nuit.*
-- [ ] M1-2b **Sols plus réalistes** : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines (mêmes touffes que les arbres, à plat).
+- [ ] M1-2b *(en cours : claude/m1-sols)* **Sols plus réalistes** : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines (mêmes touffes que les arbres, à plat).
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
 - [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
