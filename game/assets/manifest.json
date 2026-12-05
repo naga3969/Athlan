@@ -1,6 +1,6 @@
 {
-  "version": "0.8.0",
-  "palette_version": "0.8.0",
+  "version": "0.9.0",
+  "palette_version": "0.9.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -630,6 +630,10 @@
           ],
           "kind": "upper"
         }
+      ],
+      "chimney": [
+        31,
+        -121
       ]
     },
     "house": {
@@ -685,6 +689,10 @@
           ],
           "kind": "upper"
         }
+      ],
+      "chimney": [
+        15,
+        -123
       ]
     },
     "log_house": {
@@ -740,6 +748,10 @@
           ],
           "kind": "upper"
         }
+      ],
+      "chimney": [
+        -1,
+        -122
       ]
     },
     "stable": {
@@ -821,6 +833,25 @@
       "ground": "wwCCwd",
       "upper": "shsshs",
       "lights": []
+    }
+  },
+  "ambient": {
+    "smoke": {
+      "texture": "res://assets/fx/smoke.png",
+      "frame": 12,
+      "frames": 4
+    },
+    "firefly": {
+      "texture": "res://assets/fx/firefly.png"
+    },
+    "clouds": {
+      "texture": "res://assets/fx/clouds.png",
+      "size": 128
+    },
+    "colors": {
+      "shadow_tint": "#241d3a",
+      "firefly_core": "#f2eca2",
+      "firefly_glow": "#a9c95a"
     }
   }
 }

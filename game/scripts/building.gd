@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Building
 extends StaticBody2D
 ## Bâtiment modulaire (M1-4), construit à partir de son entrée « buildings » du manifeste :
@@ -6,6 +6,7 @@ extends StaticBody2D
 ## collision sur toute l'emprise au sol, fenêtres éclairées à la tombée du jour.
 ## L'origine du nœud = le milieu bas de la case d'ancrage (cf. MapData) : elle règle le tri en profondeur.
 ## Le toit s'efface (M1-5) quand le personnage suivi (`watched`, le héros) passe derrière ou dedans.
+## Une cheminée (manifeste « chimney ») fume en continu (M1-9), poussée vers l'est par le vent.
 
 ## Opacité du toit quand le héros est dessous : assez pour deviner sa forme, assez peu pour voir le héros.
 const ROOF_HIDDEN_ALPHA := 0.25
@@ -18,6 +19,7 @@ var building_name := ""
 var walls: Sprite2D
 var roof: Sprite2D
 var lights: Array[PointLight2D] = []
+var smoke: ChimneySmoke
 ## Rectangle opaque du toit, relatif à l'origine du bâtiment (manifeste « roof_rect »).
 var roof_rect := Rect2()
 ## Emprise au sol, relative à l'origine du bâtiment (manifeste « footprint »).
@@ -48,6 +50,8 @@ func setup(b_name: String) -> void:
 	add_child(cs)
 	for ld: Dictionary in d.get("lights", []):
 		_add_window_light(ld)
+	if d.has("chimney"):
+		_add_smoke(Vector2(d["chimney"][0], d["chimney"][1]))
 
 
 ## Vrai si un personnage dont les pieds sont en `feet` (coordonnées du parent) est caché par le toit :
@@ -100,3 +104,11 @@ func _light(at: Vector2, energy: float, radius: float, height: float) -> void:
 	l.add_to_group("lamps")
 	add_child(l)
 	lights.append(l)
+
+
+## Fumée de cheminée (ChimneySmoke), dessinée au-dessus du toit.
+func _add_smoke(at: Vector2) -> void:
+	smoke = ChimneySmoke.new()
+	smoke.setup(float(building_name.hash() % 1000) / 100.0)
+	smoke.position = at
+	add_child(smoke)

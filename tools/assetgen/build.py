@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.8.0
+"""assetgen.build — version 0.9.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -18,6 +18,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import ambient  # noqa: E402
 import buildings  # noqa: E402
 import characters  # noqa: E402
 import courtyard  # noqa: E402,F401  (enregistre les props de la cour dans props.PROPS)
@@ -27,7 +28,7 @@ import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 
 def contact_sheet(manifest):
@@ -83,6 +84,7 @@ def main():
         "props": props.build(),
         "characters": characters.build(),
         "buildings": buildings.build(),
+        "ambient": ambient.build(),
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
