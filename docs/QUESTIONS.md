@@ -15,6 +15,8 @@ Tu écris dans l'INBOX : « que tu fasses de plus gros shifts, j'ai l'impression
 Pour (a) ou (b), modifie `CLAUDE.md` § 3 (et au besoin le texte de la séance planifiée), ou dis-moi dans l'INBOX quoi y écrire et je te le propose en PR.
 *Bloque : rien ; je reste à une tâche par séance en attendant.*
 
+Option B
+
 ### Q15 — Que je fusionne moi-même mes PR ?
 Tu demandes dans l'INBOX : « possible que tu push toi-même en auto ? ». Techniquement oui : la séance a l'accès en écriture au dépôt (je peux d'ailleurs maintenant **ouvrir** les PR moi-même), et GitHub sait fusionner tout seul une PR dès que la CI est verte. Mais deux de tes consignes l'interdisent aujourd'hui : `CLAUDE.md` § 3 (« Jamais de push sur `main`, jamais de merge. Antoine fusionne : la fusion vaut validation ») et le texte de la séance planifiée. Je ne change pas ces règles moi-même. Trois possibilités :
 - **(a) Rien ne change** : tu fusionnes, la fusion vaut validation (2 PR en attente au plus).
@@ -23,17 +25,25 @@ Tu demandes dans l'INBOX : « possible que tu push toi-même en auto ? ». Techn
 Si tu choisis (b) ou (c), il faut modifier toi-même `CLAUDE.md` § 3 et le texte de la séance planifiée (ou me dire précisément quoi y écrire, et tu fusionnes ce changement).
 *Bloque : rien ; je continue en (a) en attendant.*
 
+non mais on oublie je valide a chaque fois 
+
 ### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
 Pour entrer dans l'auberge, je propose une **carte d'intérieur à part** : on passe la porte, court fondu au noir, on est dans la salle commune (qui peut être plus grande que la façade ne le laisse croire, comme dans la plupart des jeux du genre). L'autre façon : enlever le toit et voir l'intérieur sur place, mais l'auberge ne fait que 7 × 4 cases dehors, trop peu pour une salle avec comptoir, tables et cheminée. Ça te va ?
 *Bloque : rien tout de suite (M2-5 suivra la proposition si tu ne dis rien d'autre).*
+
+un carte a part oui 
 
 ### Q13 — Le calendrier : des noms pour les jours ?
 L'horloge va tourner seule (M2-1) avec une semaine de 7 jours. Les notes parlent d'un calendrier qui commence au traité de la Sambre (an 0) et de fêtes (Veillées des Semailles, Fêtes des Moissons…), mais pas des noms des jours ni des mois. As-tu des noms en tête (ou veux-tu que j'en propose) ? Et en quelle année du calendrier commence la partie ?
 *Bloque : rien (les jours seront numérotés « Jour 1 » à « Jour 7 » en attendant).*
 
+ce sera plus un calendrier lunaire
+
 ### Q14 — Qui vit à l'auberge et à Crest-Ogel ?
 Pour M2 je propose : l'**aubergiste** (déjà dessiné), une **servante**, un **palefrenier** à l'écurie ; à Crest-Ogel une **lavandière** au lavoir, un **jardinier** aux potagers et un **ancien** sur le banc. As-tu des noms, des caractères, des secrets pour certains d'entre eux ? Tout ce que j'écrirai sans toi sera marqué *(proposé)* et restera léger (quelques répliques d'accueil).
 *Bloque : rien pour la technique ; le contenu des dialogues de M2-3 et M2-8 restera provisoire sans réponse.*
+
+alors pour crest-orgel je n'ai rien de prevu specialment donc tu peux tout inventer si tu le souhaite. simplement relie dans empire la culture de geberg pour t'inspirer si tu veux tu peux aussi rajouter un forgerons je pense. on va aussi agrandire le lac (de beaucoup) pour faire un cabane de pecheur
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
