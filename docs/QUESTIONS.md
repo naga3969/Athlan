@@ -10,9 +10,12 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Tu as écrit « l'auberge de l'aberu » et « crest-ogel ». Je retiens **l'Aberu** et **Crest-Ogel** (majuscules, trait d'union). Est-ce bien ça ? « Aberu » est-il le nom d'une personne, d'un lieu, d'un mot gebergeois ?
 *Bloque : rien, la graphie est provisoire dans `docs/monde/glossaire.md` ; l'enseigne (M1-6) l'utilisera.*
 
+Aberu c'est le nom de l'auberge c'est un ancien mot savoyard pour dire l'abrevoire.
+
 ### Q8 — Pilier 3 de VISION.md
 Ta réponse à Q2 remplit le pilier 3, mais `VISION.md` est à toi. Proposition à recopier ou corriger : « **Libre d'être qui l'on veut** : on explore surtout, les lieux comme les gens et leurs histoires, grandes ou petites ; c'est en s'y mêlant qu'on combat, qu'on tisse des liens ou qu'on commerce. Le combat n'est pas la solution à tout : on peut aussi devenir artisan. »
 *Bloque : rien.*
+Quel est la question ? oui en gros on va pouvoir suivre des histoire ou non d'ailleurs celle-ci pourrons nous emenner ailleur sinon on peux rester et monter notre commerce (mais cette partie nous la mettrons en developpement plus tard je pense) 
 
 ## Répondues
 
