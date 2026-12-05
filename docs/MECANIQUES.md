@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -11,7 +11,8 @@ Version : 0.8.0 — 2026-12-05
 | Déplacement | 8 directions, 72 px/s, flèches ou ZQSD/WASD ; marche animée en 4 temps | `scripts/hero.gd`, `scripts/character_sprite.gd` | `test_monde.gd`, `test_personnages.gd` |
 | Collisions | emprise au sol de chaque décor (manifeste) | `scripts/prop.gd` | `test_monde.gd` |
 | Profondeur | tri par position des pieds (y-sort) | `scripts/main.gd` | `test_monde.gd` |
-| Jour / nuit | heure continue (0 à 24 h, temps arrêté par défaut), 3 moments repères, touche T ; lampes (18 h 30 – 7 h) et lanterne du héros (20 h 30 – 6 h) | `scripts/day_night.gd` | `test_monde.gd`, `test_debogage.gd` |
+| Jour / nuit | heure continue (0 à 24 h), 4 moments repères (aube, jour, crépuscule, nuit), touche T ; lampes (18 h 30 – 7 h) et lanterne du héros (20 h 30 – 6 h) | `scripts/day_night.gd` | `test_monde.gd`, `test_debogage.gd`, `test_temps.gd` |
+| Le temps qui passe | l'horloge tourne seule : 1 min réelle = 1 h de jeu ; le jour change à minuit (semaine de 7 jours numérotés, Q13) ; « Jour 3 — 14 h » en haut à droite ; suspendu par `paused` (dialogues), arrêté ou accéléré par le menu de débogage, arrêté pendant les captures | `scripts/day_night.gd`, `scripts/clock_hud.gd` | `test_temps.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
@@ -35,7 +36,7 @@ Décisions d'Antoine (réponses aux questions), pas encore codées.
 
 Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune donne une tâche de M2 (`ROADMAP.md`) ; rien n'est codé avant la fusion. Les valeurs chiffrées sont des réglages de départ, modifiables en une ligne.
 
-#### Le temps qui passe (M2-1)
+#### Le temps qui passe (M2-1) — **en place** (voir le tableau « En place »)
 - L'horloge tourne seule en jeu : **1 minute réelle = 1 heure de jeu**, une journée dure 24 minutes. Elle s'arrête pendant un dialogue et quand le menu de débogage est ouvert sur « temps arrêté ».
 - **Jours de la semaine** : 7 jours, numérotés tant que le calendrier n'a pas de noms (Q13). Le jour et l'heure s'affichent discrètement en haut à droite (ex. « Jour 3 — 14 h »).
 - **Aube propre** : une teinte d'aube distincte du crépuscule (reste de M1-4b).
@@ -87,6 +88,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Compétences | Nombreuses (forgeron, botanique, combat à une main, éloquence, vol, discrétion…) ; elles décident de ce qu'on peut faire et de la qualité de ce qu'on fait. Avec la réputation et les possessions, elles forment la progression | 2026-12-05 (VISION § 7) | C-1 |
 | Origines | Au départ, un choix limité de passés qui donnent les premières compétences | 2026-12-05 (VISION § 8) | C-1 |
 | Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7a, C-7b |
+| Métiers : une mécanique propre à chacun | Chaque métier = une ou plusieurs compétences, avec une mécanique spécifique. **Botaniste** : toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques. **Pêcheur** : poissons selon le lieu, l'heure, le temps qu'il fait, l'appât. **Cuisinier** : recettes selon les aliments, plats qui donnent des bonus. **Alchimiste** : mécanique déjà pensée par Antoine, qu'il fournira, liée à la botanique. **Forgeron** : mécanique de forge inspirée de *Kingdom Come: Deliverance II*. **Chasseur** : traque, qualité des animaux. Aussi **mineur**, **tailleur**, **bijoutier** ; et en trouver d'autres | 2026-12-05 (INBOX) | C-7a, puis M4 ; l'alchimie attend le texte d'Antoine |
 | Métiers et ressources | Commencer à rédiger les mécaniques de métier, avec les différents objets à récolter | 2026-12-05 (INBOX) | C-7a (prochaine de la piste C), puis M4 |
 | Rencontres sur la route | Des bandits surgissent : on se bat, on paie, on les convainc, voire on les recrute ; les routes ont leurs dangers et leurs découvertes | 2026-12-05 (VISION § 5) | C-4, C-2 |
 | Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M12 |

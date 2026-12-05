@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,20 +10,9 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- dans les metier a rajouter un metier = un competence ou plusieur avec de mecanique specifique pour cahque.
-- botaniste = defnire tout les plante et ou on les trouve lieu et climat pouvant etre recolter identifier leur caracteristique
-- pecheur =definir les poisson lieu et heure temps de peche appat
-- cusinier =  recette en fonction des aliment (plat qui donne des boost
-- alchimiste = definire la mecanique (je l'ai de mon coté je vais te le donné en relation avec botaniste
-- forgeron = defnir la mecanique de forge (inspirer de kingdom come delivrance 2)
-- mineur
-- tailleur
-- bijoutier
-- chasseur = systeme de traque et qualiter des animaux 
-- trouver d'autre metier 
-
 ## Traité
 
+- 2026-12-05 — Métiers : un métier = une ou plusieurs compétences avec une mécanique propre (botaniste, pêcheur, cuisinier, alchimiste, forgeron façon KCD2, mineur, tailleur, bijoutier, chasseur, d'autres à trouver) → MECANIQUES.md § Idées (« Métiers : une mécanique propre à chacun »), ROADMAP.md C-7a (précisions) ; l'alchimie attend ton texte (dépose-le dans `notes/`)
 - 2026-12-05 — Rendre le village plus organique, maisons moins carrées, différentes hauteurs → fait dans la PR claude/m1-village-organique (ROADMAP.md M1-8b, DA.md § Village organique, DECISIONS.md D-027)
 - 2026-12-05 — La roadmap est courte, la revoir avec une vision plus grande → ROADMAP.md refondue en trois phases jusqu'à M13 (DECISIONS.md D-028), dans la même PR
 - 2026-12-05 — Commencer la rédaction des mécaniques de métier avec les objets à récolter → MECANIQUES.md § Idées (« Métiers et ressources »), ROADMAP.md C-7a (prochaine tâche de la piste C) puis M4
@@ -43,4 +32,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Agrandir la carte de l'auberge et commencer un village à l'est → ROADMAP.md M1-7 et M1-8
 - 2026-12-05 — Interactions avec les objets et les PNJ → MECANIQUES.md § Idées, ROADMAP.md C-6 et M2
 - 2026-12-05 — Inventaire → MECANIQUES.md § Idées, ROADMAP.md C-6 et M3
-- 2026-12-05 — Graphismes trop naïfs, plus réaliste, exemple Kingdom → ROADMAP.md M1-2 (passe de réalisme) et QUESTIONS.md Q5

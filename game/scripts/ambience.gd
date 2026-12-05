@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name Ambience
 extends Node2D
 ## Ambiance vivante (M1-9) : chef d'orchestre des effets qui suivent l'heure du jour.
@@ -44,7 +44,7 @@ func setup(map: MapData, ground: Ground, day_night: DayNight) -> void:
 	fireflies = Fireflies.new()
 	add_child(fireflies)
 	fireflies.setup(map)
-	day_night.hour_changed.connect(func(_h: float) -> void: refresh())
+	day_night.hour_changed.connect(func(_h: float) -> void: refresh_light())
 	refresh()
 
 
@@ -73,6 +73,18 @@ func set_enabled(on: bool) -> void:
 
 ## Applique l'heure courante à tous les effets.
 func refresh() -> void:
+	refresh_light()
+	if _ground and _ground.material:
+		(_ground.material as ShaderMaterial).set_shader_parameter("wind_strength", WIND_STRENGTH if enabled else 0.0)
+	if is_inside_tree():
+		for n in get_tree().get_nodes_in_group("ambient_smoke"):
+			(n as CanvasItem).visible = enabled
+			n.set_process(enabled)
+
+
+## Ce qui dépend de la lumière du jour (appelé à chaque changement d'heure, donc à chaque
+## image depuis que le temps passe tout seul : rien de coûteux ici).
+func refresh_light() -> void:
 	if clouds:
 		(clouds.material as ShaderMaterial).set_shader_parameter("strength", cloud_strength())
 		clouds.visible = cloud_strength() > 0.0
@@ -80,9 +92,3 @@ func refresh() -> void:
 		fireflies.set_strength(firefly_strength())
 		if _day_night:
 			fireflies.ambient = _day_night.color
-	if _ground and _ground.material:
-		(_ground.material as ShaderMaterial).set_shader_parameter("wind_strength", WIND_STRENGTH if enabled else 0.0)
-	if is_inside_tree():
-		for n in get_tree().get_nodes_in_group("ambient_smoke"):
-			(n as CanvasItem).visible = enabled
-			n.set_process(enabled)

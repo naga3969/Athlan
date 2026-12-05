@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.20.0 — 2026-12-05
+Version : 0.21.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -115,8 +115,10 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
 - [x] M2-0 Découpage de M2 et fiches de mécaniques proposées.
   *Fin : tâches M2-1 à M2-9 écrites avec leur critère de fin ; fiches « proposées » dans `MECANIQUES.md` et `DA.md` ; questions dans `QUESTIONS.md`.*
   *Fait (PR claude/m2-decoupage) : neuf tâches ; fiches « Vie du coin de monde » (temps, interaction, dialogues, coffres, portes et intérieurs, PNJ qui vivent) et « Interface » ; D-030, D-031 ; Q12 à Q14. À relire par Antoine : les fiches proposées (la fusion les valide), le format des dialogues (D-031).*
-- [ ] M2-1 *(en cours)* **Le temps qui passe** : horloge qui tourne seule (1 min réelle = 1 h de jeu), jours de la semaine, affichage discret du jour et de l'heure, teinte d'aube propre ; le menu de débogage peut toujours l'arrêter ou l'accélérer ; les captures gardent une heure fixe.
+- [x] M2-1 **Le temps qui passe** : horloge qui tourne seule (1 min réelle = 1 h de jeu), jours de la semaine, affichage discret du jour et de l'heure, teinte d'aube propre ; le menu de débogage peut toujours l'arrêter ou l'accélérer ; les captures gardent une heure fixe.
   *Fin : test (l'heure avance, le jour change à minuit, l'arrêt marche) ; captures aube / jour / crépuscule / nuit.*
+  *Fait (PR claude/m2-temps) : l'horloge tourne seule au lancement ; le jour change à minuit (« Jour 1 » à « Jour 7 », Q13) ; « Jour 3 — 14 h » en haut à droite, hors de la lumière du monde ; aube lilas bleuté, distincte du crépuscule (quatrième moment, touche T et menu) ; menu de débogage : boutons Arrêt / Normal / ×30, jour affiché ; `paused` prêt pour les dialogues ; captures à heure fixe, `aube.png` en plus ; 5 tests (85 au total). D-032. À vérifier par Antoine : le rythme (24 min par journée) en jouant, la teinte de l'aube, la lisibilité de l'horloge.*
+  *Reste pour plus tard : police pixel de l'horloge (M2-2) ; dormir, saisons, météo (hors M2).*
 - [ ] M2-2 **Interagir** : touche E et clic gauche, choix de la cible la plus proche devant le héros, invite « E Verbe » au-dessus ; verbes et textes d'examen déclarés au manifeste ; puits, abreuvoir, enseigne et lavoir examinables (une phrase chacun, dans une boîte simple). Police pixel générée par `assetgen` (`DA.md` § Interface).
   *Fin : test du choix de la cible (devant, la plus proche, rien au-delà d'une case et demie) ; captures de l'invite et d'un texte d'examen, jour et nuit.*
 - [ ] M2-3 **Dialogues** : boîte de dialogue (nom, texte qui s'écrit, choix de réponses au clavier et à la souris), fichiers `game/dialogues/*.txt` (D-031), faits retenus pendant la partie ; le temps s'arrête pendant la conversation ; l'aubergiste a un premier dialogue *(répliques proposées, Q14)*.
@@ -146,6 +148,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
+  *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (texte d'Antoine à venir), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
 

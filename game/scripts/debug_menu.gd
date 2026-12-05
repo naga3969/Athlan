@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name DebugMenu
 extends CanvasLayer
 ## Menu de débogage (M1-4b) : B (provisoire) l'ouvre et le ferme,
@@ -38,6 +38,7 @@ func _ready() -> void:
 	_build()
 	panel.visible = false
 	main.day_night.hour_changed.connect(_on_hour_changed)
+	main.day_night.day_changed.connect(func(_d: int) -> void: _on_hour_changed(main.day_night.hour))
 	_on_hour_changed(main.day_night.hour)
 
 
@@ -75,7 +76,11 @@ func set_time_speed(minutes_per_second: float) -> void:
 	_syncing = true
 	time_slider.value = minutes_per_second
 	_syncing = false
-	time_label.text = "Temps : arrêté" if minutes_per_second == 0.0 else "Temps : %d min/s" % minutes_per_second
+	if minutes_per_second == 0.0:
+		time_label.text = "Temps : arrêté"
+	else:
+		var normal := is_equal_approx(minutes_per_second, DayNight.NORMAL_SPEED * 60.0)
+		time_label.text = "Temps : %d min/s%s" % [minutes_per_second, " (normal)" if normal else ""]
 
 
 func set_hero_speed(factor: float) -> void:
@@ -133,14 +138,19 @@ func _build() -> void:
 	box.add_child(hour_slider)
 	var phases := HBoxContainer.new()
 	box.add_child(phases)
-	for i in DayNight.PHASES.size():
+	for i in [3, 0, 1, 2]:  # dans l'ordre de la journée : aube, jour, crépuscule, nuit
 		var label: String = DayNight.PHASES[i]["label"]
 		phases.add_child(_button(label.capitalize(), main.day_night.set_phase.bind(i)))
 
 	time_label = Label.new()
 	box.add_child(time_label)
-	time_slider = _slider(0.0, 120.0, 5.0, func(v: float) -> void: set_time_speed(v))
+	time_slider = _slider(0.0, 120.0, 1.0, func(v: float) -> void: set_time_speed(v))
 	box.add_child(time_slider)
+	var speeds := HBoxContainer.new()
+	box.add_child(speeds)
+	speeds.add_child(_button("Arrêt", set_time_speed.bind(0.0)))
+	speeds.add_child(_button("Normal", set_time_speed.bind(DayNight.NORMAL_SPEED * 60.0)))
+	speeds.add_child(_button("×30", set_time_speed.bind(30.0)))
 
 	speed_label = Label.new()
 	box.add_child(speed_label)
@@ -175,7 +185,8 @@ func _build() -> void:
 
 
 func _on_hour_changed(h: float) -> void:
-	hour_label.text = "Heure : %s (%s)" % [DayNight.format_hour(h), DayNight.PHASES[main.day_night.phase]["label"]]
+	var dn: DayNight = main.day_night
+	hour_label.text = "Jour %d (n° %d) — %s (%s)" % [dn.weekday(), dn.day, DayNight.format_hour(h), DayNight.PHASES[dn.phase]["label"]]
 	_syncing = true
 	hour_slider.value = h
 	_syncing = false

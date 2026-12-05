@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.9.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -7,6 +7,7 @@ extends Node2D
 ##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions] [--no-ambience]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
+## Le temps est arrêté en mode capture (heure fixe). --phase : 0 jour, 1 crépuscule, 2 nuit, 3 aube.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -20,6 +21,7 @@ var cliffs: CliffBody
 var world: Node2D
 var hero: Hero
 var day_night: DayNight
+var clock: ClockHud
 var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
@@ -88,6 +90,9 @@ func load_map(m: MapData) -> void:
 	hero.add_child(camera)
 	day_night = DayNight.new()
 	add_child(day_night)
+	clock = ClockHud.new()
+	clock.setup(day_night)
+	add_child(clock)
 	# Ambiance (M1-9) : ombres de nuages et lucioles, dessinées par-dessus le monde.
 	ambience = Ambience.new()
 	add_child(ambience)
@@ -100,6 +105,7 @@ func load_map(m: MapData) -> void:
 func _handle_capture_args(args: Dictionary) -> void:
 	if not args.has("capture"):
 		return
+	debug_menu.set_time_speed(0.0)  # heure fixe pendant une capture
 	if args.has("phase"):
 		day_night.set_phase(int(args["phase"]))
 	if args.has("hour"):
@@ -134,6 +140,7 @@ func _overview(frames: int) -> Image:
 		if c is CanvasItem:
 			c.visible = false
 	hero.set_physics_process(false)
+	clock.visible = false
 	var view := get_viewport().get_visible_rect().size
 	var full := Vector2i(map.size_px())
 	var out: Image = null
