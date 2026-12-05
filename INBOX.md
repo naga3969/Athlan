@@ -9,6 +9,7 @@ Pour les textes longs sur le monde, utilise plutôt le dossier `notes/` (un fich
 Exemples : « je veux un système de réputation par village », « les ombres sont trop bleues », « le héros va trop vite », « Q2 : oui, dépôt public ».
 
 ## À traiter
+-possible que tu push toi meme en auto ? 
 
 ## Traité
 
