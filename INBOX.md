@@ -10,7 +10,7 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 -possible que tu push toi meme en auto ? 
-
+- et que tu fasse de plus gros shift de tache j'ai l'impression que tu fais que un tache de la road map par shift
 ## Traité
 
 - 2026-12-05 — Métiers : un métier = une ou plusieurs compétences avec une mécanique propre (botaniste, pêcheur, cuisinier, alchimiste, forgeron façon KCD2, mineur, tailleur, bijoutier, chasseur, d'autres à trouver) → MECANIQUES.md § Idées (« Métiers : une mécanique propre à chacun »), ROADMAP.md C-7a (précisions) ; l'alchimie attend ton texte (dépose-le dans `notes/`)
