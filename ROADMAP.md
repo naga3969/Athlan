@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.26.0 — 2026-12-05
+Version : 0.27.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -143,9 +143,9 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : règles écrites dans `DA.md` § Bâtiments ; le complexe de l'Aberu ne forme plus une ligne droite (aile en L, ressauts, auvent) ; test (nouveaux modèles, L, lignes de façade, auvent devant une porte) ; captures jour / crépuscule / nuit / aube du complexe entier.*
   *Fait (PR claude/m2-batiments-relief) : aile de la cuisine `inn_kitchen` (`J`, 4 × 4, pierre et colombages, vue par son pignon, grande cheminée de 13 × 24 px) posée devant la gauche de l'auberge, son toit rejoint le toit principal : un L ; écurie `stable` tournée (3 × 5, porte dans le pignon) et avancée de deux cases ; aile du dortoir en retrait d'une case ; auvent `awning` (`u`, non solide, sur le calque de lumière 2 pour que les fenêtres derrière ne l'éclairent pas) devant la porte de l'auberge (porche) et devant celle du dortoir ; abreuvoir, tonneaux et aubergiste déplacés ; 4 tests (110 au total). D-038, `DA.md` § Casser la ligne et § Lumière (« Comment la lumière est faite »). À vérifier par Antoine : le L de la cuisine vu en jouant, l'écurie de pignon, les auvents de jour et de nuit (repère « Auberge » du menu B).*
   *Reste pour plus tard : appliquer la règle à Crest-Ogel (auvents, ateliers de pignon) ; vraies ailes en retour vues de biais quand il y aura des murs de côté.*
-- [ ] M2-4d **La forge du maréchal-ferrant** (Q17 : « le forgeron pas trop loin pour les fers ») : petite forge ouverte sous un grand auvent, près du complexe de l'Aberu, côté route ; enclume, foyer et soufflet, fers pendus. Le forgeron lui-même arrive avec M2-8.
+- [ ] M2-4d *(en cours, claude/m2-forge-portes)* **La forge du maréchal-ferrant** (Q17 : « le forgeron pas trop loin pour les fers ») : petite forge ouverte sous un grand auvent, près du complexe de l'Aberu, côté route ; enclume, foyer et soufflet, fers pendus. Le forgeron lui-même arrive avec M2-8.
   *Fin : forge générée et posée sur la carte ; captures jour / nuit (le foyer rougeoie la nuit).*
-- [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
+- [ ] M2-5 *(en cours, claude/m2-forge-portes)* **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
   *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
 - [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit ; la **cuisine** dans l'aile en L, avec une **grande cheminée** où l'on pourra exercer le métier de cuisinier (Q17).
   *Fin : planche d'aperçu du mobilier ; captures jour / nuit de la salle commune ; `DA.md` § Intérieurs proposé.*
