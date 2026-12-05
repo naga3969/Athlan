@@ -1,8 +1,30 @@
 # Journal des décisions
 
-Version : 0.19.0 — 2026-12-05
+Version : 0.20.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-031 — Dialogues dans des fichiers texte maison, sans greffon (2026-12-05)
+Les dialogues s'écriront dans `game/dialogues/<pnj>.txt`, un format maison lu par un petit lecteur GDScript, plutôt qu'avec un greffon (Dialogic, Ink, Yarn) : aucune dépendance externe à installer en séance ou en CI (D-007), un texte lisible et modifiable en diff par Antoine comme par Claude (même esprit que les cartes, D-003). Esquisse du format (à affiner en M2-3) :
+
+```
+# version 0.1.0
+== accueil
+Aubergiste : Bienvenue à l'Aberu, voyageur. Une soupe chaude ?
+* Volontiers. -> soupe
+* Je cherche des nouvelles du col. [si a_vu_le_col] -> col
+* Rien, merci. -> fin
+
+== soupe
+~ retiens a_mange_soupe
+Aubergiste : Assieds-toi près du feu.
+-> fin
+```
+
+`== nœud` ouvre un passage, `Nom : texte` est une réplique, `* choix -> nœud` une réponse, `[si fait]` une condition, `~ retiens fait` mémorise un fait pour la partie. À revoir si les histoires (C-5) demandent des variables chiffrées, des tests de compétence ou des traductions (l'anglais, VISION § 14) : un greffon comme Ink redeviendrait intéressant.
+
+## D-030 — Découpage de M2 : l'horloge d'abord, intérieurs en cartes à part (2026-12-05)
+M2 est découpé en neuf tâches (M2-1 à M2-9, `ROADMAP.md`). **Le temps qui passe tout seul passe de M3 à M2** : les emplois du temps des PNJ (le cœur de M2) n'ont pas de sens sans une horloge qui tourne. Ordre : horloge → interaction → dialogues → coffres → portes → intérieur → PNJ qui se déplacent → habitants → passe de DA, pour que chaque tâche serve aux suivantes (la boîte de texte de l'interaction sert aux dialogues, les portes servent aux trajets des PNJ). Les mécaniques sont d'abord proposées dans `MECANIQUES.md` (règle « docs avant code ») et l'interface dans `DA.md`, dans la même PR que ce découpage. Les **intérieurs** sont proposés comme des cartes à part, au même format texte, reliées aux portes (Q12) : une salle commune à l'échelle des personnages ne tient pas sous un toit de 7 × 4 cases. Cela ne contredit pas D-003 et le monde « d'un seul tenant » (M8), qui vise l'extérieur. À revoir si Antoine préfère voir l'intérieur sur place, toit enlevé (Q12).
 
 ## D-029 — Passe de DA : corriger dans le générateur et le shader, pas sur la carte (2026-12-05)
 La passe de DA de M1-10 corrige les écarts à leur source (générateur d'assets, palette, shader du sol) plutôt qu'au cas par cas sur la carte : ainsi chaque correction vaut pour toutes les cartes à venir. Les écarts qui demandent une nouvelle capacité (murs de côté, sous-bois) sont seulement relevés dans `DA.md` § Passe de DA et renvoyés à leur jalon. Une passe de DA se refait à la fin de chaque jalon qui ajoute du visuel. À revoir si les passes deviennent trop longues pour une séance.

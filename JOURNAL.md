@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.19.0 — 2026-12-05
+Version : 0.20.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-0 Découpage de M2 (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note ; M1 fusionné. M2 découpé en neuf tâches (horloge, interaction, dialogues, coffres, portes, intérieur de l'auberge, PNJ qui se déplacent, habitants, passe de DA). Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde », `DA.md` § Interface. Le temps qui passe vient de M3 (D-030) ; format de dialogue maison en texte (D-031). Questions Q12 (intérieurs), Q13 (calendrier), Q14 (habitants). Documentation seule : pas de captures.
+- Appris / piégeux : les touches sont déclarées en `physical_keycode` (`autoload/inputs.gd`) : `KEY_E` est la même touche sur AZERTY et QWERTY, d'où le choix de E pour l'action. Le calendrier impérial a un an 0 (traité de la Sambre, `notes/Empire`) mais pas de noms de jours.
+- Prochaine étape : M2-1 (le temps qui passe) une fois cette PR fusionnée ; si elle attend, C-7a (métiers) est indépendante.
 
 ## 2026-12-05 — M1-10 Passe de DA (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Relecture de la carte entière (jour, crépuscule, nuit) et de trois vues rapprochées contre `DA.md` : six écarts relevés (`DA.md` § Passe de DA). Corrigés : fumée (planche 16 px, bouffées de 3 à 7,5 px de rayon, gris moyen dominant, pleine jusqu'à 60 % de sa vie), étoiles blanches espacées et `flower_white` assombri (palette 0.9.1), reflets du lac plus rares (seuil 0,7 sur l'eau dormante). 1 test ajouté, 1 complété (80 au total). D-029.

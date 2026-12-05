@@ -1,10 +1,22 @@
 # Questions ouvertes
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
+Pour entrer dans l'auberge, je propose une **carte d'intérieur à part** : on passe la porte, court fondu au noir, on est dans la salle commune (qui peut être plus grande que la façade ne le laisse croire, comme dans la plupart des jeux du genre). L'autre façon : enlever le toit et voir l'intérieur sur place, mais l'auberge ne fait que 7 × 4 cases dehors, trop peu pour une salle avec comptoir, tables et cheminée. Ça te va ?
+*Bloque : rien tout de suite (M2-5 suivra la proposition si tu ne dis rien d'autre).*
+
+### Q13 — Le calendrier : des noms pour les jours ?
+L'horloge va tourner seule (M2-1) avec une semaine de 7 jours. Les notes parlent d'un calendrier qui commence au traité de la Sambre (an 0) et de fêtes (Veillées des Semailles, Fêtes des Moissons…), mais pas des noms des jours ni des mois. As-tu des noms en tête (ou veux-tu que j'en propose) ? Et en quelle année du calendrier commence la partie ?
+*Bloque : rien (les jours seront numérotés « Jour 1 » à « Jour 7 » en attendant).*
+
+### Q14 — Qui vit à l'auberge et à Crest-Ogel ?
+Pour M2 je propose : l'**aubergiste** (déjà dessiné), une **servante**, un **palefrenier** à l'écurie ; à Crest-Ogel une **lavandière** au lavoir, un **jardinier** aux potagers et un **ancien** sur le banc. As-tu des noms, des caractères, des secrets pour certains d'entre eux ? Tout ce que j'écrirai sans toi sera marqué *(proposé)* et restera léger (quelques répliques d'accueil).
+*Bloque : rien pour la technique ; le contenu des dialogues de M2-3 et M2-8 restera provisoire sans réponse.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.

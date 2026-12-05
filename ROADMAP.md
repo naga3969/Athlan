@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.19.0 — 2026-12-05
+Version : 0.20.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -11,8 +11,8 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **Phase I — Un coin de monde vivant** (l'auberge de l'Aberu et Crest-Ogel) | | |
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
-| **M2 — Vie** | PNJ qui vivent (allées et venues, horaires), dialogues, interactions avec les objets et les PNJ (porte, puits, coffre) ; intérieurs de l'auberge | — |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde ; le temps qui passe tout seul (jour, nuit, jours de la semaine) | — |
+| **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | en cours |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | — |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -110,7 +110,29 @@ M1 est terminé (PR #20 fusionnée).
 
 ## M2 — Vie
 
-- [ ] M2-0 Découpage de M2 *(en cours, branche claude/m2-decoupage)*
+Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § Interface (validées par la fusion de la PR M2-0). Ordre : d'abord l'horloge (les emplois du temps en dépendent), puis l'interaction et les dialogues (la boîte sert aussi aux objets), puis les intérieurs, enfin les PNJ qui circulent entre dehors et dedans. Le temps qui passe vient de M3 (D-030).
+
+- [x] M2-0 Découpage de M2 et fiches de mécaniques proposées.
+  *Fin : tâches M2-1 à M2-9 écrites avec leur critère de fin ; fiches « proposées » dans `MECANIQUES.md` et `DA.md` ; questions dans `QUESTIONS.md`.*
+  *Fait (PR claude/m2-decoupage) : neuf tâches ; fiches « Vie du coin de monde » (temps, interaction, dialogues, coffres, portes et intérieurs, PNJ qui vivent) et « Interface » ; D-030, D-031 ; Q12 à Q14. À relire par Antoine : les fiches proposées (la fusion les valide), le format des dialogues (D-031).*
+- [ ] M2-1 **Le temps qui passe** : horloge qui tourne seule (1 min réelle = 1 h de jeu), jours de la semaine, affichage discret du jour et de l'heure, teinte d'aube propre ; le menu de débogage peut toujours l'arrêter ou l'accélérer ; les captures gardent une heure fixe.
+  *Fin : test (l'heure avance, le jour change à minuit, l'arrêt marche) ; captures aube / jour / crépuscule / nuit.*
+- [ ] M2-2 **Interagir** : touche E et clic gauche, choix de la cible la plus proche devant le héros, invite « E Verbe » au-dessus ; verbes et textes d'examen déclarés au manifeste ; puits, abreuvoir, enseigne et lavoir examinables (une phrase chacun, dans une boîte simple). Police pixel générée par `assetgen` (`DA.md` § Interface).
+  *Fin : test du choix de la cible (devant, la plus proche, rien au-delà d'une case et demie) ; captures de l'invite et d'un texte d'examen, jour et nuit.*
+- [ ] M2-3 **Dialogues** : boîte de dialogue (nom, texte qui s'écrit, choix de réponses au clavier et à la souris), fichiers `game/dialogues/*.txt` (D-031), faits retenus pendant la partie ; le temps s'arrête pendant la conversation ; l'aubergiste a un premier dialogue *(répliques proposées, Q14)*.
+  *Fin : tests du lecteur de dialogue (embranchement, fait retenu, condition) ; capture d'une conversation avec choix.*
+- [ ] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.
+  *Fin : test (fermé, ouvert, reste ouvert) ; captures.*
+- [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
+  *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
+- [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit.
+  *Fin : planche d'aperçu du mobilier ; captures jour / nuit de la salle commune ; `DA.md` § Intérieurs proposé.*
+- [ ] M2-7 **Les PNJ se déplacent** : recherche de chemin sur la grille (bâtiments, eau, objets, héros), emploi du temps par PNJ (`game/pnj/*.txt` : heure → lieu → action), passage des portes, saut direct quand le PNJ est hors de vue ; l'aubergiste suit le sien (écurie le matin, salle commune le jour, chambre la nuit).
+  *Fin : tests (chemin trouvé autour d'un bâtiment, arrivée à l'heure, passage d'une porte) ; capture ou GIF d'un trajet ; menu de débogage : afficher le chemin des PNJ.*
+- [ ] M2-8 **Habitants** : 4 à 5 nouveaux personnages au générateur (variations de vêtements, de silhouettes et de coiffes de Geberg), placés avec leur emploi du temps et quelques répliques : servante et palefrenier à l'auberge, lavandière, jardinier et ancien à Crest-Ogel *(proposés, Q14)*.
+  *Fin : planche d'aperçu des personnages ; captures du village habité à trois heures de la journée.*
+- [ ] M2-9 **Passe de DA de M2** (D-029) : relecture de l'interface et de l'intérieur contre `DA.md`, corrections.
+  *Fin : liste des écarts relevés et corrigés dans la PR.*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 
@@ -121,7 +143,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
-- [ ] C-6 **Interactions et inventaire** (préparation de M2 et M3).
+- [ ] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
