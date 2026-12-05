@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.5.1 — 2026-12-05
+Version : 0.6.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -40,8 +40,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
 - [x] M1-2a **Arbres à l'échelle et plus réalistes** (retour d'Antoine « trop naïf », référence Kingdom Two Crowns, Q5 : **les arbres d'abord**) : feuillu, épicéa et nouveau mélèze (`M`) de 3 à 4 personnages de haut, feuillage en touffes posées sur des volumes, branches visibles dans les trous, ombre portée en forme de couronne ; buisson refait de la même façon. Règles « Arbres » proposées dans `DA.md`.
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
   *Fait (PR claude/m1-arbres) : 3 tests. À vérifier par Antoine : allure des trois arbres, contraste du feuillage la nuit.*
-- [ ] M1-2b *(en cours : claude/m1-sols)* **Sols plus réalistes** : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines (mêmes touffes que les arbres, à plat).
+- [x] M1-2b **Sols plus réalistes** : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines (mêmes touffes que les arbres, à plat).
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
+  *Fait (PR claude/m1-sols) : pavés de ≈ 6 px usés, quelques-uns manquants ; terre tassée avec cailloux ombrés et paille ; ornières tracées par le shader dans le sens du chemin, bande d'herbe au milieu ; herbe en touffes ; fleurs alpines (blanches, jaunes, gentianes, roses) par plages ; 4 tests. À vérifier par Antoine : densité des fleurs, ornières sur les chemins.*
+  *Reste pour plus tard : ornières dans les virages et en diagonale (D-015).*
 - [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
 - [ ] M1-4 **Bâtiment modulaire pierre et bois** : soubassement de pierre, murs à colombages, fenêtres, porte, assemblés par morceaux (style de Geberg).
@@ -84,7 +86,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 ## Plus tard (non planifié)
 
-- Musique et sons (Q9 : ambiances naturelles libres CC0, musique libre en attendant mieux)
+- Musique et sons (Q9 répondue : libres de droits, ambiances CC0 et musique libre créditée ; pas prioritaire, D-016)
 - Monde d'un seul tenant (VISION § 9) : passer d'une carte à la voisine sans écran de transition ; à concevoir avant M5 (voir D-003)
 - Souris (VISION § 14)
 - Manette

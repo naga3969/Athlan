@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.3.0
+"""assetgen.build — version 0.4.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -24,7 +24,7 @@ import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 def contact_sheet(manifest):
@@ -33,6 +33,9 @@ def contact_sheet(manifest):
     tiles = []
     for name in manifest["terrains"]:
         t = Image.open(os.path.join(OUT, "terrains", f"{name}.png")).convert("RGBA")
+        if name == "grass":  # l'herbe avec son calque de fleurs, comme en jeu
+            d = Image.open(os.path.join(OUT, "terrains", "grass_detail.png")).convert("RGBA")
+            t.alpha_composite(d, (0, 0))
         big = Image.new("RGBA", (t.width * 2, t.height * 2))
         for i in range(2):
             for j in range(2):
@@ -68,6 +71,7 @@ def main():
         "terrain_texture": PAL["pixel"]["terrain_texture"],
         "terrains": terrain.build(),
         "water": terrain.water_colors(),
+        "ground": terrain.detail(),
         "props": props.build(),
         "characters": characters.build(),
     }
