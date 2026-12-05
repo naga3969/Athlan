@@ -1,8 +1,12 @@
 # Journal des décisions
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-013 — L'eau dessinée par le shader du sol (2026-12-05)
+L'eau est un terrain comme les autres (`~` dormante, `>` `<` `^` `v` courante dans le sens indiqué), dessinée et animée par le shader du sol : même bord déformé que les autres terrains, sans tuiles de berge à dessiner. Le courant passe par une petite « flow map » (1 pixel = 1 case, filtrée pour tourner en douceur dans les coudes). L'eau bloque le héros par des rectangles de collision fusionnés par ligne (`scripts/water_body.gd`). Limite connue : le bord dessiné ondule de quelques pixels autour du bord de collision. À revoir si on veut des reflets d'objets (il faudrait un second rendu) ou des ponts (le pont devra retirer la collision de ses cases).
+`tools/check.sh` échoue désormais sur une erreur de shader ou de script dans la sortie des tests : une erreur de shader ne faisait échouer aucun test, je l'ai constaté pendant cette tâche.
 
 ## D-012 — `notes/Empire` découpé dans `docs/monde/`, pas dans `notes/` (2026-12-05)
 Antoine propose que je retravaille ou découpe son document sur l'Empire. Je laisse `notes/Empire` intact (source du canon, § 4 de CLAUDE.md) et je le découpe en fiches dans `docs/monde/` (tâches W-1 à W-5), chaque fiche renvoyant au paragraphe d'origine. Même lisibilité pour moi, sans risque de perdre ou de déformer son texte.

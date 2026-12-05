@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Le monde se construit et se comporte : collisions, profondeur, jour/nuit.
 
@@ -51,4 +51,43 @@ func test_lampes_suivent_la_journee() -> void:
 	main.day_night.set_phase(2)
 	check(lamp.light.enabled, "lampe allumée la nuit")
 	check(main.hero.lantern.enabled, "lanterne allumée la nuit")
+	main.queue_free()
+
+
+## Ruisseau sur toute la largeur de la première ligne ; roseaux sur la rive.
+const RIVE := """
+[terrain]
+>>>>>>>>>>
+..........
+..........
+[objets]
+..........
+.i........
+....@.....
+"""
+
+
+func _monde_texte(txt: String) -> Node2D:
+	var main: Node2D = MAIN.instantiate()
+	main.map_override = MapData.parse(txt)
+	add_child(main)
+	return main
+
+
+func test_le_heros_ne_traverse_pas_l_eau() -> void:
+	var main := _monde_texte(RIVE)
+	await frames(2)
+	check_eq(main.water.shape_count(), 1, "une ligne d'eau = une seule forme")
+	main.hero.input_override = Vector2.UP
+	await frames(90)
+	check(main.hero.position.y >= 16, "le héros est entré dans l'eau (y=%.1f)" % main.hero.position.y)
+	check(main.hero.position.y < 30, "le héros n'a pas avancé vers l'eau (y=%.1f)" % main.hero.position.y)
+	main.queue_free()
+
+
+func test_on_traverse_les_roseaux() -> void:
+	var main := _monde_texte(RIVE)
+	await frames(2)
+	var reeds: Prop = main.world.get_node("Reeds")
+	check(reeds.collision_layer == 0, "les roseaux ne doivent pas bloquer le héros")
 	main.queue_free()

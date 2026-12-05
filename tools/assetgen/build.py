@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.1.0
+"""assetgen.build — version 0.2.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -23,7 +23,7 @@ import props  # noqa: E402
 import terrain  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def contact_sheet(manifest):
@@ -66,6 +66,7 @@ def main():
         "cell": PAL["pixel"]["cell"],
         "terrain_texture": PAL["pixel"]["terrain_texture"],
         "terrains": terrain.build(),
+        "water": terrain.water_colors(),
         "props": props.build(),
         "characters": characters.build(),
     }

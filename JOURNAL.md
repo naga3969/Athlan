@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-1 Eau (séance planifiée)
+- Fait : terrain eau (`~` dormante, `>` `<` `^` `v` courante) dessiné et animé par le shader du sol : courant par flow map, ridules, reflets en tirets, hauts-fonds et berge mouillée. Collision de l'eau fusionnée par ligne (`water_body.gd`). Nouveaux décors : roseaux (balancés au vent, traversables) et galets. Ruisseau et mare sur la carte de test. 6 tests de plus (16 au total). Règles « Eau » proposées dans `DA.md`. `check.sh` échoue maintenant sur une erreur de shader.
+- Appris / piégeux : une erreur de compilation de shader n'empêche pas les tests de passer (le moteur sans écran la signale mais continue) → d'où le contrôle ajouté dans `check.sh`. `return` est interdit dans `fragment()` d'un shader canvas_item : passer par des fonctions. Pour vérifier qu'une animation tourne, comparer deux captures prises à des `--frames` différents (l'eau change, l'herbe non).
+- Prochaine étape : M1-2 (passe de réalisme sur les sols et la végétation), idéalement après la réponse d'Antoine à Q3 (taille du héros) et Q5 (quel Kingdom).
 
 ## 2026-12-05 — M1-0 Découpage de M1 et tri de l'INBOX (séance planifiée)
 - Fait : M0-6 constaté (CI verte, version web déployée sur https://naga3969.github.io/Athlan/). INBOX triée (9 entrées). M1 redécoupé en 10 tâches avec critères de fin, d'après les retours d'Antoine (carte agrandie, village à l'est, plus de réalisme, cadre de Geberg). Pistes de documentation C (mécaniques) et W (monde) créées. Idées de mécaniques reformulées dans MECANIQUES.md, fiche Geberg dans docs/monde/regions.md, paragraphe « Le monde » dans VISION.md à la demande d'Antoine. Questions Q5 (quel Kingdom) et Q6 (noms du village et de l'auberge).

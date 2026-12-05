@@ -1,9 +1,13 @@
-# version 0.1.0
+# version 0.2.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
 ## sprite (couleur + normal map), collision à l'emprise au sol, lumière éventuelle.
 ## L'origine du nœud = les pieds de l'objet, ce qui règle le tri en profondeur.
+## Un décor non « solid » (roseaux, galets) n'a pas de collision ; un décor avec « sway »
+## se balance au vent (shaders/sway.gdshader).
+
+const SWAY_SHADER := preload("res://shaders/sway.gdshader")
 
 var prop_name := ""
 var light: PointLight2D
@@ -21,13 +25,27 @@ func setup(p_name: String) -> void:
 	spr.texture = AssetsDB.canvas_texture(d["texture"], d["normal"])
 	spr.offset = -Vector2(d["pivot"][0], d["pivot"][1])
 	add_child(spr)
-	var fp: Array = d["footprint"]
-	var shape := RectangleShape2D.new()
-	shape.size = Vector2(fp[2], fp[3])
-	var cs := CollisionShape2D.new()
-	cs.shape = shape
-	cs.position = Vector2(fp[0] + fp[2] * 0.5, fp[1] + fp[3] * 0.5)
-	add_child(cs)
+	var sway := float(d.get("sway", 0.0))
+	if sway > 0.0:
+		var mat := ShaderMaterial.new()
+		mat.shader = SWAY_SHADER
+		mat.set_shader_parameter("amplitude", sway)
+		mat.set_shader_parameter("height", float(d["pivot"][1]))
+		spr.material = mat
+	if d.get("solid", true):
+		var fp: Array = d["footprint"]
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(fp[2], fp[3])
+		var cs := CollisionShape2D.new()
+		cs.shape = shape
+		cs.position = Vector2(fp[0] + fp[2] * 0.5, fp[1] + fp[3] * 0.5)
+		add_child(cs)
+	else:
+		collision_layer = 0
+	_add_lights(d)
+
+
+func _add_lights(d: Dictionary) -> void:
 	if d.get("light") is Dictionary:
 		var ld: Dictionary = d["light"]
 		light = PointLight2D.new()
