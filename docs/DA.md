@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.12.0 — 2026-12-05
+Version : 0.13.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -110,6 +110,13 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Enseigne** : sur poteau à potence, panneau suspendu par deux chaînettes, fond rouge sombre écaillé (`sign_paint`), motif clair et simple (une chope) plutôt que des lettres illisibles.
 - **Muret de pierre sèche** : bas (≈ 12 px), trois rangs de pierres plates sans mortier, chaperon de dalles moussues ; il se raccorde case à case.
 - Chaque prop pose une ombre portée en bas à droite et reste à l'échelle des personnages (banc à hauteur de genou, roue de charrette à hauteur de hanche).
+
+## Village *(proposé en M1-8, à valider par la fusion de la PR)*
+
+- Les maisons modestes sont en madriers, la maison de notable en pierre et colombages (Q11) ; chacune a son chemin de terre jusqu'à la route, un potager ou quelques tonneaux.
+- **Lavoir couvert** : grand bassin de pierre, dalles à laver inclinées vers l'eau sur le devant, auvent de bardeaux lestés de pierres sur quatre poteaux de mélèze, mur de planches dans l'ombre au fond, tuyau de bois qui verse l'eau ; un drap et un battoir posés sur la pierre racontent l'usage.
+- **Potager** : terre bêchée plus sombre que les chemins, bordée de planches, en rangs lisibles de loin (choux bleu-vert, poireaux dressés au pied blanc, salades vert tendre).
+- **Clôture** : piquets de mélèze fendus et pointus, de hauteurs légèrement inégales, sur deux lisses ; elle se raccorde case à case.
 
 ## À éviter
 

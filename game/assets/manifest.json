@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "palette_version": "0.8.0",
   "cell": 16,
   "terrain_texture": 128,
@@ -362,6 +362,69 @@
         -5,
         16,
         6
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "wash_house": {
+      "texture": "res://assets/props/wash_house.png",
+      "normal": "res://assets/props/wash_house_n.png",
+      "size": [
+        72,
+        60
+      ],
+      "pivot": [
+        36,
+        57
+      ],
+      "footprint": [
+        -32,
+        -16,
+        64,
+        17
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "vegetable_patch": {
+      "texture": "res://assets/props/vegetable_patch.png",
+      "normal": "res://assets/props/vegetable_patch_n.png",
+      "size": [
+        48,
+        34
+      ],
+      "pivot": [
+        24,
+        32
+      ],
+      "footprint": [
+        -22,
+        -14,
+        44,
+        15
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.0
+    },
+    "fence": {
+      "texture": "res://assets/props/fence.png",
+      "normal": "res://assets/props/fence_n.png",
+      "size": [
+        16,
+        24
+      ],
+      "pivot": [
+        8,
+        21
+      ],
+      "footprint": [
+        -8,
+        -3,
+        16,
+        4
       ],
       "light": null,
       "solid": true,

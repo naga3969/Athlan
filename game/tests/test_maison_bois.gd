@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Maisons tout en bois (M1-5b, Q11 : la pierre est réservée aux bâtiments riches) :
 ## maison de madriers (`W`) et écurie (`E`), et touche B du menu de débogage.
@@ -71,11 +71,17 @@ func test_les_maisons_de_bois_se_posent_sur_une_carte() -> void:
 func test_l_ecurie_remplace_la_dependance_de_l_auberge() -> void:
 	var m := MapData.load_file("res://maps/auberge.txt")
 	var kinds := []
+	var inn := Vector2i(-1, -1)
 	for o in m.objects:
 		if o["kind"] == "building":
 			kinds.append(o["name"])
+			if o["name"] == "inn":
+				inn = o["cell"]
 	check("stable" in kinds, "l'écurie doit être posée près de l'auberge : %s" % [kinds])
-	check(not ("house" in kinds), "la maison provisoire a laissé la place à l'écurie")
+	# la maison de notable revient plus loin, à Crest-Ogel (M1-8), mais plus à côté de l'auberge
+	for o in m.objects:
+		if o["kind"] == "building" and o["name"] == "house":
+			check(absi(o["cell"].x - inn.x) > 20, "la maison provisoire a laissé la place à l'écurie (%s)" % o["cell"])
 
 
 func test_le_menu_de_debogage_s_ouvre_avec_b() -> void:
