@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-010 — Verrou entre séances simultanées (2026-12-05)
+Rien n'empêche deux séances de tourner en même temps (une planifiée, une lancée à la main). Pour éviter qu'elles fassent la même tâche : chaque séance pousse sa branche dès le début, et une séance qui trouve une branche `claude/*` récente (< 2 h) sans PR s'arrête. Verrou simple, sans serveur.
 
 ## D-009 — Notes d'Antoine et bible du monde (2026-12-05)
 Les textes longs d'Antoine sur l'univers vont dans `notes/` (un fichier par sujet, jamais modifiés par Claude). Claude les structure dans `docs/monde/`. Ce qu'Antoine écrit fait foi ; ce que Claude ajoute est marqué « proposé » tant qu'il n'est pas validé. `VISION.md` reste une page courte.
