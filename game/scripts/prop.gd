@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -6,7 +6,8 @@ extends StaticBody2D
 ## L'origine du nœud = les pieds de l'objet, ce qui règle le tri en profondeur.
 ## Un décor non « solid » (roseaux, galets) n'a pas de collision ; un décor avec « sway »
 ## se balance au vent (shaders/sway.gdshader). Un décor avec « interact » au manifeste
-## (verbe, texte) rejoint le groupe « interactable » (M2-2, voir Interaction).
+## (verbe, texte) rejoint le groupe « interactable » (M2-2, voir Interaction). Un décor « flat »
+## (planches du ponton, M2-3b) est posé à plat : dessiné sous les personnages, quel que soit le tri.
 
 const SWAY_SHADER := preload("res://shaders/sway.gdshader")
 
@@ -25,6 +26,8 @@ func setup(p_name: String) -> void:
 		push_error("Prop inconnu dans le manifeste : " + p_name)
 		return
 	_data = d
+	if d.get("flat", false):
+		z_index = -5
 	if d.get("interact") is Dictionary:
 		interact = d["interact"]
 		add_to_group("interactable")

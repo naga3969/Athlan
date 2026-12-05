@@ -1,8 +1,14 @@
 # Journal des décisions
 
-Version : 0.23.0 — 2026-12-05
+Version : 0.24.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-035 — Grand lac : carte agrandie à l'ouest, ponton en terrain `=` (2026-12-05)
+- **Carte** : `auberge.txt` passe de 100 à 140 colonnes, ajoutées **à l'ouest** (le lac existant y était déjà, et l'est appartient à Crest-Ogel). Toutes les coordonnées anciennes (repères) sont décalées de 40. Les nouvelles colonnes ont été tracées par un petit script (ellipses déformées par du bruit), puis relues sur la vue d'ensemble ; le script n'est pas gardé : la carte texte reste la source.
+- **Ponton** : un caractère de **terrain** `=` plutôt qu'un objet, parce qu'il change la nature de la case (on y marche au-dessus de l'eau). Sous la planche, la case reste de l'eau pour le shader (rendu, berges) ; `MapData.is_blocked` et la collision de l'eau l'excluent. Le jeu pose une planche par case, choisie selon les voisins (8 bords × 2 variantes, comme un muret qui se raccorde).
+- **Décor à plat** (`flat` au manifeste) : dessiné en `z_index` −5, sous tout ce qui est trié en profondeur, sinon le héros passerait derrière les planches de la case où il se tient.
+- À revoir : si un ponton doit partir vers l'est ou l'ouest (planches dans l'autre sens : une seconde série de tuiles) ; si la pêche (M4) demande de savoir sur quelle case d'eau on lance la ligne.
 
 ## D-034 — Dialogues : format arrêté, faits retenus en mémoire, une seule boîte (2026-12-05)
 - **Format** (affine D-031, documenté pour Antoine dans `game/dialogues/LISEZMOI.md`) : `== nœud`, `Nom : texte` (nom de 3 mots au plus, sans ponctuation ; sinon c'est une description, comme une ligne entre parenthèses), `* réponse -> nœud`, `-> nœud` / `-> fin`, `~ retiens fait` / `~ oublie fait`, conditions `[si fait]` et `[si non fait]` placées n'importe où sur la ligne (plusieurs = toutes). On commence à `== debut`. Le lecteur pose lui-même les espaces insécables (D-033) : on écrit avec des espaces ordinaires.

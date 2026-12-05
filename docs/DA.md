@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.20.0 — 2026-12-05
+Version : 0.21.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -145,6 +145,12 @@ Relecture des captures de toute la carte de l'auberge (jour, crépuscule, nuit) 
 | L'ombre portée des bâtiments (10 px) se voit à peine à côté de celle des arbres | Bâtiments (ombre portée à droite) | relevé, à reprendre avec les murs de côté (bâtiments de biais) |
 | Les trous du mélèze laissent voir les fleurs du sol au travers du feuillage | Arbres (noyau sombre sous le feuillage) | relevé, mineur |
 | La forêt du sud est d'une densité égale partout, sans clairière | Intentions (paysages variés, petits coins qui récompensent l'exploration) | relevé, à traiter avec les panoramas (M8) ou un sous-bois |
+
+## Rive du grand lac *(proposé en M2-3b, à valider par la fusion de la PR)*
+- Le grand lac ferme la carte à l'ouest : rive irrégulière (bruit sur deux échelles), falaises qui tombent dans l'eau au nord, roseaux et galets par endroits sur la rive sud, pas d'arbres au ras de l'eau (2 cases au moins).
+- **Ponton** : planches de mélèze grisé posées en travers, jour sombre entre deux planches, clous sur les longerons, pieux qui dépassent sur les bords libres, traverse et deux pieux au bout ; ombre portée sur l'eau à droite. Posé à plat, toujours sous les personnages. Deux cases de large, pour qu'on y passe et qu'une barque s'y amarre.
+- **Barque** : coque goudronnée sombre, plat-bord clair, intérieur dans l'ombre, liseré clair à la ligne de flottaison ; l'amarre part de la proue vers un pieu.
+- **Cabane du pêcheur** : madriers, plain-pied, pignon de bardeaux, appentis à droite ; tonneaux et caisses devant, séchoir à filets de chanvre (mailles en losange à travers lesquelles on voit le sol) entre la cabane et le ponton.
 
 ## Interface *(proposé en M2-0, à valider par la fusion de la PR)*
 

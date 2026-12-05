@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -31,8 +31,8 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`, et les fichiers de `notes/` modifiés depuis la dernière séance (`git log` sur `notes/`).
 3. **Retours d'Antoine d'abord** : commentaires sur les PR ouvertes (via `gh` ou l'API GitHub si disponibles, sinon ce qu'il a recopié dans `INBOX.md`). Une PR commentée passe avant toute nouvelle tâche : corrige-la sur sa branche.
 4. **Trier l'INBOX** (§ 4).
-5. **Choisir UNE tâche** : la première tâche non faite du jalon en cours dans `ROADMAP.md`, sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
-6. **Réserver puis réaliser** : crée la branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`) depuis `main` à jour et **pousse-la immédiatement** avec un premier commit (la tâche cochée « en cours » dans `ROADMAP.md`), pour qu'une autre séance la voie. Puis réalise la tâche dessus.
+5. **Choisir un lot** : les premières tâches non faites du jalon en cours dans `ROADMAP.md` (une ou plusieurs qui se tiennent : même sujet, ou l'une prépare l'autre), sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
+6. **Réserver puis réaliser** : crée la branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`) depuis `main` à jour et **pousse-la immédiatement** avec un premier commit (les tâches du lot marquées « en cours » dans `ROADMAP.md`), pour qu'une autre séance la voie. Puis réalise la tâche dessus.
 7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige.
 8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
    Si aucun outil de la séance ne permet d'ouvrir une PR, pousse la branche et donne à Antoine le lien `https://github.com/naga3969/athlan/compare/main...<branche>?expand=1`, avec le texte du gabarit prêt à coller.
@@ -43,7 +43,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 
 - **Jamais de push sur `main`, jamais de merge.** Antoine fusionne : la fusion vaut validation.
 - **Pas plus de 2 PR en attente de relecture.** Au-delà, ne commence rien qui en dépende : fais une tâche indépendante (tests, outils, dette, asset isolé) ou termine la séance avec un résumé. Mieux vaut une séance courte qu'une pile de travail non validé.
-- **Une séance = une tâche = une PR.** Si la tâche déborde, livre une étape cohérente et découpe le reste dans la ROADMAP.
+- **Une séance = un lot = une PR** (Q16, option b). Un lot rassemble une à trois tâches de la ROADMAP qui se tiennent ; chaque tâche garde son critère de fin et ses captures. Commence par la première et n'ajoute la suivante que si la précédente est terminée (§ 7). Si le lot déborde, livre les tâches finies et remets le reste dans la ROADMAP.
 - **Autonomie** :
   - tu décides seul : architecture, ordre des tâches, outillage, refactorisation, découpage des jalons → trace dans `DECISIONS.md` ;
   - tu proposes (PR sur les docs avant le code) : toute nouvelle mécanique, tout écart à `DA.md`, tout ajout de dépendance externe ;

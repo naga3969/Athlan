@@ -1,55 +1,42 @@
 # Questions ouvertes
 
-Version : 0.10.0 — 2026-12-05
+Version : 0.11.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q16 — Des séances plus longues, plusieurs tâches à la fois ?
-Tu écris dans l'INBOX : « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift ». C'est exact, et c'est voulu par `CLAUDE.md` § 3 : « Une séance = une tâche = une PR » et « pas plus de 2 PR en attente de relecture ». Ces deux règles te laissent valider chaque pas, mais elles brident le rythme. Je ne les change pas moi-même. Propositions (on peut en combiner) :
-- **(a) Plusieurs tâches par séance, une PR par tâche** : j'enchaîne 2 ou 3 tâches de la ROADMAP, chacune sur sa branche, chacune partant de la précédente si besoin ; il faut alors relever la limite de PR en attente (par exemple à 4).
-- **(b) Une PR par lot** : une séance livre un lot cohérent (ex. M2-3 + M2-4 : dialogues et coffres) dans une seule PR, plus grosse à relire mais un seul clic de fusion.
-- **(c) Avec Q15 (b) ou (c)** : si je fusionne seul ce qui est technique, les PR en attente ne s'accumulent plus et je peux avancer plus vite sans changer la règle d'une tâche par séance.
-- **(d) Plus de séances** : la planification pourrait lancer les séances plus souvent (dans les réglages de la tâche planifiée).
-Pour (a) ou (b), modifie `CLAUDE.md` § 3 (et au besoin le texte de la séance planifiée), ou dis-moi dans l'INBOX quoi y écrire et je te le propose en PR.
-*Bloque : rien ; je reste à une tâche par séance en attendant.*
-
-Option B
-
-### Q15 — Que je fusionne moi-même mes PR ?
-Tu demandes dans l'INBOX : « possible que tu push toi-même en auto ? ». Techniquement oui : la séance a l'accès en écriture au dépôt (je peux d'ailleurs maintenant **ouvrir** les PR moi-même), et GitHub sait fusionner tout seul une PR dès que la CI est verte. Mais deux de tes consignes l'interdisent aujourd'hui : `CLAUDE.md` § 3 (« Jamais de push sur `main`, jamais de merge. Antoine fusionne : la fusion vaut validation ») et le texte de la séance planifiée. Je ne change pas ces règles moi-même. Trois possibilités :
-- **(a) Rien ne change** : tu fusionnes, la fusion vaut validation (2 PR en attente au plus).
-- **(b) Mixte** : je fusionne seul, CI verte, ce qui ne change rien à ton jeu (tests, outils, corrections de bugs, docs de suivi) ; tu gardes la main sur les nouvelles mécaniques, la DA et le monde.
-- **(c) Tout automatique** : je fusionne chaque PR quand la CI est verte, tu relis après coup et tu me signales les retours dans l'INBOX ; le risque est d'empiler du travail non validé.
-Si tu choisis (b) ou (c), il faut modifier toi-même `CLAUDE.md` § 3 et le texte de la séance planifiée (ou me dire précisément quoi y écrire, et tu fusionnes ce changement).
-*Bloque : rien ; je continue en (a) en attendant.*
-
-non mais on oublie je valide a chaque fois 
-
-### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
-Pour entrer dans l'auberge, je propose une **carte d'intérieur à part** : on passe la porte, court fondu au noir, on est dans la salle commune (qui peut être plus grande que la façade ne le laisse croire, comme dans la plupart des jeux du genre). L'autre façon : enlever le toit et voir l'intérieur sur place, mais l'auberge ne fait que 7 × 4 cases dehors, trop peu pour une salle avec comptoir, tables et cheminée. Ça te va ?
-*Bloque : rien tout de suite (M2-5 suivra la proposition si tu ne dis rien d'autre).*
-
-un carte a part oui 
-
-### Q13 — Le calendrier : des noms pour les jours ?
-L'horloge va tourner seule (M2-1) avec une semaine de 7 jours. Les notes parlent d'un calendrier qui commence au traité de la Sambre (an 0) et de fêtes (Veillées des Semailles, Fêtes des Moissons…), mais pas des noms des jours ni des mois. As-tu des noms en tête (ou veux-tu que j'en propose) ? Et en quelle année du calendrier commence la partie ?
-*Bloque : rien (les jours seront numérotés « Jour 1 » à « Jour 7 » en attendant).*
-
-ce sera plus un calendrier lunaire
-
-### Q14 — Qui vit à l'auberge et à Crest-Ogel ?
-Pour M2 je propose : l'**aubergiste** (déjà dessiné), une **servante**, un **palefrenier** à l'écurie ; à Crest-Ogel une **lavandière** au lavoir, un **jardinier** aux potagers et un **ancien** sur le banc. As-tu des noms, des caractères, des secrets pour certains d'entre eux ? Tout ce que j'écrirai sans toi sera marqué *(proposé)* et restera léger (quelques répliques d'accueil).
-*Bloque : rien pour la technique ; le contenu des dialogues de M2-3 et M2-8 restera provisoire sans réponse.*
-
-alors pour crest-orgel je n'ai rien de prevu specialment donc tu peux tout inventer si tu le souhaite. simplement relie dans empire la culture de geberg pour t'inspirer si tu veux tu peux aussi rajouter un forgerons je pense. on va aussi agrandire le lac (de beaucoup) pour faire un cabane de pecheur
+### Q17 — L'auberge en complexe : quelle taille, quels bâtiments ?
+Tu demandes dans l'INBOX d'agrandir l'auberge pour en faire un complexe, et que la taille des maisons soit cohérente avec leur intérieur. Ma proposition (M2-4b) :
+- **Règle d'échelle** : une case dehors = une case dedans. Une pièce se meuble à partir de 4 × 3 cases ; une salle commune avec comptoir, cheminée et quatre tables demande environ 10 × 6 cases. Les façades dehors grandissent en conséquence (les maisons modestes restent petites : une ou deux pièces).
+- **Le complexe de l'Aberu** autour de la cour pavée : le corps principal agrandi (salle commune et cuisine au rez-de-chaussée, chambres à l'étage, environ 11 × 6 cases), une aile en retour pour le dortoir des rouliers et la remise, l'écurie et la grange qui ferment la cour ; un porche d'entrée côté route.
+Ça te va ? Veux-tu autre chose dans le complexe (bains, brasserie, chapelle, forge de maréchal-ferrant) ?
+*Bloque : rien tout de suite ; M2-4b suivra cette proposition si tu ne dis rien d'autre.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
 ## Répondues
+
+### Q16 — Des séances plus longues, plusieurs tâches à la fois ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « Option B » : une séance livre un lot cohérent de tâches dans une seule PR.
+→ `CLAUDE.md` § 2 et § 3 modifiés dans la PR claude/m2-grand-lac (s'applique après sa fusion). À faire par Antoine : le texte de la séance planifiée dit encore « UNE seule tâche » ; le remplacer par « un lot cohérent de tâches (CLAUDE.md § 3) ».
+
+### Q15 — Que je fusionne moi-même mes PR ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « non mais on oublie, je valide à chaque fois ». Option (a) : rien ne change, Antoine fusionne.
+
+### Q14 — Qui vit à l'auberge et à Crest-Ogel ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « pour Crest-Ogel je n'ai rien de prévu spécialement, donc tu peux tout inventer si tu le souhaites ; relis dans Empire la culture de Geberg pour t'inspirer ; tu peux aussi rajouter un forgeron. On va aussi agrandir le lac (de beaucoup) pour faire une cabane de pêcheur. »
+→ `ROADMAP.md` M2-8 (forgeron ajouté, habitants inventés et marqués *proposé*), M2-3b (grand lac et cabane du pêcheur, PR claude/m2-grand-lac).
+
+### Q13 — Le calendrier : des noms pour les jours ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « ce sera plus un calendrier lunaire ».
+→ `MECANIQUES.md` § Idées (« Calendrier lunaire »). Les noms des lunes et des jours restent à trouver : je les proposerai le moment venu, marqués *(proposé)*. En attendant, l'horloge garde « Jour N ».
+
+### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « une carte à part, oui ».
+→ `ROADMAP.md` M2-5 (cartes d'intérieur à part, fondu au noir).
 
 ### Q11 — Toits : faîtage parallèle à la façade ou pignon sur la cour ?
 Réponse (dans QUESTIONS.md, 2026-12-05) : « les bâtiments importants, je pense que c'est bien d'avoir le toit de face, et on montre les pignons sinon. Le style des maisons est pas mal mais il ne faut pas que la pierre : c'est pour les bâtiments assez riches, sinon c'est bois complet aussi. »

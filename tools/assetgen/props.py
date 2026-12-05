@@ -1,11 +1,12 @@
-"""assetgen.props — version 0.5.0
+"""assetgen.props — version 0.6.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
 - une emprise de collision relative au pivot (ignorée si solid=False : on marche à travers),
 - éventuellement une source de lumière (position relative au pivot),
 - éventuellement un balancement au vent (sway = amplitude en px au sommet),
-- éventuellement une interaction (verbe et texte, table de interactions.py, M2-2).
+- éventuellement une interaction (verbe et texte, table de interactions.py, M2-2),
+- éventuellement `flat` : posé à plat, dessiné sous les personnages (planches du ponton, M2-3b).
 
 Les arbres et buissons sont dans trees.py (M1-2).
 """
@@ -17,9 +18,9 @@ from core import Canvas, hash2, hx, lit, mix, noise, quant
 PROPS = {}
 
 
-def prop(name, pivot, footprint, light=None, solid=True, sway=0.0):
+def prop(name, pivot, footprint, light=None, solid=True, sway=0.0, flat=False):
     def deco(fn):
-        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway)
+        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway, flat=flat)
         return fn
     return deco
 
@@ -231,6 +232,7 @@ def build():
             "light": p["light"],
             "solid": p["solid"],
             "sway": p["sway"],
+            "flat": p["flat"],
             "top": int(np.argmax(c.a.max(axis=1) > 0)),  # rangs vides en haut de la toile
         }
         if name in interactions.PROPS:
