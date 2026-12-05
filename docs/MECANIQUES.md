@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.13.1 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -66,7 +66,7 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - On entre par la **porte** (E ou en marchant dessus). L'intérieur est **une carte à part**, au même format texte, avec un court **fondu au noir** ; on ressort par la porte, devant le seuil (Q12).
 - L'intérieur de l'auberge : salle commune (comptoir, tables, bancs, cheminée allumée), cuisine, escalier vers les chambres (l'étage viendra plus tard).
 - Les fenêtres, la cheminée et les lampes éclairent l'intérieur selon l'heure.
-- Pourquoi pas sur place, toit enlevé : l'auberge fait 7 × 4 cases dehors, trop peu pour une salle commune vivable à l'échelle des personnages ; un intérieur à part peut être plus grand que la façade (convention admise du genre).
+- Pourquoi pas sur place, toit enlevé : Antoine a choisi une carte à part (Q12). L'intérieur a la taille de la façade (une case dehors = une case dedans, `DA.md` § Échelle des bâtiments) : l'auberge a été agrandie à 11 × 6 cases pour tenir sa salle commune (M2-4b).
 
 #### Les PNJ vivent (M2-7, M2-8)
 - Chaque PNJ suit un **emploi du temps** : des lieux par tranche horaire (« 6 h : écurie ; 8 h : salle commune ; 22 h : chambre »), écrit dans un fichier texte par PNJ.

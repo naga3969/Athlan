@@ -1080,43 +1080,50 @@
       "roof": "res://assets/buildings/inn_roof.png",
       "roof_normal": "res://assets/buildings/inn_roof_n.png",
       "size": [
-        135,
-        127
+        199,
+        139
       ],
       "pivot": [
-        63,
-        123
+        95,
+        135
       ],
       "cells": [
-        7,
-        4
+        11,
+        6
       ],
       "anchor": [
-        3,
-        3
+        5,
+        5
       ],
       "footprint": [
-        -56,
-        -63,
-        112,
-        64
+        -88,
+        -95,
+        176,
+        96
       ],
       "roof_kind": "front",
       "roof_material": "shingle",
       "construction": "stone",
       "roof_rect": [
-        -61,
-        -121,
-        122,
-        58
+        -93,
+        -133,
+        186,
+        70
       ],
-      "ground": "fwfdfwf",
-      "upper": "wfwfwfw",
+      "ground": "fwfwfdfwfwf",
+      "upper": "wfwfwfwfwfw",
       "storeys": 2,
-      "body_cells": 7,
+      "body_cells": 11,
       "lean_to": null,
       "wall_height": 68,
       "lights": [
+        {
+          "offset": [
+            -80,
+            -20
+          ],
+          "kind": "ground"
+        },
         {
           "offset": [
             -48,
@@ -1140,6 +1147,20 @@
         },
         {
           "offset": [
+            48,
+            -20
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            -31,
+            -53
+          ],
+          "kind": "upper"
+        },
+        {
+          "offset": [
             1,
             -53
           ],
@@ -1154,7 +1175,84 @@
         }
       ],
       "chimney": [
-        31,
+        47,
+        -133
+      ]
+    },
+    "inn_annex": {
+      "texture": "res://assets/buildings/inn_annex.png",
+      "normal": "res://assets/buildings/inn_annex_n.png",
+      "roof": "res://assets/buildings/inn_annex_roof.png",
+      "roof_normal": "res://assets/buildings/inn_annex_roof_n.png",
+      "size": [
+        119,
+        127
+      ],
+      "pivot": [
+        47,
+        123
+      ],
+      "cells": [
+        6,
+        4
+      ],
+      "anchor": [
+        2,
+        3
+      ],
+      "footprint": [
+        -40,
+        -63,
+        96,
+        64
+      ],
+      "roof_kind": "front",
+      "roof_material": "shingle",
+      "construction": "log",
+      "roof_rect": [
+        -45,
+        -121,
+        106,
+        58
+      ],
+      "ground": "fdfwCC",
+      "upper": "wfwfss",
+      "storeys": 2,
+      "body_cells": 6,
+      "lean_to": null,
+      "wall_height": 68,
+      "lights": [
+        {
+          "offset": [
+            -32,
+            -26
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            0,
+            -26
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            -15,
+            -53
+          ],
+          "kind": "upper"
+        },
+        {
+          "offset": [
+            17,
+            -53
+          ],
+          "kind": "upper"
+        }
+      ],
+      "chimney": [
+        -17,
         -121
       ]
     },

@@ -1,4 +1,4 @@
-# version 0.13.0
+# version 0.14.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -51,6 +51,8 @@ const BUILDING_CHARS := {
 	"Q": "cottage", "K": "tall_house", "V": "shed_house", "U": "longhouse",
 	# rive du grand lac (M2-3b)
 	"Y": "fisher_hut",
+	# auberge en complexe (M2-4b) : aile du dortoir des rouliers et de la remise
+	"D": "inn_annex",
 }
 const SPAWN_CHAR := "@"
 
@@ -195,7 +197,7 @@ func points_of_interest() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"name": "Départ", "cell": spawn}]
 	var names := {"inn": "Auberge", "house": "Maison", "log_house": "Maison de bois", "stable": "Écurie", "barn": "Grange",
 		"cottage": "Chalet", "tall_house": "Maison haute", "shed_house": "Maison à appentis", "longhouse": "Longère",
-		"fisher_hut": "Cabane du pêcheur"}
+		"fisher_hut": "Cabane du pêcheur", "inn_annex": "Aile de l'auberge"}
 	for o in objects:
 		if o["kind"] == "building":
 			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})

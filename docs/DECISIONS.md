@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.25.0 — 2026-12-05
+Version : 0.26.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-037 — Échelle : une case dehors = une case dedans ; l'auberge en complexe (2026-12-05)
+- **Règle** : l'intérieur d'un bâtiment a la taille de son emprise (D-030 et MECANIQUES avaient admis un intérieur plus grand que la façade ; Antoine veut au contraire que la taille des maisons corresponde à leur intérieur, INBOX du 2026-12-05). Repères chiffrés dans `DA.md` § Échelle des bâtiments.
+- **Auberge** : le modèle `inn` passe de 7 × 4 à 11 × 6 cases (toit de face ramené à 58 px pour qu'il n'écrase pas la façade) plutôt qu'un nouveau modèle : il n'y a qu'une auberge, et les cartes qui l'utilisaient (auberge, bac à sable) ont été dégagées en conséquence.
+- **Aile** en retour impossible pour l'instant : le générateur ne dessine que des façades vues de face (pas de murs de côté, reste de M1-4). L'aile du dortoir et de la remise (`inn_annex`, lettre `D`) est donc un bâtiment de face, aligné sur l'auberge, à sa gauche ; la cour pavée est prolongée devant elle. Le porche côté route et une vraie aile en retour attendent les murs de côté.
+- Proposition Q17 suivie (pas de réponse, non bloquante) ; Q17 reste ouverte pour les ajouts (bains, brasserie, chapelle, forge de maréchal-ferrant).
+- À revoir : si un intérieur se révèle trop étroit une fois meublé (M2-6), on agrandit la façade, pas l'intérieur.
 
 ## D-036 — Coffres : état retenu comme un fait, contenu dans la carte (2026-12-05)
 - **État** : un coffre ouvert le reste pour la partie grâce au fait `ouvert:<carte>:x,y` (le même registre `Facts` que les dialogues, M2-3), et non par une simple variable du nœud : la carte sera rechargée dès qu'on entrera dans un intérieur (M2-5), et la sauvegarde (M3) écrira tous les faits d'un coup. Le nom de la carte vient du fichier (`MapData.id`).

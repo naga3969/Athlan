@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.22.0 — 2026-12-05
+Version : 0.23.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -101,6 +101,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
   - deux étages séparés par la **sablière du plancher**, en saillie ; fenêtres à appui et linteau de bois au rez-de-chaussée, volets et géraniums à l'étage ; porte à poteaux de bois ;
   - **écurie** : porte à deux vantaux superposés (celui du haut ouvert sur la pénombre et le foin du râtelier), **porte de fenil** à l'étage avec sa poutre de levage et du foin qui dépasse ; aucune fenêtre éclairée la nuit.
   - **grange** *(proposé en M1-5c)* : plus grande (6 × 4 cases), **porte charretière** de deux cases de large et de 35 px de haut (une charrette de foin y passe) sous un linteau massif, vantail droit entrouvert sur la pénombre ; étage de fenil en **planches à claire-voie** (jours sombres où l'on devine le foin) et deux portes de fenil ; toit de bardeaux à pignon ; un **chemin de terre** mène à la porte ; aucune fenêtre éclairée la nuit.
+
+## Échelle des bâtiments *(proposé en M2-4b, à valider par la fusion de la PR)*
+
+- **Une case dehors = une case dedans.** Le sol d'un intérieur (M2-5) a la taille de l'emprise du bâtiment (largeur × profondeur en cases) ; le mur du fond se dessine en plus, sur deux rangs, au-dessus (non praticable), et les murs de côté sont fins, pris sur le bord. Un étage a la même emprise que le rez-de-chaussée.
+- Repères, à l'échelle des personnages (2 cases de haut, porte de 31 px) : **une pièce se meuble à partir de 4 × 3 cases** (un lit, un coffre, une table et de quoi passer) ; une **salle commune** demande **7 × 6 cases** (comptoir, cheminée, quatre tables, deux cases de passage) ; une cuisine 4 × 6.
+- Gabarits : chalet et cabane 3 × 3 (une pièce) ; maison modeste 4 × 3 (une pièce et un coin) ; maison de notable 4 × 3 avec étage ; longère et maison à appentis 6 × 3 (logis et bûcher) ; écurie 5 × 3 (trois stalles) ; grange 6 × 4 ; **auberge 11 × 6** avec étage (salle commune 7 × 6 et cuisine 4 × 6 en bas, chambres en haut) ; **aile de l'auberge 6 × 4** (dortoir des rouliers 4 × 4, remise 2 × 4 pour une charrette).
+- Un bâtiment qui doit abriter plus grandit sur la carte : on n'agrandit pas l'intérieur au-delà de la façade (la convention « plus grand dedans que dehors » est abandonnée, D-037).
+- **L'auberge en complexe** : corps principal en pierre et colombages, aile en madriers à sa gauche (même alignement de façade, toit de face en bardeaux), écurie et grange à droite ; une seule cour pavée court devant le tout.
 
 ## Props de la cour *(proposé en M1-6, à valider par la fusion de la PR)*
 
