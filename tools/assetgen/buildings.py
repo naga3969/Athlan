@@ -1,4 +1,4 @@
-"""assetgen.buildings — version 0.6.0
+"""assetgen.buildings — version 0.7.0
 
 Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
@@ -1085,3 +1085,7 @@ building("shed_house", cells=(6, 3), ground="fwdf", upper="wffw", lit=(3, 102),
 building("longhouse", cells=(6, 3), ground="fwfd", upper="", lit=(0, 2),
          roof="gable", material="shingle", pitch=0.55, chimney=1, seed=7800, construction="log",
          lean_to=("l", 2))
+# rive du grand lac (M2-3b) : cabane du pêcheur, basse, avec un appentis à droite pour les filets et les rames.
+building("fisher_hut", cells=(5, 3), ground="wdf", upper="", lit=(2,),
+         roof="gable", material="shingle", pitch=0.9, chimney=0, seed=7850, construction="log",
+         lean_to=("r", 2))

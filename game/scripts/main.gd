@@ -1,4 +1,4 @@
-# version 0.11.0
+# version 0.12.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -87,6 +87,12 @@ func load_map(m: MapData) -> void:
 			node = n
 		node.position = m.cell_to_feet(o["cell"])
 		world.add_child(node)
+	# Ponton (M2-3b) : une planche à plat par case `=` du terrain.
+	for t: Dictionary in m.pier_tiles():
+		var jp := Prop.new()
+		jp.setup(t["name"])
+		jp.position = m.cell_to_feet(t["cell"])
+		world.add_child(jp)
 	camera = Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0

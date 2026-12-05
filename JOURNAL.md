@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.23.0 — 2026-12-05
+Version : 0.24.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-3b Le grand lac et la cabane du pêcheur (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte, `main` vert (95 tests). Réponses d'Antoine reportées (Q12 carte à part, Q13 calendrier lunaire, Q14 Crest-Ogel libre + forgeron + grand lac, Q15 il fusionne, Q16 option b → `CLAUDE.md` § 2-3 en « une séance = un lot = une PR »). INBOX triée : grand lac → cette tâche (M2-3b, retour d'Antoine prioritaire sur M2-4) ; auberge en complexe et échelle → M2-4b et Q17. Carte élargie de 40 colonnes à l'ouest, grand lac jusqu'au bord, ponton praticable (terrain `=`), barque, séchoir à filets, cabane du pêcheur ; 4 tests (99 au total). D-035.
+- Appris / piégeux : un décor qu'on foule (ponton) ne peut pas être trié en profondeur comme les autres : avec le pivot en bas de la case, le héros passe **derrière** la planche de sa propre case ; d'où `flat` (z_index −5). La collision de l'eau prend un `Callable` : passer `map.is_open_water` suffit à percer le ponton. Le bruit seul sur des ellipses donne une rive trop lisse : deux échelles de bruit (4,5 et 2 cases).
+- Prochaine étape : M2-4 (coffres) puis M2-4b (auberge en complexe, selon la réponse à Q17) ; avec la règle du lot (si fusionnée), les deux peuvent aller ensemble.
 
 ## 2026-12-05 — M2-3 Dialogues (séance planifiée)
 - Fait : aucune séance concurrente, aucune PR ouverte, INBOX vide, `main` vert (90 tests). Lecteur de dialogues au format maison (D-031 affiné en D-034), faits retenus pour la partie, boîte qui écrit le texte et propose 2 à 4 réponses (clavier, chiffres, souris), premier dialogue de l'aubergiste *(proposé, Q14)*, guide `game/dialogues/LISEZMOI.md` pour Antoine, option de capture `--talk` ; 5 tests (95 au total).

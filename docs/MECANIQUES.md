@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.12.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -92,6 +92,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7a, C-7b |
 | Métiers : une mécanique propre à chacun | Chaque métier = une ou plusieurs compétences, avec une mécanique spécifique. **Botaniste** : toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques. **Pêcheur** : poissons selon le lieu, l'heure, le temps qu'il fait, l'appât. **Cuisinier** : recettes selon les aliments, plats qui donnent des bonus. **Alchimiste** : mécanique déjà pensée par Antoine, qu'il fournira, liée à la botanique. **Forgeron** : mécanique de forge inspirée de *Kingdom Come: Deliverance II*. **Chasseur** : traque, qualité des animaux. Aussi **mineur**, **tailleur**, **bijoutier** ; et en trouver d'autres | 2026-12-05 (INBOX) | C-7a, puis M4 ; l'alchimie attend le texte d'Antoine |
 | Métiers et ressources | Commencer à rédiger les mécaniques de métier, avec les différents objets à récolter | 2026-12-05 (INBOX) | C-7a (prochaine de la piste C), puis M4 |
+| Calendrier lunaire | « Ce sera plus un calendrier lunaire » : les mois suivent les lunes (noms des lunes et des jours à proposer) | 2026-12-05 (Q13) | M3 ou plus tard (l'horloge de M2-1 affiche « Jour N » en attendant) |
 | Rencontres sur la route | Des bandits surgissent : on se bat, on paie, on les convainc, voire on les recrute ; les routes ont leurs dangers et leurs découvertes | 2026-12-05 (VISION § 5) | C-4, C-2 |
 | Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M12 |
 | Le camp et les compagnons | Le hub du jeu est « le camp », qui prend l'importance que le joueur lui donne ; le joueur voyage surtout seul, ses compagnons restent au camp, chez lui ou dans ses commerces | 2026-12-05 (VISION § 8 et 9) | C-8 |

@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.2.0
+"""assetgen.interactions — version 0.3.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -27,6 +27,14 @@ PROPS = {
     "wash_house": {
         "verb": "Examiner",
         "text": "Le lavoir de Crest-Ogel. L'eau du bassin est froide et sent la cendre du savon\u00a0; la pierre est usée là où l'on frotte.",
+    },
+    "boat": {
+        "verb": "Examiner",
+        "text": "Une barque à fond plat, goudronnée de frais. Deux avirons reposent sous les bancs, et l'odeur du poisson ne la quitte plus.",
+    },
+    "net_rack": {
+        "verb": "Examiner",
+        "text": "Des filets de chanvre mis à sécher, lestés de pierres percées. Quelques mailles déchirées attendent d'être reprisées.",
     },
 }
 

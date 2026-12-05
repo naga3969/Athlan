@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.23.0 — 2026-12-05
+Version : 0.24.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -127,15 +127,21 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : tests du lecteur de dialogue (embranchement, fait retenu, condition) ; capture d'une conversation avec choix.*
   *Fait (PR claude/m2-dialogues) : lecteur `scripts/dialogue.gd` (passages, répliques, descriptions entre parenthèses, réponses, sauts, `~ retiens` / `~ oublie`, `[si …]` / `[si non …]`, typographie automatique, fautes signalées à la ligne) ; faits de la partie (`scripts/facts.gd`) ; la boîte de M2-2 écrit le texte lettre à lettre et propose les réponses sous la réplique (haut / bas, chiffres 1 à 4, survol et clic, Entrée, Échap) ; `game/dialogues/aubergiste.txt` (accueil, retour, soupe, le nom de l'Aberu, nouvelles des montagnes ; *proposé*, Q14) et `LISEZMOI.md` (le format, pour qu'Antoine écrive les siens) ; `--talk` pour les captures ; 5 tests (95 au total). D-034. À vérifier par Antoine : la vitesse d'écriture, le choix au clavier et à la souris, le ton de l'aubergiste.*
   *Reste pour plus tard : portraits ; variables chiffrées et tests de compétence (C-1, C-5) ; dialogues des habitants (M2-8).*
+- [x] M2-3b **Le grand lac et la cabane du pêcheur** (INBOX et Q14, 2026-12-05) : la carte s'agrandit vers l'ouest ; le lac devient un grand lac qui ferme la carte à l'ouest ; sur sa rive sud, une cabane de pêcheur en madriers, un ponton de planches sur lequel on marche, une barque amarrée, un séchoir à filets.
+  *Fin : la carte se charge sans erreur, le ponton se parcourt à pied mais pas l'eau autour (test) ; vue d'ensemble de la carte et captures jour / crépuscule / nuit de la cabane.*
+  *Fait (PR claude/m2-grand-lac) : carte de 140 × 50 (40 colonnes ajoutées à l'ouest), grand lac jusqu'au bord ouest ; `tools/assetgen/lake.py` (planches de ponton, barque, séchoir à filets), bâtiment `fisher_hut` (`Y`) ; terrain `=` (ponton praticable), décor `flat` ; textes d'examen de la barque et du séchoir *(proposés)* ; 4 tests (99 au total). D-035, `DA.md` § Rive du grand lac. À vérifier par Antoine : la taille et la forme du lac, l'emplacement de la cabane, marcher sur le ponton (repère « Le ponton » du menu B).*
+  *Reste pour plus tard : pêcher (M4) ; ponton orienté est-ouest ; intérieur de la cabane (après M2-5).*
 - [ ] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.
   *Fin : test (fermé, ouvert, reste ouvert) ; captures.*
+- [ ] M2-4b **L'auberge en complexe, l'échelle des bâtiments** (INBOX, 2026-12-05) : agrandir l'auberge en un ensemble de bâtiments autour de la cour, et fixer une règle d'échelle pour que la taille des maisons dehors corresponde à leur intérieur et aux personnages. Proposition dans Q17 (non bloquante).
+  *Fin : règle d'échelle écrite dans `DA.md` ; auberge agrandie sur la carte ; captures. À faire avant M2-5 et M2-6, qui en dépendent.*
 - [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
   *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
 - [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit.
   *Fin : planche d'aperçu du mobilier ; captures jour / nuit de la salle commune ; `DA.md` § Intérieurs proposé.*
 - [ ] M2-7 **Les PNJ se déplacent** : recherche de chemin sur la grille (bâtiments, eau, objets, héros), emploi du temps par PNJ (`game/pnj/*.txt` : heure → lieu → action), passage des portes, saut direct quand le PNJ est hors de vue ; l'aubergiste suit le sien (écurie le matin, salle commune le jour, chambre la nuit).
   *Fin : tests (chemin trouvé autour d'un bâtiment, arrivée à l'heure, passage d'une porte) ; capture ou GIF d'un trajet ; menu de débogage : afficher le chemin des PNJ.*
-- [ ] M2-8 **Habitants** : 4 à 5 nouveaux personnages au générateur (variations de vêtements, de silhouettes et de coiffes de Geberg), placés avec leur emploi du temps et quelques répliques : servante et palefrenier à l'auberge, lavandière, jardinier et ancien à Crest-Ogel *(proposés, Q14)*.
+- [ ] M2-8 **Habitants** : 4 à 5 nouveaux personnages au générateur (variations de vêtements, de silhouettes et de coiffes de Geberg), placés avec leur emploi du temps et quelques répliques : servante et palefrenier à l'auberge, lavandière, jardinier, ancien et forgeron à Crest-Ogel (Q14 : Antoine laisse inventer Crest-Ogel en s'inspirant de la culture de Geberg dans `notes/Empire`, et ajoute un forgeron ; tout reste *proposé*).
   *Fin : planche d'aperçu des personnages ; captures du village habité à trois heures de la journée.*
 - [ ] M2-9 **Passe de DA de M2** (D-029) : relecture de l'interface et de l'intérieur contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*

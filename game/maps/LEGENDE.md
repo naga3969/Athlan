@@ -1,6 +1,6 @@
-# Légende des cartes — version 0.13.0
+# Légende des cartes — version 0.14.0
 
-Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, et l'entrée du village de Crest-Ogel à l'est, M1-8) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
+Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -14,13 +14,16 @@ Les lignes qui commencent par `#` sont des commentaires.
 | `#` | pavés | `assets/terrains/cobble.png` |
 | `~` | eau dormante (mare) | `assets/terrains/water.png`, animée par le shader du sol |
 | `>` `<` `^` `v` | eau courante, le caractère donne le sens du courant (est, ouest, nord, sud) | idem |
+| `=` | ponton (M2-3b) | de l'eau dessous, mais on y marche ; le jeu y pose une planche à plat |
 | `%` | falaise (haut plateau rocheux) | `assets/terrains/cliff_face.png` et `cliff_top.png`, assemblées par le shader du sol |
 
 Un chemin de terre (`:`) long dans un sens et large de 2 à 4 cases dans l'autre reçoit des **ornières** dans son sens, tracées par le shader ; pas d'ornières aux croisements ni sur les petites taches. L'herbe (`.`) reçoit des fleurs par plages, sans rien à écrire dans la carte.
 
 **Falaises** (`%`) : chaque colonne de `%` est un morceau de plateau vu en trois-quarts. Le shader dessine la **face de roche** (≈ 46 px, soit 3 cases) en bas de la colonne, le **dessus du plateau** (herbe et dalles) au-dessus, une ombre et des cailloux au pied, un flanc clair à gauche et sombre à droite quand le plateau s'arrête. Une colonne de `%` doit faire **au moins 4 cases** de haut, sauf si elle touche le haut de la carte (elle continue alors au-delà). Un pied en escalier d'une colonne à l'autre fait un ressaut de la paroi. On ne traverse pas une falaise ; des arbres peuvent être posés sur le plateau (calque objets).
 
-L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres terrains ; le shader ajoute des hauts-fonds clairs côté eau et une berge mouillée côté terre. Le héros ne peut pas démarrer dans l'eau.
+**Ponton** (`=`) : se pose dans l'eau, en colonne de deux cases de large qui part de la terre ferme vers le nord (les planches sont posées en travers, d'est en ouest). Les bords libres reçoivent un longeron et des pieux, le bout (rien au nord) une traverse.
+
+L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés comme les autres terrains ; le shader ajoute des hauts-fonds clairs côté eau et une berge mouillée côté terre. Le héros ne peut pas démarrer dans l'eau.
 
 ## [objets]
 
@@ -49,6 +52,8 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `m` | muret de pierre sèche | une case de muret ; des `m` côte à côte (d'ouest en est) forment un mur continu |
 | `l` | lavoir couvert | bassin de pierre sous un auvent, ≈ 4 cases de large ; laisser de la place devant (on y vient laver) |
 | `j` | potager | planche de 3 × 2 cases, rangs de choux, poireaux et salades ; on marche dedans |
+| `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
+| `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
 | `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
 | `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
@@ -58,11 +63,12 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `Q` | chalet de plain-pied (madriers) | bâtiment de 3 × 3 cases, bas, toit végétalisé ; porte sur la 2e case |
 | `K` | maison haute (pierre et colombages) | bâtiment de 3 × 3 cases, étroit, pignon très pentu ; porte sur la 2e case ; ≈ 9 cases de haut avec le toit |
 | `V` | maison à appentis (madriers) | bâtiment de 6 × 3 cases : maison de 4 cases et appentis bûcher de 2 cases à droite ; porte sur la 3e case |
+| `Y` | cabane du pêcheur (madriers) | bâtiment de 5 × 3 cases : logis de plain-pied de 3 cases et appentis de 2 cases à droite ; porte sur la 2e case |
 | `U` | longère basse à appentis (madriers) | bâtiment de 6 × 3 cases : appentis de 2 cases à gauche, logis de plain-pied de 4 cases ; porte sur la 6e case |
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
 
-**Bâtiments** (`A`, `H`, `W`, `E`, `F`, `Q`, `K`, `V`, `U`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 2 à 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière, et ne pas poser d'objet ni de bâtiment dans les ≈ 6 à 9 cases qui sont derrière, dans les mêmes colonnes (ils seraient cachés). La porte n'est pas toujours sur la case d'ancrage (voir la colonne « Remarque »). Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
+**Bâtiments** (`A`, `H`, `W`, `E`, `F`, `Q`, `K`, `V`, `U`, `Y`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 2 à 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière, et ne pas poser d'objet ni de bâtiment dans les ≈ 6 à 9 cases qui sont derrière, dans les mêmes colonnes (ils seraient cachés). La porte n'est pas toujours sur la case d'ancrage (voir la colonne « Remarque »). Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
 
 ## [reperes] (facultatif)
 

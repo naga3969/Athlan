@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name WaterBody
 extends StaticBody2D
 ## Rend l'eau infranchissable à pied : un rectangle de collision par suite de cases d'eau
@@ -8,7 +8,7 @@ extends StaticBody2D
 
 func setup(map: MapData) -> void:
 	name = "Water"
-	add_rows(self, map, map.is_water)
+	add_rows(self, map, map.is_open_water)  # le ponton se traverse (M2-3b)
 
 
 ## Ajoute à `body` un rectangle par suite de cases consécutives d'une ligne où `blocked(case)` est vrai.

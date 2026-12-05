@@ -1,4 +1,4 @@
-# version 0.11.0
+# version 0.12.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -11,7 +11,14 @@ const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
 	"~": "water", ">": "water", "<": "water", "^": "water", "v": "water",
 	"%": "grass",
+	"=": "water",
 }
+## Ponton (`=`, M2-3b) : de l'eau dessous (dessinée par le shader), mais on y marche ; le jeu
+## y pose une planche à plat choisie selon les cases de ponton voisines (pier_tiles()).
+const PIER_CHAR := "="
+const PIER_WEST := 1
+const PIER_EAST := 2
+const PIER_END := 4
 ## Falaise (`%`) : case du haut plateau rocheux, infranchissable. Le shader du sol y dessine
 ## la face de roche (en bas de chaque colonne de `%`) et le dessus du plateau ; sous le dessin,
 ## le terrain de la case vaut de l'herbe (pour les bords déformés des terrains voisins).
@@ -28,6 +35,8 @@ const OBJECT_CHARS := {
 	"p": "well", "a": "trough", "f": "hay", "n": "bench", "e": "inn_sign", "c": "cart", "m": "dry_wall",
 	# entrée de Crest-Ogel (M1-8)
 	"l": "wash_house", "j": "vegetable_patch", "k": "fence",
+	# rive du grand lac (M2-3b)
+	"s": "net_rack", "q": "boat",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
@@ -36,6 +45,8 @@ const BUILDING_CHARS := {
 	"A": "inn", "H": "house", "W": "log_house", "E": "stable", "F": "barn",
 	# village organique (M1-8b) : chalet de plain-pied, maison haute, maison à appentis, longère
 	"Q": "cottage", "K": "tall_house", "V": "shed_house", "U": "longhouse",
+	# rive du grand lac (M2-3b)
+	"Y": "fisher_hut",
 }
 const SPAWN_CHAR := "@"
 
@@ -45,6 +56,7 @@ var cell := 16
 var terrain := PackedByteArray()   ## identifiant de terrain par case (cf. manifeste)
 var water := PackedByteArray()     ## 1 si la case est de l'eau (infranchissable à pied)
 var cliff := PackedByteArray()     ## 1 si la case est une falaise (infranchissable)
+var pier := PackedByteArray()      ## 1 si la case est un ponton (eau dessous, mais on y marche)
 var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dormante ou terre)
 var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, cell: Vector2i}
 var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
@@ -90,6 +102,7 @@ static func parse(text: String) -> MapData:
 	m.water.resize(m.width * m.height)
 	m.cliff.resize(m.width * m.height)
 	m.flow.resize(m.width * m.height)
+	m.pier.resize(m.width * m.height)
 	for y in m.height:
 		var row: String = rows[y]
 		if row.length() != m.width:
@@ -100,6 +113,7 @@ static func parse(text: String) -> MapData:
 			m.terrain[y * m.width + x] = ids.get(t_name, 0)
 			m.water[y * m.width + x] = 1 if t_name == WATER else 0
 			m.cliff[y * m.width + x] = 1 if ch == CLIFF_CHAR else 0
+			m.pier[y * m.width + x] = 1 if ch == PIER_CHAR else 0
 			m.flow[y * m.width + x] = FLOW_CHARS.get(ch, Vector2.ZERO)
 	var orows: Array = layers["objets"]
 	for y in orows.size():
@@ -147,7 +161,8 @@ func _check_landmarks() -> void:
 func points_of_interest() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"name": "Départ", "cell": spawn}]
 	var names := {"inn": "Auberge", "house": "Maison", "log_house": "Maison de bois", "stable": "Écurie", "barn": "Grange",
-		"cottage": "Chalet", "tall_house": "Maison haute", "shed_house": "Maison à appentis", "longhouse": "Longère"}
+		"cottage": "Chalet", "tall_house": "Maison haute", "shed_house": "Maison à appentis", "longhouse": "Longère",
+		"fisher_hut": "Cabane du pêcheur"}
 	for o in objects:
 		if o["kind"] == "building":
 			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})
@@ -226,9 +241,39 @@ func is_cliff(c: Vector2i) -> bool:
 	return cliff[c.y * width + c.x] == 1
 
 
-## Case infranchissable par le terrain (eau ou falaise).
+func is_pier(c: Vector2i) -> bool:
+	return pier.size() == width * height and pier[c.y * width + c.x] == 1
+
+
+## Eau où l'on ne peut pas marcher (l'eau sous un ponton se traverse).
+func is_open_water(c: Vector2i) -> bool:
+	return is_water(c) and not is_pier(c)
+
+
+## Case infranchissable par le terrain (eau hors ponton, ou falaise).
 func is_blocked(c: Vector2i) -> bool:
-	return is_water(c) or is_cliff(c)
+	return is_open_water(c) or is_cliff(c)
+
+
+## Planches du ponton : une par case `=`, nommée `jetty_<bords>_<variante>` (voir assetgen/lake.py) :
+## bords = PIER_WEST si la case à l'ouest n'est pas du ponton, + PIER_EAST, + PIER_END si rien au nord ;
+## variante = parité de la ligne.
+func pier_tiles() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for y in height:
+		for x in width:
+			var c := Vector2i(x, y)
+			if not is_pier(c):
+				continue
+			var edges := 0
+			if x == 0 or not is_pier(c + Vector2i.LEFT):
+				edges += PIER_WEST
+			if x == width - 1 or not is_pier(c + Vector2i.RIGHT):
+				edges += PIER_EAST
+			if y == 0 or not is_pier(c + Vector2i.UP):
+				edges += PIER_END
+			out.append({"cell": c, "name": "jetty_%d_%d" % [edges, y % 2]})
+	return out
 
 
 func flow_at(c: Vector2i) -> Vector2:
