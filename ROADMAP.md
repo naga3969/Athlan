@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.1.1 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -23,6 +23,8 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 - [ ] M0-6 Premier passage de la CI sur GitHub et version web en ligne *(critère : lien Pages jouable)*
 
 ## M1 — Un écran (proposition de découpage, à affiner au démarrage)
+
+- [ ] M1-0 Découpage de M1 avec les retours d'Antoine (INBOX du 2026-12-05) *(en cours, claude/m1-decoupage)*
 
 - [ ] M1-1 Eau : terrain animé par shader (mare), berges, roseaux
 - [ ] M1-2 Bâtiment modulaire : murs à colombages, fondations, porte (assets par morceaux assemblables)
