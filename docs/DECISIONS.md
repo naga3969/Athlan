@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.20.0 — 2026-12-05
+Version : 0.21.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-032 — L'horloge qui tourne seule : réglages et choix techniques (2026-12-05)
+- **Vitesse** : 1 minute réelle = 1 heure de jeu (`DayNight.NORMAL_SPEED`), comme dans la fiche validée ; une ligne à changer si c'est trop rapide en jouant.
+- **Jours** : seul `advance()` (le temps qui s'écoule) fait passer au jour suivant ; `set_hour()` règle l'heure sans changer de jour (menu de débogage, captures, tests). Le compteur `day` part de 1 et ne s'arrête pas ; le jour de la semaine (1 à 7) s'en déduit. Il servira aux emplois du temps (M2-7) et à la sauvegarde (M3).
+- **Aube** : quatrième moment, ajouté **en indice 3** de `PHASES` pour ne pas changer les indices 0 à 2 (`--phase`, captures, tests existants). `tools/capture.sh` produit désormais quatre images (`aube.png` en plus).
+- **Captures** : le temps est arrêté dès qu'on lance une capture (heure exacte du moment demandé).
+- **Coût** : l'heure change à chaque image ; les lampes ne sont reparcourues que lorsqu'elles s'allument ou s'éteignent, et l'ambiance ne recalcule à chaque image que ce qui dépend de la lumière (nuages, lucioles), plus la fumée et le vent.
+- **Police** : l'horloge utilise la police du moteur en attendant la police pixel de `assetgen` prévue en M2-2 (`DA.md` § Interface) ; elle en changera à ce moment-là.
 
 ## D-031 — Dialogues dans des fichiers texte maison, sans greffon (2026-12-05)
 Les dialogues s'écriront dans `game/dialogues/<pnj>.txt`, un format maison lu par un petit lecteur GDScript, plutôt qu'avec un greffon (Dialogic, Ink, Yarn) : aucune dépendance externe à installer en séance ou en CI (D-007), un texte lisible et modifiable en diff par Antoine comme par Claude (même esprit que les cartes, D-003). Esquisse du format (à affiner en M2-3) :

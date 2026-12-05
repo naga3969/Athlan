@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -8,18 +8,27 @@ extends CanvasModulate
 ## L'heure est continue (0 à 24 h) : entre deux repères de KEYS, couleurs et énergie
 ## du soleil sont interpolées. Les trois moments historiques (jour, crépuscule, nuit)
 ## sont des heures précises qui redonnent exactement les réglages d'origine.
-## Le temps est arrêté par défaut (time_speed = 0) ; le menu de débogage le fait avancer.
+## Le temps passe tout seul (M2-1) : 1 minute réelle = 1 heure de jeu (NORMAL_SPEED), le jour
+## change à minuit (day, semaine de 7 jours numérotés en attendant Q13). Le menu de débogage
+## l'arrête ou l'accélère ; `paused` le suspend (dialogues, M2-3) ; les captures l'arrêtent.
 
 signal phase_changed(index: int, label: String)
 signal hour_changed(hour: float)
+signal day_changed(day: int)
 
 const PHASES := [
 	{"label": "jour", "hour": 12.0, "ambient": Color(0.86, 0.85, 0.82), "sun": Color(1.0, 0.94, 0.8), "sun_energy": 0.32},
 	{"label": "crépuscule", "hour": 19.5, "ambient": Color(0.62, 0.5, 0.6), "sun": Color(1.0, 0.6, 0.4), "sun_energy": 0.22},
 	{"label": "nuit", "hour": 0.0, "ambient": Color(0.17, 0.2, 0.36), "sun": Color(0.5, 0.6, 0.9), "sun_energy": 0.06},
+	# Aube (M2-1) : plus froide et plus pâle que le crépuscule (lilas bleuté, soleil pêche).
+	# Ajoutée en dernier pour garder les indices 0 à 2 des captures et de --phase.
+	{"label": "aube", "hour": 6.5, "ambient": Color(0.58, 0.54, 0.67), "sun": Color(1.0, 0.78, 0.7), "sun_energy": 0.17},
 ]
-## Repères de la journée : [heure, indice dans PHASES]. L'aube reprend les teintes du crépuscule.
-const KEYS := [[0.0, 2], [5.0, 2], [6.5, 1], [8.0, 0], [17.5, 0], [19.5, 1], [21.5, 2], [24.0, 2]]
+## Repères de la journée : [heure, indice dans PHASES].
+const KEYS := [[0.0, 2], [5.0, 2], [6.5, 3], [8.0, 0], [17.5, 0], [19.5, 1], [21.5, 2], [24.0, 2]]
+## Vitesse normale du temps : 1 heure de jeu par minute réelle (en heures de jeu par seconde).
+const NORMAL_SPEED := 1.0 / 60.0
+const DAYS_PER_WEEK := 7
 ## Lampes (lampadaires, fenêtres) allumées de LAMPS_ON à LAMPS_OFF ; lanterne du héros de LANTERN_ON à LANTERN_OFF.
 const LAMPS_ON := 18.5
 const LAMPS_OFF := 7.0
@@ -28,14 +37,19 @@ const LANTERN_OFF := 6.0
 
 var phase := 0
 var hour := 12.0
+## Jour de la partie, à partir de 1 (le jour de la semaine s'en déduit).
+var day := 1
 ## Lumière du jour, de 0 (nuit) à 1 (plein jour) : énergie du soleil ramenée entre celles
 ## de la nuit et du jour. Sert aux effets d'ambiance (ombres de nuages, lucioles).
 var daylight := 1.0
 ## Vitesse du temps en heures de jeu par seconde réelle (0 = temps arrêté).
-var time_speed := 0.0
+var time_speed := NORMAL_SPEED
+## Temps suspendu (dialogue) sans toucher à la vitesse réglée.
+var paused := false
 var sun: DirectionalLight2D
 var _lamps_on := false
 var _lantern_on := false
+var _lights_applied := false
 
 
 func _ready() -> void:
@@ -50,8 +64,29 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if time_speed != 0.0:
-		set_hour(hour + time_speed * delta)
+	if time_speed != 0.0 and not paused:
+		advance(time_speed * delta)
+
+
+## Fait avancer le temps de dh heures ; passe au jour suivant à chaque minuit franchi.
+## (set_hour, lui, règle l'heure sans changer de jour : menu de débogage, captures.)
+func advance(dh: float) -> void:
+	var total := hour + dh
+	var days := int(floor(total / 24.0))
+	set_hour(total)
+	if days != 0:
+		day = maxi(1, day + days)
+		day_changed.emit(day)
+
+
+## Jour de la semaine, de 1 à DAYS_PER_WEEK.
+func weekday() -> int:
+	return posmod(day - 1, DAYS_PER_WEEK) + 1
+
+
+## Texte de l'horloge affichée en jeu : « Jour 3 — 14 h » (Q13 : pas encore de noms de jours).
+func clock_text() -> String:
+	return "Jour %d — %d h" % [weekday(), int(floor(hour))]
 
 
 func set_phase(i: int) -> void:
@@ -79,9 +114,13 @@ func set_hour(h: float) -> void:
 	if sun:
 		sun.color = pa["sun"].lerp(pb["sun"], t)
 		sun.energy = energy
-	_lamps_on = hour >= LAMPS_ON or hour < LAMPS_OFF
-	_lantern_on = hour >= LANTERN_ON or hour < LANTERN_OFF
-	apply_lights()
+	var lamps := hour >= LAMPS_ON or hour < LAMPS_OFF
+	var lantern := hour >= LANTERN_ON or hour < LANTERN_OFF
+	# Le temps tourne à chaque image : on ne reparcourt les lampes que si elles changent.
+	if lamps != _lamps_on or lantern != _lantern_on or not _lights_applied:
+		_lamps_on = lamps
+		_lantern_on = lantern
+		apply_lights()
 	var new_phase := nearest_phase(hour)
 	var changed := new_phase != phase
 	phase = new_phase
@@ -94,6 +133,7 @@ func set_hour(h: float) -> void:
 func apply_lights() -> void:
 	if not is_inside_tree():
 		return
+	_lights_applied = true
 	for l in get_tree().get_nodes_in_group("lamps"):
 		(l as Light2D).enabled = _lamps_on
 	for l in get_tree().get_nodes_in_group("hero_light"):
@@ -104,8 +144,10 @@ func apply_lights() -> void:
 static func nearest_phase(h: float) -> int:
 	if h >= 7.0 and h < 18.5:
 		return 0
-	if (h >= 18.5 and h < 21.0) or (h >= 5.5 and h < 7.0):
+	if h >= 18.5 and h < 21.0:
 		return 1
+	if h >= 5.5 and h < 7.0:
+		return 3
 	return 2
 
 
@@ -117,4 +159,5 @@ static func format_hour(h: float) -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cycle_time"):
+		# PHASES est dans l'ordre de la journée : jour, crépuscule, nuit, aube.
 		set_phase(phase + 1)

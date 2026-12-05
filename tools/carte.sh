@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# version 0.1.0
+# version 0.1.1
 # Vue d'ensemble d'une carte entière à l'échelle 1 (plusieurs écrans assemblés), pour la relire d'un coup d'œil.
 # Usage : tools/carte.sh [image_sortie] [carte] [phase]
-#   carte : chemin Godot (défaut : res://maps/auberge.txt) ; phase : 0 jour, 1 crépuscule, 2 nuit (défaut 0)
+#   carte : chemin Godot (défaut : res://maps/auberge.txt) ; phase : 0 jour, 1 crépuscule, 2 nuit, 3 aube (défaut 0)
 # Nécessite : GODOT (chemin du binaire) ou godot dans le PATH, xvfb-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."

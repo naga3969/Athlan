@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.17.0 — 2026-12-05
+Version : 0.18.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -165,6 +165,7 @@ Le jeu n'a encore que le menu de débogage, qui n'est pas une interface de jeu. 
 
 | Moment | Ambiance | Soleil | Lampes |
 |---|---|---|---|
+| Aube (6 h 30) | lilas bleuté, pâle, plus froid que le crépuscule | pêche, faible | allumées jusqu'à 7 h |
 | Jour | neutre légèrement chaud | doré, faible | éteintes |
 | Crépuscule | mauve | orangé, rasant | allumées |
 | Nuit | bleu nuit profond | lune bleutée très faible | allumées + lanterne du héros |

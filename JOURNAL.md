@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.20.0 — 2026-12-05
+Version : 0.21.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-1 Le temps qui passe (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, pas de nouvelle note. INBOX triée (liste des métiers → `MECANIQUES.md` § Idées et précisions de C-7a). L'horloge tourne seule (1 min réelle = 1 h), jour qui change à minuit, « Jour N — H h » en haut à droite, aube propre (quatrième moment), boutons Arrêt / Normal / ×30 dans le menu de débogage, temps arrêté en capture, `aube.png` ajoutée par `tools/capture.sh`. 5 tests (85 au total). D-032.
+- Appris / piégeux : l'heure change maintenant **à chaque image** : tout ce qui écoute `hour_changed` doit rester léger (les lampes ne sont reparcourues qu'à l'allumage ou l'extinction ; `Ambience.refresh_light()` au lieu de `refresh()`). En mode capture, arrêter le temps **par le menu** (`debug_menu.set_time_speed(0)`) sinon son libellé reste sur « 1 min/s ». Ajouter un moment à `DayNight.PHASES` **à la fin** pour garder les indices de `--phase`.
+- Prochaine étape : M2-2 (interagir, avec la police pixel qui servira aussi à l'horloge).
 
 ## 2026-12-05 — M2-0 Découpage de M2 (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note ; M1 fusionné. M2 découpé en neuf tâches (horloge, interaction, dialogues, coffres, portes, intérieur de l'auberge, PNJ qui se déplacent, habitants, passe de DA). Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde », `DA.md` § Interface. Le temps qui passe vient de M3 (D-030) ; format de dialogue maison en texte (D-031). Questions Q12 (intérieurs), Q13 (calendrier), Q14 (habitants). Documentation seule : pas de captures.
