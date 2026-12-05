@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.5.0 — 2026-12-05
+Version : 0.6.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,9 +10,10 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- met le menu sur une autre touche ganre B pour le moment de tout facon c'est probisoire
+
 ## Traité
 
+- 2026-12-05 — Mettre le menu sur une autre touche, B par exemple, c'est provisoire → fait dans la PR claude/m1-maison-bois (`autoload/inputs.gd`, DECISIONS.md D-022)
 - 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
 - 2026-12-05 — Faire des outils et assets qui facilitent les prochains développements → `tools/carte.sh` (vue d'ensemble d'une carte entière, DECISIONS.md D-019) ; les props de M1-6 suivront
 - 2026-12-05 — Menu de débogage pour tester ce qui est mis en place (lumière, etc.) → ROADMAP.md M1-4b (priorité haute, prochaine séance)
@@ -32,4 +33,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Commencer la rédaction des mécaniques → ROADMAP.md piste C (C-1 à C-6)
 - 2026-12-05 — Préparer les dossiers pour les éléments de l'univers → déjà en place : `notes/` (tes textes) et `docs/monde/` (fiches structurées), voir `notes/README.md`
 - 2026-12-05 — Caractéristiques, combat (épée, hache, arc, magie), commerce, réputation (lieu et classe sociale), quêtes → MECANIQUES.md § Idées, ROADMAP.md C-1 à C-5, QUESTIONS.md Q2 et Q4
-- 2026-12-05 — Retravailler / découper le document Empire → ROADMAP.md piste W (W-1 à W-5), DECISIONS.md D-012 ; Geberg déjà dans docs/monde/regions.md

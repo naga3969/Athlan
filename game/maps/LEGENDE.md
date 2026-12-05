@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.8.0
+# Légende des cartes — version 0.9.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -41,14 +41,16 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `i` | roseaux | à poser sur la terre au bord de l'eau ; on passe à travers ; bougent au vent |
 | `o` | galets | à plat sur la berge ; on passe dessus |
 | `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
-| `H` | maison | bâtiment de 4 × 3 cases |
+| `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
+| `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |
+| `E` | écurie (madriers) | bâtiment de 5 × 3 cases ; porte d'écurie au milieu |
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
 
-**Bâtiments** (`A`, `H`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière. Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
+**Bâtiments** (`A`, `H`, `W`, `E`) : la lettre marque la **case d'ancrage**, au milieu du bas de la façade (pour une largeur paire, la case juste à gauche du milieu). Le bâtiment occupe toutes les cases de son emprise (largeur × profondeur, vers le haut et de part et d'autre de la lettre) : laisser ces cases vides (`.`) dans le calque objets. La carte est refusée si l'emprise sort de la carte, touche l'eau ou une falaise, chevauche un autre bâtiment ou contient un objet ou le départ du héros. La façade (≈ 4 cases de haut) et le toit dépassent au-dessus de l'emprise : prévoir de la place derrière. Pour ajouter un modèle de bâtiment : une ligne `building(...)` dans `tools/assetgen/buildings.py` (travées de chaque étage), puis sa lettre dans `game/scripts/map_data.gd` et ici.
 
 ## [reperes] (facultatif)
 
-Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (F1). La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
+Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (B). La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
 
 Pour ajouter un terrain ou un objet : le générer dans `tools/assetgen`, puis ajouter son caractère dans `game/scripts/map_data.gd` et ici.

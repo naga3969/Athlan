@@ -1,4 +1,4 @@
-# version 0.7.0
+# version 0.7.1
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -7,7 +7,7 @@ extends Node2D
 ##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
-## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --debug ouvre le menu de débogage (F1) ; --collisions affiche les formes de collision.
+## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
 

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.12.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -60,8 +60,11 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : effet visible en jeu, test du masquage.*
   *Fait (PR claude/m1-toitures) : deux formes (toit de face, pignon sur la rue) et deux matières (bardeaux lestés de pierres, toit végétalisé fleuri) ; auberge en bardeaux de face, maison en toit végétalisé à pignon ; le toit passe à 25 % quand le héros est derrière ou dedans ; 3 tests. À vérifier par Antoine : allure des deux toits, l'attribution des matières (inversable en une ligne), le fondu en passant derrière l'auberge.*
   *Reste pour plus tard : lucarnes sur le toit de l'auberge ; fumée de cheminée (M1-9).*
-- [ ] M1-5b **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
+- [x] M1-5b **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
   *Fin : modèle dans le manifeste et la planche d'aperçu, posé sur la grande carte à la place de la dépendance provisoire.*
+  *Fait (PR claude/m1-maison-bois) : construction `log` (madriers à angles assemblés, solin de pierre sèche, sablière du plancher) ; maison de bois `W` (pignon en bardeaux) et écurie `E` (5 × 3, porte à deux vantaux, porte de fenil, toit végétalisé) ; l'écurie remplace la maison provisoire à côté de l'auberge ; les deux sont aussi sur le bac à sable ; 4 tests. Et le menu de débogage passe sur B (INBOX). À vérifier par Antoine : allure des madriers et des angles, la porte d'écurie, B dans la version web.*
+- [ ] M1-5c **Grange** de même facture (madriers, grande porte charretière, fenil), posée près de l'écurie ou réservée pour Crest-Ogel (M1-8).
+  *Fin : modèle dans le manifeste et la planche d'aperçu, posé sur une carte.*
 - [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
 - [x] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.

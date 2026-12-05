@@ -1,7 +1,7 @@
-# version 0.1.0
+# version 0.1.1
 class_name DebugMenu
 extends CanvasLayer
-## Menu de débogage (M1-4b) : F1 (ou ², la touche sous Échap) l'ouvre et le ferme,
+## Menu de débogage (M1-4b) : B (provisoire) l'ouvre et le ferme,
 ## en jeu comme dans la version web. Il sert à tester ce qui est en place :
 ## heure du jour et vitesse du temps, passe-muraille, vitesse du héros,
 ## téléportation aux points d'intérêt de la carte, affichage des collisions.
@@ -114,7 +114,7 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 2)
 	panel.add_child(box)
 	var title := Label.new()
-	title.text = "Débogage (F1 pour fermer)"
+	title.text = "Débogage (B pour fermer)"
 	title.add_theme_color_override("font_color", Color("#f0c070"))
 	box.add_child(title)
 	info = Label.new()
