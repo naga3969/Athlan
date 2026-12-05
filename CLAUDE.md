@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.1.1 — 2026-12-05
+Version : 0.2.0 — 2026-12-05
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -11,7 +11,9 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 | Fichier | Rôle | Qui écrit |
 |---|---|---|
 | `INBOX.md` | Idées et retours d'Antoine, en vrac | Antoine (tu vides après tri) |
+| `notes/` | Textes longs d'Antoine sur le monde, un fichier par sujet | **Antoine seulement** (tu ne modifies jamais) |
 | `docs/VISION.md` | Pitch, piliers, ce que le jeu n'est pas | **Antoine seulement** |
+| `docs/monde/` | Bible du monde : régions, peuples, villes, histoire, glossaire | Toi, à partir de `notes/` (règle du canon § 4) |
 | `docs/DA.md` | Règles de direction artistique | Toi, sur validation |
 | `docs/MECANIQUES.md` | Game design, état de chaque mécanique | Toi, sur validation pour les nouveautés |
 | `docs/DECISIONS.md` | Journal des décisions (quoi, pourquoi, date) | Toi |
@@ -25,7 +27,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 ## 2. Routine d'une séance
 
 1. **Mettre en place l'environnement** (voir § 6), puis `tools/check.sh` sur `main` : tout doit passer avant de commencer.
-2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`.
+2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`, et les fichiers de `notes/` modifiés depuis la dernière séance (`git log` sur `notes/`).
 3. **Retours d'Antoine d'abord** : commentaires sur les PR ouvertes (via `gh` ou l'API GitHub si disponibles, sinon ce qu'il a recopié dans `INBOX.md`). Une PR commentée passe avant toute nouvelle tâche : corrige-la sur sa branche.
 4. **Trier l'INBOX** (§ 4).
 5. **Choisir UNE tâche** : la première tâche non faite du jalon en cours dans `ROADMAP.md`, sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
@@ -59,7 +61,14 @@ Pour chaque entrée sous « À traiter » :
 - remarque de DA → `docs/DA.md` si c'est une règle, sinon tâche de correction ;
 - bug ou retour de jeu → tâche dans le jalon en cours, priorité haute ;
 - réponse à une question → reporte la réponse dans `docs/QUESTIONS.md` (section « Répondues ») et applique-la ;
+- description du monde (lieu, peuple, histoire) → `docs/monde/` (voir ci-dessous) ;
 - ambigu → question dans `docs/QUESTIONS.md`, n'invente pas.
+
+**Structurer le monde.** Quand `notes/` ou l'INBOX apportent du contenu sur l'univers, intègre-le dans la bonne fiche de `docs/monde/` (une tâche à part entière si c'est volumineux). Règle du canon :
+- ce qu'Antoine a écrit fait foi ; cite la source (`Source : notes/fichier.md`) ;
+- ce que tu ajoutes pour combler un trou est marqué `*(proposé)*` et ne sert de base à rien (carte, asset, dialogue) tant qu'il n'est pas validé ;
+- en cas de contradiction entre deux notes, pose une question au lieu de trancher ;
+- tiens à jour `docs/monde/glossaire.md` (orthographe de référence des noms propres).
 
 Puis déplace l'entrée dans « Traité » avec une flèche vers sa destination (`→ MECANIQUES.md § Réputation`). Garde les 20 dernières entrées traitées, supprime les plus anciennes.
 
