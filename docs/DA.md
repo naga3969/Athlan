@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.5.0 — 2026-12-05
+Version : 0.6.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -67,6 +67,15 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Pavés** : petits (≈ 6 px), arrondis et usés, poli clair d'un pixel au sommet de certains, contour sombre en bas à droite ; joints de terre et de mousse ; quelques pavés manquants laissent un creux de terre.
 - **Terre battue** : plages tassées plus claires, creux plus sombres, cailloux de 1 à 3 px avec leur ombre, brins de paille.
 - **Ornières** (`dirt_rut`, `dirt_ridge`) dans le sens du chemin : deux sillons d'environ 14 px d'écart, paroi haute (ou gauche) à l'ombre, paroi basse (ou droite) au soleil, interrompus par endroits ; une bande d'herbe clairsemée entre les roues.
+
+## Relief *(proposé en M1-3, à valider par la fusion de la PR)*
+
+- On est **au pied des montagnes** : des falaises calcaires ferment la carte au nord, un plateau herbeux au-dessus, avec ses arbres.
+- **Face de roche** d'environ **3 cases (≈ 46 px, un peu moins de 1,5 personnage)**, jamais d'une hauteur parfaitement constante : **hautes colonnes** séparées par des diaclases interrompues, **strates** presque horizontales qui font de petites corniches (dessus au soleil, dessous dans l'ombre), coulures sombres, **lichen** pâle (`lichen`) et touffes d'herbe sur les corniches, **éboulis** au pied.
+- Rampe de **6 tons** de roche (`cliff_0` à `cliff_5`), gris chauds ; le haut de la face est plus éclairé que le pied.
+- **Arête** claire au bord du plateau, touffes d'herbe qui débordent sur le haut de la face ; **ombre et cailloux au pied** ; flanc gauche clair, flanc droit sombre et ombre portée à sa droite (lumière du haut-gauche).
+- Le pied de falaise n'est **jamais droit** : relevé de quelques pixels par endroits, en escalier d'une colonne à l'autre (ressauts).
+- **Gros rochers** moussus (`G`) tombés au pied : masses soudées à facettes, chapeau de mousse, même rampe que la falaise.
 
 ## À éviter
 

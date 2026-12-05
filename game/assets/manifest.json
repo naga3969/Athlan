@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "palette_version": "0.5.0",
+  "version": "0.5.0",
+  "palette_version": "0.6.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -38,6 +38,25 @@
     "colors": {
       "dirt_rut": "#4b3d2b",
       "dirt_ridge": "#7e6849"
+    }
+  },
+  "cliff": {
+    "face": "res://assets/terrains/cliff_face.png",
+    "face_normal": "res://assets/terrains/cliff_face_n.png",
+    "face_size": [
+      128,
+      64
+    ],
+    "face_height": 46,
+    "top": "res://assets/terrains/cliff_top.png",
+    "top_normal": "res://assets/terrains/cliff_top_n.png",
+    "colors": {
+      "cliff_0": "#29272c",
+      "cliff_1": "#403d3d",
+      "cliff_3": "#767064",
+      "cliff_5": "#ada38c",
+      "grass_clump": "#3c4a27",
+      "grass_b": "#5f6b38"
     }
   },
   "props": {
@@ -99,6 +118,27 @@
         -3,
         12,
         4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "boulder": {
+      "texture": "res://assets/props/boulder.png",
+      "normal": "res://assets/props/boulder_n.png",
+      "size": [
+        42,
+        36
+      ],
+      "pivot": [
+        20,
+        32
+      ],
+      "footprint": [
+        -16,
+        -9,
+        31,
+        10
       ],
       "light": null,
       "solid": true,

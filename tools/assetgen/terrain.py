@@ -1,8 +1,10 @@
-"""assetgen.terrain — version 0.3.0
+"""assetgen.terrain — version 0.4.0
 
 Textures de sol raccordables (128 x 128) + normal maps.
 Les transitions entre terrains sont faites en jeu par le shader du sol,
 pas ici : chaque texture doit se répéter sans couture.
+Falaises (M1-3) : une face de roche raccordable de gauche à droite et un dessus
+de plateau raccordable ; le shader du sol les assemble d'après la carte.
 """
 import numpy as np
 
@@ -45,6 +47,12 @@ def _tuft(rgb, hgt, bx, by, seed, i, size=1.0, lit_bias=0.0):
 def grass():
     """Herbe de montagne : grandes plages de tons (plus sèche, plus drue),
     puis des centaines de touffes posées les unes devant les autres."""
+    rgb, hgt = _grass_layers()
+    _save("grass", rgb, hgt, 2.5)
+
+
+def _grass_layers():
+    """Couleur et hauteur de l'herbe (partagées avec le dessus des falaises)."""
     x, y = grid(S, S)
     h = noise(x, y, 1, 32, S // 32) * 0.55 + noise(x, y, 2, 8, S // 8) * 0.3 + noise(x, y, 3, 4, S // 4) * 0.15
     base = mix(hx("grass_a"), hx("grass_b"), noise(x, y, 5, 32, S // 32))
@@ -67,7 +75,7 @@ def grass():
     for i in tufts:
         bx, by = int(hash2(i, 1, 71) * S), int(hash2(i, 2, 71) * S)
         _tuft(rgb, hgt, bx, by, 71, i, 0.9 + hash2(i, 6, 71) * 0.6)
-    _save("grass", rgb, hgt, 2.5)
+    return rgb, hgt
 
 
 FLOWERS = [  # (couleur, forme) : 1 = un pixel, 2 = deux pixels superposés (gentiane), 3 = étoile blanche
@@ -256,3 +264,147 @@ def detail():
 
 def water_colors():
     return {name: PAL["colors"][name] for name in WATER_COLORS}
+
+
+# --- Falaises (M1-3) -------------------------------------------------------------
+
+FACE_W, FACE_H = 128, 64  # face de roche : raccordable de gauche à droite seulement
+CLIFF_RAMP = ["cliff_0", "cliff_1", "cliff_2", "cliff_3", "cliff_4", "cliff_5"]
+
+
+def _ramp(t):
+    """Rampe de 6 tons de la roche, t dans [0, 1] (0 = creux froid, 1 = arête au soleil)."""
+    cols = np.array([hx(n) for n in CLIFF_RAMP])
+    t = np.clip(np.asarray(t, dtype=np.float64), 0, 1) * (len(cols) - 1)
+    i = np.clip(np.floor(t).astype(int), 0, len(cols) - 2)
+    f = (t - i)[..., None]
+    return cols[i] + (cols[i + 1] - cols[i]) * f
+
+
+def cliff_face():
+    """Face de falaise calcaire vue de face (le bas = le pied de la falaise).
+    Gros blocs verticaux séparés par des diaclases, strates horizontales qui font
+    de petites corniches (dessus clair, dessous dans l'ombre), coulures sombres,
+    lichen et touffes d'herbe sur les corniches, éboulis au pied.
+    Le haut est plus éclairé que le pied (le pied reçoit moins de ciel)."""
+    W, H = FACE_W, FACE_H
+    x, y = grid(W, H)
+    # blocs : Voronoï étiré verticalement (hautes colonnes), diaclases interrompues par endroits
+    cs = W / 6
+    d1, d2, cid, cx, cy = voronoi(x, y * 0.4, cs, 400, 6)
+    e = d2 - d1
+    joint = (e < 0.9 + (noise(x, y, 401, 4, W // 4) - 0.5) * 0.8) & (noise(x, y, 408, 8, W // 8) > 0.3)
+    dome = np.sqrt(np.clip(e / 6.0, 0, 1))
+    # grands volumes : contreforts et creux de la paroi, à l'échelle de plusieurs blocs
+    macro = noise(x, y * 0.3, 409, 24, W // 24) * 2.2 + noise(x, y, 411, 12, W // 12) * 0.6
+    # strates : lignes presque horizontales, d'écart irrégulier, visibles par endroits
+    sy = y + (noise(x, y * 0, 402, 16, W // 16) - 0.5) * 7 + np.floor(hash2(cid, 3, 400) * 4)
+    band = np.mod(sy, 14.0)
+    seen = noise(x, y, 412, 16, W // 16) > 0.42
+    ledge_top = (band < 1.0) & seen               # dessus de corniche : au soleil
+    ledge_under = (band >= 1.0) & (band < 2.2) & seen  # dessous : ombre
+    hgt = macro + dome * 0.9 + noise(x, y, 403, 6, W // 6) * 0.35 + hash2(x, y, 404) * 0.08
+    hgt = hgt - np.where(joint, 0.9, 0) + np.where(ledge_top, 0.4, 0) - np.where(ledge_under, 0.3, 0)
+    # éclairage peint : relief, modelé des blocs (bord gauche clair, droit sombre), haut plus clair
+    side = (x - cx) / (cs * 0.5)
+    l = -relief(hgt) * 1.4 - side * 0.12 + (0.45 - y / H) * 0.5 + (hash2(cid, 1, 400) - 0.5) * 0.18
+    l = l + np.where(ledge_top, 0.3, 0) - np.where(ledge_under, 0.4, 0) - np.where(joint, 0.55, 0)
+    t = quant(np.clip(0.52 + l * 0.42, 0, 1), x, y, 5)
+    rgb = _ramp(t)
+    # blocs plus chauds (oxydes) et coulures sombres verticales
+    warm = hash2(cid, 2, 400) > 0.75
+    rgb = np.where(warm[..., None], mix(rgb, hx("stone_c"), 0.3), rgb)
+    streak = (noise(x, y * 0.08, 405, 3, W // 3) > 0.72) & (noise(x, y, 406, 16, W // 16) > 0.45)
+    rgb = np.where(streak[..., None], mix(rgb, hx("cliff_1"), 0.35), rgb)
+    # lichen pâle par plaques sur les parties éclairées
+    lich = (noise(x, y, 407, 6, W // 6) > 0.7) & (l > 0.0) & ~joint
+    rgb = np.where(lich[..., None], mix(rgb, hx("lichen"), 0.55), rgb)
+    # touffes d'herbe et mousse accrochées aux corniches
+    for i in range(46):
+        bx = int(hash2(i, 1, 410) * W)
+        by = int(hash2(i, 2, 410) * (H - 12)) + 2
+        # se poser sur la corniche la plus proche au-dessus
+        while by > 0 and not ledge_top[by, bx]:
+            by -= 1
+        if by <= 0:
+            continue
+        n = 2 + int(hash2(i, 3, 410) * 4)
+        for k in range(n):
+            px = (bx + k - n // 2) % W
+            ln = 1 + int(hash2(i, 10 + k, 410) * 3)
+            for j in range(ln):
+                py = by - j
+                if py < 0:
+                    break
+                col = mix(hx("grass_clump"), hx("grass_b"), j / max(1, ln - 1))
+                rgb[py, px] = lit(col, np.array(0.1 - 0.15 * (k - n / 2) / n - 0.15 * (j == 0)))
+                hgt[py, px] = hgt[py, px] + 0.3
+        # pied de touffe : ombre sur la roche dessous
+        for k in range(n):
+            px = (bx + k - n // 2 + 1) % W
+            if by + 1 < H:
+                rgb[by + 1, px] = lit(rgb[by + 1, px], np.array(-0.3))
+    # éboulis au pied : cailloux arrondis empilés contre la paroi
+    d1b, _, cidb, cxb, cyb = voronoi(x, y, W / 32, 420, 32)
+    rad = 1.2 + hash2(cidb, 1, 420) * 1.6
+    foot = (H - 1 - y) + (noise(x, y * 0, 421, 8, W // 8) - 0.5) * 6
+    peb = (d1b < rad) & (foot < 7) & (hash2(cidb, 0, 420) > 0.25)
+    shp = np.roll(np.roll(peb, 1, 0), 1, 1) & ~peb & (foot < 8)
+    rgb = np.where(shp[..., None], lit(rgb, np.full(x.shape, -0.5)), rgb)
+    pl = -((x - cxb) + (y - cyb)) / (rad + 0.5) * 0.35
+    pcol = _ramp(np.clip(0.55 + hash2(cidb, 2, 420) * 0.3 + pl * 0.5, 0, 1))
+    pcol = np.where((hash2(cidb, 3, 420) > 0.7)[..., None], mix(pcol, hx("pebble_c"), 0.5), pcol)
+    rgb = np.where(peb[..., None], lit(pcol, quant(pl, x, y, 3)), rgb)
+    hgt = hgt + np.where(peb, (1 - d1b / rad) * 0.9 + 0.4, 0)
+    # sombre tout en bas (contact avec le sol)
+    rgb[H - 1] = lit(rgb[H - 1], np.full(W, -0.25))
+    save_png("terrains/cliff_face.png", np.clip(np.round(rgb), 0, 255).astype(np.uint8))
+    save_png("terrains/cliff_face_n.png", normal_map(hgt * 1.5, 2.5, wrap="x"))
+
+
+def cliff_top():
+    """Dessus d'un plateau rocheux : herbe de montagne percée de dalles de roche
+    (lisses, fissurées, bord haut-gauche clair) et de cailloutis."""
+    x, y = grid(S, S)
+    rgb, hgt = _grass_layers()
+    cs = S / 5
+    d1, d2, cid, cx, cy = voronoi(x, y, cs, 430, 5)
+    e = d2 - d1
+    slab_zone = noise(x, y, 431, 32, S // 32) * 0.7 + noise(x, y, 435, 8, S // 8) * 0.3 + (hash2(cid, 0, 430) - 0.5) * 0.2
+    edge = (e < 1.0 + (noise(x, y, 432, 4, S // 4) - 0.5) * 1.5) & (noise(x, y, 436, 8, S // 8) > 0.35)
+    slab = (slab_zone > 0.69) & ~edge
+    rx, ry = x - cx, y - cy
+    sl = -(rx + ry) / cs * 0.3 + (hash2(cid, 1, 430) - 0.5) * 0.2
+    outer = slab & ~(np.roll(slab, 1, 0) & np.roll(slab, -1, 0) & np.roll(slab, 1, 1) & np.roll(slab, -1, 1))
+    rim = outer | (slab & (e < 2.0))
+    sl = sl + np.where(rim & (rx + ry < 0), 0.3, 0) - np.where(rim & (rx + ry > 0), 0.35, 0)
+    crack = slab & (noise(x * 1.0, y * 1.0, 433, 3, S // 3) > 0.84)
+    sl = sl - crack * 0.5
+    t = quant(np.clip(0.42 + sl, 0, 1), x, y, 4)
+    srgb = _ramp(t)
+    srgb = np.where((noise(x, y, 434, 5, S // 5) > 0.68)[..., None], mix(srgb, hx("lichen"), 0.5), srgb)
+    # ombre portée des dalles sur l'herbe (en bas à droite)
+    sh = np.roll(np.roll(slab, 1, 0), 1, 1) & ~slab
+    rgb = np.where(sh[..., None], lit(rgb, np.full(x.shape, -0.4)), rgb)
+    rgb = np.where(slab[..., None], srgb, rgb)
+    hgt = np.where(slab, 1.6 + np.sqrt(np.clip(e / 4, 0, 1)) * 0.5 - crack * 0.6, hgt)
+    _save("cliff_top", rgb, hgt, 2.5)
+
+
+# Teintes passées au shader pour assembler la falaise (arête, pied, touffes qui débordent).
+CLIFF_COLORS = ["cliff_0", "cliff_1", "cliff_3", "cliff_5", "grass_clump", "grass_b"]
+
+
+def cliff():
+    """Face et dessus de falaise + paramètres pour le shader du sol."""
+    cliff_face()
+    cliff_top()
+    return {
+        "face": "res://assets/terrains/cliff_face.png",
+        "face_normal": "res://assets/terrains/cliff_face_n.png",
+        "face_size": [FACE_W, FACE_H],
+        "face_height": 46,
+        "top": "res://assets/terrains/cliff_top.png",
+        "top_normal": "res://assets/terrains/cliff_top_n.png",
+        "colors": {name: PAL["colors"][name] for name in CLIFF_COLORS},
+    }

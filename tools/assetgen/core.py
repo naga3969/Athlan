@@ -1,4 +1,4 @@
-"""assetgen.core — version 0.1.0
+"""assetgen.core — version 0.2.0
 
 Primitives de rendu partagées par tous les assets :
 bruit de valeur, Voronoï, éclairage teinté (ombres froides / lumières chaudes),
@@ -121,8 +121,13 @@ def relief(hgt, wrap=False):
 
 
 def normal_map(hgt, k=2.0, wrap=False):
-    """Normal map (convention OpenGL, Y vers le haut, celle de Godot) depuis une hauteur."""
-    if wrap:
+    """Normal map (convention OpenGL, Y vers le haut, celle de Godot) depuis une hauteur.
+    wrap=True : raccordable dans les deux sens ; wrap="x" : seulement de gauche à droite."""
+    if wrap == "x":
+        p = np.pad(hgt, ((1, 1), (0, 0)), mode="edge")
+        dx = np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)
+        dy = p[2:] - p[:-2]
+    elif wrap:
         dx = np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)
         dy = np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)
     else:

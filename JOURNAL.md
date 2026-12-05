@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-3 Relief de montagne (séance planifiée)
+- Fait : INBOX vide, aucune PR ouverte ni commentée. Falaises : lettre `%` dans la carte, collision fusionnée par ligne (`cliff_body.gd`, qui réutilise `WaterBody.add_rows`), dessin par colonne dans `ground.gdshader` (face de roche, dessus de plateau, arête, touffes qui débordent, ressauts, flancs, ombre et cailloux au pied) ; textures `cliff_face.png` (128 × 64, raccordable de gauche à droite) et `cliff_top.png` dans `terrain.py` ; gros rocher moussu `G` dans `props.py` ; 7 couleurs de roche dans la palette (0.6.0). La carte de test gagne 6 lignes au nord : plateau, gorge du ruisseau, éperon à l'ouest. Une falaise trop basse (< 4 cases) est signalée au chargement. 7 tests (33 au total). Règles « Relief » dans `DA.md`, D-017.
+- Appris / piégeux : `relief()` de `core.py` est **positif quand la pente descend vers le haut-gauche** : pour éclairer un volume par le haut-gauche, il faut l'inverser (`-relief(hgt)`), sinon le rocher s'éclaire par en dessous. Une face raccordable seulement en largeur demande une normal map raccordable seulement en largeur (`normal_map(..., wrap="x")`). Peindre la face sur le sol (et non dans un sprite) évite tout problème de tri en profondeur au pied de la falaise.
+- Prochaine étape : M1-4 (bâtiment modulaire pierre et bois : façade de l'auberge).
 
 ## 2026-12-05 — M1-2b Sols plus réalistes (séance planifiée)
 - Fait : INBOX vide ; Q9 répondue par Antoine dans QUESTIONS.md (son libre de droits, pas prioritaire) → D-016. Sols refaits dans `tools/assetgen/terrain.py` : herbe en touffes, calque de fleurs alpines `grass_detail.png` (96 × 96), pavés de ≈ 6 px usés, terre avec cailloux ombrés et paille. Ornières et bande d'herbe centrale tracées par `ground.gdshader` dans le sens du chemin (D-015). 7 couleurs ajoutées à la palette (0.5.0). 4 tests (26 au total).

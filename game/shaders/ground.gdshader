@@ -1,9 +1,11 @@
-// version 0.3.0
+// version 0.4.0
 // Sol : une texture raccordable par terrain + une carte d'identifiants (1 pixel = 1 case).
 // Les frontières entre terrains sont déformées par du bruit pour éviter l'effet « carrelage »,
 // et la normal map du terrain est transmise aux lumières 2D.
 // L'eau (water_id) est animée ici : courant (flow_map), ridules, reflets, hauts-fonds et berges mouillées.
 // La terre battue (dirt_id) reçoit des ornières dans le sens du chemin, l'herbe (grass_id) un calque de fleurs.
+// Les falaises (cliff_map) sont dessinées par colonne : la face de roche occupe le bas de chaque
+// colonne de cases de falaise, le dessus du plateau le reste ; ombre et éboulis au pied.
 shader_type canvas_item;
 
 uniform sampler2D splat : filter_nearest;
@@ -38,6 +40,22 @@ uniform sampler2D detail_n : filter_nearest, repeat_enable;
 uniform float detail_size = 96.0;
 uniform vec4 dirt_rut : source_color = vec4(0.294, 0.239, 0.169, 1.0);
 uniform vec4 dirt_ridge : source_color = vec4(0.494, 0.408, 0.286, 1.0);
+
+// Falaises
+uniform bool has_cliff = false;
+uniform sampler2D cliff_map : filter_nearest;                // r = 1 si la case est une falaise
+uniform sampler2D cliff_face : filter_nearest, repeat_enable;  // face de roche, bas = pied
+uniform sampler2D cliff_face_n : filter_nearest, repeat_enable;
+uniform sampler2D cliff_top : filter_nearest, repeat_enable;   // dessus du plateau
+uniform sampler2D cliff_top_n : filter_nearest, repeat_enable;
+uniform vec2 face_size = vec2(128.0, 64.0);
+uniform float face_height = 46.0;                            // hauteur moyenne de la face (px)
+uniform vec4 cliff_0 : source_color = vec4(0.16, 0.153, 0.173, 1.0);
+uniform vec4 cliff_1 : source_color = vec4(0.251, 0.239, 0.239, 1.0);
+uniform vec4 cliff_3 : source_color = vec4(0.463, 0.439, 0.392, 1.0);
+uniform vec4 cliff_5 : source_color = vec4(0.678, 0.639, 0.549, 1.0);
+uniform vec4 grass_clump : source_color = vec4(0.235, 0.29, 0.153, 1.0);
+uniform vec4 grass_b : source_color = vec4(0.373, 0.42, 0.22, 1.0);
 
 float h21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -236,6 +254,133 @@ void land(int id, vec2 tuv, vec2 q, out vec4 col, out vec3 nrm) {
 	}
 }
 
+// --- Falaises ---------------------------------------------------------------------
+
+bool is_cliff(vec2 c) {
+	if (c.y >= map_cells.y) {
+		return false;
+	}
+	c = clamp(c, vec2(0.0), map_cells - 1.0);  // hors carte en haut et sur les côtés : la falaise continue
+	return texture(cliff_map, (c + 0.5) / map_cells).r > 0.5;
+}
+
+// Pied de la falaise dans la colonne de pixels x, pour une case de falaise c : bas de la dernière
+// case de falaise de la colonne, relevé de 0 à 3 px par un bruit (pied irrégulier).
+float cliff_base(vec2 c, float x) {
+	float k = 0.0;
+	for (int i = 1; i <= 12; i++) {
+		if (!is_cliff(c + vec2(0.0, float(i)))) {
+			break;
+		}
+		k += 1.0;
+	}
+	return (c.y + k + 1.0) * cell - floor(vnoise(vec2(x / 6.0, 1.7)) * 4.0);
+}
+
+// Hauteur de la face dans la colonne x (≈ face_height ± 6 px).
+float face_h(float x) {
+	return face_height + floor((vnoise(vec2(x / 13.0, 5.1)) - 0.5) * 10.0) + floor(vnoise(vec2(x / 4.0, 9.3)) * 3.0);
+}
+
+// Dessine la falaise si le pixel en fait partie. Renvoie faux sinon (le sol normal prend le relais).
+bool cliff(vec2 px, out vec4 col, out vec3 nrm) {
+	col = vec4(0.0);
+	nrm = vec3(0.5, 0.5, 1.0);
+	vec2 c = floor(px / cell);
+	if (!is_cliff(c)) {
+		return false;
+	}
+	float base = cliff_base(c, px.x);
+	float d = base - px.y;           // hauteur au-dessus du pied (px)
+	if (d <= 0.0) {
+		return false;
+	}
+	// Bords latéraux : la falaise s'arrête un peu avant le bord de case, de façon irrégulière.
+	float fx = px.x - c.x * cell;
+	bool open_l = !is_cliff(c + vec2(-1.0, 0.0));
+	bool open_r = !is_cliff(c + vec2(1.0, 0.0));
+	float jl = floor(vnoise(vec2(2.3, px.y / 5.0)) * 4.0);
+	float jr = floor(vnoise(vec2(7.9, px.y / 5.0)) * 4.0);
+	if ((open_l && fx < jl) || (open_r && fx > cell - jr)) {
+		return false;
+	}
+	float h = face_h(px.x);
+	if (d < h) {
+		// Face de roche, alignée sur le pied.
+		vec2 uv = vec2(px.x / face_size.x, (face_size.y - d) / face_size.y);
+		col = texture(cliff_face, uv);
+		nrm = texture(cliff_face_n, uv).rgb;
+		// Touffes d'herbe qui débordent de l'arête sur le haut de la face.
+		float lip = floor(h21(vec2(px.x, 3.0)) * 3.0) * step(0.35, vnoise(vec2(px.x / 5.0, 2.0)));
+		if (h - d < lip) {
+			col.rgb = mix(grass_clump.rgb, grass_b.rgb, step(h - d, 1.0) * 0.6);
+		} else if (h - d < lip + 1.0) {
+			col.rgb = mix(col.rgb, cliff_0.rgb, 0.5);   // ombre des touffes sur la roche
+		}
+		// Arête d'un ressaut : la colonne voisine avance ou recule (pied plus bas ou plus haut).
+		if (!open_l && fx < 2.0) {
+			float bl = cliff_base(c + vec2(-1.0, 0.0), px.x - fx - 1.0);
+			if (bl < base - 2.0) {
+				col.rgb = mix(col.rgb, cliff_5.rgb, 0.5);   // on avance : arête gauche au soleil
+			}
+		}
+		if (!open_r && fx > cell - 5.0) {
+			float br = cliff_base(c + vec2(1.0, 0.0), px.x - fx + cell);
+			if (br > base + 2.0) {
+				col.rgb = mix(col.rgb, cliff_0.rgb, 0.45);  // la voisine avance : ombre sur nous
+			}
+		}
+	} else {
+		// Dessus du plateau ; arête claire au bord de la face.
+		col = texture(cliff_top, px / tex_size);
+		nrm = texture(cliff_top_n, px / tex_size).rgb;
+		if (d - h < 1.0) {
+			col.rgb = mix(col.rgb, cliff_5.rgb, 0.55);
+		} else if (d - h < 2.0) {
+			col.rgb = mix(col.rgb, cliff_3.rgb, 0.4);
+		}
+		// Bord nord du plateau (rare : le plateau ne touche pas le haut de la carte) : ligne sombre.
+		if (!is_cliff(c + vec2(0.0, -1.0)) && px.y - c.y * cell < 2.0) {
+			col.rgb = mix(col.rgb, cliff_0.rgb, 0.6);
+		}
+	}
+	// Côtés : flanc gauche au soleil, flanc droit à l'ombre (lumière du haut-gauche).
+	if (open_l && fx < jl + 3.0) {
+		col.rgb = mix(col.rgb, fx < jl + 1.0 ? cliff_5.rgb : cliff_3.rgb, 0.55);
+		nrm = vec3(0.2, 0.5, 0.85);
+	}
+	if (open_r && fx > cell - jr - 4.0) {
+		col.rgb = mix(col.rgb, fx > cell - jr - 1.0 ? cliff_0.rgb : cliff_1.rgb, 0.6);
+		nrm = vec3(0.8, 0.5, 0.85);
+	}
+	return true;
+}
+
+// Au pied de la falaise (et du côté droit, à l'ombre) : sol assombri et cailloux tombés.
+void cliff_foot(vec2 px, inout vec4 col) {
+	vec2 c = floor(px / cell);
+	for (int i = 0; i <= 1; i++) {
+		vec2 cc = c - vec2(0.0, float(i));
+		if (!is_cliff(cc) || is_cliff(cc + vec2(0.0, 1.0))) {
+			continue;
+		}
+		float dist = px.y - cliff_base(cc, px.x);
+		if (dist > 0.0 && dist < 8.0) {
+			col.rgb = mix(col.rgb, cliff_0.rgb, dist < 2.0 ? 0.55 : (dist < 5.0 ? 0.35 : 0.15));
+			if (h21(px) > 0.86 - dist * 0.02 && dist < 6.0) {
+				col.rgb = mix(cliff_3.rgb, cliff_1.rgb, step(0.5, h21(px + 7.0)));
+			}
+		}
+	}
+	// Ombre portée à droite d'un flanc de falaise.
+	if (!is_cliff(c) && is_cliff(c + vec2(-1.0, 0.0))) {
+		float fx = px.x - c.x * cell;
+		if (fx < 6.0 - floor(vnoise(vec2(px.y / 4.0, 3.0)) * 3.0)) {
+			col.rgb = mix(col.rgb, cliff_0.rgb, 0.35);
+		}
+	}
+}
+
 void fragment() {
 	vec2 px = floor(UV * map_cells * cell) + 0.5;
 	vec2 wob = vec2(vnoise(px / 11.0), vnoise(px / 11.0 + 17.3)) - 0.5
@@ -246,10 +391,15 @@ void fragment() {
 	vec2 tuv = px / tex_size;
 	vec4 col;
 	vec3 nrm;
-	if (id == water_id) {
-		water(px, q, col, nrm);
-	} else {
-		land(id, tuv, q, col, nrm);
+	if (!(has_cliff && cliff(px, col, nrm))) {
+		if (id == water_id) {
+			water(px, q, col, nrm);
+		} else {
+			land(id, tuv, q, col, nrm);
+		}
+		if (has_cliff) {
+			cliff_foot(px, col);
+		}
 	}
 	COLOR = col;
 	NORMAL_MAP = nrm;

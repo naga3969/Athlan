@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -8,13 +8,20 @@ extends RefCounted
 const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
 	"~": "water", ">": "water", "<": "water", "^": "water", "v": "water",
+	"%": "grass",
 }
+## Falaise (`%`) : case du haut plateau rocheux, infranchissable. Le shader du sol y dessine
+## la face de roche (en bas de chaque colonne de `%`) et le dessus du plateau ; sous le dessin,
+## le terrain de la case vaut de l'herbe (pour les bords déformés des terrains voisins).
+const CLIFF_CHAR := "%"
+## Hauteur minimale d'une falaise en cases (face ≈ 3 cases + un peu de dessus de plateau).
+const CLIFF_MIN_CELLS := 4
 ## Eau courante : le caractère donne le sens du courant. `~` = eau dormante (mare).
 const FLOW_CHARS := {">": Vector2.RIGHT, "<": Vector2.LEFT, "^": Vector2.UP, "v": Vector2.DOWN}
 const WATER := "water"
 const OBJECT_CHARS := {
 	"B": "barrel", "C": "crate", "T": "oak", "P": "pine", "M": "larch",
-	"R": "rock", "b": "bush", "L": "lamp_post", "i": "reeds", "o": "pebbles",
+	"R": "rock", "G": "boulder", "b": "bush", "L": "lamp_post", "i": "reeds", "o": "pebbles",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 const SPAWN_CHAR := "@"
@@ -24,6 +31,7 @@ var height := 0
 var cell := 16
 var terrain := PackedByteArray()   ## identifiant de terrain par case (cf. manifeste)
 var water := PackedByteArray()     ## 1 si la case est de l'eau (infranchissable à pied)
+var cliff := PackedByteArray()     ## 1 si la case est une falaise (infranchissable)
 var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dormante ou terre)
 var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc", name, cell: Vector2i}
 var spawn := Vector2i.ZERO
@@ -63,6 +71,7 @@ static func parse(text: String) -> MapData:
 		ids[t["name"]] = t["id"]
 	m.terrain.resize(m.width * m.height)
 	m.water.resize(m.width * m.height)
+	m.cliff.resize(m.width * m.height)
 	m.flow.resize(m.width * m.height)
 	for y in m.height:
 		var row: String = rows[y]
@@ -73,6 +82,7 @@ static func parse(text: String) -> MapData:
 			var t_name: String = TERRAIN_CHARS.get(ch, "grass")
 			m.terrain[y * m.width + x] = ids.get(t_name, 0)
 			m.water[y * m.width + x] = 1 if t_name == WATER else 0
+			m.cliff[y * m.width + x] = 1 if ch == CLIFF_CHAR else 0
 			m.flow[y * m.width + x] = FLOW_CHARS.get(ch, Vector2.ZERO)
 	var orows: Array = layers["objets"]
 	for y in orows.size():
@@ -87,7 +97,26 @@ static func parse(text: String) -> MapData:
 				m.spawn = Vector2i(x, y)
 	if m.spawn.x < m.width and m.spawn.y < m.height and m.is_water(m.spawn):
 		m.errors.append("Le héros démarre dans l'eau (case %s)" % m.spawn)
+	if m.spawn.x < m.width and m.spawn.y < m.height and m.is_cliff(m.spawn):
+		m.errors.append("Le héros démarre dans une falaise (case %s)" % m.spawn)
+	m._check_cliffs()
 	return m
+
+
+## Une falaise trop basse n'a pas la place de montrer sa face : on le signale.
+## Une colonne de falaise qui touche le haut de la carte est supposée continuer au-delà.
+func _check_cliffs() -> void:
+	for x in width:
+		var y := 0
+		while y < height:
+			if not is_cliff(Vector2i(x, y)):
+				y += 1
+				continue
+			var start := y
+			while y < height and is_cliff(Vector2i(x, y)):
+				y += 1
+			if start > 0 and y - start < CLIFF_MIN_CELLS:
+				errors.append("Falaise trop basse en colonne %d (lignes %d à %d) : au moins %d cases" % [x, start, y - 1, CLIFF_MIN_CELLS])
 
 
 func terrain_at(c: Vector2i) -> int:
@@ -96,6 +125,15 @@ func terrain_at(c: Vector2i) -> int:
 
 func is_water(c: Vector2i) -> bool:
 	return water[c.y * width + c.x] == 1
+
+
+func is_cliff(c: Vector2i) -> bool:
+	return cliff[c.y * width + c.x] == 1
+
+
+## Case infranchissable par le terrain (eau ou falaise).
+func is_blocked(c: Vector2i) -> bool:
+	return is_water(c) or is_cliff(c)
 
 
 func flow_at(c: Vector2i) -> Vector2:

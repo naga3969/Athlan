@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -12,6 +12,7 @@ var map_override: MapData
 var map: MapData
 var ground: Ground
 var water: WaterBody
+var cliffs: CliffBody
 var world: Node2D
 var hero: Hero
 var day_night: DayNight
@@ -35,6 +36,9 @@ func load_map(m: MapData) -> void:
 	water = WaterBody.new()
 	add_child(water)
 	water.setup(m)
+	cliffs = CliffBody.new()
+	add_child(cliffs)
+	cliffs.setup(m)
 	world = Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true

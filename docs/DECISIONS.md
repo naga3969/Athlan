@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-017 — Falaises dessinées par le shader du sol, par colonne (2026-12-05)
+Une falaise est une lettre de terrain (`%`) : chaque case de `%` est du haut plateau, infranchissable (rectangles de collision fusionnés par ligne, comme l'eau). Le shader du sol la dessine colonne par colonne : la **face de roche** (texture raccordable de gauche à droite, 128 × 64, alignée sur le pied) occupe le bas de chaque colonne de `%` sur ≈ 46 px, le **dessus du plateau** (herbe et dalles) le reste. Le pied est relevé de 0 à 3 px et la hauteur de face varie de ± 6 px par un bruit, pour casser la ligne droite ; un pied en escalier d'une colonne à l'autre donne un ressaut de la paroi (arête claire, ombre à côté). Pourquoi pas des tuiles de falaise (autotile) : il en faudrait des dizaines (coins, bouts, ressauts), alors qu'ici une seule face et un seul dessus suffisent, et une falaise se trace d'un coup dans la carte en texte (D-003, D-004). La face étant peinte sur le sol, le héros qui s'approche passe naturellement devant la paroi, sans tri en profondeur. Limites : les flancs est et ouest sont stylisés (bande claire ou sombre de 3 à 4 px), une falaise doit faire au moins 4 cases de haut (vérifié au chargement de la carte), et on ne peut pas passer derrière une falaise ni monter dessus. À revoir si l'on veut plusieurs niveaux de hauteur praticables (escaliers, sentiers en lacets) ou une cascade dans la gorge.
 
 ## D-016 — Son et musique libres de droits (2026-12-05)
 Réponse d'Antoine à Q9 : pas la priorité pour l'instant, mais le son et la musique viendront de bibliothèques libres de droits (ambiances naturelles et bruitages CC0, musique libre créditée). Chaque fichier sera noté avec sa licence dans ce journal au moment de son ajout. Le jalon « Son » reste dans « Plus tard ».
