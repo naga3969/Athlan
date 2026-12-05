@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-014 — Arbres en touffes sur des volumes, module à part (2026-12-05)
+Les arbres et buissons quittent `props.py` pour `tools/assetgen/trees.py`. Le feuillage est rendu comme un empilement de petites ellipses (« touffes ») posées sur des volumes simples (sphères pour un feuillu, étages pour un conifère), éclairées par la normale du volume puis colorées par une rampe de la palette. C'est ce qui donne des grappes de feuilles lisibles, à la manière des jeux de référence, là où le bruit de valeur donnait une boule uniforme. Les clés du manifeste `oak`, `pine` et `bush` sont gardées pour ne pas toucher aux cartes ; `P` désigne désormais un épicéa et `M` un mélèze. Les anciennes couleurs `leaf_a`, `leaf_b`, `pine_a`, `pine_b` sont retirées de la palette (plus utilisées). À revoir si le rendu des touffes devient trop lent (un arbre se génère en moins d'une seconde aujourd'hui).
 
 ## D-013 — Personnages construits par membres, en 16 × 32 (2026-12-05)
 Après la réponse d'Antoine à Q3, les personnages passent de 12 × 22 à 16 × 32 px (case de 24 × 36). Plutôt que des grilles de lettres dessinées à la main (ingérables à cette taille et pour 4 temps de marche), le générateur pose des pièces (capsules, ellipses, trapèzes) aux points d'une pose, puis les modèle comme les décors. La vue de droite est le miroir des pièces de la vue de gauche, fait avant le modelé pour que la lumière reste en haut à gauche. Le nombre d'images de marche est lu dans le manifeste (`frames`). À revoir si on veut des personnages retouchés à la main : on pourrait alors partir des PNG générés.

@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -13,7 +13,7 @@ const TERRAIN_CHARS := {
 const FLOW_CHARS := {">": Vector2.RIGHT, "<": Vector2.LEFT, "^": Vector2.UP, "v": Vector2.DOWN}
 const WATER := "water"
 const OBJECT_CHARS := {
-	"B": "barrel", "C": "crate", "T": "oak", "P": "pine",
+	"B": "barrel", "C": "crate", "T": "oak", "P": "pine", "M": "larch",
 	"R": "rock", "b": "bush", "L": "lamp_post", "i": "reeds", "o": "pebbles",
 }
 const NPC_CHARS := {"N": "innkeeper"}

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -37,7 +37,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
 - [x] M1-1b **Personnages plus grands** (réponse d'Antoine à Q3) : héros et aubergiste redessinés en 16 × 32 px, plus détaillés (visage, mains, vêtements en matières), modelé à la lumière du haut-gauche, contour côté ombre seulement ; collisions et lanterne recalées.
   *Fin : planche d'aperçu et captures avant / après ; marche dans les 4 directions ; tests verts ; `DA.md` § Format à jour.*
   *Fait (PR claude/m1-personnages) : 16 × 32, marche en 4 temps, ombre portée ; 3 tests. À vérifier par Antoine en jouant : allure de la marche, lisibilité des visages.*
-- [ ] M1-2 **Passe de réalisme sur les sols et la végétation** (retour d'Antoine « trop naïf », référence Kingdom Two Crowns, Q5 : **les arbres d'abord**) : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines ; arbres refaits à l'échelle des personnages de 16 × 32 (pin, mélèze, feuillu) avec silhouettes découpées, plus de paliers de lumière, ombres portées au sol. Règles nouvelles proposées dans `DA.md` dans la même PR.
+- [x] M1-2a **Arbres à l'échelle et plus réalistes** (retour d'Antoine « trop naïf », référence Kingdom Two Crowns, Q5 : **les arbres d'abord**) : feuillu, épicéa et nouveau mélèze (`M`) de 3 à 4 personnages de haut, feuillage en touffes posées sur des volumes, branches visibles dans les trous, ombre portée en forme de couronne ; buisson refait de la même façon. Règles « Arbres » proposées dans `DA.md`.
+  *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
+  *Fait (PR claude/m1-arbres) : 3 tests. À vérifier par Antoine : allure des trois arbres, contraste du feuillage la nuit.*
+- [ ] M1-2b **Sols plus réalistes** : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines (mêmes touffes que les arbres, à plat).
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
 - [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
   *Fin : un bord de falaise sur la carte de test, sans couture visible, captures.*
@@ -45,7 +48,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
-- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, graphie Q7), bancs.
+- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
 - [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
@@ -60,13 +63,14 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
 
 Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à partir des idées d'Antoine (section « Idées »), avec les questions qui restent. Rien n'est codé avant validation.
 
-- [ ] C-1 **Caractéristiques** du personnage (base commune au combat, au commerce et à la réputation).
+- [ ] C-1 **Compétences et caractéristiques** du personnage, sans niveaux (VISION § 7), avec le choix d'origine au départ (VISION § 8) ; base commune au combat, au commerce et à la réputation.
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse).
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
-- [ ] C-5 **Quêtes** : réception, affichage, repère sur la mini-carte, description, étapes, réussite.
+- [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
 - [ ] C-6 **Interactions et inventaire** (préparation de M2 et M3).
-- [ ] C-7 **Artisanat et métiers** (Q2 : pouvoir devenir artisan, référence *La Guilde 2*).
+- [ ] C-7 **Artisanat et métiers** (Q2 : pouvoir devenir artisan, référence *La Guilde 2*) : récolte, alchimie, forge, commerces (VISION § 5).
+- [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
 
 ## W — Monde (structuration de `notes/`)
 
@@ -80,5 +84,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 ## Plus tard (non planifié)
 
-- Musique et sons (source à décider : générés ou bibliothèque libre)
+- Musique et sons (Q9 : ambiances naturelles libres CC0, musique libre en attendant mieux)
+- Monde d'un seul tenant (VISION § 9) : passer d'une carte à la voisine sans écran de transition ; à concevoir avant M5 (voir D-003)
+- Souris (VISION § 14)
 - Manette

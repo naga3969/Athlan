@@ -1,24 +1,32 @@
 # Questions ouvertes
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q7 — Orthographe de l'auberge et du village
-Tu as écrit « l'auberge de l'aberu » et « crest-ogel ». Je retiens **l'Aberu** et **Crest-Ogel** (majuscules, trait d'union). Est-ce bien ça ? « Aberu » est-il le nom d'une personne, d'un lieu, d'un mot gebergeois ?
-*Bloque : rien, la graphie est provisoire dans `docs/monde/glossaire.md` ; l'enseigne (M1-6) l'utilisera.*
+### Q9 — Son et musique (VISION § 13 : « naturel + musique, mais comment faire ? »)
+Trois voies, combinables, sans service payant :
+1. **Bibliothèques libres** : bruitages et ambiances (vent, ruisseau, oiseaux, pas) sous licence CC0, notés un par un dans `DECISIONS.md` ; c'est la voie la plus rapide pour des sons naturels crédibles.
+2. **Sons générés par code** (comme les images) : bien pour les petits bruits d'interface ou le vent, moins pour une ambiance riche.
+3. **Musique** : morceaux libres (CC0 ou CC-BY, crédités) en attendant, ou un compositeur un jour. Je ne peux pas composer de vraie musique de qualité moi-même.
+Je propose : 1 pour les ambiances naturelles, 3 (morceaux libres) pour la musique, au moment d'un jalon « Son » après M1. D'accord ?
+*Bloque : rien pour l'instant (le son est dans « Plus tard »).*
 
-Aberu c'est le nom de l'auberge c'est un ancien mot savoyard pour dire l'abrevoire.
-
-### Q8 — Pilier 3 de VISION.md
-Ta réponse à Q2 remplit le pilier 3, mais `VISION.md` est à toi. Proposition à recopier ou corriger : « **Libre d'être qui l'on veut** : on explore surtout, les lieux comme les gens et leurs histoires, grandes ou petites ; c'est en s'y mêlant qu'on combat, qu'on tisse des liens ou qu'on commerce. Le combat n'est pas la solution à tout : on peut aussi devenir artisan. »
+### Q10 — Cases vides de VISION
+§ 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
-Quel est la question ? oui en gros on va pouvoir suivre des histoire ou non d'ailleurs celle-ci pourrons nous emenner ailleur sinon on peux rester et monter notre commerce (mais cette partie nous la mettrons en developpement plus tard je pense) 
-
 ## Répondues
+
+### Q7 — Orthographe de l'auberge et du village
+Réponse (dans QUESTIONS.md, 2026-12-05) : « Aberu » est le nom de l'auberge, un **ancien mot savoyard pour l'abreuvoir**. Les graphies **l'Aberu** et **Crest-Ogel** ne sont pas contestées : je les retiens.
+→ `docs/monde/glossaire.md`, `ROADMAP.md` M1-6 (abreuvoir de pierre devant l'auberge, *proposé*).
+
+### Q8 — Pilier 3 de VISION.md
+Réponse (2026-12-05) : Antoine a écrit lui-même le pilier 3 dans `VISION.md` (« libre de qui tu es » : répondre aux problèmes de bien des façons, avoir de l'influence par ses exploits, sa richesse, sa connaissance ou sa force). Les histoires peuvent nous emmener ailleurs, ou l'on peut rester et monter son commerce (partie à développer plus tard).
+→ `MECANIQUES.md` § Validées.
 
 ### Q2 — Mécanique centrale
 Réponse (INBOX du 2026-12-05) : être **libre de ce qu'on veut être** ; le combat n'est pas la solution à tout, on peut devenir artisan (référence : mécaniques de *La Guilde 2*). Ce qu'on fait le plus souvent : **explorer**, les lieux comme les personnages et leurs histoires, grandes ou petites ; c'est en se mêlant à ces histoires qu'on combat, tisse des relations, commerce, ou les trois.

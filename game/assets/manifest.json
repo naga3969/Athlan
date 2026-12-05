@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "palette_version": "0.3.0",
+  "version": "0.3.0",
+  "palette_version": "0.4.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -69,69 +69,6 @@
         -9,
         16,
         10
-      ],
-      "light": null,
-      "solid": true,
-      "sway": 0.0
-    },
-    "oak": {
-      "texture": "res://assets/props/oak.png",
-      "normal": "res://assets/props/oak_n.png",
-      "size": [
-        72,
-        66
-      ],
-      "pivot": [
-        34,
-        58
-      ],
-      "footprint": [
-        -4,
-        -4,
-        8,
-        5
-      ],
-      "light": null,
-      "solid": true,
-      "sway": 0.0
-    },
-    "bush": {
-      "texture": "res://assets/props/bush.png",
-      "normal": "res://assets/props/bush_n.png",
-      "size": [
-        26,
-        22
-      ],
-      "pivot": [
-        12,
-        18
-      ],
-      "footprint": [
-        -6,
-        -3,
-        12,
-        4
-      ],
-      "light": null,
-      "solid": true,
-      "sway": 0.0
-    },
-    "pine": {
-      "texture": "res://assets/props/pine.png",
-      "normal": "res://assets/props/pine_n.png",
-      "size": [
-        48,
-        70
-      ],
-      "pivot": [
-        18,
-        64
-      ],
-      "footprint": [
-        -3,
-        -3,
-        6,
-        4
       ],
       "light": null,
       "solid": true,
@@ -232,6 +169,90 @@
       ],
       "light": null,
       "solid": false,
+      "sway": 0.0
+    },
+    "oak": {
+      "texture": "res://assets/props/oak.png",
+      "normal": "res://assets/props/oak_n.png",
+      "size": [
+        112,
+        124
+      ],
+      "pivot": [
+        40,
+        112
+      ],
+      "footprint": [
+        -5,
+        -4,
+        10,
+        5
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "bush": {
+      "texture": "res://assets/props/bush.png",
+      "normal": "res://assets/props/bush_n.png",
+      "size": [
+        34,
+        28
+      ],
+      "pivot": [
+        14,
+        24
+      ],
+      "footprint": [
+        -7,
+        -3,
+        14,
+        4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "pine": {
+      "texture": "res://assets/props/pine.png",
+      "normal": "res://assets/props/pine_n.png",
+      "size": [
+        68,
+        134
+      ],
+      "pivot": [
+        28,
+        122
+      ],
+      "footprint": [
+        -4,
+        -3,
+        8,
+        4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "larch": {
+      "texture": "res://assets/props/larch.png",
+      "normal": "res://assets/props/larch_n.png",
+      "size": [
+        64,
+        126
+      ],
+      "pivot": [
+        26,
+        114
+      ],
+      "footprint": [
+        -4,
+        -3,
+        8,
+        4
+      ],
+      "light": null,
+      "solid": true,
       "sway": 0.0
     }
   },

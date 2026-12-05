@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.5.0 — 2026-12-05
+Version : 0.6.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-2a Arbres à l'échelle et plus réalistes (séance planifiée)
+- Fait : INBOX triée (VISION relue : idées reportées dans MECANIQUES, tâches C-1, C-5, C-7, nouvelle C-8 ; Q7 et Q8 répondues ; questions Q9 son et musique, Q10 cases vides de VISION). M1-2 découpée en M1-2a (arbres) et M1-2b (sols). Arbres refaits dans `tools/assetgen/trees.py` : feuillu, épicéa, mélèze (nouveau, `M`), buisson ; feuillage en touffes sur des volumes, rampes de 6 tons dans la palette, branches visibles, ombre portée projetée. Carte de test réarrangée. 3 tests (22 au total).
+- Appris / piégeux : une ombre portée faite en écrasant la silhouette donne une bande plate et géométrique ; mieux vaut projeter chaque volume en ellipse et les unir. Prévoir de la place sous le pivot dans la toile, sinon l'ombre est coupée net. Le balancement « sway » déplace les sommets du sprite : inutilisable pour un arbre (le tronc se tordrait).
+- Prochaine étape : M1-2b (sols : pavés, terre, herbe en touffes et fleurs alpines).
 
 ## 2026-12-05 — M1-1b Personnages plus grands (séance planifiée)
 - Fait : INBOX triée (réponses d'Antoine à Q2 à Q6 : liberté de rôle et exploration au centre, héros plus grand, combat au tour par tour, Kingdom Two Crowns et effet « waouh », l'Aberu et Crest-Ogel). Tâche M1-1b insérée avant M1-2 (l'échelle des arbres dépend de celle des personnages) et réalisée : héros et aubergiste en 16 × 32, construits par membres, marche en 4 temps, ombre portée ; collisions et lanterne recalées ; 3 tests (19 au total). Règles « Personnages » et « Intentions » dans `DA.md`. Questions Q7 (graphies) et Q8 (pilier 3 de VISION).

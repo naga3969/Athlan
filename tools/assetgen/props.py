@@ -1,14 +1,16 @@
-"""assetgen.props — version 0.2.0
+"""assetgen.props — version 0.3.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
 - une emprise de collision relative au pivot (ignorée si solid=False : on marche à travers),
 - éventuellement une source de lumière (position relative au pivot),
 - éventuellement un balancement au vent (sway = amplitude en px au sommet).
+
+Les arbres et buissons sont dans trees.py (M1-2).
 """
 import numpy as np
 
-from core import Canvas, hash2, hx, lit, mix, noise, quant, relief
+from core import Canvas, hash2, hx, lit, mix, noise, quant
 
 PROPS = {}
 
@@ -67,78 +69,6 @@ def crate():
     _shade(c, inside & ~frame, plank, l, 3, np.where(top, 3.0, 2.0) + brace * 0.4)
     _shade(c, frame, hx("wood_dark"), np.where((dx == 0) | (dy == 0), 0.3, -0.3), 3, 2.6)
     c.paint(nail, hx("iron"), 2.8)
-    return c
-
-
-def _canopy(c, blobs, cx, cy, R, leaf_a, leaf_b, seed):
-    hf = np.zeros(c.x.shape)
-    for bx, by, br in blobs:
-        dd = ((c.x - bx) ** 2 + (c.y - by) ** 2) / (br * br)
-        hf = np.maximum(hf, np.where(dd < 1, np.sqrt(np.clip(1 - dd, 0, 1)) * br, 0))
-    inside = (hf > 0) & ~((hf < 1.3) & (hash2(c.x, c.y, seed) > 0.5))
-    pad = np.pad(hf, 1)
-    edge = inside & ((pad[1:-1, 2:] <= 0) | (pad[2:, 1:-1] <= 0))
-    l = (relief(hf) * 0.28 - ((c.x - cx) + (c.y - cy)) / R * 0.35
-         + (hash2(c.x >> 1, c.y >> 1, seed + 1) - 0.5) * 0.35 + hf / R * 0.2 - edge * 0.6)
-    base = mix(hx(leaf_a), hx(leaf_b), noise(c.x, c.y, seed + 2, 6))
-    _shade(c, inside, base, l, 5, hf * 0.6)
-
-
-def _blobs(cx, cy, R, seed):
-    out = []
-    for i in range(round(R * 1.1)):
-        a = hash2(i, 1, seed) * np.pi * 2
-        d = np.sqrt(hash2(i, 2, seed)) * R * 0.62
-        out.append((cx + np.cos(a) * d, cy + np.sin(a) * d * 0.85, R * (0.28 + hash2(i, 3, seed) * 0.16)))
-    out.append((cx, cy, R * 0.55))
-    return out
-
-
-@prop("oak", pivot=(34, 58), footprint=(-4, -4, 8, 5))
-def oak():
-    cx, cy, R = 34, 30, 24
-    c = Canvas(72, 66)
-    c.drop_shadow(cx + R * 0.4, cy + R * 0.9, R * 0.95, R * 0.45)
-    by = cy + R + 4
-    w = 3.5 + np.maximum(0, c.y - (by - 5)) * 0.9
-    t = (c.x - cx) / w
-    trunk = (np.abs(t) <= 1) & (c.y >= cy) & (c.y <= by)
-    gr = noise(c.x * 1.5, c.y * 0.25, 81, 1)
-    _shade(c, trunk, mix(hx("bark_a"), hx("bark_b"), gr), -t * 0.6 + (gr - 0.5) * 0.4, 3,
-           np.sqrt(np.clip(1 - t * t, 0, 1)) * 3)
-    _canopy(c, _blobs(cx, cy, R, 501), cx, cy, R, "leaf_a", "leaf_b", 501)
-    return c
-
-
-@prop("bush", pivot=(12, 18), footprint=(-6, -3, 12, 4))
-def bush():
-    cx, cy, R = 12, 11, 9
-    c = Canvas(26, 22)
-    c.drop_shadow(cx + 4, cy + 7, 10, 4)
-    _canopy(c, _blobs(cx, cy, R, 777), cx, cy, R, "leaf_a", "leaf_b", 777)
-    return c
-
-
-@prop("pine", pivot=(18, 64), footprint=(-3, -3, 6, 4))
-def pine():
-    cx, by, h, w = 18, 64, 60, 32
-    c = Canvas(48, 70)
-    c.drop_shadow(cx + w * 0.3, by - 1, w * 0.55, 5)
-    trunk = (c.x >= cx - 2) & (c.x < cx + 3) & (c.y >= by - 6) & (c.y <= by)
-    _shade(c, trunk, hx("wood_dark"), np.where(c.x < cx, 0.2, -0.3), 3, 2.0)
-    top = by - h
-    t = (c.y - top) / (h - 4)
-    tier = np.floor(t * 5)
-    v = t * 5 - tier
-    hw = w / 2 * (0.18 + 0.82 * t) * (0.55 + 0.45 * v) * (0.88 + 0.24 * hash2(c.y >> 1, tier, cx))
-    dx = c.x - cx
-    body = (c.y >= top) & (c.y < by - 4) & (np.abs(dx) <= hw)
-    hws = np.maximum(hw, 1)
-    l = (-dx / hws * 0.5 + (v - 0.5) * 0.4 + np.where((c.x + c.y * 2) % 5 == 0, 0.25, -0.05)
-         + (hash2(c.x, c.y, cx) - 0.5) * 0.2 - ((dx > hw - 1.5) | (v > 0.92)) * 0.5)
-    base = mix(hx("pine_a"), hx("pine_b"), hash2(c.x >> 1, c.y >> 1, cx + 1))
-    hgt = np.sqrt(np.clip(1 - (dx / hws) ** 2, 0, 1)) * 4 + (1 - v) * 1.5
-    _shade(c, body, base, l, 4, hgt)
     return c
 
 
