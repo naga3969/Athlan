@@ -20,7 +20,9 @@ Exemples : « je veux un système de réputation par village », « les ombres s
     - Combat : plusieur type en fonction des arme epée hache arc magie (une grosse description arrive sur le magie)
     - Commerce : classique prix en fonction de l'objet la réputations et les carateristique.
     - Reputation : different en fonction de l'endroit et de la "classe social" (Artisant, commercant, bandit, soldat, clerger, noble)
-    - quete : on recoie des quete affiche mini carte descirption completion etaps etc. 
+    - quete : on recoie des quete affiche mini carte descirption completion etaps etc.
+ 
+  - a mettre dans vision le jeu ce deroule dans un monde vaste il n'est qu'un partie mais cela donne des elements contextuel. a therme lorsqu'il y auraisplusieur region cela doneras des element pour la DA. ici nous somme pret d'un petit village du duché de geberg region au pied de montagne d'un beauté sauvage incroyable fleurie avec des cours d'eau d'une rare purté. 
 
 ## Traité
 
