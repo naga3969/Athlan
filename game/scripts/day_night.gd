@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.4.1
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -59,6 +59,7 @@ func _ready() -> void:
 	sun.height = 0.55
 	sun.rotation_degrees = 45.0
 	sun.blend_mode = Light2D.BLEND_MODE_ADD
+	sun.range_item_cull_mask = 1 | 2  # calque 2 : abris (auvents, M2-4c), que les lampes n'éclairent pas
 	add_sibling.call_deferred(sun)
 	set_phase(phase)
 

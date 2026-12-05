@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -47,6 +47,11 @@ func setup(p_name: String) -> void:
 	spr.texture = AssetsDB.canvas_texture(d["texture"], d["normal"])
 	spr.offset = -Vector2(d["pivot"][0], d["pivot"][1])
 	add_child(spr)
+	# Abri (auvent, M2-4c) : un toit vu de dessus ne prend pas la lumière des fenêtres et des
+	# lampadaires posés dessous ou derrière lui (calque de lumière 2) ; le soleil et la lanterne
+	# du héros éclairent les deux calques.
+	if d.get("shelter", false):
+		spr.light_mask = 2
 	var sway := float(d.get("sway", 0.0))
 	if sway > 0.0:
 		var mat := ShaderMaterial.new()

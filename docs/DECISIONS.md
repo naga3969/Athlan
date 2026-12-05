@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.26.0 — 2026-12-05
+Version : 0.27.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-038 — Casser la ligne avec ce que le générateur sait déjà faire : pignons profonds, ressauts, auvents (2026-12-05)
+- **Retour d'Antoine** (INBOX) : des bâtiments moins carrés, avec des avancées, des L vers l'avant, des auvents, l'écurie pas forcément vue de face. Sans murs de côté (reste de M1-4), une vraie aile en retour ne se dessine pas ; mais un bâtiment **à pignon plus profond que large** se lit déjà comme une aile vue par son bout : son toit fuit vers l'arrière jusqu'au toit principal. D'où l'aile de la cuisine (`inn_kitchen`, lettre `J`, 4 × 4, pierre et colombages, **grande cheminée** de 13 × 24 px, Q17) posée **devant** la façade de l'auberge, son fond contre elle : un L. Les travées de l'auberge cachées derrière elle n'ont plus de lumière.
+- **Écurie tournée** : le modèle `stable` passe de 5 × 3 à 3 × 5 (pignon sur la cour, porte d'écurie dans le pignon, trois stalles en profondeur) plutôt qu'un second modèle : il n'y avait qu'une écurie.
+- **Ressauts** : les façades du complexe sont sur quatre lignes (aile du dortoir en retrait d'une case, auberge, écurie avancée de deux cases, cuisine de quatre) ; un test l'exige.
+- **Auvent** (`awning`, lettre `u`) : un décor de 3 cases posé devant une façade, et non une option du bâtiment : on le place où l'on veut sans régénérer le bâtiment, on passe dessous (non solide). Un toit vu de dessus ne doit pas briller de la lumière d'une fenêtre placée derrière lui : il est sur le **calque de lumière 2** (`shelter` au manifeste), que les lampes n'éclairent pas ; le soleil et la lanterne du héros éclairent les deux calques.
+- À revoir : quand les murs de côté existeront, de vraies ailes en retour (vues de biais) et des auvents en option du bâtiment.
 
 ## D-037 — Échelle : une case dehors = une case dedans ; l'auberge en complexe (2026-12-05)
 - **Règle** : l'intérieur d'un bâtiment a la taille de son emprise (D-030 et MECANIQUES avaient admis un intérieur plus grand que la façade ; Antoine veut au contraire que la taille des maisons corresponde à leur intérieur, INBOX du 2026-12-05). Repères chiffrés dans `DA.md` § Échelle des bâtiments.

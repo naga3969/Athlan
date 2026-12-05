@@ -1,4 +1,4 @@
-# version 0.1.1
+# version 0.1.2
 extends TestCase
 ## Maisons tout en bois (M1-5b, Q11 : la pierre est réservée aux bâtiments riches) :
 ## maison de madriers (`W`) et écurie (`E`), et touche B du menu de débogage.
@@ -53,7 +53,7 @@ func test_les_maisons_de_bois_se_posent_sur_une_carte() -> void:
 	var m := MapData.parse(HAMEAU)
 	check(m.errors.is_empty(), "carte valide refusée : %s" % ", ".join(m.errors))
 	check_eq(MapData.building_rect("log_house", Vector2i(3, 4)), Rect2i(2, 2, 4, 3), "emprise de la maison de bois")
-	check_eq(MapData.building_rect("stable", Vector2i(10, 4)), Rect2i(8, 2, 5, 3), "emprise de l'écurie")
+	check_eq(MapData.building_rect("stable", Vector2i(10, 4)), Rect2i(9, 0, 3, 5), "emprise de l'écurie (vue par son pignon, M2-4c)")
 	var names: Array = m.points_of_interest().map(func(p: Dictionary) -> String: return p["name"])
 	check("Écurie" in names and "Maison de bois" in names, "les deux bâtiments sont dans « Aller à » : %s" % [names])
 	var main: Node2D = MAIN.instantiate()

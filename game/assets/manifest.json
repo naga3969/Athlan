@@ -81,6 +81,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 4
     },
     "crate": {
@@ -104,6 +105,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3
     },
     "rock": {
@@ -127,6 +129,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3
     },
     "boulder": {
@@ -150,6 +153,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 5
     },
     "lamp_post": {
@@ -186,6 +190,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 2
     },
     "reeds": {
@@ -209,6 +214,7 @@
       "solid": false,
       "sway": 1.5,
       "flat": false,
+      "shelter": false,
       "top": 3
     },
     "pebbles": {
@@ -232,6 +238,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 2
     },
     "well": {
@@ -255,6 +262,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 1,
       "interact": {
         "verb": "Examiner",
@@ -282,6 +290,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 1,
       "interact": {
         "verb": "Examiner",
@@ -309,6 +318,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 4
     },
     "bench": {
@@ -332,7 +342,32 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 8
+    },
+    "awning": {
+      "texture": "res://assets/props/awning.png",
+      "normal": "res://assets/props/awning_n.png",
+      "size": [
+        58,
+        60
+      ],
+      "pivot": [
+        24,
+        56
+      ],
+      "footprint": [
+        -22,
+        -4,
+        44,
+        5
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": true,
+      "top": 7
     },
     "inn_sign": {
       "texture": "res://assets/props/inn_sign.png",
@@ -355,6 +390,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3,
       "interact": {
         "verb": "Lire",
@@ -382,6 +418,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 8
     },
     "dry_wall": {
@@ -405,6 +442,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 5
     },
     "chest": {
@@ -428,6 +466,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 5,
       "open_texture": "res://assets/props/chest_open.png",
       "open_normal": "res://assets/props/chest_open_n.png",
@@ -460,6 +499,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 2,
       "interact": {
         "verb": "Examiner",
@@ -487,6 +527,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 0
     },
     "fence": {
@@ -510,6 +551,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 4
     },
     "jetty_0_0": {
@@ -533,6 +575,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_0_1": {
@@ -556,6 +599,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_1_0": {
@@ -579,6 +623,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_1_1": {
@@ -602,6 +647,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_2_0": {
@@ -625,6 +671,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_2_1": {
@@ -648,6 +695,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_3_0": {
@@ -671,6 +719,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_3_1": {
@@ -694,6 +743,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_4_0": {
@@ -717,6 +767,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_4_1": {
@@ -740,6 +791,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_5_0": {
@@ -763,6 +815,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_5_1": {
@@ -786,6 +839,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_6_0": {
@@ -809,6 +863,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_6_1": {
@@ -832,6 +887,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_7_0": {
@@ -855,6 +911,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "jetty_7_1": {
@@ -878,6 +935,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": true,
+      "shelter": false,
       "top": 0
     },
     "boat": {
@@ -901,6 +959,7 @@
       "solid": false,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 4,
       "interact": {
         "verb": "Examiner",
@@ -928,6 +987,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3,
       "interact": {
         "verb": "Examiner",
@@ -955,6 +1015,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 15
     },
     "bush": {
@@ -978,6 +1039,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3
     },
     "pine": {
@@ -1001,6 +1063,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 3
     },
     "larch": {
@@ -1024,6 +1087,7 @@
       "solid": true,
       "sway": 0.0,
       "flat": false,
+      "shelter": false,
       "top": 7
     }
   },
@@ -1119,20 +1183,6 @@
       "lights": [
         {
           "offset": [
-            -80,
-            -20
-          ],
-          "kind": "ground"
-        },
-        {
-          "offset": [
-            -48,
-            -20
-          ],
-          "kind": "ground"
-        },
-        {
-          "offset": [
             -16,
             -20
           ],
@@ -1154,13 +1204,6 @@
         },
         {
           "offset": [
-            -31,
-            -53
-          ],
-          "kind": "upper"
-        },
-        {
-          "offset": [
             1,
             -53
           ],
@@ -1169,6 +1212,13 @@
         {
           "offset": [
             33,
+            -53
+          ],
+          "kind": "upper"
+        },
+        {
+          "offset": [
+            65,
             -53
           ],
           "kind": "upper"
@@ -1253,6 +1303,76 @@
       ],
       "chimney": [
         -17,
+        -121
+      ]
+    },
+    "inn_kitchen": {
+      "texture": "res://assets/buildings/inn_kitchen.png",
+      "normal": "res://assets/buildings/inn_kitchen_n.png",
+      "roof": "res://assets/buildings/inn_kitchen_roof.png",
+      "roof_normal": "res://assets/buildings/inn_kitchen_roof_n.png",
+      "size": [
+        87,
+        153
+      ],
+      "pivot": [
+        31,
+        149
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "anchor": [
+        1,
+        3
+      ],
+      "footprint": [
+        -24,
+        -63,
+        64,
+        64
+      ],
+      "roof_kind": "gable",
+      "roof_material": "shingle",
+      "construction": "stone",
+      "roof_rect": [
+        -28,
+        -136,
+        72,
+        71
+      ],
+      "ground": "wfdf",
+      "upper": "fwwf",
+      "storeys": 2,
+      "body_cells": 4,
+      "lean_to": null,
+      "wall_height": 68,
+      "lights": [
+        {
+          "offset": [
+            0,
+            -20
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            32,
+            -20
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            -15,
+            -53
+          ],
+          "kind": "upper"
+        }
+      ],
+      "chimney": [
+        -15,
         -121
       ]
     },
@@ -1388,40 +1508,40 @@
       "roof": "res://assets/buildings/stable_roof.png",
       "roof_normal": "res://assets/buildings/stable_roof_n.png",
       "size": [
-        103,
-        148
+        71,
+        154
       ],
       "pivot": [
-        47,
-        144
+        31,
+        150
       ],
       "cells": [
-        5,
-        3
+        3,
+        5
       ],
       "anchor": [
-        2,
-        2
+        1,
+        4
       ],
       "footprint": [
-        -40,
-        -47,
-        80,
-        48
+        -24,
+        -79,
+        48,
+        80
       ],
       "roof_kind": "gable",
       "roof_material": "sod",
       "construction": "log",
       "roof_rect": [
-        -44,
-        -132,
-        88,
-        67
+        -28,
+        -138,
+        56,
+        73
       ],
-      "ground": "wfDfw",
-      "upper": "wwhww",
+      "ground": "wDw",
+      "upper": "whw",
       "storeys": 2,
-      "body_cells": 5,
+      "body_cells": 3,
       "lean_to": null,
       "wall_height": 68,
       "lights": []

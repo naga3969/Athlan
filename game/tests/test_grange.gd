@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Grange à fenil (M1-5c) : madriers, porte charretière sur deux travées, étage à claire-voie,
 ## posée près de l'écurie sur la carte de l'auberge.
@@ -93,7 +93,8 @@ func test_la_grange_est_pres_de_l_ecurie() -> void:
 		elif o["kind"] == "building" and o["name"] == "stable":
 			stable = o["cell"]
 	check(barn.x >= 0, "la grange est posée sur la carte de l'auberge")
-	check(stable.x >= 0 and absi(barn.x - stable.x) <= 10 and barn.y == stable.y,
-		"la grange s'aligne sur l'écurie, à moins de 10 cases (%s / %s)" % [barn, stable])
+	# M2-4c : l'écurie est tournée et avancée, les façades ne s'alignent plus (retour d'Antoine).
+	check(stable.x >= 0 and absi(barn.x - stable.x) <= 10 and absi(barn.y - stable.y) <= 3,
+		"la grange est voisine de l'écurie, à moins de 10 cases (%s / %s)" % [barn, stable])
 	# devant la porte charretière, un chemin de terre battue (id 1 ; case juste sous l'ancrage, à droite : milieu de la porte)
 	check_eq(m.terrain_at(barn + Vector2i(1, 1)), 1, "chemin de terre devant la porte charretière")

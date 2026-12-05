@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Props de la cour de l'auberge (M1-6) : puits, abreuvoir, bottes de foin, banc, enseigne,
 ## charrette, muret de pierre sèche.
@@ -89,5 +89,5 @@ func test_la_cour_de_l_auberge_est_garnie() -> void:
 		check(absi(w.x - inn.x) <= 8 and absi(w.y - inn.y) <= 6, "le puits est dans la cour (%s, auberge %s)" % [w, inn])
 	# rien devant les portes : la case juste sous l'ancrage de chaque bâtiment reste libre
 	for o in m.objects:
-		if o["kind"] == "prop":
+		if o["kind"] == "prop" and AssetsDB.prop(o["name"]).get("solid", true):
 			check(not (o["cell"] in doors), "%s bouche une porte en %s" % [o["name"], o["cell"]])

@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.4.1
 class_name Hero
 extends CharacterBody2D
 ## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
@@ -40,6 +40,7 @@ func _ready() -> void:
 	lantern.texture_scale = 0.7
 	lantern.height = 24.0
 	lantern.enabled = false
+	lantern.range_item_cull_mask = 1 | 2  # éclaire aussi les abris (auvents, M2-4c)
 	lantern.add_to_group("hero_light")
 	add_child(lantern)
 

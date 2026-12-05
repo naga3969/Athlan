@@ -1,14 +1,15 @@
-"""assetgen.courtyard — version 0.2.0
+"""assetgen.courtyard — version 0.3.0
 
 Props de la cour de l'auberge (M1-6) : puits, abreuvoir, bottes de foin, banc,
-enseigne sur poteau, charrette, muret de pierre sèche ; coffre qui s'ouvre (M2-4).
+enseigne sur poteau, charrette, muret de pierre sèche ; coffre qui s'ouvre (M2-4) ;
+auvent sur poteaux devant une façade (M2-4c).
 
 Même convention que props.py : pivot = point de contact au sol, emprise relative au pivot.
 Lumière du haut-gauche, ombres froides, ombre portée en bas à droite.
 """
 import numpy as np
 
-from buildings import beam, ramp, ramp_pick, rect
+from buildings import beam, line_mask, ramp, ramp_pick, rect
 from core import Canvas, hash2, hx, lit, mix, noise, quant, voronoi
 from props import prop
 
@@ -220,6 +221,56 @@ def bench():
     c.paint(rect(c, 29, 8, 1, 6), lit(hx("timber_0"), _full(c, -0.2)), 3.0)
     # traverse sous l'assise, entre les pieds
     beam(c, rect(c, 8, 16, 16, 2), "x", 644, light=-0.35)
+    return c
+
+
+# --- Auvent (M2-4c) ---------------------------------------------------------------------------
+
+@prop("awning", pivot=(24, 56), footprint=(-22, -4, 44, 5), solid=False, shelter=True)
+def awning():
+    """Auvent de bardeaux sur deux poteaux, à poser sur la case juste devant une façade (porte,
+    banc) : le pan s'accroche au mur sous l'étage et descend vers la cour ; on passe dessous.
+    Il casse la ligne droite des façades (retour d'Antoine, M2-4c)."""
+    c = Canvas(58, 60)
+    g = 56                                           # pied des poteaux (pivot)
+    top, eave = g - 16 - 33, g - 26                  # accroche au mur (une case derrière) et égout
+    x0, x1 = 0, 50                                   # débord du pan de chaque côté des poteaux
+    # ombre du pan sur le mur derrière (sous l'égout) et au sol, décalée vers la droite
+    c.paint(rect(c, x0 + 2, eave + 2, x1 - x0 - 2, 9) & (c.y < eave + 8 + (hash2(c.x, 0, 650) > 0.5)),
+            hx("drop_shadow"), alpha=0.5)
+    gs = rect(c, x0 + 7, g - 5, x1 - x0, 6) & (c.x - x0 - 7 > (g - c.y) * 0.6)
+    c.paint(gs, hx("drop_shadow"), alpha=0.28)
+    # poteaux de mélèze sur leur dé de pierre, avec une jambe de force sous l'égout
+    for k, px in enumerate((x0 + 3, x1 - 6)):
+        beam(c, rect(c, px, eave, 3, g - eave), "y", 651 + k, light=0.1 if k == 0 else -0.2)
+        c.paint(rect(c, px - 1, g - 2, 5, 3), lit(hx("stone_b"), _full(c, -0.1) + (c.x < px) * 0.3), 3.0)
+        sgn = 1 if k == 0 else -1
+        bx = px + 1 + sgn * 2
+        beam(c, line_mask(c, bx, eave + 9, bx + 7 * sgn, eave + 2, 1.8), "d", 653 + k, light=-0.1)
+        c.paint(rect(c, px + 4 * sgn - (1 if sgn < 0 else 0), g - 2, 7, 2) & (c.x > px + 3), hx("drop_shadow"), alpha=0.3)
+    # pan de bardeaux, du mur à l'égout, rangs de 3 px décalés
+    t = (c.y + 0.5 - top) / (eave - top)
+    plane = (c.y >= top) & (c.y < eave) & (c.x >= x0) & (c.x < x1)
+    row = np.floor((c.y - top) / 3)
+    off = (row % 2) * 2
+    lr = 0.55 - t * 0.2 - ((c.y - top) % 3 == 2) * 0.45 + (hash2((c.x + off) // 4, row, 655) - 0.5) * 0.35
+    c.paint(plane, ramp_pick(ramp("shingle", 5), quant(lr, c.x, c.y, 4), c.x, c.y, 0.6), 6.0 - t * 2)
+    moss = plane & (t > 0.7) & (noise(c.x, c.y, 656, 3.0) > 0.62)
+    c.rgb[moss] = mix(c.rgb[moss], hx("moss"), 0.45)
+    # deux pierres de lest
+    for k in range(2):
+        sx, sy = 12 + k * 24 + int(hash2(k, 0, 657) * 4), top + 9 + int(hash2(k, 1, 657) * 6)
+        st = ((c.x + 0.5 - sx) / 2.5) ** 2 + ((c.y + 0.5 - sy) / 1.6) ** 2 <= 1
+        c.paint(st & plane, lit(hx("stone_a"), 0.3 - (c.y - sy) * 0.3 - (c.x - sx) * 0.1), 6.5)
+    # rives (gauche au soleil, droite à l'ombre), solin contre le mur, planche d'égout
+    c.paint(plane & (c.x < x0 + 2), lit(hx("timber_1"), _full(c, 0.15)), 5.5)
+    c.paint(plane & (c.x >= x1 - 2), lit(hx("timber_1"), _full(c, -0.35)), 5.5)
+    c.paint(rect(c, x0, top, x1 - x0, 2), lit(hx("timber_2"), _full(c, -0.25)), 5.0)
+    beam(c, rect(c, x0, eave, x1 - x0, 2), "x", 658, light=0.05)
+    # abouts des chevrons sous l'égout : c'est ce qui fait lire un toit qui avance
+    for k in range(6):
+        rx = x0 + 4 + k * 8
+        c.paint(rect(c, rx, eave + 2, 3, 2), lit(hx("wood_light"), np.where(c.y == eave + 2, 0.1, -0.3)), 4.0)
     return c
 
 

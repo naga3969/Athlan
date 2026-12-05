@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## L'auberge en complexe et l'échelle des bâtiments (M2-4b, DA § Échelle des bâtiments).
 
@@ -47,7 +47,8 @@ func test_l_aile_ferme_la_cour() -> void:
 		return
 	var inn: Vector2i = at["inn"]
 	var annex: Vector2i = at["inn_annex"]
-	check_eq(annex.y, inn.y, "l'aile est alignée sur la façade de l'auberge")
+	# M2-4c : la façade de l'aile recule d'une case (ressaut), les façades ne font plus une ligne.
+	check_eq(annex.y, inn.y - 1, "l'aile est en retrait d'une case sur la façade de l'auberge")
 	var gap := MapData.building_rect("inn", inn).position.x - MapData.building_rect("inn_annex", annex).end.x
 	check(gap >= 1 and gap <= 3, "l'aile est voisine de l'auberge (écart de %d cases)" % gap)
 	# La cour pavée court devant les deux bâtiments.
@@ -57,3 +58,5 @@ func test_l_aile_ferme_la_cour() -> void:
 			cobble = t["id"]
 	for x in range(MapData.building_rect("inn_annex", annex).position.x, MapData.building_rect("inn", inn).end.x):
 		check_eq(m.terrain_at(Vector2i(x, inn.y + 1)), cobble, "pavés devant le complexe (colonne %d)" % x)
+		check_eq(m.terrain_at(Vector2i(x, annex.y + 1)) == cobble or m.is_occupied(Vector2i(x, annex.y + 1)), true,
+			"pavés devant l'aile en retrait (colonne %d)" % x)
