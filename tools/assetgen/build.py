@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.6.0
+"""assetgen.build — version 0.7.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -20,12 +20,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import buildings  # noqa: E402
 import characters  # noqa: E402
+import courtyard  # noqa: E402,F401  (enregistre les props de la cour dans props.PROPS)
 import props  # noqa: E402
 import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 
 def contact_sheet(manifest):

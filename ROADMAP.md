@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.14.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -67,8 +67,10 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : modèle dans le manifeste et la planche d'aperçu, posé sur une carte.*
   *Fait (PR claude/m1-grange) : grange `F` (6 × 4) en madriers, porte charretière sur deux travées (vantail droit entrouvert), étage de fenil à claire-voie avec deux portes de fenil, toit de bardeaux à pignon ; posée à droite de l'écurie avec un chemin de terre jusqu'à la route, et sur le bac à sable ; 4 tests. À vérifier par Antoine : proportions de la grange à côté de l'écurie, la claire-voie, la porte charretière.*
   *Reste pour plus tard : une charrette devant la porte (M1-6) ; une grange à rampe sur un terrain en pente (D-023).*
-- [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
+- [x] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
+  *Fait (PR claude/m1-props) : puits `p` (margelle, treuil, seau, petit toit), abreuvoir `a` (devant l'écurie, filet d'eau), bottes de foin `f`, banc `n`, enseigne `e` (chope peinte, au bord de la route), charrette `c` (dételée, chargée de foin, près de la grange), muret de pierre sèche `m` (une case, raccordable) le long de la route au sud ; posés sur `auberge.txt` et `bac_a_sable.txt` ; 4 tests. À vérifier par Antoine : lisibilité de l'enseigne, échelle de la charrette, le muret derrière les arbres.*
+  *Reste pour plus tard : muret nord-sud et angles (D-024) ; enseigne accrochée à la façade ; une lanterne au puits.*
 - [x] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
   *Fait (PR claude/m1-grande-carte, avancée à la demande d'Antoine pour voir le rendu) : 100 × 50 cases ; plateau et falaises au nord, torrent dans une gorge qui se jette dans un lac de montagne, auberge et cour pavée, dépendance (maison provisoire en attendant l'écurie de M1-5b), route ouest-est, chemin vers le lac, forêt au sud ; est de la route laissé libre pour M1-8. Outil `tools/carte.sh` (vue d'ensemble). 4 tests (carte valide, d'un seul tenant d'ouest en est, berge et portes atteignables, carte par défaut et caméra bornée). À vérifier par Antoine : la carte entière (`carte_jour.png`), la place laissée au village, la densité de la forêt.*

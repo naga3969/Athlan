@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.11.0 — 2026-12-05
+Version : 0.12.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -101,6 +101,15 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
   - deux étages séparés par la **sablière du plancher**, en saillie ; fenêtres à appui et linteau de bois au rez-de-chaussée, volets et géraniums à l'étage ; porte à poteaux de bois ;
   - **écurie** : porte à deux vantaux superposés (celui du haut ouvert sur la pénombre et le foin du râtelier), **porte de fenil** à l'étage avec sa poutre de levage et du foin qui dépasse ; aucune fenêtre éclairée la nuit.
   - **grange** *(proposé en M1-5c)* : plus grande (6 × 4 cases), **porte charretière** de deux cases de large et de 35 px de haut (une charrette de foin y passe) sous un linteau massif, vantail droit entrouvert sur la pénombre ; étage de fenil en **planches à claire-voie** (jours sombres où l'on devine le foin) et deux portes de fenil ; toit de bardeaux à pignon ; un **chemin de terre** mène à la porte ; aucune fenêtre éclairée la nuit.
+
+## Props de la cour *(proposé en M1-6, à valider par la fusion de la PR)*
+
+- Mêmes matières que les bâtiments : pierre en moellons gris chauds, bois de mélèze bruni (rampe `timber`), bardeaux grisés, fer sombre ; la paille et le foin ont leur rampe (`straw_0` à `straw_3`), brins dans le sens de la botte, quelques brins clairs.
+- **Puits** : margelle ronde en moellons (cylindre éclairé à gauche, pied moussu), anneau de pierres de taille, eau noire avec un reflet ; deux poteaux, treuil, corde et seau, petit toit de bardeaux.
+- **Abreuvoir** : un bloc de pierre creusé, eau qui reflète le ciel, filet d'eau tombant d'un tronc creusé sur un poteau, ronds dans l'eau, trace humide sur la face.
+- **Enseigne** : sur poteau à potence, panneau suspendu par deux chaînettes, fond rouge sombre écaillé (`sign_paint`), motif clair et simple (une chope) plutôt que des lettres illisibles.
+- **Muret de pierre sèche** : bas (≈ 12 px), trois rangs de pierres plates sans mortier, chaperon de dalles moussues ; il se raccorde case à case.
+- Chaque prop pose une ombre portée en bas à droite et reste à l'échelle des personnages (banc à hauteur de genou, roue de charrette à hauteur de hanche).
 
 ## À éviter
 
