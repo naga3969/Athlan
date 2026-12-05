@@ -1,4 +1,4 @@
-"""assetgen.buildings — version 0.5.0
+"""assetgen.buildings — version 0.6.0
 
 Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
@@ -16,7 +16,10 @@ Un bâtiment se décrit en quelques lignes (voir BUILDINGS en bas du fichier) :
     `C` porte charretière (deux `C` côte à côte ou plus = une seule grande porte à deux vantaux)
     au rez-de-chaussée et `s` bardage de planches à claire-voie (aération du foin) à l'étage ;
 - les fenêtres éclairées la nuit (`lit`, indices de travées) ;
-- la forme du toit (`front` ou `gable`) et sa matière (`shingle` ou `sod`), voir « Toits ».
+- la forme du toit (`front` ou `gable`) et sa matière (`shingle` ou `sod`), voir « Toits » ;
+- (M1-8b, village organique) facultatifs : un étage ou pas (`upper=""` : maison de plain-pied),
+  la pente du pignon (`pitch`, 0,8 par défaut), un appentis bûcher accolé à gauche ou à droite
+  (`lean_to=("r", 2)` : 2 cases à droite, comprises dans la largeur `cells`), voir « Appentis ».
 
 Chaque morceau (maçonnerie, chaîne d'angle, pan de bois, fenêtre, porte, seuil) est une fonction
 qui peint dans la toile : on assemble une façade comme un jeu de construction.
@@ -36,6 +39,7 @@ CELL = PAL["pixel"]["cell"]
 GROUND_H = 38     # rez-de-chaussée en pierre : porte à hauteur d'homme (31 px pour des personnages de 32)
 UPPER_H = 30      # étage à colombages
 WALL_H = GROUND_H + UPPER_H
+GABLE_PITCH_DEFAULT = 0.8
 MARGIN_L = 7      # place pour le débord du toit à gauche
 MARGIN_R = 16     # débord du toit et ombre portée à droite
 CHIMNEY = 12      # place au-dessus du faîtage pour la cheminée
@@ -43,16 +47,27 @@ CHIMNEY = 12      # place au-dessus du faîtage pour la cheminée
 BUILDINGS = {}
 
 
+def wall_h(spec):
+    """Hauteur des murs : un rez-de-chaussée, plus un étage s'il y en a un."""
+    return GROUND_H + (UPPER_H if spec["upper"] else 0)
+
+
 def building(name, cells, ground, upper, lit=(), roof="front", material="shingle", roof_h=None,
-             chimney=None, seed=0, construction="stone"):
-    assert len(ground) == cells[0] and len(upper) == cells[0], name
+             chimney=None, seed=0, construction="stone", pitch=GABLE_PITCH_DEFAULT, lean_to=None):
+    side, n = lean_to or ("r", 0)
+    assert side in ("l", "r") and n in (0, 1, 2), name
+    body = cells[0] - n
+    assert len(ground) == body and len(upper) in (0, body), name
+    assert upper or all(i < 100 for i in lit), name          # plain-pied : pas de fenêtre d'étage
+    assert roof == "gable" or pitch == GABLE_PITCH_DEFAULT, name
     assert roof in ("front", "gable") and material in ("shingle", "sod"), name
     assert construction in ("stone", "log"), name
     assert set(ground) <= set("wfdDC") and set(upper) <= set("wfhs"), name
     assert construction == "log" or not (set(ground + upper) & set("DhCs")), name
     assert all(len(r) >= 2 for r in re.findall("C+", ground)), name   # porte charretière : 2 travées au moins
     spec = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit), roof=roof, material=material,
-                chimney=chimney, seed=seed, construction=construction)
+                chimney=chimney, seed=seed, construction=construction, pitch=pitch,
+                lean_to=(side, n), body=body)
     spec["roof_h"] = roof_h or roof_height(spec)
     BUILDINGS[name] = spec
 
@@ -579,9 +594,13 @@ def log_walls(c, spec, L, glass):
     plinth(c, x0, py + 1 - PLINTH_H, w, PLINTH_H, seed + 90)
     lights = log_storey(c, x0, gy, w, GROUND_H - PLINTH_H, spec["ground"], seed + 100, glass,
                         set(i for i in spec["lit"] if i < 100), True)
+    log_corners(c, x0, gy, w, GROUND_H - PLINTH_H, seed + 150)
+    if not spec["upper"]:
+        # plain-pied : une sablière sous l'égout, dans l'ombre du débord
+        beam(c, rect(c, x0 - 1, gy, w + 2, 3), "x", seed + 260, light=-0.25)
+        return lights
     lights += log_storey(c, x0, top, w, UPPER_H, spec["upper"], seed + 200, glass,
                          {i - 100 for i in spec["lit"] if i >= 100}, False)
-    log_corners(c, x0, gy, w, GROUND_H - PLINTH_H, seed + 150)
     log_corners(c, x0, top, w, UPPER_H - 3, seed + 250)
     # sablière du plancher : poutre continue, un peu en saillie, ombre portée dessous
     beam(c, rect(c, x0 - 2, gy - 3, w + 4, 3), "x", seed + 260, light=0.1)
@@ -590,19 +609,134 @@ def log_walls(c, spec, L, glass):
     return lights
 
 
+# --- Appentis (M1-8b) ---------------------------------------------------------------------
+#
+# Un appentis bûcher accolé au pignon casse le rectangle de la maison : toit à un seul pan qui
+# descend en s'éloignant du corps de logis, poteaux de bois, bois de chauffage empilé à l'abri.
+# Vu de face, l'égout est une ligne qui descend du côté du mur vers l'extérieur.
+
+LEAN_HI = 33          # hauteur de l'égout contre le corps de logis
+LEAN_LO = 22          # hauteur de l'égout du côté extérieur
+
+
+def lean_to_geom(spec, L):
+    side, n = spec["lean_to"]
+    if side == "r":
+        ix = L["x0"] + L["w"]
+        ox = ix + n * CELL
+    else:
+        ix = L["x0"]
+        ox = ix - n * CELL
+    return side, min(ix, ox), max(ix, ox), ix
+
+
+def lean_eave(c, spec, L, x):
+    """Ordonnée de l'égout de l'appentis au-dessus de la colonne x (descend vers l'extérieur)."""
+    side, a, b, ix = lean_to_geom(spec, L)
+    t = np.clip(np.abs(x + 0.5 - ix) / (b - a), 0, 1)
+    return L["pivot"][1] + 1 - (LEAN_HI + (LEAN_LO - LEAN_HI) * t)
+
+
+def firewood(c, x0, x1, top, bottom, seed):
+    """Pile de bûches vues par le bout : rangs décalés de rondins, bois de bout clair à cernes,
+    écorce sombre au pourtour, quelques bûches fendues (quartiers) plus claires."""
+    r = 2.6
+    row_h = 4.4
+    y = bottom - r
+    k = 0
+    while y - r >= top:
+        x = x0 + r + (k % 2) * r
+        j = 0
+        while x + r <= x1:
+            jx = x + (hash2(j, k, seed) - 0.5) * 0.8
+            d = np.hypot(c.x + 0.5 - jx, c.y + 0.5 - y)
+            m = d < r
+            split = hash2(j, k + 50, seed) < 0.3
+            du, dv = (c.x + 0.5 - jx) / r, (c.y + 0.5 - y) / r
+            l = 0.25 - (du + dv) * 0.35 - (np.floor(d * 1.3) % 2) * 0.15 + (hash2(j, k + 9, seed) - 0.5) * 0.3
+            end = lit(mix(hx("wood_b"), hx("straw_1"), 0.2 + split * 0.45), quant(l, c.x, c.y, 3))
+            bark = d > r - 0.9
+            rgb = np.where(bark[..., None], lit(hx("timber_1"), np.where(du + dv < 0, -0.05, -0.45)), end)
+            c.paint(m, rgb, 3.2 - d * 0.3)
+            x += 2 * r + 0.2
+            j += 1
+        y -= row_h
+        k += 1
+
+
+def lean_to_walls(c, spec, L):
+    """Face de l'appentis : fond dans l'ombre, bûches empilées jusqu'aux deux tiers, poteaux et
+    sablière rampante sous l'égout."""
+    seed = spec["seed"] + 700
+    side, a, b, ix = lean_to_geom(spec, L)
+    py = L["pivot"][1]
+    ye = lean_eave(c, spec, L, c.x)
+    inside = (c.x >= a) & (c.x < b) & (c.y >= ye) & (c.y <= py)
+    # fond : planches de la paroi arrière, dans la pénombre sous le toit
+    back = mix(hx("timber_0"), hx("timber_1"), noise(c.x * 2, c.y * 0.3, seed, 1.5) * 0.6)
+    c.paint(inside, lit(back, np.where((c.x - a) % 4 == 3, -0.5, -0.3)), 1.0)
+    # bois de chauffage : jusqu'aux deux tiers de la hauteur basse
+    stack_top = py + 1 - int(LEAN_LO * 0.85)
+    firewood(c, a + 3, b - 3, stack_top, py + 1, seed + 1)
+    # quelques bûches posées en travers sur la pile, côté corps de logis
+    log = rect(c, a + 4, stack_top - 3, (b - a) // 2, 3)
+    beam(c, log, "x", seed + 2, light=0.05)
+    # poteaux : un à l'extérieur, un au milieu pour deux cases ; la sablière rampante dessus
+    posts = [b - 3] if side == "r" else [a]
+    if spec["lean_to"][1] == 2:
+        posts.append((a + b) // 2 - 1)
+    for px in posts:
+        pm = (c.x >= px) & (c.x < px + 3) & (c.y >= ye) & (c.y <= py)
+        beam(c, pm, "y", seed + 3 + px, light=0.05 if px < ix else -0.15)
+    plate = (c.x >= a) & (c.x < b) & (c.y >= ye) & (c.y < ye + 3)
+    beam(c, plate, "d", seed + 4, light=-0.2)
+    # pierre plate sous chaque poteau
+    for px in posts:
+        c.paint(rect(c, px - 1, py - 1, 5, 2), lit(hx("stone_b"), np.where(c.y == py - 1, 0.2, -0.3)), 3.0)
+
+
+def lean_to_roof(c, spec, L, seed):
+    """Toit de l'appentis : un pan de bardeaux, parallélogramme qui fuit vers l'arrière ;
+    rive extérieure, bordure d'égout rampante, ombre portée sur la face."""
+    side, a, b, ix = lean_to_geom(spec, L)
+    dc = spec["cells"][1]
+    depth = dc * CELL * GABLE_DEPTH * 0.75
+    ox_over = 3                                     # débord de la rive extérieure
+    a2, b2 = (a, b + ox_over) if side == "r" else (a - ox_over, b)
+    ye = lean_eave(c, spec, L, c.x) + 2             # le bord du toit déborde un peu de la face
+    inx = (c.x >= a2) & (c.x < b2)
+    plane = inx & (c.y <= ye) & (c.y >= ye - depth)
+    sh = (c.x >= a) & (c.x < b) & (c.y > ye) & (c.y <= ye + 3)
+    c.paint(sh, hx("drop_shadow"), alpha=0.5)
+    u = np.abs(c.x - ix).astype(np.float64) * 1.0
+    v = (ye - c.y).astype(np.float64)
+    # les rangs de bardeaux suivent l'égout rampant : coordonnée v comptée depuis l'égout
+    shingles(c, plane, u, v, -0.15, depth, seed)
+    eave = inx & (c.y <= ye) & (c.y > ye - 2)
+    beam(c, eave, "d", seed + 1, light=-0.2)
+    outer = (c.x >= (b2 - 2 if side == "r" else a2)) & (c.x < (b2 if side == "r" else a2 + 2))
+    beam(c, outer & (c.y <= ye) & (c.y >= ye - depth), "y", seed + 2, light=-0.3 if side == "r" else 0.15)
+    back = inx & (c.y >= ye - depth) & (c.y < ye - depth + 1)
+    c.paint(back, lit(hx("timber_1"), np.full(c.x.shape, -0.2)), 3.0)
+
+
 # --- Assemblage ---------------------------------------------------------------------------
 
 def layout(spec):
     wc, dc = spec["cells"]
-    w = wc * CELL
+    side, n = spec["lean_to"]
+    w = spec["body"] * CELL                # corps de logis (sans l'appentis)
+    fw = wc * CELL                         # emprise complète
     roof_h = spec["roof_h"]
-    cw = MARGIN_L + w + MARGIN_R
+    cw = MARGIN_L + fw + MARGIN_R
     wall_top = CHIMNEY + roof_h - 2
-    pivot_y = wall_top + WALL_H - 1
+    pivot_y = wall_top + wall_h(spec) - 1
     ch = pivot_y + 4
     ax = (wc - 1) // 2                     # case d'ancrage : milieu bas de l'emprise
     pivot = (MARGIN_L + ax * CELL + CELL // 2, pivot_y)
-    return dict(w=w, cw=cw, ch=ch, x0=MARGIN_L, wall_top=wall_top, pivot=pivot, ax=ax, roof_h=roof_h)
+    x0 = MARGIN_L + (n * CELL if side == "l" else 0)
+    return dict(w=w, cw=cw, ch=ch, x0=x0, fx0=MARGIN_L, fw=fw, wall_top=wall_top, pivot=pivot, ax=ax,
+                roof_h=roof_h)
 
 
 def walls(spec, L):
@@ -610,21 +744,25 @@ def walls(spec, L):
     c = Canvas(L["cw"], L["ch"])
     x0, w, top, py = L["x0"], L["w"], L["wall_top"], L["pivot"][1]
     dc = spec["cells"][1]
-    # ombre portée au sol à droite du bâtiment (lumière du haut-gauche)
-    sh = (c.x >= x0 + w) & (c.x < x0 + w + 11) & (c.y > py - dc * CELL + (c.x - x0 - w)) & (c.y <= py + 1)
+    # ombre portée au sol à droite du bâtiment (lumière du haut-gauche), appentis compris
+    rx = L["fx0"] + L["fw"]
+    sh = (c.x >= rx) & (c.x < rx + 11) & (c.y > py - dc * CELL + (c.x - rx)) & (c.y <= py + 1)
     jit = (BAYER[c.y & 3, c.x & 3] - 0.5) * 2
-    sh &= (c.x - x0 - w) + jit < 10
+    sh &= (c.x - rx) + jit < 10
     c.paint(sh, hx("drop_shadow"), alpha=PAL["shading"]["drop_shadow_alpha"] * 1.2)
     glass = np.zeros(c.a.shape, bool)
     gy = py + 1 - GROUND_H
+    if spec["lean_to"][1]:
+        lean_to_walls(c, spec, L)
     if spec["construction"] == "log":
         lights = log_walls(c, spec, L, glass)
         return finish_walls(c, spec, L), lights
     masonry(c, x0, gy, w, GROUND_H, seed + 100)
     quoins(c, x0, gy, GROUND_H, -1, seed + 110)
     quoins(c, x0 + w, gy, GROUND_H, 1, seed + 120)
-    timber_frame(c, x0, top, w, UPPER_H, spec["upper"], seed + 200, glass,
-                 {i - 100 for i in spec["lit"] if i >= 100})
+    if spec["upper"]:
+        timber_frame(c, x0, top, w, UPPER_H, spec["upper"], seed + 200, glass,
+                     {i - 100 for i in spec["lit"] if i >= 100})
     lights = []
     for i, b in enumerate(spec["ground"]):
         cx = x0 + i * CELL + CELL // 2
@@ -643,7 +781,7 @@ def walls(spec, L):
 
 def finish_walls(c, spec, L):
     seed = spec["seed"]
-    x0, w, py = L["x0"], L["w"], L["pivot"][1]
+    x0, w, py = L["fx0"], L["fw"], L["pivot"][1]
     # bas du mur : le pied du mur s'assombrit au contact du sol
     foot = (c.a > 0) & (c.y >= py - 1) & (c.y <= py) & (c.x >= x0) & (c.x < x0 + w)
     c.rgb[foot] = mix(c.rgb[foot], hx("shadow_tint"), 0.25)
@@ -666,7 +804,7 @@ def finish_walls(c, spec, L):
 # Chaque pan reçoit des coordonnées propres (u le long de l'égout, v de l'égout vers le faîtage,
 # en pixels) : une matière se peint de la même façon sur un toit de face ou sur un pan de pignon.
 
-GABLE_PITCH = 0.8      # montée du pignon par pixel de demi-largeur
+GABLE_PITCH = GABLE_PITCH_DEFAULT  # montée du pignon par pixel de demi-largeur (réglable : `pitch`)
 GABLE_DEPTH = 0.6      # profondeur apparente d'une case (vue de dessus inclinée)
 OVERHANG = 4           # débord du toit à pignon de chaque côté
 
@@ -676,7 +814,7 @@ def roof_height(spec):
     wc, dc = spec["cells"]
     if spec["roof"] == "gable":
         half = wc * CELL / 2 + OVERHANG
-        return int(round(half * GABLE_PITCH + dc * CELL * GABLE_DEPTH)) + 3
+        return int(round(half * spec["pitch"] + dc * CELL * GABLE_DEPTH)) + 3
     return dc * 11 + 2
 
 
@@ -804,7 +942,7 @@ def roof_gable(c, spec, L, seed):
     xc = (xl + xr) / 2
     half = (xr - xl) / 2
     y0 = L["wall_top"]                          # égout : haut des murs
-    rise = half * GABLE_PITCH
+    rise = half * spec["pitch"]
     depth = dc * CELL * GABLE_DEPTH
     px = c.x + 0.5
     s = np.clip(1 - np.abs(px - xc) / half, 0, 1)   # 0 à l'égout, 1 au faîtage
@@ -866,6 +1004,8 @@ def roof(spec, L):
     """Toit : une image à part des murs, que le jeu efface quand le héros passe derrière."""
     seed = spec["seed"] + 500
     c = Canvas(L["cw"], L["ch"])
+    if spec["lean_to"][1]:
+        lean_to_roof(c, spec, L, seed + 40)     # sous le débord du toit principal
     if spec["roof"] == "gable":
         mouth = roof_gable(c, spec, L, seed)
     else:
@@ -902,6 +1042,10 @@ def build():
                           int(ys.max() - ys.min()) + 1],
             "ground": spec["ground"],
             "upper": spec["upper"],
+            "storeys": 2 if spec["upper"] else 1,
+            "body_cells": spec["body"],
+            "lean_to": {"side": spec["lean_to"][0], "cells": spec["lean_to"][1]} if spec["lean_to"][1] else None,
+            "wall_height": wall_h(spec),
             "lights": [
                 {"offset": [x - px, y - py], "kind": k} for x, y, k in lights
             ],
@@ -929,3 +1073,15 @@ building("stable", cells=(5, 3), ground="wfDfw", upper="wwhww", lit=(),
 # grange (M1-5c) : porte charretière sur deux travées, étage de fenil en planches à claire-voie.
 building("barn", cells=(6, 4), ground="wwCCwd", upper="shsshs", lit=(),
          roof="gable", material="shingle", seed=7400, construction="log")
+# village organique (M1-8b) : des maisons de hauteurs et de silhouettes différentes.
+# pitch : pente du pignon (0,8 par défaut) ; upper="" : plain-pied ; lean_to : appentis bûcher.
+building("cottage", cells=(3, 3), ground="fdw", upper="", lit=(0,),
+         roof="gable", material="sod", pitch=1.0, chimney=1, seed=7500, construction="log")
+building("tall_house", cells=(3, 3), ground="wdf", upper="fwf", lit=(2, 101),
+         roof="gable", material="shingle", pitch=1.45, chimney=0, seed=7600)
+building("shed_house", cells=(6, 3), ground="fwdf", upper="wffw", lit=(3, 102),
+         roof="gable", material="sod", pitch=0.7, chimney=2, seed=7700, construction="log",
+         lean_to=("r", 2))
+building("longhouse", cells=(6, 3), ground="fwfd", upper="", lit=(0, 2),
+         roof="gable", material="shingle", pitch=0.55, chimney=1, seed=7800, construction="log",
+         lean_to=("l", 2))

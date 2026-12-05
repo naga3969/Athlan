@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.14.0 — 2026-12-05
+Version : 0.15.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -117,6 +117,13 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Lavoir couvert** : grand bassin de pierre, dalles à laver inclinées vers l'eau sur le devant, auvent de bardeaux lestés de pierres sur quatre poteaux de mélèze, mur de planches dans l'ombre au fond, tuyau de bois qui verse l'eau ; un drap et un battoir posés sur la pierre racontent l'usage.
 - **Potager** : terre bêchée plus sombre que les chemins, bordée de planches, en rangs lisibles de loin (choux bleu-vert, poireaux dressés au pied blanc, salades vert tendre).
 - **Clôture** : piquets de mélèze fendus et pointus, de hauteurs légèrement inégales, sur deux lisses ; elle se raccorde case à case.
+
+### Village organique *(proposé en M1-8b, retour d'Antoine « moins carré, différentes hauteurs », à valider par la fusion de la PR)*
+
+- **Pas deux maisons voisines pareilles** : on alterne les hauteurs (plain-pied, un étage), les largeurs (3 à 6 cases) et les pentes de pignon (de 0,55 pour une longère basse à 1,45 pour une maison haute et étroite).
+- **Casser le rectangle** : un appentis bûcher accolé au pignon (toit à un seul pan qui descend vers l'extérieur, poteaux, bois de chauffage empilé) ; plus tard balcons, escaliers extérieurs, auvents.
+- **Ordre lâche** : les maisons ne s'alignent pas sur la route ; trois rangs de retrait au moins, des maisons au fond reliées par des chemins qui tournent ; ne jamais poser un bâtiment à moins de 9 cases devant un autre dans les mêmes colonnes (la façade et le toit du premier cacheraient le second).
+- Les toits restent ceux de Q11 : bardeaux ou végétalisé ; la pierre seulement pour les maisons riches (la maison haute est une maison de notable).
 
 ## Ambiance vivante *(proposé en M1-9, à valider par la fusion de la PR)*
 

@@ -594,6 +594,10 @@
       ],
       "ground": "fwfdfwf",
       "upper": "wfwfwfw",
+      "storeys": 2,
+      "body_cells": 7,
+      "lean_to": null,
+      "wall_height": 68,
       "lights": [
         {
           "offset": [
@@ -674,6 +678,10 @@
       ],
       "ground": "wdfw",
       "upper": "fwwf",
+      "storeys": 2,
+      "body_cells": 4,
+      "lean_to": null,
+      "wall_height": 68,
       "lights": [
         {
           "offset": [
@@ -733,6 +741,10 @@
       ],
       "ground": "fdwf",
       "upper": "fwwf",
+      "storeys": 2,
+      "body_cells": 4,
+      "lean_to": null,
+      "wall_height": 68,
       "lights": [
         {
           "offset": [
@@ -792,6 +804,10 @@
       ],
       "ground": "wfDfw",
       "upper": "wwhww",
+      "storeys": 2,
+      "body_cells": 5,
+      "lean_to": null,
+      "wall_height": 68,
       "lights": []
     },
     "barn": {
@@ -832,7 +848,262 @@
       ],
       "ground": "wwCCwd",
       "upper": "shsshs",
+      "storeys": 2,
+      "body_cells": 6,
+      "lean_to": null,
+      "wall_height": 68,
       "lights": []
+    },
+    "cottage": {
+      "texture": "res://assets/buildings/cottage.png",
+      "normal": "res://assets/buildings/cottage_n.png",
+      "roof": "res://assets/buildings/cottage_roof.png",
+      "roof_normal": "res://assets/buildings/cottage_roof_n.png",
+      "size": [
+        71,
+        111
+      ],
+      "pivot": [
+        31,
+        107
+      ],
+      "cells": [
+        3,
+        3
+      ],
+      "anchor": [
+        1,
+        2
+      ],
+      "footprint": [
+        -24,
+        -47,
+        48,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "sod",
+      "construction": "log",
+      "roof_rect": [
+        -28,
+        -97,
+        56,
+        62
+      ],
+      "ground": "fdw",
+      "upper": "",
+      "storeys": 1,
+      "body_cells": 3,
+      "lean_to": null,
+      "wall_height": 38,
+      "lights": [
+        {
+          "offset": [
+            -16,
+            -26
+          ],
+          "kind": "ground"
+        }
+      ],
+      "chimney": [
+        -1,
+        -97
+      ]
+    },
+    "tall_house": {
+      "texture": "res://assets/buildings/tall_house.png",
+      "normal": "res://assets/buildings/tall_house_n.png",
+      "roof": "res://assets/buildings/tall_house_roof.png",
+      "roof_normal": "res://assets/buildings/tall_house_roof_n.png",
+      "size": [
+        71,
+        153
+      ],
+      "pivot": [
+        31,
+        149
+      ],
+      "cells": [
+        3,
+        3
+      ],
+      "anchor": [
+        1,
+        2
+      ],
+      "footprint": [
+        -24,
+        -47,
+        48,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "shingle",
+      "construction": "stone",
+      "roof_rect": [
+        -28,
+        -136,
+        56,
+        71
+      ],
+      "ground": "wdf",
+      "upper": "fwf",
+      "storeys": 2,
+      "body_cells": 3,
+      "lean_to": null,
+      "wall_height": 68,
+      "lights": [
+        {
+          "offset": [
+            16,
+            -20
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            1,
+            -53
+          ],
+          "kind": "upper"
+        }
+      ],
+      "chimney": [
+        -17,
+        -117
+      ]
+    },
+    "shed_house": {
+      "texture": "res://assets/buildings/shed_house.png",
+      "normal": "res://assets/buildings/shed_house_n.png",
+      "roof": "res://assets/buildings/shed_house_roof.png",
+      "roof_normal": "res://assets/buildings/shed_house_roof_n.png",
+      "size": [
+        119,
+        149
+      ],
+      "pivot": [
+        47,
+        145
+      ],
+      "cells": [
+        6,
+        3
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "footprint": [
+        -40,
+        -47,
+        96,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "sod",
+      "construction": "log",
+      "roof_rect": [
+        -44,
+        -122,
+        103,
+        104
+      ],
+      "ground": "fwdf",
+      "upper": "wffw",
+      "storeys": 2,
+      "body_cells": 4,
+      "lean_to": {
+        "side": "r",
+        "cells": 2
+      },
+      "wall_height": 68,
+      "lights": [
+        {
+          "offset": [
+            16,
+            -26
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            1,
+            -53
+          ],
+          "kind": "upper"
+        }
+      ],
+      "chimney": [
+        -1,
+        -120
+      ]
+    },
+    "longhouse": {
+      "texture": "res://assets/buildings/longhouse.png",
+      "normal": "res://assets/buildings/longhouse_n.png",
+      "roof": "res://assets/buildings/longhouse_roof.png",
+      "roof_normal": "res://assets/buildings/longhouse_roof_n.png",
+      "size": [
+        119,
+        111
+      ],
+      "pivot": [
+        47,
+        107
+      ],
+      "cells": [
+        6,
+        3
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "footprint": [
+        -40,
+        -47,
+        96,
+        48
+      ],
+      "roof_kind": "gable",
+      "roof_material": "shingle",
+      "construction": "log",
+      "roof_rect": [
+        -43,
+        -86,
+        103,
+        68
+      ],
+      "ground": "fwfd",
+      "upper": "",
+      "storeys": 1,
+      "body_cells": 4,
+      "lean_to": {
+        "side": "l",
+        "cells": 2
+      },
+      "wall_height": 38,
+      "lights": [
+        {
+          "offset": [
+            0,
+            -26
+          ],
+          "kind": "ground"
+        },
+        {
+          "offset": [
+            32,
+            -26
+          ],
+          "kind": "ground"
+        }
+      ],
+      "chimney": [
+        15,
+        -85
+      ]
     }
   },
   "ambient": {

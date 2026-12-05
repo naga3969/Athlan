@@ -1,4 +1,4 @@
-# version 0.10.0
+# version 0.11.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -32,7 +32,11 @@ const OBJECT_CHARS := {
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
 ## (pour une largeur paire, la case juste à gauche du milieu). L'emprise s'en déduit (manifeste).
-const BUILDING_CHARS := {"A": "inn", "H": "house", "W": "log_house", "E": "stable", "F": "barn"}
+const BUILDING_CHARS := {
+	"A": "inn", "H": "house", "W": "log_house", "E": "stable", "F": "barn",
+	# village organique (M1-8b) : chalet de plain-pied, maison haute, maison à appentis, longère
+	"Q": "cottage", "K": "tall_house", "V": "shed_house", "U": "longhouse",
+}
 const SPAWN_CHAR := "@"
 
 var width := 0
@@ -142,7 +146,8 @@ func _check_landmarks() -> void:
 ## Points d'intérêt pour la téléportation : départ, devant chaque bâtiment, puis les repères.
 func points_of_interest() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"name": "Départ", "cell": spawn}]
-	var names := {"inn": "Auberge", "house": "Maison", "log_house": "Maison de bois", "stable": "Écurie", "barn": "Grange"}
+	var names := {"inn": "Auberge", "house": "Maison", "log_house": "Maison de bois", "stable": "Écurie", "barn": "Grange",
+		"cottage": "Chalet", "tall_house": "Maison haute", "shed_house": "Maison à appentis", "longhouse": "Longère"}
 	for o in objects:
 		if o["kind"] == "building":
 			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})

@@ -1,17 +1,31 @@
 # Feuille de route
 
-Version : 0.16.0 — 2026-12-05
+Version : 0.18.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
+**Cap** (VISION, résumé) : un monde ouvert d'un seul tenant, très vaste, où l'on est libre de ce qu'on veut être — artisan, marchand, aventurier, chevalier, seigneur — et où l'on avance surtout en explorant et en se mêlant aux histoires des gens. On y va par cercles qui s'élargissent : **un coin de monde vivant** (l'auberge et Crest-Ogel), puis **une région** (Geberg), puis **l'Empire**. Les jalons lointains ne sont qu'esquissés : ils se précisent quand on s'en approche (refonte du 2026-12-05, demande d'Antoine, D-028).
+
 | Jalon | Résultat | État |
 |---|---|---|
+| **Phase I — Un coin de monde vivant** (l'auberge de l'Aberu et Crest-Ogel) | | |
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | en cours |
-| **M2 — Vie** | PNJ, dialogues, interactions avec les objets et les PNJ (porte, puits, coffre) | — |
-| **M3 — Systèmes** | Inventaire, quêtes (affichage, mini-carte, étapes), sauvegarde | — |
-| **M4 — Le cœur** | La mécanique centrale (voir Q2) : caractéristiques, combat, commerce, réputation | — |
-| **M5+ — Contenu** | Nouvelles zones avec les systèmes existants | — |
+| **M2 — Vie** | PNJ qui vivent (allées et venues, horaires), dialogues, interactions avec les objets et les PNJ (porte, puits, coffre) ; intérieurs de l'auberge | — |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde ; le temps qui passe tout seul (jour, nuit, jours de la semaine) | — |
+| **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
+| **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
+| **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
+| **Phase II — Une région** (le duché de Geberg) | | |
+| **M7 — Crest-Ogel et la première histoire** | Le village complet (place, artisans, chapelle), ses habitants et leurs secrets ; une première grande histoire à plusieurs points d'entrée, avec des choix à conséquences (C-5) | — |
+| **M8 — Geberg d'un seul tenant** | Plusieurs zones reliées sans écran de transition (D-003), lacs, alpages, col, panoramas qui récompensent l'exploration ; une ville | — |
+| **M9 — Le camp et les compagnons** | Le camp, hub du jeu, qui grandit selon l'importance qu'on lui donne ; compagnons qui y restent (C-8) | — |
+| **M10 — Posséder** | Acheter une maison, un atelier, un commerce ; produire et vendre, employés, à la *La Guilde 2* (C-7) | — |
+| **Phase III — L'Empire** | | |
+| **M11 — Voyager** | Un deuxième duché aux mœurs différentes (W-2), le voyage entre les deux, routes commerciales et leurs dangers | — |
+| **M12 — S'élever** | Ascension sociale : chevalier au service d'un seigneur, conseiller d'un duc en campagne, seigneur d'une région | — |
+| **M13 — Démo publique** | Son et musique libres (Q9), menus et options, souris et manette, finitions ; une version qu'on peut faire essayer | — |
+| **Au-delà** | Les autres duchés, la chaîne d'établissements (mine, fonderie, forge), les grandes histoires de l'Empire, la magie | — |
 
 Deux pistes de documentation avancent en parallèle (tâches indépendantes, utiles quand 2 PR attendent déjà une relecture) : **C — Conception** (rédaction des mécaniques) et **W — Monde** (structuration des notes d'Antoine).
 
@@ -75,14 +89,18 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
   *Fait (PR claude/m1-grande-carte, avancée à la demande d'Antoine pour voir le rendu) : 100 × 50 cases ; plateau et falaises au nord, torrent dans une gorge qui se jette dans un lac de montagne, auberge et cour pavée, dépendance (maison provisoire en attendant l'écurie de M1-5b), route ouest-est, chemin vers le lac, forêt au sud ; est de la route laissé libre pour M1-8. Outil `tools/carte.sh` (vue d'ensemble). 4 tests (carte valide, d'un seul tenant d'ouest en est, berge et portes atteignables, carte par défaut et caméra bornée). À vérifier par Antoine : la carte entière (`carte_jour.png`), la place laissée au village, la densité de la forêt.*
   *Reste pour plus tard : écurie (M1-5b), puits et props de la cour (M1-6), cascade au débouché de la gorge, pont ou gué.*
-- [x] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
+- [x] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M7).
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
   *Fait (PR claude/m1-crest-ogel) : sur `auberge.txt`, à l'est de la grange : deux maisons de bois et une maison de notable de part et d'autre de la route, chemins de terre jusqu'aux portes ; lavoir couvert `l` au bord de la route avec son terre-plein et un banc ; deux potagers `j` fermés de clôtures de piquets `k` ; un lampadaire ; repères « Crest-Ogel » dans le menu de débogage (B) ; 4 tests (71 au total). À vérifier par Antoine : l'échelle du lavoir à côté des maisons, la lisibilité des potagers, la distance entre la grange et le village (≈ 10 cases, peut-être trop près).*
-  *Reste pour plus tard : clôtures nord-sud et angles (comme le muret, D-024) ; une fontaine sur la place du village (M5) ; le lavoir et les potagers sur le bac à sable.*
+  *Reste pour plus tard : clôtures nord-sud et angles (comme le muret, D-024) ; une fontaine sur la place du village (M7) ; le lavoir et les potagers sur le bac à sable.*
 - [x] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
   *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
   *Fait (PR claude/m1-ambiance) : fumée des trois bâtiments à cheminée (auberge, maisons), poussée vers l'est ; lucioles en essaims au bord du lac, la nuit ; rafales dans l'herbe ; ombres de nuages le jour ; bouton « Ambiance » dans le menu de débogage (B) pour tout couper ; 5 tests (76 au total). À vérifier par Antoine : la fluidité dans la version web (avec et sans « Ambiance »), la force des ombres de nuages, la vitesse des rafales, la densité de la fumée.*
   *Reste pour plus tard : feuillage des arbres qui bouge (DA § Arbres) ; papillons ou oiseaux le jour ; une teinte d'aube propre ; fumée plus épaisse le matin et le soir (quand le temps tournera tout seul).*
+- [x] M1-8b **Village plus organique** (retour d'Antoine, INBOX du 2026-12-05 : « maisons moins carrées, différentes hauteurs ») : maisons de plain-pied et à étage, appentis accolés qui cassent le rectangle, pentes de toit variées ; Crest-Ogel replacé en ordre lâche (retraits et décalages par rapport à la route).
+  *Fin : au moins trois nouvelles silhouettes au manifeste et sur la planche d'aperçu ; plus deux maisons voisines de même hauteur et de même alignement à Crest-Ogel ; captures avant / après.*
+  *Fait (PR claude/m1-village-organique) : le générateur sait faire des maisons de plain-pied (`upper=""`), régler la pente du pignon (`pitch`) et accoler un appentis bûcher (`lean_to`, toit à un pan, bois de chauffage empilé). Quatre modèles : chalet de plain-pied `Q`, maison haute en pierre `K`, maison à appentis `V`, longère basse à appentis `U`. Crest-Ogel passe à six maisons sur trois rangs de retrait, reliées par des chemins qui tournent ; 3 tests (79 au total). À vérifier par Antoine : les silhouettes (`silhouettes.png`), l'allure de l'appentis, le village vu en entier (`village_entier.png`).*
+  *Reste pour plus tard : bâtiments en angle ou de biais (il faudrait des murs de côté, M1-4) ; balcons et escaliers extérieurs ; terrain en pente.*
 - [ ] M1-10 **Passe de DA** : relecture des captures contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
 
@@ -96,7 +114,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
 - [ ] C-6 **Interactions et inventaire** (préparation de M2 et M3).
-- [ ] C-7 **Artisanat et métiers** (Q2 : pouvoir devenir artisan, référence *La Guilde 2*) : récolte, alchimie, forge, commerces (VISION § 5).
+- [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
+  *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
+- [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
 
 ## W — Monde (structuration de `notes/`)
@@ -111,7 +131,4 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 ## Plus tard (non planifié)
 
-- Musique et sons (Q9 répondue : libres de droits, ambiances CC0 et musique libre créditée ; pas prioritaire, D-016)
-- Monde d'un seul tenant (VISION § 9) : passer d'une carte à la voisine sans écran de transition ; à concevoir avant M5 (voir D-003)
-- Souris (VISION § 14)
-- Manette
+Les anciens « plus tard » ont rejoint des jalons : musique et sons → M13 (Q9, D-016) ; monde d'un seul tenant → M8 (D-003) ; souris et manette → M13 (la souris peut arriver dès M2 avec les interactions).
