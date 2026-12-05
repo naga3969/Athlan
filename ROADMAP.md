@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -34,6 +34,8 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : un ruisseau traverse la carte de test, il bouge, il ne se traverse pas à pied, captures jour / crépuscule / nuit.*
   *Fait (PR claude/m1-eau) : ruisseau du nord vers une mare, qui ressort à l'est ; à vérifier par Antoine : fluidité dans la version web.*
   *Reste pour plus tard : un pont ou un gué (le jour où la route doit franchir l'eau, sans doute en M1-7).*
+- [ ] M1-1b **Personnages plus grands** (réponse d'Antoine à Q3) : héros et aubergiste redessinés en 16 × 32 px, plus détaillés (visage, mains, vêtements en matières), modelé à la lumière du haut-gauche, contour côté ombre seulement ; collisions et lanterne recalées. *(en cours, branche claude/m1-personnages)*
+  *Fin : planche d'aperçu et captures avant / après ; marche dans les 4 directions ; tests verts ; `DA.md` § Format à jour.*
 - [ ] M1-2 **Passe de réalisme sur les sols et la végétation** (retour d'Antoine « trop naïf », référence Kingdom, voir Q5) : pavés plus petits et usés, terre avec ornières et cailloux, herbe en touffes avec fleurs alpines ; arbres refaits (pin, mélèze, feuillu) avec silhouettes découpées, plus de paliers de lumière, ombres portées au sol. Règles nouvelles proposées dans `DA.md` dans la même PR.
   *Fin : planche d'aperçu et captures avant / après dans la PR ; `check.sh` passe.*
 - [ ] M1-3 **Relief de montagne** : falaises et gros rochers en bord de carte (on comprend qu'on est au pied des montagnes), collision.
