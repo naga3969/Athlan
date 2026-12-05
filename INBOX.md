@@ -12,7 +12,7 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - augmenter un peux la Carte auberge et environ commencer un village plus a l'est
 - avoir de interaction avec les objet et le PNJ
 - avoir un inventaire
-- certain élément graphique sont encore trop naïf 
+- certain élément graphique sont encore trop naïf avoir de quelque chose de plus realiste on peux prendre exemple Kingdom
 - commencer la redaction des Mecanique
 - preparer les dossier de traville pour que je rajoute des element de l'univers dans le quel nous evoluons
 - prerper les mecanique de caractéristique, des combat, de commerce, de reputation et de quete
