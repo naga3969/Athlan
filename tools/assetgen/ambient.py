@@ -1,8 +1,8 @@
-"""assetgen.ambient — version 0.1.0
+"""assetgen.ambient — version 0.1.1
 
 Effets d'ambiance (M1-9) : fumée de cheminée, lucioles, ombres de nuages.
 
-- `fx/smoke.png` : planche de 4 bouffées de fumée de plus en plus grosses et lâches (12 × 12 chacune),
+- `fx/smoke.png` : planche de 4 bouffées de fumée de plus en plus grosses et lâches (16 × 16 chacune),
   jouées l'une après l'autre au fil de la vie d'une particule ; lumière du haut-gauche, bord tramé.
 - `fx/firefly.png` : une luciole en croix (3 × 3), cœur clair et bras plus verts.
 - `fx/clouds.png` : carte de densité de nuages raccordable (128 × 128) ; seul l'alpha sert, le jeu
@@ -14,7 +14,7 @@ import numpy as np
 
 from core import BAYER, grid, hx, noise, save_png
 
-SMOKE_FRAME = 12
+SMOKE_FRAME = 16
 SMOKE_FRAMES = 4
 CLOUD_SIZE = 128
 
@@ -34,8 +34,10 @@ def smoke():
     for f in range(SMOKE_FRAMES):
         lx, ly = x - f * SMOKE_FRAME, y
         inside = (lx >= 0) & (lx < SMOKE_FRAME)
-        r = 2.4 + f * 1.0
-        blobs = [(6.0, 6.5, r), (6.0 - r * 0.45, 7.0, r * 0.7), (6.0 + r * 0.5, 5.6, r * 0.75)][:2 + (f > 0)]
+        # passe de DA (M1-10) : de 3 à 7,5 px de rayon, la bouffée grossit nettement en montant
+        r = 3.0 + f * 1.5
+        c0 = SMOKE_FRAME / 2
+        blobs = [(c0, c0 + 0.5, r), (c0 - r * 0.45, c0 + 1.0, r * 0.7), (c0 + r * 0.5, c0 - 0.4, r * 0.75)][:2 + (f > 0)]
         dens = np.zeros((h, w))
         lite = np.full((h, w), -1.0)
         for bx, by, br in blobs:
@@ -48,7 +50,10 @@ def smoke():
         # bord tramé, et la fumée se troue en vieillissant
         holes = noise(lx, ly, 900 + f, 2.0) * f * 0.16
         keep = inside & (dens > 0) & (dens + (dith - 0.5) * 0.35 - holes > 0.1)
-        idx = np.clip(np.round((lite + 1) / 2 * 2 + (dith - 0.47) * 0.8), 0, 2).astype(int)
+        # le ton moyen domine : le plus clair ne garde que le haut-gauche de chaque boule
+        # (sinon la fumée paraît blanche sur l'herbe sombre, passe de DA M1-10)
+        lj = lite + (dith - 0.47) * 0.3
+        idx = np.where(lj > 0.45, 2, np.where(lj > -0.4, 1, 0))
         for i, col in enumerate(ramp):
             m = keep & (idx == i)
             rgb[m] = col

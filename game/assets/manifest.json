@@ -1,6 +1,6 @@
 {
   "version": "0.9.0",
-  "palette_version": "0.9.0",
+  "palette_version": "0.9.1",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -1109,7 +1109,7 @@
   "ambient": {
     "smoke": {
       "texture": "res://assets/fx/smoke.png",
-      "frame": 12,
+      "frame": 16,
       "frames": 4
     },
     "firefly": {

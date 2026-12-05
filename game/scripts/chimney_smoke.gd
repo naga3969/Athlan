@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name ChimneySmoke
 extends Node2D
 ## Fumée de cheminée (M1-9) : des bouffées qui montent, ralentissent, dérivent vers l'est
@@ -16,7 +16,7 @@ const RISE := 54.0
 const DRIFT := 30.0
 
 var frames := 4
-var frame_size := 12
+var frame_size := 16
 var _texture: Texture2D
 var _t := 0.0
 var _seed := 0.0
@@ -51,9 +51,9 @@ func puff(i: int) -> Dictionary:
 	var a := 1.0
 	if age < 0.06:
 		a = age / 0.06
-	elif age > 0.5:
-		a = 1.0 - (age - 0.5) / 0.5
-	return {"pos": p.round(), "frame": mini(int(age * frames), frames - 1), "alpha": a * 0.9}
+	elif age > 0.6:
+		a = 1.0 - (age - 0.6) / 0.4
+	return {"pos": p.round(), "frame": mini(int(age * frames), frames - 1), "alpha": a}
 
 
 func _draw() -> void:

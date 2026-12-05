@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.18.0 — 2026-12-05
+Version : 0.19.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-029 — Passe de DA : corriger dans le générateur et le shader, pas sur la carte (2026-12-05)
+La passe de DA de M1-10 corrige les écarts à leur source (générateur d'assets, palette, shader du sol) plutôt qu'au cas par cas sur la carte : ainsi chaque correction vaut pour toutes les cartes à venir. Les écarts qui demandent une nouvelle capacité (murs de côté, sous-bois) sont seulement relevés dans `DA.md` § Passe de DA et renvoyés à leur jalon. Une passe de DA se refait à la fin de chaque jalon qui ajoute du visuel. À revoir si les passes deviennent trop longues pour une séance.
 
 ## D-028 — Feuille de route en trois phases jusqu'à M13 (2026-12-05)
 À la demande d'Antoine (INBOX : « la roadmap est courte, il faut une vision plus grande »), `ROADMAP.md` voit plus loin : trois phases qui élargissent le cercle — **un coin de monde vivant** (M0 à M6 : l'auberge et Crest-Ogel, la vie, les systèmes, les métiers, le cœur social, le combat), **une région** (M7 à M10 : Crest-Ogel complet et la première histoire, Geberg d'un seul tenant, le camp, posséder), **l'Empire** (M11 à M13 : voyager, s'élever, démo publique). Les métiers passent avant le cœur social et le combat (M4), parce qu'Antoine demande à en commencer la conception et que c'est la boucle la plus proche du pilier « libre de ce qu'on veut être » sans combat. M2 et M3 gardent leur sens ; l'ancien M4 « Le cœur » devient M5, et l'ancien « M5+ Contenu » est réparti (le village complet de Crest-Ogel, cité « M5 » dans D-025, est désormais M7). Les jalons lointains ne sont qu'une ligne : ils seront découpés en tâches quand on les attaquera. À revoir à chaque fin de jalon.

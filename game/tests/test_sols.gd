@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Sols plus réalistes (M1-2b) : calque de fleurs sur l'herbe, ornières sur la terre battue.
 
@@ -67,3 +67,22 @@ func test_le_sol_recoit_fleurs_et_ornieres() -> void:
 		check_eq(mat.get_shader_parameter("dirt_id"), ids["dirt"], "identifiant de la terre battue")
 		check_eq(mat.get_shader_parameter("grass_id"), ids["grass"], "identifiant de l'herbe")
 	main.queue_free()
+
+
+func test_les_fleurs_blanches_ne_font_pas_de_traits() -> void:
+	## Passe de DA (M1-10) : des étoiles blanches collées faisaient des traits clairs de 6 à 10 px,
+	## lus comme des brindilles ou des os. Une étoile fait 3 px de large : jamais plus de 3 pixels
+	## clairs à la suite sur une ligne (motif raccordable : on fait le tour).
+	var img: Image = (load(AssetsDB.manifest()["ground"]["albedo"]) as Texture2D).get_image()
+	var w := img.get_width()
+	var longest := 0
+	for y in img.get_height():
+		var run := 0
+		for x in w * 2:
+			var c := img.get_pixel(x % w, y)
+			if c.a > 0.99 and c.get_luminance() > 0.6:
+				run += 1
+				longest = maxi(longest, mini(run, w))
+			else:
+				run = 0
+	check(longest <= 3, "trait clair de %d px dans le calque de fleurs" % longest)
