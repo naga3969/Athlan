@@ -1,0 +1,115 @@
+# CLAUDE.md — mode d'emploi des séances de travail
+
+Version : 0.1.0 — 2026-12-04
+
+Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
+Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
+Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est ta seule mémoire**. Ce qui n'est pas écrit ici est perdu.
+
+## 1. Où sont les choses
+
+| Fichier | Rôle | Qui écrit |
+|---|---|---|
+| `INBOX.md` | Idées et retours d'Antoine, en vrac | Antoine (tu vides après tri) |
+| `docs/VISION.md` | Pitch, piliers, ce que le jeu n'est pas | **Antoine seulement** |
+| `docs/DA.md` | Règles de direction artistique | Toi, sur validation |
+| `docs/MECANIQUES.md` | Game design, état de chaque mécanique | Toi, sur validation pour les nouveautés |
+| `docs/DECISIONS.md` | Journal des décisions (quoi, pourquoi, date) | Toi |
+| `docs/QUESTIONS.md` | Tes questions ouvertes à Antoine | Toi (Antoine répond dedans ou dans INBOX) |
+| `ROADMAP.md` | Jalons et tâches, avec critères de fin | Toi |
+| `JOURNAL.md` | Une entrée par séance | Toi |
+| `tools/assetgen/` | Générateur d'assets (Python) + `palette.json` (charte) | Toi |
+| `game/` | Projet Godot 4.7 (GDScript) | Toi |
+| `game/maps/*.txt` | Cartes en texte (légende : `game/maps/LEGENDE.md`) | Toi |
+
+## 2. Routine d'une séance
+
+1. **Mettre en place l'environnement** (voir § 6), puis `tools/check.sh` sur `main` : tout doit passer avant de commencer.
+2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`.
+3. **Retours d'Antoine d'abord** : commentaires sur les PR ouvertes (via `gh` ou l'API GitHub si disponibles, sinon ce qu'il a recopié dans `INBOX.md`). Une PR commentée passe avant toute nouvelle tâche : corrige-la sur sa branche.
+4. **Trier l'INBOX** (§ 4).
+5. **Choisir UNE tâche** : la première tâche non faite du jalon en cours dans `ROADMAP.md`, sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
+6. **La réaliser** sur une branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`), depuis `main` à jour.
+7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige.
+8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
+9. **Mettre à jour** `JOURNAL.md`, `ROADMAP.md` (cocher, ajuster), `docs/QUESTIONS.md`, `docs/DECISIONS.md` si besoin, dans la même PR.
+10. **Résumer** la séance à Antoine en 5 lignes max : fait, à relire, questions.
+
+## 3. Règles
+
+- **Jamais de push sur `main`, jamais de merge.** Antoine fusionne : la fusion vaut validation.
+- **Pas plus de 2 PR en attente de relecture.** Au-delà, ne commence rien qui en dépende : fais une tâche indépendante (tests, outils, dette, asset isolé) ou termine la séance avec un résumé. Mieux vaut une séance courte qu'une pile de travail non validé.
+- **Une séance = une tâche = une PR.** Si la tâche déborde, livre une étape cohérente et découpe le reste dans la ROADMAP.
+- **Autonomie** :
+  - tu décides seul : architecture, ordre des tâches, outillage, refactorisation, découpage des jalons → trace dans `DECISIONS.md` ;
+  - tu proposes (PR sur les docs avant le code) : toute nouvelle mécanique, tout écart à `DA.md`, tout ajout de dépendance externe ;
+  - Antoine seul : `VISION.md`, réponses aux `QUESTIONS.md`.
+- **Assets** : tout asset vient de `tools/assetgen` et de `palette.json`. Après une modification du générateur, relance `build.py` et committe les PNG. Pas d'asset externe sans licence claire notée dans `DECISIONS.md`.
+- **Versions** : chaque fichier porte une ligne de version en en-tête (`version x.y.z`). Incrémente-la quand tu modifies le fichier (patch = correction, mineure = ajout). Ne touche pas un fichier juste pour changer sa version.
+- **Tests** : toute mécanique nouvelle arrive avec au moins un test dans `game/tests/test_*.gd` (base `TestCase`).
+- **Langue** : documents, commits, PR et commentaires de code en français. Noms de code (variables, fonctions) en anglais.
+- **Commits** : messages courts à l'impératif (« Ajoute la façade de l'auberge »), suivis des lignes d'attribution demandées par la session.
+- **Sécurité** : aucun secret dans le dépôt, aucun service payant, aucune donnée personnelle.
+
+## 4. Trier l'INBOX
+
+Pour chaque entrée sous « À traiter » :
+- idée de mécanique → section « Idées » de `docs/MECANIQUES.md` (reformulée, avec la date) et, si elle est claire, une tâche dans le jalon pertinent ;
+- remarque de DA → `docs/DA.md` si c'est une règle, sinon tâche de correction ;
+- bug ou retour de jeu → tâche dans le jalon en cours, priorité haute ;
+- réponse à une question → reporte la réponse dans `docs/QUESTIONS.md` (section « Répondues ») et applique-la ;
+- ambigu → question dans `docs/QUESTIONS.md`, n'invente pas.
+
+Puis déplace l'entrée dans « Traité » avec une flèche vers sa destination (`→ MECANIQUES.md § Réputation`). Garde les 20 dernières entrées traitées, supprime les plus anciennes.
+
+## 5. Gabarit de PR
+
+```
+## Quoi
+Une phrase.
+
+## Pourquoi
+Tâche ROADMAP concernée (M1-3) ou retour d'Antoine.
+
+## À regarder
+- captures : jour / crépuscule / nuit
+- ce que tu dois vérifier en jouant (touches, endroit)
+
+## Questions
+- (ou « aucune »)
+
+## Vérifié
+- [x] tools/check.sh
+- [x] captures relues
+```
+
+## 6. Environnement
+
+```bash
+# Godot (binaire officiel, depuis GitHub)
+mkdir -p ~/godot && cd ~/godot
+curl -sSL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+unzip -q g.zip && export GODOT=~/godot/Godot_v4.7.2-stable_linux.x86_64
+# Python : pillow et numpy (pip install --break-system-packages pillow numpy si absents)
+# Captures : xvfb-run et Mesa (apt-get install -y xvfb libgl1-mesa-dri si absents)
+```
+
+| Commande | Effet |
+|---|---|
+| `python3 tools/assetgen/build.py` | régénère assets, manifeste et `docs/apercu_assets.png` |
+| `tools/check.sh` | assets conformes + import + tests (comme la CI) |
+| `tools/capture.sh <dossier> [x,y]` | captures jour / crépuscule / nuit, caméra sur x,y |
+| `$GODOT --path game` | lancer le jeu (avec écran) |
+
+## 7. Définition de « terminé »
+
+Une tâche est terminée quand : le critère de fin écrit dans la ROADMAP est atteint, `tools/check.sh` passe, les captures ont été regardées, les docs concernées sont à jour, et la PR est ouverte avec le gabarit.
+
+## 8. Format d'une entrée de JOURNAL
+
+```
+## AAAA-MM-JJ — <tâche>
+- Fait : …
+- Appris / piégeux : …
+- Prochaine étape : …
+```

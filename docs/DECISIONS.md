@@ -1,0 +1,29 @@
+# Journal des décisions
+
+Version : 0.1.0 — 2026-12-04
+
+Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-008 — Version dans l'en-tête de chaque fichier (2026-12-04)
+Chaque fichier (docs, scripts, générateur) porte une ligne `version x.y.z`, incrémentée quand il change. Les noms de fichiers ne sont pas versionnés : c'est Git qui garde l'historique, et un nom stable évite de casser les références.
+
+## D-007 — Tests maison sans dépendance (2026-12-04)
+`game/tests/run_tests.gd` lance les méthodes `test_*` des scripts `test_*.gd` (base `TestCase`), en mode sans écran. Pas de GdUnit pour l'instant : zéro dépendance à installer en séance ou en CI. À revoir si les tests deviennent nombreux.
+
+## D-006 — Rendu Compatibilité, 640 × 360 (2026-12-04)
+Le moteur de rendu « Compatibility » (OpenGL) est le seul exportable vers le web et il gère les lumières 2D avec normal maps. Résolution interne 640 × 360, agrandie en entier.
+
+## D-005 — Lumières 2D réelles + normal maps (2026-12-04)
+Chaque asset a une normal map calculée depuis le champ de hauteur qui sert déjà à le peindre. Le soleil (lumière directionnelle) et les lanternes (lumières ponctuelles) révèlent le relief. L'ambiance de chaque moment est une teinte globale (`CanvasModulate`).
+
+## D-004 — Sol par shader et carte d'identifiants (2026-12-04)
+Le sol est un seul rectangle : une texture raccordable par terrain et une petite image où 1 pixel = 1 case. Le shader déforme les frontières avec du bruit. Évite les dizaines de tuiles de transition d'un autotile classique. À revoir si on veut des transitions dessinées à la main.
+
+## D-003 — Cartes en texte (2026-12-04)
+Les cartes sont des fichiers texte (`game/maps/*.txt`) : un caractère = une case, un calque terrain et un calque objets. Lisibles et modifiables en diff par Claude comme par un humain. À revoir quand les cartes dépasseront ~100 × 100 cases ou demanderont plusieurs niveaux de hauteur (passage possible à Tiled).
+
+## D-002 — Assets générés par code, PNG versionnés (2026-12-04)
+Les assets viennent de `tools/assetgen` (Python, déterministe). Les PNG sont committés : on peut les voir dans les PR et les retoucher à la main si besoin. `tools/assetgen/verify.py` vérifie pixel à pixel que dépôt et générateur concordent.
+
+## D-001 — Godot 4.7 et GDScript (2026-12-04)
+Godot 4.7.2, scripts en GDScript plutôt qu'en C# : l'export web (version jouable dans le navigateur) n'est pas disponible pour les projets C# sous Godot 4, et GDScript ne demande aucune installation .NET dans les séances de travail.

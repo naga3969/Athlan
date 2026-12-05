@@ -1,0 +1,7 @@
+# version 0.1.0
+game/.godot/
+build/
+captures/
+__pycache__/
+*.pyc
+.DS_Store

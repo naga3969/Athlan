@@ -1,0 +1,54 @@
+# version 0.1.0
+class_name Prop
+extends StaticBody2D
+## Décor construit à partir de son entrée dans le manifeste :
+## sprite (couleur + normal map), collision à l'emprise au sol, lumière éventuelle.
+## L'origine du nœud = les pieds de l'objet, ce qui règle le tri en profondeur.
+
+var prop_name := ""
+var light: PointLight2D
+
+
+func setup(p_name: String) -> void:
+	prop_name = p_name
+	name = p_name.capitalize().replace(" ", "")
+	var d := AssetsDB.prop(p_name)
+	if d.is_empty():
+		push_error("Prop inconnu dans le manifeste : " + p_name)
+		return
+	var spr := Sprite2D.new()
+	spr.centered = false
+	spr.texture = AssetsDB.canvas_texture(d["texture"], d["normal"])
+	spr.offset = -Vector2(d["pivot"][0], d["pivot"][1])
+	add_child(spr)
+	var fp: Array = d["footprint"]
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(fp[2], fp[3])
+	var cs := CollisionShape2D.new()
+	cs.shape = shape
+	cs.position = Vector2(fp[0] + fp[2] * 0.5, fp[1] + fp[3] * 0.5)
+	add_child(cs)
+	if d.get("light") is Dictionary:
+		var ld: Dictionary = d["light"]
+		light = PointLight2D.new()
+		light.texture = AssetsDB.light_texture()
+		light.position = Vector2(ld["offset"][0], ld["offset"][1])
+		light.color = Color(ld["color"])
+		light.energy = ld["energy"]
+		light.texture_scale = float(ld["range"]) / 128.0
+		light.height = 24.0
+		light.enabled = false
+		light.add_to_group("lamps")
+		add_child(light)
+		if ld.has("glow_offset"):
+			# Petit halo sur la vitre elle-même, pour qu'elle brille malgré la nuit.
+			var glow := PointLight2D.new()
+			glow.texture = AssetsDB.light_texture()
+			glow.position = Vector2(ld["glow_offset"][0], ld["glow_offset"][1])
+			glow.color = Color(ld["color"])
+			glow.energy = 1.4
+			glow.texture_scale = float(ld["glow_range"]) / 128.0
+			glow.height = 4.0
+			glow.enabled = false
+			glow.add_to_group("lamps")
+			add_child(glow)

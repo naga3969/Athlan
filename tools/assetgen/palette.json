@@ -1,0 +1,48 @@
+{
+  "_version": "0.1.0",
+  "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
+  "pixel": {
+    "cell": 16,
+    "terrain_texture": 128,
+    "light_direction": [-1, -1]
+  },
+  "shading": {
+    "shadow_tint": "#241d3a",
+    "light_tint": "#fff0c4",
+    "shadow_mix": 0.62,
+    "light_mix": 0.45,
+    "drop_shadow": "#181728",
+    "drop_shadow_alpha": 0.36,
+    "outline": "#1d1510"
+  },
+  "colors": {
+    "grass_a": "#4a5a30",
+    "grass_b": "#5f6b38",
+    "grass_dry": "#7a7040",
+    "grass_blade_dark": "#33411f",
+    "grass_blade_tip": "#86904e",
+    "dirt_a": "#6f5a3e",
+    "dirt_b": "#5c4a33",
+    "dirt_pebble": "#82694a",
+    "stone_a": "#7a7266",
+    "stone_b": "#5f5b56",
+    "mortar": "#38342f",
+    "moss": "#4b5630",
+    "moss_light": "#5a6236",
+    "wood_a": "#74502f",
+    "wood_b": "#5c3e24",
+    "wood_dark": "#3e2c1e",
+    "wood_light": "#8a6a46",
+    "iron": "#3c3b38",
+    "leaf_a": "#3c5230",
+    "leaf_b": "#4a5a2e",
+    "pine_a": "#2e4430",
+    "pine_b": "#3a5232",
+    "bark_a": "#4a3626",
+    "bark_b": "#2f2219",
+    "rock_a": "#7a756c",
+    "rock_b": "#5f5b55",
+    "lantern_glass": "#ffd27a",
+    "lantern_glass_off": "#4f4838"
+  }
+}
