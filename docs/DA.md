@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.16.0 — 2026-12-05
+Version : 0.17.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -145,6 +145,15 @@ Relecture des captures de toute la carte de l'auberge (jour, crépuscule, nuit) 
 | L'ombre portée des bâtiments (10 px) se voit à peine à côté de celle des arbres | Bâtiments (ombre portée à droite) | relevé, à reprendre avec les murs de côté (bâtiments de biais) |
 | Les trous du mélèze laissent voir les fleurs du sol au travers du feuillage | Arbres (noyau sombre sous le feuillage) | relevé, mineur |
 | La forêt du sud est d'une densité égale partout, sans clairière | Intentions (paysages variés, petits coins qui récompensent l'exploration) | relevé, à traiter avec les panoramas (M8) ou un sous-bois |
+
+## Interface *(proposé en M2-0, à valider par la fusion de la PR)*
+
+Le jeu n'a encore que le menu de débogage, qui n'est pas une interface de jeu. Pour M2 (invite d'interaction, boîte de dialogue, heure) :
+- **Discrète** : le monde reste le spectacle. Rien d'affiché en permanence hors l'heure (petite, en haut à droite) ; l'invite et la boîte de dialogue n'apparaissent qu'au besoin.
+- **Matières du monde** : la boîte de dialogue est un **parchemin** ou une **planche** sombre, bord d'un pixel plus clair, coins coupés ; pas de cadre doré ni de dégradé. Couleurs prises dans la palette (bois sombre, parchemin, encre), texte clair sur fond sombre.
+- **Police pixel** générée par `tools/assetgen` (comme tout asset), à la taille du jeu (640 × 360) : majuscules de 7 px environ, accents français complets (é è ê à ç œ « »), un pixel d'ombre sous chaque lettre. Le nom du PNJ en couleur d'accent, le texte en clair.
+- **Invite** : un petit cartouche au-dessus de la cible, avec la touche et le verbe (« E Parler »), qui ne masque pas le visage du PNJ.
+- **Même rendu jour et nuit** : l'interface est hors de la lumière du monde (calque à part, non assombri par la nuit).
 
 ## À éviter
 

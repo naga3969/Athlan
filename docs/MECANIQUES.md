@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -31,7 +31,44 @@ Décisions d'Antoine (réponses aux questions), pas encore codées.
 
 ## Proposées
 
--
+### Vie du coin de monde (M2) *(proposé en M2-0, à valider par la fusion de la PR)*
+
+Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune donne une tâche de M2 (`ROADMAP.md`) ; rien n'est codé avant la fusion. Les valeurs chiffrées sont des réglages de départ, modifiables en une ligne.
+
+#### Le temps qui passe (M2-1)
+- L'horloge tourne seule en jeu : **1 minute réelle = 1 heure de jeu**, une journée dure 24 minutes. Elle s'arrête pendant un dialogue et quand le menu de débogage est ouvert sur « temps arrêté ».
+- **Jours de la semaine** : 7 jours, numérotés tant que le calendrier n'a pas de noms (Q13). Le jour et l'heure s'affichent discrètement en haut à droite (ex. « Jour 3 — 14 h »).
+- **Aube propre** : une teinte d'aube distincte du crépuscule (reste de M1-4b).
+- Hors champ pour M2 : dormir, les saisons, la météo.
+
+#### Interagir (M2-2)
+- Une seule touche d'action : **E** (même place sur AZERTY et QWERTY), et le **clic gauche** sur la cible (VISION § 14 : clavier et souris).
+- La cible est l'objet ou le PNJ **le plus proche devant le héros**, à moins d'une case et demie. Une **invite** apparaît au-dessus d'elle : un verbe court (« Parler », « Ouvrir », « Examiner », « Lire »).
+- Premières cibles : PNJ (parler), porte (entrer, M2-5), puits et abreuvoir (examiner : une phrase), enseigne (lire), coffre (ouvrir, M2-4).
+- Le comportement de chaque objet est déclaré au manifeste (verbe, texte d'examen) : un nouvel objet devient interactif sans toucher au code.
+
+#### Dialogues (M2-3)
+- Une **boîte de dialogue** en bas de l'écran : nom du PNJ, texte qui s'écrit vite (E ou clic pour tout afficher, puis pour continuer), **choix de réponses** (2 à 4, au clavier ou à la souris).
+- Les dialogues s'écrivent dans des **fichiers texte** (`game/dialogues/*.txt`), lisibles en diff, un par PNJ (format en D-031). Ils peuvent **retenir** un fait (« a déjà parlé à l'aubergiste ») et en tenir compte : c'est la graine des histoires de C-5.
+- Le PNJ se tourne vers le héros et s'arrête de marcher tant que la conversation dure.
+- Hors champ pour M2 : portraits, compétences dans les choix (C-1), réputation (C-2).
+
+#### Coffres et objets (M2-4)
+- Un coffre s'ouvre (image ouverte / fermée) et dit ce qu'il contient. **Sans inventaire** en M2 : on lit « Une couverture de laine et trois chandelles », on ne prend rien encore (l'inventaire est M3).
+- Un coffre ouvert le reste pour la session (la sauvegarde arrive en M3).
+
+#### Portes et intérieurs (M2-5, M2-6)
+- On entre par la **porte** (E ou en marchant dessus). L'intérieur est **une carte à part**, au même format texte, avec un court **fondu au noir** ; on ressort par la porte, devant le seuil (Q12).
+- L'intérieur de l'auberge : salle commune (comptoir, tables, bancs, cheminée allumée), cuisine, escalier vers les chambres (l'étage viendra plus tard).
+- Les fenêtres, la cheminée et les lampes éclairent l'intérieur selon l'heure.
+- Pourquoi pas sur place, toit enlevé : l'auberge fait 7 × 4 cases dehors, trop peu pour une salle commune vivable à l'échelle des personnages ; un intérieur à part peut être plus grand que la façade (convention admise du genre).
+
+#### Les PNJ vivent (M2-7, M2-8)
+- Chaque PNJ suit un **emploi du temps** : des lieux par tranche horaire (« 6 h : écurie ; 8 h : salle commune ; 22 h : chambre »), écrit dans un fichier texte par PNJ.
+- Il s'y rend **à pied**, par un chemin calculé sur la grille (il contourne bâtiments, eau et objets), passe les portes, et fait une petite action sur place (balayer, puiser de l'eau, s'asseoir).
+- S'il est hors de vue, il peut sauter directement à destination (le monde reste cohérent sans calculer chaque pas).
+- Le héros bloque un PNJ ? Le PNJ attend, puis contourne.
+- Habitants de départ *(proposés, Q14)* : l'aubergiste, une servante, un palefrenier à l'écurie, et deux ou trois habitants de Crest-Ogel (lavandière au lavoir, jardinier aux potagers, un vieux sur le banc).
 
 ## Idées
 
@@ -39,7 +76,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 
 | Idée | Ce qu'Antoine a demandé | Date | Tâche |
 |---|---|---|---|
-| Interactions | Interagir avec les objets et les PNJ | 2026-12-05 | C-6, puis M2 |
+| Interactions | Interagir avec les objets et les PNJ | 2026-12-05 | fiche proposée « Vie du coin de monde » (M2) |
 | Inventaire | Avoir un inventaire | 2026-12-05 | C-6, puis M3 |
 | Caractéristiques | Préparer un système de caractéristiques du personnage (elles pèsent sur le commerce) | 2026-12-05 | C-1 |
 | Combat | Plusieurs styles selon l'arme : épée, hache, arc, magie (une description détaillée de la magie va arriver) ; au tour par tour (Q4) | 2026-12-05 | C-4 (attend la note sur la magie) |
@@ -55,5 +92,5 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Ascension sociale | Devenir chevalier et recevoir des missions de son seigneur, conseiller d'un duc en campagne, seigneur d'une région | 2026-12-05 (VISION § 5) | C-2, puis M12 |
 | Le camp et les compagnons | Le hub du jeu est « le camp », qui prend l'importance que le joueur lui donne ; le joueur voyage surtout seul, ses compagnons restent au camp, chez lui ou dans ses commerces | 2026-12-05 (VISION § 8 et 9) | C-8 |
 | Histoires | Plusieurs grandes histoires qu'on peut commencer à des endroits différents, des histoires secondaires et des petites ; elles se croisent ; les choix ont des conséquences. Sans doute l'élément principal | 2026-12-05 (VISION § 10) | C-5 |
-| Souris | Commandes au clavier et à la souris (aujourd'hui : clavier seul) | 2026-12-05 (VISION § 14) | M2 (interactions) |
+| Souris | Commandes au clavier et à la souris (aujourd'hui : clavier seul) | 2026-12-05 (VISION § 14) | clic pour interagir et pour les choix de dialogue (M2-2, M2-3) ; déplacement à la souris plus tard |
 | Panoramas | Récompenser l'exploration par des points de vue « waouh » : grands paysages, ou petit coin au bord d'un ruisseau | 2026-12-05 | après M1 (rendu) ; à préciser : simple vue, ou découverte notée ? |
