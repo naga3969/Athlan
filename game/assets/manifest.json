@@ -593,6 +593,7 @@
       "interact": {
         "verb": "Parler",
         "name": "Aubergiste",
+        "dialogue": "aubergiste",
         "text": "Bienvenue à l'Aberu, voyageur ! Entre te réchauffer, la soupe est sur le feu."
       }
     }

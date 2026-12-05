@@ -1,0 +1,54 @@
+# version 0.1.0
+# L'aubergiste de l'Aberu (M2-3).
+# Répliques *(proposées)* par Claude en attendant les réponses d'Antoine (Q14) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier. Seul fait de canon utilisé : « Aberu » est un ancien
+# mot savoyard pour l'abreuvoir (Q7) ; le reste (muletiers, loups) est proposé.
+
+== debut
+[si a_parle_aubergiste] -> retour
+~ retiens a_parle_aubergiste
+Aubergiste : Bienvenue à l'Aberu, voyageur ! Entre te réchauffer, la soupe est sur le feu.
+-> menu
+
+== retour
+[si a_mange_soupe] Aubergiste : Te revoilà ! Elle t'a plu, ma soupe, hein ?
+[si non a_mange_soupe] Aubergiste : Te revoilà ! Qu'est-ce qui te ferait plaisir ?
+-> menu
+
+== menu
+* Une soupe, volontiers. [si non a_mange_soupe] -> soupe
+* Encore un peu de soupe ? [si a_mange_soupe] -> resoupe
+* Que veut dire « Aberu » ? [si non sait_nom_aberu] -> nom
+* Quelles nouvelles des montagnes ? -> nouvelles
+* Rien, merci. Bonne journée. -> au_revoir
+
+== soupe
+~ retiens a_mange_soupe
+Aubergiste : Orge, poireaux et un bout de lard. Assieds-toi où tu veux, je te l'apporte.
+(Elle est brûlante, et meilleure qu'on ne l'aurait cru.)
+-> menu
+
+== resoupe
+Aubergiste : Ha ! Il reste le fond de la marmite. Le meilleur, si tu veux mon avis.
+-> menu
+
+== nom
+~ retiens sait_nom_aberu
+Aubergiste : C'est l'abreuvoir, dans le vieux parler d'ici. Celui de pierre, devant l'écurie.
+Aubergiste : Les muletiers y faisaient boire leurs bêtes avant de monter. Alors on a bâti autour.
+-> menu
+
+== nouvelles
+[si a_entendu_loups] -> loups_encore
+~ retiens a_entendu_loups
+Aubergiste : Les muletiers qui redescendent parlent de loups, plus bas que d'habitude.
+Aubergiste : Moi, je n'en ai pas vu. Mais je ferme le poulailler tous les soirs, maintenant.
+-> menu
+
+== loups_encore
+Aubergiste : Toujours ces loups. Si tu passes par la forêt du sud, garde ta lanterne allumée.
+-> menu
+
+== au_revoir
+Aubergiste : Que la route te soit douce. Reviens quand tu veux.
+-> fin

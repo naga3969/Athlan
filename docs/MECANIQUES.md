@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.10.0 — 2026-12-05
+Version : 0.11.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -14,6 +14,7 @@ Version : 0.10.0 — 2026-12-05
 | Jour / nuit | heure continue (0 à 24 h), 4 moments repères (aube, jour, crépuscule, nuit), touche T ; lampes (18 h 30 – 7 h) et lanterne du héros (20 h 30 – 6 h) | `scripts/day_night.gd` | `test_monde.gd`, `test_debogage.gd`, `test_temps.gd` |
 | Le temps qui passe | l'horloge tourne seule : 1 min réelle = 1 h de jeu ; le jour change à minuit (semaine de 7 jours numérotés, Q13) ; « Jour 3 — 14 h » en haut à droite ; suspendu par `paused` (dialogues), arrêté ou accéléré par le menu de débogage, arrêté pendant les captures | `scripts/day_night.gd`, `scripts/clock_hud.gd` | `test_temps.gd` |
 | Interagir | E ou clic gauche ; cible = objet ou PNJ le plus proche devant le héros (≤ 24 px, cône de 60°) ; invite « E Verbe » au-dessus ; boîte de texte (E, clic ou Échap pour refermer), héros immobile et temps suspendu pendant la lecture ; verbes et textes dans `tools/assetgen/interactions.py` → manifeste | `scripts/interaction.gd`, `scripts/interact_prompt.gd`, `scripts/text_box.gd`, `scripts/ui_style.gd` | `test_interaction.gd` |
+| Dialogues | E sur un PNJ qui a un fichier `game/dialogues/<nom>.txt` : répliques qui s'écrivent, descriptions, 2 à 4 réponses (haut / bas, chiffres, souris), passages, conditions `[si fait]`, faits retenus pour la partie (`~ retiens`) ; le temps s'arrête, le PNJ regarde le héros ; format dans `game/dialogues/LISEZMOI.md` (D-034). Premier dialogue : l'aubergiste *(répliques proposées, Q14)* | `scripts/dialogue.gd`, `scripts/facts.gd`, `scripts/text_box.gd`, `scripts/interaction.gd` | `test_dialogues.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
@@ -49,7 +50,7 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - Premières cibles : PNJ (parler), porte (entrer, M2-5), puits et abreuvoir (examiner : une phrase), enseigne (lire), coffre (ouvrir, M2-4).
 - Le comportement de chaque objet est déclaré au manifeste (verbe, texte d'examen) : un nouvel objet devient interactif sans toucher au code.
 
-#### Dialogues (M2-3)
+#### Dialogues (M2-3) — **en place** (voir le tableau « En place »)
 - Une **boîte de dialogue** en bas de l'écran : nom du PNJ, texte qui s'écrit vite (E ou clic pour tout afficher, puis pour continuer), **choix de réponses** (2 à 4, au clavier ou à la souris).
 - Les dialogues s'écrivent dans des **fichiers texte** (`game/dialogues/*.txt`), lisibles en diff, un par PNJ (format en D-031). Ils peuvent **retenir** un fait (« a déjà parlé à l'aubergiste ») et en tenir compte : c'est la graine des histoires de C-5.
 - Le PNJ se tourne vers le héros et s'arrête de marcher tant que la conversation dure.

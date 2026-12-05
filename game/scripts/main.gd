@@ -1,15 +1,17 @@
-# version 0.10.0
+# version 0.11.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
 ## Mode capture (utilisé par la CI et par Claude pour « voir » le jeu) :
 ##   godot --path game --rendering-driver opengl3 -- --capture=out.png [--phase=2] [--at=x,y] [--frames=20]
 ##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions] [--no-ambience]
-##     [--face=up] [--interact]
+##     [--face=up] [--interact] [--talk=e,1]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
 ## Le temps est arrêté en mode capture (heure fixe). --phase : 0 jour, 1 crépuscule, 2 nuit, 3 aube.
 ## --face tourne le héros (up, down, left, right) ; --interact ouvre la boîte de la cible (E).
+## --talk enchaîne ensuite des gestes dans la conversation : « e » = E (continuer), un chiffre
+## = choisir cette réponse (1 = la première) ; le texte est montré entièrement écrit.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -131,6 +133,13 @@ func _handle_capture_args(args: Dictionary) -> void:
 		for i in 3:
 			await get_tree().physics_frame
 		interaction.activate()
+		for t in str(args.get("talk", "")).split(",", false):
+			interaction.box.reveal()
+			if t == "e":
+				interaction.advance()
+			else:
+				interaction.choose(int(t) - 1)
+		interaction.box.reveal()
 	var frames := int(args.get("frames", "20"))
 	var img: Image
 	if args.has("overview"):
