@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.1.1 — 2026-12-05
+Version : 0.2.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,21 +10,17 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- augmenter un peux la Carte auberge et environ commencer un village plus a l'est
-- avoir de interaction avec les objet et le PNJ
-- avoir un inventaire
-- certain élément graphique sont encore trop naïf avoir de quelque chose de plus realiste on peux prendre exemple Kingdom
-- commencer la redaction des Mecanique
-- preparer les dossier de traville pour que je rajoute des element de l'univers dans le quel nous evoluons
-- prerper les mecanique de caractéristique, des combat, de commerce, de reputation et de quete
-    - Combat : plusieur type en fonction des arme epée hache arc magie (une grosse description arrive sur le magie)
-    - Commerce : classique prix en fonction de l'objet la réputations et les carateristique.
-    - Reputation : different en fonction de l'endroit et de la "classe social" (Artisant, commercant, bandit, soldat, clerger, noble)
-    - quete : on recoie des quete affiche mini carte descirption completion etaps etc.
-  - retravailler le document empire pour qu'il soit plus lisble pour toi si tu doit le decouper pour que ce soit plus facile pour toi fais le 
- 
-  - a mettre dans vision le jeu ce deroule dans un monde vaste il n'est qu'un partie mais cela donne des elements contextuel. a therme lorsqu'il y aurais plusieur region cela doneras des element pour la DA. ici nous somme pret d'un petit village du duché de geberg dans l'empire region au pied de montagne d'un beauté sauvage incroyable fleurie avec des cours d'eau d'une rare purté. 
+-
 
 ## Traité
 
+- 2026-12-05 — Agrandir la carte de l'auberge et commencer un village à l'est → ROADMAP.md M1-7 et M1-8
+- 2026-12-05 — Interactions avec les objets et les PNJ → MECANIQUES.md § Idées, ROADMAP.md C-6 et M2
+- 2026-12-05 — Inventaire → MECANIQUES.md § Idées, ROADMAP.md C-6 et M3
+- 2026-12-05 — Graphismes trop naïfs, plus réaliste, exemple Kingdom → ROADMAP.md M1-2 (passe de réalisme) et QUESTIONS.md Q5
+- 2026-12-05 — Commencer la rédaction des mécaniques → ROADMAP.md piste C (C-1 à C-6)
+- 2026-12-05 — Préparer les dossiers pour les éléments de l'univers → déjà en place : `notes/` (tes textes) et `docs/monde/` (fiches structurées), voir `notes/README.md`
+- 2026-12-05 — Caractéristiques, combat (épée, hache, arc, magie), commerce, réputation (lieu et classe sociale), quêtes → MECANIQUES.md § Idées, ROADMAP.md C-1 à C-5, QUESTIONS.md Q2 et Q4
+- 2026-12-05 — Retravailler / découper le document Empire → ROADMAP.md piste W (W-1 à W-5), DECISIONS.md D-012 ; Geberg déjà dans docs/monde/regions.md
+- 2026-12-05 — Le monde vaste, Geberg au pied des montagnes → VISION.md § Le monde, docs/monde/regions.md § Geberg
 - 2026-12-04 — Lancement du projet → M0 en cours (voir ROADMAP.md)

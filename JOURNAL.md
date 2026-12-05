@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-0 Découpage de M1 et tri de l'INBOX (séance planifiée)
+- Fait : M0-6 constaté (CI verte, version web déployée sur https://naga3969.github.io/Athlan/). INBOX triée (9 entrées). M1 redécoupé en 10 tâches avec critères de fin, d'après les retours d'Antoine (carte agrandie, village à l'est, plus de réalisme, cadre de Geberg). Pistes de documentation C (mécaniques) et W (monde) créées. Idées de mécaniques reformulées dans MECANIQUES.md, fiche Geberg dans docs/monde/regions.md, paragraphe « Le monde » dans VISION.md à la demande d'Antoine. Questions Q5 (quel Kingdom) et Q6 (noms du village et de l'auberge).
+- Appris / piégeux : l'API `repos/.../pages` est refusée par le proxy de la séance ; l'adresse de la version web se lit dans les statuts de déploiement (`repos/.../deployments/<id>/statuses`). `notes/Empire` mélange plusieurs graphies (Sempitique / sepitique, Tyrole / tyrl, Molen / molan, Barabanthe / barabante) : à poser en questions pendant W-1 et W-2.
+- Prochaine étape : M1-1 (eau : ruisseau et mare animés).
 
 ## 2026-12-05 — Dossiers notes/ et docs/monde/ (en conversation)
 - Fait : M0 fusionné (PR #1). Ajout de `notes/` (textes d'Antoine sur le monde) et de `docs/monde/` (bible structurée), règle du canon dans CLAUDE.md § 4.

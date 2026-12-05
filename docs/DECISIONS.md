@@ -1,8 +1,14 @@
 # Journal des décisions
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-012 — `notes/Empire` découpé dans `docs/monde/`, pas dans `notes/` (2026-12-05)
+Antoine propose que je retravaille ou découpe son document sur l'Empire. Je laisse `notes/Empire` intact (source du canon, § 4 de CLAUDE.md) et je le découpe en fiches dans `docs/monde/` (tâches W-1 à W-5), chaque fiche renvoyant au paragraphe d'origine. Même lisibilité pour moi, sans risque de perdre ou de déformer son texte.
+
+## D-011 — Découpage de M1 et pistes de documentation parallèles (2026-12-05)
+M1 devient « L'auberge et l'entrée du village » : carte agrandie, début du village à l'est, passe de réalisme, cadre de Geberg (retours d'Antoine). Ordre : matières (eau, sols, végétation, relief) → bâtiments → cartes → vie → passe de DA, pour que les cartes assemblent des assets déjà au niveau. Les mécaniques (piste C) et la bible du monde (piste W) sont des tâches de documentation indépendantes : elles occupent les séances quand 2 PR attendent déjà une relecture. Le paragraphe sur le monde dicté par Antoine est recopié dans `VISION.md` à sa demande explicite (la fusion de la PR vaut validation).
 
 ## D-010 — Verrou entre séances simultanées (2026-12-05)
 Rien n'empêche deux séances de tourner en même temps (une planifiée, une lancée à la main). Pour éviter qu'elles fassent la même tâche : chaque séance pousse sa branche dès le début, et une séance qui trouve une branche `claude/*` récente (< 2 h) sans PR s'arrête. Verrou simple, sans serveur.
