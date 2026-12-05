@@ -10,6 +10,10 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+- il va falloir commencer la rédaction de mecanique de metier avec les different objet a recolter
+- la roadmap est courte il faut la revoir pour qu'elle aille plus loin avec un vision plus grande pour voir a plus long therme quitte a detail plus tard au fur et a mesure
+- 
+
 
 ## Traité
 
