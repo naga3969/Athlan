@@ -1,6 +1,6 @@
-# Légende des cartes — version 0.11.0
+# Légende des cartes — version 0.12.0
 
-Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
+Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, et l'entrée du village de Crest-Ogel à l'est, M1-8) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -47,6 +47,9 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `e` | enseigne de l'auberge | poteau sur la case, panneau qui déborde à droite |
 | `c` | charrette | dételée, brancards au sol à gauche ; ≈ 2 cases de large |
 | `m` | muret de pierre sèche | une case de muret ; des `m` côte à côte (d'ouest en est) forment un mur continu |
+| `l` | lavoir couvert | bassin de pierre sous un auvent, ≈ 4 cases de large ; laisser de la place devant (on y vient laver) |
+| `j` | potager | planche de 3 × 2 cases, rangs de choux, poireaux et salades ; on marche dedans |
+| `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
 | `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
 | `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |

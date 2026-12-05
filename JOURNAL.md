@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.15.0 — 2026-12-05
+Version : 0.16.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-8 Entrée de Crest-Ogel (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/village.py` : lavoir couvert `l`, potager `j` (non bloquant), clôture de piquets `k` (raccordable). Entrée du village posée à l'est de `auberge.txt` : trois maisons (2 `W`, 1 `H`), chemins, lavoir et terre-plein, deux potagers clos, lampadaire, repères. 4 tests (71 au total) ; le test « l'écurie remplace la dépendance » de M1-5b ne refuse plus toute maison `H`, seulement près de l'auberge. D-025, § « Village » dans `DA.md`.
+- Appris / piégeux : le shader trace des ornières sur toute tache de terre longue de 4 cases et large de 2 à 4 : un terre-plein doit être carré (5 × 5) ou plus large que 4 cases dans les deux sens. Les grands arbres (mélèze) débordent de 2 à 3 cases au-dessus de leur case : les écarter des terre-pleins et des potagers. `tools/capture.sh` prend `x,y` en **pixels**, pas en cases.
+- Prochaine étape : M1-9 (ambiance vivante : fumée de cheminée, lucioles, herbe qui ondule, ombres de nuages).
 
 ## 2026-12-05 — M1-6 Props de l'auberge (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/courtyard.py` : puits, abreuvoir, bottes de foin, banc, enseigne, charrette, muret de pierre sèche (raccordable case à case). Couleurs `straw_0` à `straw_3` et `sign_paint`. Posés dans la cour de l'auberge, devant l'écurie et la grange, et le long de la route au sud ; ligne de démonstration sur le bac à sable. 4 tests (67 au total). D-024, § « Props de la cour » dans `DA.md`.
