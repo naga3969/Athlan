@@ -1,10 +1,11 @@
-# version 0.1.1
+# version 0.2.0
 class_name DebugMenu
 extends CanvasLayer
 ## Menu de débogage (M1-4b) : B (provisoire) l'ouvre et le ferme,
 ## en jeu comme dans la version web. Il sert à tester ce qui est en place :
 ## heure du jour et vitesse du temps, passe-muraille, vitesse du héros,
-## téléportation aux points d'intérêt de la carte, affichage des collisions.
+## téléportation aux points d'intérêt de la carte, affichage des collisions,
+## effets d'ambiance (M1-9 : nuages, lucioles, herbe, fumée) pour mesurer leur coût.
 ## Les commandes ne prennent pas le focus clavier : les flèches et ZQSD restent au héros.
 ## Chaque réglage est aussi une méthode publique (utilisée par les tests).
 
@@ -22,6 +23,7 @@ var time_slider: HSlider
 var time_label: Label
 var ghost_box: Button
 var collisions_box: Button
+var ambience_box: Button
 var _syncing := false
 
 
@@ -97,6 +99,11 @@ func set_show_collisions(on: bool) -> void:
 		(n as CanvasItem).queue_redraw()
 
 
+func set_ambience(on: bool) -> void:
+	main.ambience.set_enabled(on)
+	ambience_box.set_pressed_no_signal(on)
+
+
 func teleport(cell: Vector2i) -> void:
 	main.hero.position = main.map.cell_to_feet(cell)
 	main.camera.reset_smoothing()
@@ -146,6 +153,8 @@ func _build() -> void:
 	toggles.add_child(ghost_box)
 	collisions_box = _check("Collisions", set_show_collisions)
 	toggles.add_child(collisions_box)
+	ambience_box = _check("Ambiance", set_ambience)
+	toggles.add_child(ambience_box)
 
 	var go := Label.new()
 	go.text = "Aller à :"
@@ -162,6 +171,7 @@ func _build() -> void:
 	set_hero_speed(main.hero.speed_factor)
 	set_ghost(main.hero.ghost)
 	collisions_box.set_pressed_no_signal(get_tree().debug_collisions_hint)
+	ambience_box.set_pressed_no_signal(main.ambience.enabled)
 
 
 func _on_hour_changed(h: float) -> void:

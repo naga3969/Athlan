@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.14.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -117,6 +117,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Lavoir couvert** : grand bassin de pierre, dalles à laver inclinées vers l'eau sur le devant, auvent de bardeaux lestés de pierres sur quatre poteaux de mélèze, mur de planches dans l'ombre au fond, tuyau de bois qui verse l'eau ; un drap et un battoir posés sur la pierre racontent l'usage.
 - **Potager** : terre bêchée plus sombre que les chemins, bordée de planches, en rangs lisibles de loin (choux bleu-vert, poireaux dressés au pied blanc, salades vert tendre).
 - **Clôture** : piquets de mélèze fendus et pointus, de hauteurs légèrement inégales, sur deux lisses ; elle se raccorde case à case.
+
+## Ambiance vivante *(proposé en M1-9, à valider par la fusion de la PR)*
+
+- **Le vent souffle vers l'est**, pour tout ce qui bouge : fumée, herbe, ombres de nuages.
+- **Fumée de cheminée** : bouffées gris chaud (`smoke_0` à `smoke_2`), éclairées du haut-gauche, qui grossissent et se trouent en montant ; elles s'effacent par une **trame**, jamais par un fondu lisse. Seuls les bâtiments habités ont une cheminée qui fume (pas l'écurie ni la grange).
+- **Herbe** : des rafales passent en bandes irrégulières ; les touffes se couchent d'1 à 2 px et montrent le revers plus clair des brins. Pas d'ondulation continue de toute la prairie.
+- **Ombres de nuages** : grandes masses d'ombre froide (`shadow_tint`), bord tramé en deux paliers, seulement le jour (plus faibles au crépuscule) ; elles passent sur tout, sol, toits et personnages.
+- **Lucioles** : la nuit seulement, en petits essaims au bord de l'eau ; une croix de 3 px (`firefly_core`, `firefly_glow`) qui garde sa couleur sous la teinte de nuit, clignote en paliers (éteinte, faible, vive) ; pas de halo.
 
 ## À éviter
 

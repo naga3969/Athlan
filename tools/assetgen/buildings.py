@@ -1,4 +1,4 @@
-"""assetgen.buildings — version 0.4.0
+"""assetgen.buildings — version 0.5.0
 
 Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
@@ -767,6 +767,7 @@ def chimney(c, cx, foot, seed, h=18):
     capm = rect(c, cx - 1, top - 2, 11, 2)
     c.paint(capm, lit(hx("stone_c"), np.where(c.y == top - 2, 0.35, -0.3)), 6.0)
     c.paint(rect(c, cx + 2, top - 1, 5, 1), hx("timber_0"), 5.0)
+    return (cx + 4, top - 2)          # bouche de la cheminée : la fumée part de là (M1-9)
 
 
 def roof_front(c, spec, L, seed):
@@ -791,7 +792,8 @@ def roof_front(c, spec, L, seed):
     beam(c, rect(c, x0, eave - 1, w, 2), "x", seed + 5, light=-0.2)
     beam(c, rect(c, x0, rtop, w, 3), "x", seed + 6, light=0.2)
     if spec["chimney"] is not None:
-        chimney(c, L["x0"] + spec["chimney"] * CELL + 3, rtop + 9, seed + 7)
+        return chimney(c, L["x0"] + spec["chimney"] * CELL + 3, rtop + 9, seed + 7)
+    return None
 
 
 def roof_gable(c, spec, L, seed):
@@ -856,7 +858,8 @@ def roof_gable(c, spec, L, seed):
     if spec["chimney"] is not None:
         cx = x0 + spec["chimney"] * CELL + 3
         sx = np.clip(1 - abs(cx + 4.5 - xc) / half, 0, 1)
-        chimney(c, cx, int(round(y0 - rise * sx - depth * 0.55)) + 3, seed + 10)
+        return chimney(c, cx, int(round(y0 - rise * sx - depth * 0.55)) + 3, seed + 10)
+    return None
 
 
 def roof(spec, L):
@@ -864,10 +867,10 @@ def roof(spec, L):
     seed = spec["seed"] + 500
     c = Canvas(L["cw"], L["ch"])
     if spec["roof"] == "gable":
-        roof_gable(c, spec, L, seed)
+        mouth = roof_gable(c, spec, L, seed)
     else:
-        roof_front(c, spec, L, seed)
-    return c
+        mouth = roof_front(c, spec, L, seed)
+    return c, mouth
 
 def build():
     entries = {}
@@ -875,7 +878,7 @@ def build():
         L = layout(spec)
         c, lights = walls(spec, L)
         c.save(f"buildings/{name}.png", k=1.5)
-        r = roof(spec, L)
+        r, mouth = roof(spec, L)
         r.save(f"buildings/{name}_roof.png", k=1.5)
         ys, xs = np.nonzero(r.a >= 0.99)        # toit opaque (sans les ombres portées)
         px, py = L["pivot"]
@@ -903,6 +906,8 @@ def build():
                 {"offset": [x - px, y - py], "kind": k} for x, y, k in lights
             ],
         }
+        if mouth is not None:   # bouche de la cheminée relative au pivot (fumée, M1-9)
+            entries[name]["chimney"] = [mouth[0] - px, mouth[1] - py]
     return entries
 
 

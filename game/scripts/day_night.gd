@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -28,6 +28,9 @@ const LANTERN_OFF := 6.0
 
 var phase := 0
 var hour := 12.0
+## Lumière du jour, de 0 (nuit) à 1 (plein jour) : énergie du soleil ramenée entre celles
+## de la nuit et du jour. Sert aux effets d'ambiance (ombres de nuages, lucioles).
+var daylight := 1.0
 ## Vitesse du temps en heures de jeu par seconde réelle (0 = temps arrêté).
 var time_speed := 0.0
 var sun: DirectionalLight2D
@@ -69,9 +72,13 @@ func set_hour(h: float) -> void:
 	var pa: Dictionary = PHASES[a[1]]
 	var pb: Dictionary = PHASES[b[1]]
 	color = pa["ambient"].lerp(pb["ambient"], t)
+	var energy := lerpf(pa["sun_energy"], pb["sun_energy"], t)
+	var e_night: float = PHASES[2]["sun_energy"]
+	var e_day: float = PHASES[0]["sun_energy"]
+	daylight = clampf((energy - e_night) / (e_day - e_night), 0.0, 1.0)
 	if sun:
 		sun.color = pa["sun"].lerp(pb["sun"], t)
-		sun.energy = lerpf(pa["sun_energy"], pb["sun_energy"], t)
+		sun.energy = energy
 	_lamps_on = hour >= LAMPS_ON or hour < LAMPS_OFF
 	_lantern_on = hour >= LANTERN_ON or hour < LANTERN_OFF
 	apply_lights()

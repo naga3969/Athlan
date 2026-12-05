@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.16.0 — 2026-12-05
+Version : 0.17.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-9 Ambiance vivante (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/ambient.py` : planche de fumée (4 bouffées), luciole, densité de nuages raccordable ; 5 couleurs à la palette (0.9.0) ; bouche de cheminée au manifeste (`chimney`). Jeu : `Ambience` (chef d'orchestre selon `DayNight.daylight`), `ChimneySmoke`, `Fireflies`, `shaders/cloud_shadows.gdshader`, `shaders/smoke.gdshader`, rafales d'herbe dans `ground.gdshader` ; bouton « Ambiance » du menu de débogage, option `--no-ambience`. 5 tests (76 au total). D-026, § « Ambiance vivante » dans `DA.md`.
+- Appris / piégeux : dans un `fragment()` de canvas_item, `COLOR` vaut déjà texture × modulation : ne pas multiplier une seconde fois par `texture(TEXTURE, UV)`. Une modulation au-delà de 1 traverse le `CanvasModulate` (il est multiplié dans le même shader) : diviser par la teinte ambiante rend la couleur exacte de la palette la nuit, sans lumière. Le temps (`TIME`) n'est pas le même d'une capture à l'autre : l'eau et les rafales diffèrent entre deux captures, ce n'est pas un défaut. Pour montrer un mouvement dans une PR, assembler plusieurs captures à `--frames` croissants en GIF.
+- Prochaine étape : M1-10 (passe de DA : relecture des captures contre `DA.md`, corrections).
 
 ## 2026-12-05 — M1-8 Entrée de Crest-Ogel (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/village.py` : lavoir couvert `l`, potager `j` (non bloquant), clôture de piquets `k` (raccordable). Entrée du village posée à l'est de `auberge.txt` : trois maisons (2 `W`, 1 `H`), chemins, lavoir et terre-plein, deux potagers clos, lampadaire, repères. 4 tests (71 au total) ; le test « l'écurie remplace la dépendance » de M1-5b ne refuse plus toute maison `H`, seulement près de l'auberge. D-025, § « Village » dans `DA.md`.

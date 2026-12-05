@@ -1,9 +1,10 @@
-// version 0.4.0
+// version 0.5.0
 // Sol : une texture raccordable par terrain + une carte d'identifiants (1 pixel = 1 case).
 // Les frontières entre terrains sont déformées par du bruit pour éviter l'effet « carrelage »,
 // et la normal map du terrain est transmise aux lumières 2D.
 // L'eau (water_id) est animée ici : courant (flow_map), ridules, reflets, hauts-fonds et berges mouillées.
 // La terre battue (dirt_id) reçoit des ornières dans le sens du chemin, l'herbe (grass_id) un calque de fleurs.
+// L'herbe ondule sous des rafales de vent qui filent vers l'est (wind_strength, M1-9).
 // Les falaises (cliff_map) sont dessinées par colonne : la face de roche occupe le bas de chaque
 // colonne de cases de falaise, le dessus du plateau le reste ; ombre et éboulis au pied.
 shader_type canvas_item;
@@ -38,6 +39,8 @@ uniform int dirt_id = 1;
 uniform sampler2D detail : filter_nearest, repeat_enable;     // fleurs posées sur l'herbe (RGBA)
 uniform sampler2D detail_n : filter_nearest, repeat_enable;
 uniform float detail_size = 96.0;
+uniform float wind_strength = 0.0;   // 0 = herbe immobile (posé par Ambience)
+uniform float wind_speed = 22.0;     // vitesse des rafales, px par seconde, vers l'est
 uniform vec4 dirt_rut : source_color = vec4(0.294, 0.239, 0.169, 1.0);
 uniform vec4 dirt_ridge : source_color = vec4(0.494, 0.408, 0.286, 1.0);
 
@@ -225,8 +228,27 @@ void flowers(vec2 px, inout vec4 col, inout vec3 nrm) {
 	}
 }
 
+// Rafale de vent au pixel px : 0 (calme), 1 ou 2 (herbe couchée). Des bandes irrégulières
+// filent vers l'est ; leur force monte et retombe lentement. Les touffes couchées sont
+// décalées d'1 ou 2 px vers l'est et montrent le revers plus clair des brins.
+float gust(vec2 px) {
+	if (wind_strength <= 0.0) {
+		return 0.0;
+	}
+	vec2 p = vec2(px.x - TIME * wind_speed + px.y * 0.35, px.y);
+	float n = vnoise(p / vec2(34.0, 56.0)) * 0.65 + vnoise(p / vec2(13.0, 19.0) + 7.3) * 0.35;
+	float swell = vnoise(vec2(TIME * 0.08, px.y / 240.0 + px.x / 520.0));
+	float g = n * (0.55 + 0.6 * swell) * wind_strength;
+	return step(0.56, g) + step(0.66, g);
+}
+
 // Terre ferme : texture du terrain, assombrie en berge mouillée près de l'eau.
 void land(int id, vec2 tuv, vec2 q, out vec4 col, out vec3 nrm) {
+	float bend = 0.0;
+	if (id == grass_id) {
+		bend = gust(tuv * tex_size);
+		tuv.x -= bend / tex_size;
+	}
 	if (id == 0) {
 		col = texture(t0, tuv);
 		nrm = texture(n0, tuv).rgb;
@@ -242,6 +264,7 @@ void land(int id, vec2 tuv, vec2 q, out vec4 col, out vec3 nrm) {
 		ruts(px, col, nrm);
 	} else if (id == grass_id) {
 		flowers(px, col, nrm);
+		col.rgb = mix(col.rgb, col.rgb * 1.1 + vec3(0.025, 0.03, 0.0), bend * 0.5);
 	}
 	// Berge mouillée : la terre qui touche l'eau est plus sombre, en 2 paliers.
 	// (test rapide d'abord : la flow map filtrée n'est non nulle qu'à moins d'une case de l'eau)

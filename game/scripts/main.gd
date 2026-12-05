@@ -1,13 +1,13 @@
-# version 0.7.1
+# version 0.8.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
 ## Mode capture (utilisé par la CI et par Claude pour « voir » le jeu) :
 ##   godot --path game --rendering-driver opengl3 -- --capture=out.png [--phase=2] [--at=x,y] [--frames=20]
-##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions]
+##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions] [--no-ambience]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
-## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
+## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
 
@@ -20,6 +20,7 @@ var cliffs: CliffBody
 var world: Node2D
 var hero: Hero
 var day_night: DayNight
+var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
 
@@ -87,6 +88,10 @@ func load_map(m: MapData) -> void:
 	hero.add_child(camera)
 	day_night = DayNight.new()
 	add_child(day_night)
+	# Ambiance (M1-9) : ombres de nuages et lucioles, dessinées par-dessus le monde.
+	ambience = Ambience.new()
+	add_child(ambience)
+	ambience.setup(m, ground, day_night)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
@@ -99,6 +104,8 @@ func _handle_capture_args(args: Dictionary) -> void:
 		day_night.set_phase(int(args["phase"]))
 	if args.has("hour"):
 		day_night.set_hour(float(args["hour"]))
+	if args.has("no-ambience"):
+		ambience.set_enabled(false)
 	if args.has("debug"):
 		debug_menu.toggle()
 	if args.has("collisions"):
