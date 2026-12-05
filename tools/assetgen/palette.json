@@ -1,5 +1,5 @@
 {
-  "_version": "0.9.0",
+  "_version": "0.9.1",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -25,7 +25,7 @@
     "grass_blade_dark": "#33411f",
     "grass_blade_tip": "#86904e",
     "grass_clump": "#3c4a27",
-    "flower_white": "#d4cdb8",
+    "flower_white": "#c4bca6",
     "flower_yellow": "#c4a23e",
     "flower_blue": "#4e5d9a",
     "flower_pink": "#ab6f7e",

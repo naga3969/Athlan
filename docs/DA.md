@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.15.0 — 2026-12-05
+Version : 0.16.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -36,7 +36,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 
 - Eau de montagne **claire et froide** : bleu-vert sombre au milieu (`water_deep`), vert d'eau sur les hauts-fonds (`water_shallow`), jamais de bleu vif.
 - Les bords suivent la même déformation que les autres sols. **Deux paliers** de chaque côté : hauts-fonds clairs côté eau, **berge mouillée** sombre côté terre (`bank_wet`).
-- **Reflets en tirets horizontaux** de 3 × 1 px (`water_glint`), rares sur l'eau dormante, plus nombreux et emportés par le courant sur l'eau courante.
+- **Reflets en tirets horizontaux** de 3 × 1 px (`water_glint`), rares sur l'eau dormante (une poignée par écran de lac, pas un semis), plus nombreux et emportés par le courant sur l'eau courante.
 - L'eau bouge toujours un peu, même dormante ; le mouvement se fait par pixels entiers (pas de glissement flou).
 - Les bords de l'eau s'habillent de **roseaux** (qui bougent au vent, par pixels entiers) et de **galets**.
 
@@ -63,7 +63,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 ## Sols *(proposé en M1-2b, à valider par la fusion de la PR)*
 
 - **Herbe** : grandes plages de tons (plus sèche, plus drue) sous des centaines de **touffes** en éventail (3 à 6 brins), pied sombre, pointe claire sur une touffe sur deux ; les brins penchés vers la gauche prennent plus la lumière.
-- **Fleurs alpines** (`flower_*`) en **bouquets** d'une même espèce, par plages : prairie fleurie ici, herbe nue là. Un pixel par fleur (deux pour la gentiane, une petite étoile pour les blanches), tige sombre dessous, ombre d'un pixel en bas à droite. Ce sont les seules couleurs vives du sol.
+- **Fleurs alpines** (`flower_*`) en **bouquets** d'une même espèce, par plages : prairie fleurie ici, herbe nue là. Un pixel par fleur (deux pour la gentiane, une petite étoile pour les blanches), tige sombre dessous, ombre d'un pixel en bas à droite. Ce sont les seules couleurs vives du sol. Deux étoiles blanches ne se touchent jamais : collées, elles font un trait clair qui se lit comme une brindille ou un os ; et le blanc des fleurs reste un blanc cassé, pour ne pas toucher au blanc pur sous le soleil.
 - **Pavés** : petits (≈ 6 px), arrondis et usés, poli clair d'un pixel au sommet de certains, contour sombre en bas à droite ; joints de terre et de mousse ; quelques pavés manquants laissent un creux de terre.
 - **Terre battue** : plages tassées plus claires, creux plus sombres, cailloux de 1 à 3 px avec leur ombre, brins de paille.
 - **Ornières** (`dirt_rut`, `dirt_ridge`) dans le sens du chemin : deux sillons d'environ 14 px d'écart, paroi haute (ou gauche) à l'ombre, paroi basse (ou droite) au soleil, interrompus par endroits ; une bande d'herbe clairsemée entre les roues.
@@ -128,10 +128,23 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 ## Ambiance vivante *(proposé en M1-9, à valider par la fusion de la PR)*
 
 - **Le vent souffle vers l'est**, pour tout ce qui bouge : fumée, herbe, ombres de nuages.
-- **Fumée de cheminée** : bouffées gris chaud (`smoke_0` à `smoke_2`), éclairées du haut-gauche, qui grossissent et se trouent en montant ; elles s'effacent par une **trame**, jamais par un fondu lisse. Seuls les bâtiments habités ont une cheminée qui fume (pas l'écurie ni la grange).
+- **Fumée de cheminée** : bouffées gris chaud (`smoke_0` à `smoke_2`), éclairées du haut-gauche, qui grossissent nettement en montant (de 6 à 15 px de large) et se trouent ; le gris moyen domine, le ton clair n'est que sur le haut-gauche de chaque boule (sinon la fumée paraît blanche sur l'herbe) ; une bouffée reste pleine jusqu'aux deux tiers de sa montée, puis elles s'effacent par une **trame**, jamais par un fondu lisse. Seuls les bâtiments habités ont une cheminée qui fume (pas l'écurie ni la grange).
 - **Herbe** : des rafales passent en bandes irrégulières ; les touffes se couchent d'1 à 2 px et montrent le revers plus clair des brins. Pas d'ondulation continue de toute la prairie.
 - **Ombres de nuages** : grandes masses d'ombre froide (`shadow_tint`), bord tramé en deux paliers, seulement le jour (plus faibles au crépuscule) ; elles passent sur tout, sol, toits et personnages.
 - **Lucioles** : la nuit seulement, en petits essaims au bord de l'eau ; une croix de 3 px (`firefly_core`, `firefly_glow`) qui garde sa couleur sous la teinte de nuit, clignote en paliers (éteinte, faible, vive) ; pas de halo.
+
+## Passe de DA (M1-10)
+
+Relecture des captures de toute la carte de l'auberge (jour, crépuscule, nuit) contre les règles ci-dessus, le 2026-12-05.
+
+| Écart | Règle | Suite |
+|---|---|---|
+| La fumée n'était qu'un fil de points presque blancs | Ambiance vivante (bouffées qui grossissent, gris chaud) | **corrigé** : bouffées de 16 px, gris moyen dominant, opacité tenue plus longtemps |
+| Des étoiles blanches collées faisaient des traits clairs de 6 à 10 px dans l'herbe, lus comme des os | Sols (fleurs en points), À éviter (blanc pur) | **corrigé** : étoiles espacées, `flower_white` un peu plus sombre ; test |
+| Le lac scintillait de partout | Eau (reflets rares sur l'eau dormante) | **corrigé** : seuil des reflets relevé sur l'eau dormante |
+| L'ombre portée des bâtiments (10 px) se voit à peine à côté de celle des arbres | Bâtiments (ombre portée à droite) | relevé, à reprendre avec les murs de côté (bâtiments de biais) |
+| Les trous du mélèze laissent voir les fleurs du sol au travers du feuillage | Arbres (noyau sombre sous le feuillage) | relevé, mineur |
+| La forêt du sud est d'une densité égale partout, sans clairière | Intentions (paysages variés, petits coins qui récompensent l'exploration) | relevé, à traiter avec les panoramas (M8) ou un sous-bois |
 
 ## À éviter
 

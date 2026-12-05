@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.18.0 — 2026-12-05
+Version : 0.19.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-10 Passe de DA (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Relecture de la carte entière (jour, crépuscule, nuit) et de trois vues rapprochées contre `DA.md` : six écarts relevés (`DA.md` § Passe de DA). Corrigés : fumée (planche 16 px, bouffées de 3 à 7,5 px de rayon, gris moyen dominant, pleine jusqu'à 60 % de sa vie), étoiles blanches espacées et `flower_white` assombri (palette 0.9.1), reflets du lac plus rares (seuil 0,7 sur l'eau dormante). 1 test ajouté, 1 complété (80 au total). D-029.
+- Appris / piégeux : après `build.py`, **lancer `tools/check.sh` avant les captures** : c'est lui qui réimporte les PNG dans Godot ; sinon les captures montrent encore les anciennes textures. Les traits blancs dans l'herbe venaient du calque de fleurs, pas de l'herbe : pour retrouver l'origine d'un pixel, lire sa couleur dans la capture et la chercher dans `palette.json` (ici `flower_heart` éclairé au milieu du trait). `flower_white` sert aussi au toit végétalisé : changer une couleur de fleur régénère les toits.
+- Prochaine étape : M1 terminé à la fusion ; découper M2 (Vie), ou C-7a si deux PR attendent.
 
 ## 2026-12-05 — M1-8b Village plus organique (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte. INBOX triée (3 entrées) : village organique → cette tâche, prioritaire car retour sur le jalon en cours ; feuille de route refondue en trois phases jusqu'à M13 (D-028) ; métiers et ressources → C-7a, prochaine tâche de la piste C. Générateur : `upper=""` (plain-pied), `pitch` (pente du pignon), `lean_to` (appentis bûcher). Quatre modèles (`Q` chalet, `K` maison haute, `V` maison à appentis, `U` longère). Crest-Ogel : six maisons sur trois rangs de retrait, chemins qui tournent. 3 tests (79 au total). D-027, DA § Village organique.

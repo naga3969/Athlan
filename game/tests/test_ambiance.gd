@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Ambiance vivante (M1-9) : fumée des cheminées, lucioles la nuit, herbe qui ondule,
 ## ombres de nuages le jour ; tout se coupe d'un bouton (menu de débogage).
@@ -83,6 +83,14 @@ func test_les_cheminees_fument() -> void:
 		check(old["pos"].x > young["pos"].x, "le vent la pousse vers l'est")
 		check(old["frame"] > young["frame"], "elle grossit en montant")
 		check(p0["pos"] == (p0["pos"] as Vector2).round(), "positions arrondies au pixel")
+		# passe de DA (M1-10) : la bouffée reste pleine jusqu'aux deux tiers de sa montée,
+		# sinon la fumée n'est plus qu'un fil de points clairs
+		var half := 0
+		for i in ChimneySmoke.AMOUNT:
+			var p := house.smoke.puff(i)
+			if p["frame"] >= 2 and p["alpha"] > 0.95:
+				half += 1
+		check(half >= 1, "les grosses bouffées sont pleines avant de s'effacer")
 	main.queue_free()
 
 

@@ -1,4 +1,4 @@
-// version 0.5.0
+// version 0.5.1
 // Sol : une texture raccordable par terrain + une carte d'identifiants (1 pixel = 1 case).
 // Les frontières entre terrains sont déformées par du bruit pour éviter l'effet « carrelage »,
 // et la normal map du terrain est transmise aux lumières 2D.
@@ -125,7 +125,8 @@ void water(vec2 px, vec2 q, out vec4 col, out vec3 nrm) {
 	// Éclats en tirets horizontaux (3 × 1 px), emportés par le courant.
 	vec2 gp = floor((px - dir * f.b * flow_speed * t) / vec2(3.0, 1.0));
 	float g = vnoise(gp * vec2(0.45, 0.3) + vec2(t * 0.9, t * 0.4)) * vnoise(gp * vec2(0.31, 0.2) - vec2(t * 0.5, t * 1.1) + 7.0);
-	float thr = mix(0.62, 0.5, f.b);
+	// (passe de DA M1-10 : rares sur l'eau dormante, le lac en scintillait de partout)
+	float thr = mix(0.7, 0.5, f.b);
 	if (g > thr && shallow < 0.5) {
 		col.rgb = mix(col.rgb, water_glint.rgb, g > thr + 0.08 ? 0.75 : 0.4);
 	}

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.18.1 — 2026-12-05
+Version : 0.19.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -101,8 +101,12 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : au moins trois nouvelles silhouettes au manifeste et sur la planche d'aperçu ; plus deux maisons voisines de même hauteur et de même alignement à Crest-Ogel ; captures avant / après.*
   *Fait (PR claude/m1-village-organique) : le générateur sait faire des maisons de plain-pied (`upper=""`), régler la pente du pignon (`pitch`) et accoler un appentis bûcher (`lean_to`, toit à un pan, bois de chauffage empilé). Quatre modèles : chalet de plain-pied `Q`, maison haute en pierre `K`, maison à appentis `V`, longère basse à appentis `U`. Crest-Ogel passe à six maisons sur trois rangs de retrait, reliées par des chemins qui tournent ; 3 tests (79 au total). À vérifier par Antoine : les silhouettes (`silhouettes.png`), l'allure de l'appentis, le village vu en entier (`village_entier.png`).*
   *Reste pour plus tard : bâtiments en angle ou de biais (il faudrait des murs de côté, M1-4) ; balcons et escaliers extérieurs ; terrain en pente.*
-- [ ] M1-10 **Passe de DA** *(en cours, branche claude/m1-passe-da)* : relecture des captures contre `DA.md`, corrections.
+- [x] M1-10 **Passe de DA** : relecture des captures contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
+  *Fait (PR claude/m1-passe-da) : six écarts relevés (`DA.md` § Passe de DA), trois corrigés : fumée trop fine et trop blanche (bouffées plus grosses, gris moyen), étoiles blanches collées en traits clairs lus comme des os (espacées, blanc cassé), lac qui scintillait de partout (reflets plus rares sur l'eau dormante) ; 1 test ajouté et 1 complété (80 au total). À vérifier par Antoine : la fumée en mouvement, l'herbe vue de près.*
+  *Reste pour plus tard : ombre portée des bâtiments plus marquée, trous du mélèze, clairières dans la forêt du sud.*
+
+**M1 est terminé une fois cette PR fusionnée.** Prochaine étape proposée : découper M2 (Vie), ou avancer C-7a (métiers) en parallèle.
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 

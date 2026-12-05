@@ -1,4 +1,4 @@
-"""assetgen.terrain — version 0.4.0
+"""assetgen.terrain — version 0.4.1
 
 Textures de sol raccordables (128 x 128) + normal maps.
 Les transitions entre terrains sont faites en jeu par le shader du sol,
@@ -106,6 +106,18 @@ def grass_detail():
             a[py, px] = PAL["shading"]["drop_shadow_alpha"]
 
     stem = hx("grass_blade_dark")
+    stars = []  # centres des étoiles blanches déjà posées
+
+    def star_free(fx, fy):
+        """Deux étoiles qui se touchent font un trait clair qui se lit comme une brindille ou
+        un os : on les garde à 3 px l'une de l'autre au moins (passe de DA M1-10)."""
+        for sx, sy in stars:
+            dx = min(abs(fx - sx), D - abs(fx - sx))
+            dy = min(abs(fy - sy), D - abs(fy - sy))
+            if dx < 4 and dy < 3:
+                return False
+        return True
+
     # bouquets : plusieurs fleurs d'une même espèce, serrées
     for c in range(9):
         cx, cy = hash2(c, 1, 80) * D, hash2(c, 2, 80) * D
@@ -115,6 +127,10 @@ def grass_detail():
             r = hash2(c * 31 + f, 5, 80) * 5.5
             ang = hash2(c * 31 + f, 6, 80) * 6.283
             fx, fy = int(cx + np.cos(ang) * r * 1.3), int(cy + np.sin(ang) * r * 0.8)
+            if shape == 3:
+                if not star_free(fx, fy):
+                    continue
+                stars.append((fx, fy))
             shade(fx + 1, fy + 2)
             put(fx, fy + 1, stem, -0.2, 0.5)
             if shape == 1:
