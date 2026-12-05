@@ -10,7 +10,17 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- 
+- dans les metier a rajouter un metier = un competence ou plusieur avec de mecanique specifique pour cahque.
+- botaniste = defnire tout les plante et ou on les trouve lieu et climat pouvant etre recolter identifier leur caracteristique
+- pecheur =definir les poisson lieu et heure temps de peche appat
+- cusinier =  recette en fonction des aliment (plat qui donne des boost
+- alchimiste = definire la mecanique (je l'ai de mon coté je vais te le donné en relation avec botaniste
+- forgeron = defnir la mecanique de forge (inspirer de kingdom come delivrance 2)
+- mineur
+- tailleur
+- bijoutier
+- chasseur = systeme de traque et qualiter des animaux 
+- trouver d'autre metier 
 
 ## Traité
 
