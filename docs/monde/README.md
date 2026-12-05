@@ -1,0 +1,25 @@
+# Bible du monde
+
+Version : 0.1.0 — 2026-12-05
+
+Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`).
+
+## Règle du canon
+
+- **Canon** : ce qu'Antoine a écrit (dans `notes/`, `INBOX.md` ou `docs/VISION.md`). Fait foi.
+- **Proposé** : ce que Claude ajoute pour combler un trou. Toujours marqué `*(proposé)*`. Ne fait pas foi et ne sert de base à rien tant qu'Antoine ne l'a pas validé.
+- Chaque fiche cite ses sources : `Source : notes/fichier.md`.
+
+## Index
+
+| Fichier | Contenu |
+|---|---|
+| `regions.md` | Géographie, climat, ambiance visuelle de chaque région |
+| `peuples.md` | Cultures, apparence, langues, rapports entre peuples |
+| `villes/` | Un fichier par lieu important |
+| `histoire.md` | Chronologie et grands événements |
+| `glossaire.md` | Noms propres, orthographe de référence |
+
+## Carte d'ensemble
+
+À venir.

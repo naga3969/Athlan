@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.2.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-009 — Notes d'Antoine et bible du monde (2026-12-05)
+Les textes longs d'Antoine sur l'univers vont dans `notes/` (un fichier par sujet, jamais modifiés par Claude). Claude les structure dans `docs/monde/`. Ce qu'Antoine écrit fait foi ; ce que Claude ajoute est marqué « proposé » tant qu'il n'est pas validé. `VISION.md` reste une page courte.
 
 ## D-008 — Version dans l'en-tête de chaque fichier (2026-12-04)
 Chaque fichier (docs, scripts, générateur) porte une ligne `version x.y.z`, incrémentée quand il change. Les noms de fichiers ne sont pas versionnés : c'est Git qui garde l'historique, et un nom stable évite de casser les références.
