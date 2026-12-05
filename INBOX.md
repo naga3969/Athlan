@@ -10,7 +10,15 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--
+-Q2 - le but serais justement d'etre libre de ce que l'on veux etre et donc avoir la possibilté la combat ne pas etre la solution a tout les probleme mais si l'on veux devenir un artisant on peux et avoir de mecanique la la Guilde 2. celui que l'on va faire le plus souvent c'est explorer que ce soit les differents lieu mais aussi les personage et leur histoire quel soit grande ou petit et c'est en ce mellant dans c'est histoire que l'on va combatre tisser de relation commercer voir les trois.
+
+Q3 - on peux le faire plus grand 
+
+Q4 - on va prendre du tour par tour ca premet des macanique de combat plus profonde
+
+Q5 - c'est exactement ca ma ref ou c'est les arbre que je trouvais naif. les graphisme doivent pouvoir faire des effet waouh quand on est dans certain zone (peut etre meme mettre de pannorama) car l'exploration est un element principal donc il faut pouvoir le recompenser avec cela que ce soit de grand paysage ou de petit coin au bord d'un ruisseau. Notre DA doit permettre de payasge varier et de ambiance varier ( c'est pourquoi je parlais de lumiere)
+
+Q6 - nous somme dans la region de geberg region montagnase avec de nombreux lac (style alpes) ce serais donc l'auberge de l'aberu et le village seras crest-ogel.
 
 ## Traité
 
