@@ -21,8 +21,9 @@ Exemples : « je veux un système de réputation par village », « les ombres s
     - Commerce : classique prix en fonction de l'objet la réputations et les carateristique.
     - Reputation : different en fonction de l'endroit et de la "classe social" (Artisant, commercant, bandit, soldat, clerger, noble)
     - quete : on recoie des quete affiche mini carte descirption completion etaps etc.
+  - retravailler le document empire pour qu'il soit plus lisble pour toi si tu doit le decouper pour que ce soit plus facile pour toi fais le 
  
-  - a mettre dans vision le jeu ce deroule dans un monde vaste il n'est qu'un partie mais cela donne des elements contextuel. a therme lorsqu'il y auraisplusieur region cela doneras des element pour la DA. ici nous somme pret d'un petit village du duché de geberg region au pied de montagne d'un beauté sauvage incroyable fleurie avec des cours d'eau d'une rare purté. 
+  - a mettre dans vision le jeu ce deroule dans un monde vaste il n'est qu'un partie mais cela donne des elements contextuel. a therme lorsqu'il y aurais plusieur region cela doneras des element pour la DA. ici nous somme pret d'un petit village du duché de geberg dans l'empire region au pied de montagne d'un beauté sauvage incroyable fleurie avec des cours d'eau d'une rare purté. 
 
 ## Traité
 
