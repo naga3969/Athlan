@@ -56,7 +56,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : panneau utilisable en jeu et dans la version web, test du changement d'heure ; touches notées dans la PR.*
   *Fait (PR claude/m1-menu-debogage) : F1 ou ² ; heure continue (curseur au quart d'heure, boutons des 3 moments), vitesse du temps (0 à 120 min/s), passe-muraille, vitesse du héros (×0,5 à ×4), « Aller à » (départ, bâtiments, repères `[reperes]` de la carte), collisions, position et images/s ; 8 tests. À vérifier par Antoine : F1 dans la version web (sinon ²), lisibilité du panneau.*
   *Reste pour plus tard : une teinte d'aube propre (l'aube reprend celle du crépuscule) ; un cycle du temps qui tourne tout seul en jeu (mécanique à proposer).*
-- [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
+- [ ] M1-5 *(en cours, branche claude/m1-toitures)* **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
   *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Q11 répondue : **toit de face** pour l'auberge (bâtiment important), **pignon** visible pour les maisons.*
 - [ ] M1-5b **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
