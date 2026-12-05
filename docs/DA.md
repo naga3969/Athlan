@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.7.0 — 2026-12-05
+Version : 0.8.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -87,6 +87,8 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Porte** de planches verticales sur deux traverses, pentures de fer et anneau, jambages de pierre, **seuil** qui avance sur le sol.
 - Le débord du toit jette une **ombre** sur le haut de l'étage ; le bâtiment jette une **ombre portée** au sol, à sa droite ; une **bande de terre et de gravier** au pied du mur (l'herbe n'y pousse pas).
 - Le toit est une image à part (bardeaux de mélèze grisés, cheminée de pierre) : **provisoire en M1-4**, refait en M1-5.
+- **Orientation des toits** (Antoine, Q11) : les **bâtiments importants** (auberge, maison de notable) montrent leur **toit de face** (faîtage parallèle à la façade) ; les autres montrent leur **pignon**.
+- **La pierre est un signe de richesse** (Antoine, Q11) : soubassement de pierre pour les bâtiments assez riches seulement ; les maisons modestes, granges et écuries sont **tout en bois** (madriers ou planches, du sol au toit).
 
 ## À éviter
 

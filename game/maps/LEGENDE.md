@@ -1,4 +1,6 @@
-# Légende des cartes — version 0.6.0
+# Légende des cartes — version 0.7.0
+
+Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.

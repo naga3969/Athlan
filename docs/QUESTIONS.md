@@ -1,23 +1,20 @@
 # Questions ouvertes
 
-Version : 0.6.0 — 2026-12-05
+Version : 0.7.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
-
-### Q11 — Toits de l'auberge : faîtage parallèle à la façade ou pignon sur la cour ?
-L'auberge de M1-4 montre sa façade longue (toit vu en pente, comme dans la PR). Les chalets des Alpes montrent souvent plutôt leur **pignon** (le triangle sous le toit, souvent en planches, avec un balcon) vers la vallée ou la rue. Pour M1-5 (toitures), je propose : **les deux** selon le bâtiment — l'auberge garde sa façade longue (plus de fenêtres sur la cour), les maisons du village montrent leur pignon. Si tu préfères l'un des deux partout, dis-le.
-*Bloque : rien (je pars sur la proposition si pas de réponse) ; oriente M1-5.*
-
-
-les batiment important je pense que c'est bien d'avoir le toit de face et on montre les pignon sinon le style des maison est pas mal mais il ne faut pas que la pierre c'est pour les batiment assez riche sinon c'est bois complet aussi. h
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
 ## Répondues
+
+### Q11 — Toits : faîtage parallèle à la façade ou pignon sur la cour ?
+Réponse (dans QUESTIONS.md, 2026-12-05) : « les bâtiments importants, je pense que c'est bien d'avoir le toit de face, et on montre les pignons sinon. Le style des maisons est pas mal mais il ne faut pas que la pierre : c'est pour les bâtiments assez riches, sinon c'est bois complet aussi. »
+→ `DA.md` § Bâtiments, `ROADMAP.md` M1-5 (toit de face pour l'auberge, pignon pour les maisons) et M1-5b (maison tout en bois).
 
 ### Q9 — Son et musique
 Réponse (dans QUESTIONS.md, 2026-12-05) : « pour l'instant c'est pas la prio mais on va prendre du libre de droit ». Ambiances et bruitages libres (CC0), musique libre créditée, chaque licence notée dans `DECISIONS.md`.

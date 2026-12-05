@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.4.0 — 2026-12-05
+Version : 0.5.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,11 +10,12 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--esite pas a commence a agrandir le carte justement pour voir comment ca rend. aussi pense a faire de asset pour te facilité le prochaine dev
- - il faudrais aussi un menu de debug pour que je puisse tester des chose que tu met en place genre changement de lumiere etc. 
-
 ## Traité
 
+- 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
+- 2026-12-05 — Faire des outils et assets qui facilitent les prochains développements → `tools/carte.sh` (vue d'ensemble d'une carte entière, DECISIONS.md D-019) ; les props de M1-6 suivront
+- 2026-12-05 — Menu de débogage pour tester ce qui est mis en place (lumière, etc.) → ROADMAP.md M1-4b (priorité haute, prochaine séance)
+- 2026-12-05 — Q11 : toit de face pour les bâtiments importants, pignon sinon ; pierre seulement pour les bâtiments riches, sinon tout en bois → QUESTIONS.md Q11 (répondue), DA.md § Bâtiments, ROADMAP.md M1-5 et M1-5b
 - 2026-12-05 — VISION.md modifiée (lue) → MECANIQUES.md § Idées (compétences sans niveaux, origines, alchimie et forge, rencontres sur la route, camp et compagnons, ascension sociale, mort non définitive, histoires croisées, souris), ROADMAP.md C-1, C-5, C-7, C-8 et « Plus tard » (monde d'un seul tenant, son), QUESTIONS.md Q9 (son et musique) et Q10 (cases vides de VISION)
 - 2026-12-05 — Q7 : « Aberu » = ancien mot savoyard pour l'abreuvoir → QUESTIONS.md Q7 (répondue), docs/monde/glossaire.md, ROADMAP.md M1-6 (abreuvoir proposé)
 - 2026-12-05 — Q8 : pilier 3 écrit par Antoine dans VISION ; les histoires peuvent emmener ailleurs, ou on reste et on monte son commerce (plus tard) → QUESTIONS.md Q8 (répondue), MECANIQUES.md § Validées
@@ -31,5 +32,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Préparer les dossiers pour les éléments de l'univers → déjà en place : `notes/` (tes textes) et `docs/monde/` (fiches structurées), voir `notes/README.md`
 - 2026-12-05 — Caractéristiques, combat (épée, hache, arc, magie), commerce, réputation (lieu et classe sociale), quêtes → MECANIQUES.md § Idées, ROADMAP.md C-1 à C-5, QUESTIONS.md Q2 et Q4
 - 2026-12-05 — Retravailler / découper le document Empire → ROADMAP.md piste W (W-1 à W-5), DECISIONS.md D-012 ; Geberg déjà dans docs/monde/regions.md
-- 2026-12-05 — Le monde vaste, Geberg au pied des montagnes → VISION.md § Le monde, docs/monde/regions.md § Geberg
-- 2026-12-04 — Lancement du projet → M0 en cours (voir ROADMAP.md)

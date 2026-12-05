@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -52,13 +52,19 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : façade de l'auberge assemblée sur la carte de test, collision des murs, test.*
   *Fait (PR claude/m1-batiment) : façade décrite par travées (`buildings.py`) ; auberge `A` (7 × 4 cases) et maison `H` (4 × 3) ; rez-de-chaussée en moellons avec chaînes d'angle, étage à colombages, fenêtres à volets et géraniums, porte à hauteur d'homme, seuil ; fenêtres éclairées au crépuscule et la nuit ; emprise réservée et contrôlée sur la carte ; toit provisoire à part ; 7 tests. À vérifier par Antoine : allure de la façade, échelle porte / héros, fenêtres la nuit.*
   *Reste pour plus tard : pignons et murs de côté (bâtiments vus de biais ou en angle) ; une porte qu'on ouvre (M2).*
+- [ ] M1-4b **Menu de débogage** (demande d'Antoine, INBOX du 2026-12-05, priorité haute) : une touche (F1) ouvre un panneau pour tester ce qui est en place, aussi dans la version web : heure du jour (curseur et boutons jour / crépuscule / nuit), vitesse du temps, passe-muraille, vitesse du héros, téléportation aux points d'intérêt de la carte, affichage des collisions.
+  *Fin : panneau utilisable en jeu et dans la version web, test du changement d'heure ; touches notées dans la PR.*
 - [ ] M1-5 **Toitures** : bardeaux de mélèze et toit végétalisé fleuri ; le toit s'efface quand le héros passe derrière.
   *Fin : effet visible en jeu, test du masquage.*
-  *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Dépend de Q11 (orientation du faîtage).*
+  *Le toit est déjà une image à part (M1-4) ; il remplacera le toit provisoire. Q11 répondue : **toit de face** pour l'auberge (bâtiment important), **pignon** visible pour les maisons.*
+- [ ] M1-5b **Maison tout en bois** (Q11 : la pierre est réservée aux bâtiments riches) : modèle de maison modeste en madriers, pignon sur la rue ; puis écurie et grange de même facture.
+  *Fin : modèle dans le manifeste et la planche d'aperçu, posé sur la grande carte à la place de la dépendance provisoire.*
 - [ ] M1-6 **Props de l'auberge** : puits, charrette, bottes de foin, muret de pierre sèche, enseigne de « l'Aberu » (Q6, Q7), bancs ; *(proposé)* un abreuvoir de pierre devant l'auberge, puisque « Aberu » veut dire abreuvoir (Q7).
   *Fin : props dans le manifeste et la planche d'aperçu, posés sur la carte.*
-- [ ] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
+- [x] M1-7 **Grande carte de l'auberge** : abords agrandis (environ 100 × 50 cases, soit 2 à 3 écrans de large) avec route, cour, écurie, puits, ruisseau et mare ; devient la carte par défaut.
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
+  *Fait (PR claude/m1-grande-carte, avancée à la demande d'Antoine pour voir le rendu) : 100 × 50 cases ; plateau et falaises au nord, torrent dans une gorge qui se jette dans un lac de montagne, auberge et cour pavée, dépendance (maison provisoire en attendant l'écurie de M1-5b), route ouest-est, chemin vers le lac, forêt au sud ; est de la route laissé libre pour M1-8. Outil `tools/carte.sh` (vue d'ensemble). 4 tests (carte valide, d'un seul tenant d'ouest en est, berge et portes atteignables, carte par défaut et caméra bornée). À vérifier par Antoine : la carte entière (`carte_jour.png`), la place laissée au village, la densité de la forêt.*
+  *Reste pour plus tard : écurie (M1-5b), puits et props de la cour (M1-6), cascade au débouché de la gorge, pont ou gué.*
 - [ ] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
 - [ ] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.

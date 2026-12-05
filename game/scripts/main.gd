@@ -1,11 +1,14 @@
-# version 0.4.0
+# version 0.5.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
 ## Mode capture (utilisé par la CI et par Claude pour « voir » le jeu) :
 ##   godot --path game --rendering-driver opengl3 -- --capture=out.png [--phase=2] [--at=x,y] [--frames=20]
+##     [--map=res://maps/bac_a_sable.txt] [--overview]
+## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
+## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
 
-const DEFAULT_MAP := "res://maps/bac_a_sable.txt"
+const DEFAULT_MAP := "res://maps/auberge.txt"
 
 ## Carte imposée avant l'entrée dans l'arbre (tests). Sinon DEFAULT_MAP.
 var map_override: MapData
@@ -20,8 +23,18 @@ var camera: Camera2D
 
 
 func _ready() -> void:
-	load_map(map_override if map_override else MapData.load_file(DEFAULT_MAP))
-	_handle_capture_args()
+	var args := _user_args()
+	var path: String = args.get("map", DEFAULT_MAP)
+	load_map(map_override if map_override else MapData.load_file(path))
+	_handle_capture_args(args)
+
+
+func _user_args() -> Dictionary:
+	var args := {}
+	for a in OS.get_cmdline_user_args():
+		var kv := a.trim_prefix("--").split("=", true, 1)
+		args[kv[0]] = kv[1] if kv.size() > 1 else ""
+	return args
 
 
 func load_map(m: MapData) -> void:
@@ -73,11 +86,7 @@ func load_map(m: MapData) -> void:
 	add_child(day_night)
 
 
-func _handle_capture_args() -> void:
-	var args := {}
-	for a in OS.get_cmdline_user_args():
-		var kv := a.trim_prefix("--").split("=", true, 1)
-		args[kv[0]] = kv[1] if kv.size() > 1 else ""
+func _handle_capture_args(args: Dictionary) -> void:
 	if not args.has("capture"):
 		return
 	if args.has("phase"):
@@ -85,10 +94,50 @@ func _handle_capture_args() -> void:
 	if args.has("at"):
 		var xy: PackedStringArray = args["at"].split(",")
 		hero.position = Vector2(float(xy[0]), float(xy[1]))
-	camera.reset_smoothing()
-	for i in int(args.get("frames", "20")):
-		await get_tree().process_frame
-	var img := get_viewport().get_texture().get_image()
+	var frames := int(args.get("frames", "20"))
+	var img: Image
+	if args.has("overview"):
+		img = await _overview(frames)
+	else:
+		camera.reset_smoothing()
+		for i in frames:
+			await get_tree().process_frame
+		img = get_viewport().get_texture().get_image()
 	var err := img.save_png(args["capture"])
 	print("capture %s -> %s" % [args["capture"], error_string(err)])
 	get_tree().quit(0 if err == OK else 1)
+
+
+## Photographie la carte entière : la caméra parcourt la carte vue par vue, chaque vue est
+## recopiée à sa place dans une grande image. Le héros est masqué (sa caméra reste active).
+func _overview(frames: int) -> Image:
+	for c in hero.get_children():
+		if c is CanvasItem:
+			c.visible = false
+	hero.set_physics_process(false)
+	var view := get_viewport().get_visible_rect().size
+	var full := Vector2i(map.size_px())
+	var out: Image = null
+	var y := 0.0
+	while true:
+		var x := 0.0
+		while true:
+			var tl := Vector2(minf(x, full.x - view.x), minf(y, full.y - view.y)).max(Vector2.ZERO)
+			hero.position = tl + view * 0.5
+			camera.reset_smoothing()
+			for i in frames:
+				await get_tree().process_frame
+			var shot := get_viewport().get_texture().get_image()
+			if out == null:
+				out = Image.create(full.x, full.y, false, shot.get_format())
+			# La texture du viewport peut être agrandie (fenêtre 2×) : on la ramène à l'échelle 1.
+			if shot.get_size() != Vector2i(view):
+				shot.resize(int(view.x), int(view.y), Image.INTERPOLATE_NEAREST)
+			out.blit_rect(shot, Rect2i(Vector2i.ZERO, Vector2i(view)), Vector2i(tl))
+			if x + view.x >= full.x:
+				break
+			x += view.x
+		if y + view.y >= full.y:
+			break
+		y += view.y
+	return out

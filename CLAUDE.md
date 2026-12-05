@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -110,6 +110,7 @@ unzip -q g.zip && export GODOT=~/godot/Godot_v4.7.2-stable_linux.x86_64
 | `python3 tools/assetgen/build.py` | régénère assets, manifeste et `docs/apercu_assets.png` |
 | `tools/check.sh` | assets conformes + import + tests (comme la CI) |
 | `tools/capture.sh <dossier> [x,y]` | captures jour / crépuscule / nuit, caméra sur x,y |
+| `tools/carte.sh <image> [carte] [phase]` | vue d'ensemble d'une carte entière, à l'échelle 1 |
 | `$GODOT --path game` | lancer le jeu (avec écran) |
 
 ## 7. Définition de « terminé »
