@@ -1,5 +1,5 @@
 {
-  "_version": "0.6.0",
+  "_version": "0.7.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -109,6 +109,25 @@
     "trousers": "#4a3e30",
     "trousers_dark": "#3e3a34",
     "boots": "#3b2a1e",
-    "brass": "#a8864a"
+    "brass": "#a8864a",
+    "mortar_lime": "#8a8172",
+    "plaster_a": "#b8a888",
+    "plaster_b": "#a3926f",
+    "plaster_stain": "#7f7259",
+    "timber_0": "#241913",
+    "timber_1": "#3a2a1d",
+    "timber_2": "#54402b",
+    "timber_3": "#6f5a3e",
+    "timber_4": "#8a7556",
+    "glass_dark": "#262a36",
+    "glass_sky": "#56636e",
+    "window_dim": "#4e3a2a",
+    "window_lit": "#b07434",
+    "shingle_0": "#2b2725",
+    "shingle_1": "#433c37",
+    "shingle_2": "#5c5248",
+    "shingle_3": "#776b5b",
+    "shingle_4": "#918470",
+    "geranium": "#a3433a"
   }
 }

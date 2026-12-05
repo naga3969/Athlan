@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-4 Bâtiment modulaire pierre et bois (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Nouveau module `tools/assetgen/buildings.py` : un bâtiment = emprise en cases + travées par étage (`w`, `f`, `d`), assemblé à partir de morceaux (maçonnerie de moellons, chaînes d'angle, pan de bois, enduit, fenêtres à volets et jardinière, porte, seuil, bande de gravier), murs et toit (provisoire) en deux images. Auberge `A` (7 × 4) et maison `H` (4 × 3) sur la carte de test. `scripts/building.gd` (collision sur l'emprise, fenêtres éclairées dans le groupe `lamps`), contrôle de l'emprise dans `MapData`. 19 couleurs ajoutées à la palette (0.7.0). 7 tests (40 au total). Règles « Bâtiments » dans `DA.md`, D-018, question Q11 (orientation des toits).
+- Appris / piégeux : une vitre peinte sombre ne s'allume pas avec une lumière douce (lumière × couleur sombre = sombre) : il faut une lueur serrée et forte (énergie 3, rayon 16 px) en plus de la lumière qui déborde sur le sol. Un calque « non éclairé » n'échappe pas au `CanvasModulate` de la nuit. Le rez-de-chaussée doit faire plus que la taille d'un personnage (porte de 31 px pour 32) : à 34 px de haut, le héros dépassait du linteau. `--at` de la capture peut placer le héros dans une collision : le viser devant la façade.
+- Prochaine étape : M1-5 (toitures : bardeaux et toit végétalisé, toit qui s'efface quand le héros passe derrière).
 
 ## 2026-12-05 — M1-3 Relief de montagne (séance planifiée)
 - Fait : INBOX vide, aucune PR ouverte ni commentée. Falaises : lettre `%` dans la carte, collision fusionnée par ligne (`cliff_body.gd`, qui réutilise `WaterBody.add_rows`), dessin par colonne dans `ground.gdshader` (face de roche, dessus de plateau, arête, touffes qui débordent, ressauts, flancs, ombre et cailloux au pied) ; textures `cliff_face.png` (128 × 64, raccordable de gauche à droite) et `cliff_top.png` dans `terrain.py` ; gros rocher moussu `G` dans `props.py` ; 7 couleurs de roche dans la palette (0.6.0). La carte de test gagne 6 lignes au nord : plateau, gorge du ruisseau, éperon à l'ouest. Une falaise trop basse (< 4 cases) est signalée au chargement. 7 tests (33 au total). Règles « Relief » dans `DA.md`, D-017.

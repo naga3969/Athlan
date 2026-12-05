@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.5.0
+"""assetgen.build — version 0.6.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -18,17 +18,18 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import buildings  # noqa: E402
 import characters  # noqa: E402
 import props  # noqa: E402
 import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 
 def contact_sheet(manifest):
-    """Planche d'aperçu : terrains en 2x2 puis props et persos agrandis x3."""
+    """Planche d'aperçu : terrains en 2x2 puis props et persos agrandis x3, bâtiments x2."""
     bg = (52, 48, 44, 255)
     tiles = []
     for name in manifest["terrains"]:
@@ -47,6 +48,10 @@ def contact_sheet(manifest):
     for name in manifest["characters"]:
         sprites.append(Image.open(os.path.join(OUT, "characters", f"{name}.png")).convert("RGBA"))
     sprites = [s.resize((s.width * 3, s.height * 3), Image.NEAREST) for s in sprites]
+    for name in manifest["buildings"]:  # murs + toit, agrandis x2 (ils sont grands)
+        b = Image.open(os.path.join(OUT, "buildings", f"{name}.png")).convert("RGBA")
+        b.alpha_composite(Image.open(os.path.join(OUT, "buildings", f"{name}_roof.png")).convert("RGBA"))
+        sprites.append(b.resize((b.width * 2, b.height * 2), Image.NEAREST))
     w = max(sum(t.width for t in tiles) + 16 * (len(tiles) + 1), sum(s.width for s in sprites) + 16 * (len(sprites) + 1))
     h = max(t.height for t in tiles) + max(s.height for s in sprites) + 48
     sheet = Image.new("RGBA", (w, h), bg)
@@ -75,12 +80,13 @@ def main():
         "cliff": terrain.cliff(),
         "props": props.build(),
         "characters": characters.build(),
+        "buildings": buildings.build(),
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
         f.write("\n")
     sheet = contact_sheet(manifest)
-    n = len(manifest["terrains"]) + len(manifest["props"]) + len(manifest["characters"])
+    n = len(manifest["terrains"]) + len(manifest["props"]) + len(manifest["characters"]) + len(manifest["buildings"])
     print(f"assetgen {VERSION} : {n} assets générés -> {os.path.relpath(OUT, REPO)}")
     print(f"aperçu : {os.path.relpath(sheet, REPO)}")
 
