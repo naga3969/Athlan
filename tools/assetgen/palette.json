@@ -1,5 +1,5 @@
 {
-  "_version": "0.7.0",
+  "_version": "0.8.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -128,6 +128,11 @@
     "shingle_2": "#5c5248",
     "shingle_3": "#776b5b",
     "shingle_4": "#918470",
-    "geranium": "#a3433a"
+    "geranium": "#a3433a",
+    "straw_0": "#5a4a2c",
+    "straw_1": "#7b683b",
+    "straw_2": "#9a8448",
+    "straw_3": "#b5a05c",
+    "sign_paint": "#7a3a2c"
   }
 }

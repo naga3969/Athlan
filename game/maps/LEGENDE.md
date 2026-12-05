@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.10.0
+# Légende des cartes — version 0.11.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -40,6 +40,13 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `L` | lampadaire | s'allume au crépuscule |
 | `i` | roseaux | à poser sur la terre au bord de l'eau ; on passe à travers ; bougent au vent |
 | `o` | galets | à plat sur la berge ; on passe dessus |
+| `p` | puits | margelle ronde, treuil et petit toit ; ≈ 2 cases de large |
+| `a` | abreuvoir | bassin de pierre de 2 cases, alimenté par un tuyau de bois |
+| `f` | bottes de foin | trois bottes empilées |
+| `n` | banc | 2 cases de large ; à poser contre un mur, pas devant une porte |
+| `e` | enseigne de l'auberge | poteau sur la case, panneau qui déborde à droite |
+| `c` | charrette | dételée, brancards au sol à gauche ; ≈ 2 cases de large |
+| `m` | muret de pierre sèche | une case de muret ; des `m` côte à côte (d'ouest en est) forment un mur continu |
 | `A` | auberge (l'Aberu) | bâtiment de 7 × 4 cases |
 | `H` | maison de pierre et colombages | bâtiment de 4 × 3 cases (maison de notable) |
 | `W` | maison de bois (madriers) | bâtiment de 4 × 3 cases (maison modeste) |

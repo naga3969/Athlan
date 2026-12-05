@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.14.0 — 2026-12-05
+Version : 0.15.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-6 Props de l'auberge (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Nouveau module `tools/assetgen/courtyard.py` : puits, abreuvoir, bottes de foin, banc, enseigne, charrette, muret de pierre sèche (raccordable case à case). Couleurs `straw_0` à `straw_3` et `sign_paint`. Posés dans la cour de l'auberge, devant l'écurie et la grange, et le long de la route au sud ; ligne de démonstration sur le bac à sable. 4 tests (67 au total). D-024, § « Props de la cour » dans `DA.md`.
+- Appris / piégeux : une erreur d'analyse GDScript dans un fichier de test fait **tourner le lanceur sans fin** (pas d'échec, `check.sh` reste bloqué) : en cas de blocage, lancer les tests à la main avec `timeout` et lire la sortie. `filter()` rend un `Array` non typé : `var x := ....filter(...)` ne se compile pas, écrire `var x: Array = ...`. Sur le bac à sable, les emprises des bâtiments montent de 3 à 4 cases au-dessus de leur lettre : les props posés juste au-dessus sont refusés.
+- Prochaine étape : M1-8 (entrée du village de Crest-Ogel, à l'est).
 
 ## 2026-12-05 — M1-5c Grange (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Grange `barn` (lettre `F`, 6 × 4) dans `buildings.py` : nouvelles travées `C` (porte charretière, deux cases ou plus fusionnées en une porte de 35 px de haut) et `s` (bardage à claire-voie sur les madriers). Posée à droite de l'écurie sur `auberge.txt`, avec un chemin de terre vers la route, et sur `bac_a_sable.txt`. 4 tests (63 au total). D-023, règle « grange » dans `DA.md`.

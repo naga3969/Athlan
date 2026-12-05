@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "palette_version": "0.7.0",
+  "version": "0.7.0",
+  "palette_version": "0.8.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -218,6 +218,153 @@
       ],
       "light": null,
       "solid": false,
+      "sway": 0.0
+    },
+    "well": {
+      "texture": "res://assets/props/well.png",
+      "normal": "res://assets/props/well_n.png",
+      "size": [
+        40,
+        50
+      ],
+      "pivot": [
+        19,
+        47
+      ],
+      "footprint": [
+        -14,
+        -9,
+        28,
+        10
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "trough": {
+      "texture": "res://assets/props/trough.png",
+      "normal": "res://assets/props/trough_n.png",
+      "size": [
+        40,
+        30
+      ],
+      "pivot": [
+        19,
+        26
+      ],
+      "footprint": [
+        -17,
+        -9,
+        34,
+        10
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "hay": {
+      "texture": "res://assets/props/hay.png",
+      "normal": "res://assets/props/hay_n.png",
+      "size": [
+        33,
+        27
+      ],
+      "pivot": [
+        16,
+        24
+      ],
+      "footprint": [
+        -14,
+        -7,
+        28,
+        8
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "bench": {
+      "texture": "res://assets/props/bench.png",
+      "normal": "res://assets/props/bench_n.png",
+      "size": [
+        32,
+        24
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "footprint": [
+        -14,
+        -5,
+        28,
+        5
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "inn_sign": {
+      "texture": "res://assets/props/inn_sign.png",
+      "normal": "res://assets/props/inn_sign_n.png",
+      "size": [
+        34,
+        50
+      ],
+      "pivot": [
+        6,
+        47
+      ],
+      "footprint": [
+        -3,
+        -3,
+        6,
+        4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "cart": {
+      "texture": "res://assets/props/cart.png",
+      "normal": "res://assets/props/cart_n.png",
+      "size": [
+        52,
+        40
+      ],
+      "pivot": [
+        30,
+        37
+      ],
+      "footprint": [
+        -15,
+        -7,
+        32,
+        8
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0
+    },
+    "dry_wall": {
+      "texture": "res://assets/props/dry_wall.png",
+      "normal": "res://assets/props/dry_wall_n.png",
+      "size": [
+        16,
+        20
+      ],
+      "pivot": [
+        8,
+        17
+      ],
+      "footprint": [
+        -8,
+        -5,
+        16,
+        6
+      ],
+      "light": null,
+      "solid": true,
       "sway": 0.0
     },
     "oak": {
