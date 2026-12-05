@@ -75,7 +75,7 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : `game/maps/auberge.txt` chargée au lancement, caméra bornée, test de validité de la carte.*
   *Fait (PR claude/m1-grande-carte, avancée à la demande d'Antoine pour voir le rendu) : 100 × 50 cases ; plateau et falaises au nord, torrent dans une gorge qui se jette dans un lac de montagne, auberge et cour pavée, dépendance (maison provisoire en attendant l'écurie de M1-5b), route ouest-est, chemin vers le lac, forêt au sud ; est de la route laissé libre pour M1-8. Outil `tools/carte.sh` (vue d'ensemble). 4 tests (carte valide, d'un seul tenant d'ouest en est, berge et portes atteignables, carte par défaut et caméra bornée). À vérifier par Antoine : la carte entière (`carte_jour.png`), la place laissée au village, la densité de la forêt.*
   *Reste pour plus tard : écurie (M1-5b), puits et props de la cour (M1-6), cascade au débouché de la gorge, pont ou gué.*
-- [ ] M1-8 **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
+- [ ] M1-8 *(en cours, branche claude/m1-crest-ogel)* **Entrée du village de Crest-Ogel, à l'est** : la route mène à l'est vers 2 ou 3 maisons, un lavoir ou une fontaine, des jardins (le village complet viendra en M5).
   *Fin : on rejoint les premières maisons en marchant vers l'est depuis l'auberge ; captures.*
 - [ ] M1-9 **Ambiance vivante** : fumée de cheminée, lucioles la nuit, herbe qui ondule, ombres de nuages.
   *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
