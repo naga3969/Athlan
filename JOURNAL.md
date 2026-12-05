@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.14.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-5c Grange (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide, pas de nouvelle note. Grange `barn` (lettre `F`, 6 × 4) dans `buildings.py` : nouvelles travées `C` (porte charretière, deux cases ou plus fusionnées en une porte de 35 px de haut) et `s` (bardage à claire-voie sur les madriers). Posée à droite de l'écurie sur `auberge.txt`, avec un chemin de terre vers la route, et sur `bac_a_sable.txt`. 4 tests (63 au total). D-023, règle « grange » dans `DA.md`.
+- Appris / piégeux : les nombres du manifeste JSON reviennent en `float` dans Godot : `[6.0, 4.0] != [6, 4]` avec `check_eq`, comparer des `Vector2i`. `terrain_at` rend un identifiant (terre battue = 1), pas un nom. Pour une capture qui montre un bâtiment haut en entier, placer le héros (`--at`, en pixels) à 2 ou 3 cases sous sa façade, pas plus bas.
+- Prochaine étape : M1-6 (props de l'auberge : puits, charrette, bottes de foin, muret, enseigne, abreuvoir).
 
 ## 2026-12-05 — M1-5b Maison tout en bois (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée. INBOX : menu de débogage sur B (fait, F1 et ² retirés). Construction `log` dans `buildings.py` : madriers de 5 px, angles assemblés à mi-bois (abouts et bois de bout), solin de pierre sèche, sablière du plancher, fenêtres et porte à bois apparents ; travées `D` (porte d'écurie à deux vantaux) et `h` (porte de fenil). Modèles `log_house` (`W`) et `stable` (`E`, 5 × 3) ; l'écurie remplace la maison provisoire sur la grande carte. Manifeste : `construction`. 4 tests (59 au total). D-022, règles « Maisons de madriers » dans `DA.md`.

@@ -571,6 +571,46 @@
       "ground": "wfDfw",
       "upper": "wwhww",
       "lights": []
+    },
+    "barn": {
+      "texture": "res://assets/buildings/barn.png",
+      "normal": "res://assets/buildings/barn_n.png",
+      "roof": "res://assets/buildings/barn_roof.png",
+      "roof_normal": "res://assets/buildings/barn_roof_n.png",
+      "size": [
+        119,
+        164
+      ],
+      "pivot": [
+        47,
+        160
+      ],
+      "cells": [
+        6,
+        4
+      ],
+      "anchor": [
+        2,
+        3
+      ],
+      "footprint": [
+        -40,
+        -63,
+        96,
+        64
+      ],
+      "roof_kind": "gable",
+      "roof_material": "shingle",
+      "construction": "log",
+      "roof_rect": [
+        -44,
+        -147,
+        104,
+        82
+      ],
+      "ground": "wwCCwd",
+      "upper": "shsshs",
+      "lights": []
     }
   }
 }
