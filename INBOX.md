@@ -10,7 +10,8 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--
+-esite pas a commence a agrandir le carte justement pour voir comment ca rend. aussi pense a faire de asset pour te facilité le prochaine dev
+ - il faudrais aussi un menu de debug pour que je puisse tester des chose que tu met en place genre changement de lumiere etc. 
 
 ## Traité
 
