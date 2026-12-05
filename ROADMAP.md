@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.16.0 — 2026-12-05
+Version : 0.17.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -83,6 +83,8 @@ Ordre pensé pour que chaque tâche serve aux suivantes : d'abord les matières 
   *Fin : effets visibles dans les captures, sans chute d'images par seconde dans la version web.*
   *Fait (PR claude/m1-ambiance) : fumée des trois bâtiments à cheminée (auberge, maisons), poussée vers l'est ; lucioles en essaims au bord du lac, la nuit ; rafales dans l'herbe ; ombres de nuages le jour ; bouton « Ambiance » dans le menu de débogage (B) pour tout couper ; 5 tests (76 au total). À vérifier par Antoine : la fluidité dans la version web (avec et sans « Ambiance »), la force des ombres de nuages, la vitesse des rafales, la densité de la fumée.*
   *Reste pour plus tard : feuillage des arbres qui bouge (DA § Arbres) ; papillons ou oiseaux le jour ; une teinte d'aube propre ; fumée plus épaisse le matin et le soir (quand le temps tournera tout seul).*
+- [ ] M1-8b **Village plus organique** (retour d'Antoine, INBOX du 2026-12-05 : « maisons moins carrées, différentes hauteurs ») — *en cours (claude/m1-village-organique)* : maisons de plain-pied et à étage, appentis accolés qui cassent le rectangle, pentes de toit variées ; Crest-Ogel replacé en ordre lâche (retraits, décalages, bâtiments de biais par rapport à la route).
+  *Fin : au moins trois nouvelles silhouettes au manifeste et sur la planche d'aperçu ; plus deux maisons voisines de même hauteur et de même alignement à Crest-Ogel ; captures avant / après.*
 - [ ] M1-10 **Passe de DA** : relecture des captures contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
 
