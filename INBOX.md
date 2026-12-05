@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.9.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -12,6 +12,7 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## Traité
 
+- 2026-12-05 — « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift » → QUESTIONS.md Q16 (la règle « une séance = une tâche = une PR » vient de CLAUDE.md § 3 ; propositions de séances plus longues)
 - 2026-12-05 — « possible que tu push toi-même en auto ? » → QUESTIONS.md Q15 (les règles actuelles l'interdisent ; trois options, à toi de choisir)
 - 2026-12-05 — Métiers : un métier = une ou plusieurs compétences avec une mécanique propre (botaniste, pêcheur, cuisinier, alchimiste, forgeron façon KCD2, mineur, tailleur, bijoutier, chasseur, d'autres à trouver) → MECANIQUES.md § Idées (« Métiers : une mécanique propre à chacun »), ROADMAP.md C-7a (précisions) ; l'alchimie attend ton texte (dépose-le dans `notes/`)
 - 2026-12-05 — Rendre le village plus organique, maisons moins carrées, différentes hauteurs → fait dans la PR claude/m1-village-organique (ROADMAP.md M1-8b, DA.md § Village organique, DECISIONS.md D-027)
@@ -31,4 +32,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Q5 : Kingdom Two Crowns, arbres naïfs, effet « waouh », panoramas, ambiances variées → DA.md § Intentions, MECANIQUES.md idée « Panoramas », ROADMAP.md M1-2
 - 2026-12-05 — Q6 : Geberg montagneuse et lacustre, auberge de l'Aberu, village de Crest-Ogel → docs/monde/glossaire.md, docs/monde/regions.md § Geberg, ROADMAP.md M1-6 et M1-8, QUESTIONS.md Q7 (graphies)
 - 2026-12-05 — Agrandir la carte de l'auberge et commencer un village à l'est → ROADMAP.md M1-7 et M1-8
-- 2026-12-05 — Interactions avec les objets et les PNJ → MECANIQUES.md § Idées, ROADMAP.md C-6 et M2
