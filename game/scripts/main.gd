@@ -1,12 +1,13 @@
-# version 0.5.0
+# version 0.6.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
 ## Mode capture (utilisé par la CI et par Claude pour « voir » le jeu) :
 ##   godot --path game --rendering-driver opengl3 -- --capture=out.png [--phase=2] [--at=x,y] [--frames=20]
-##     [--map=res://maps/bac_a_sable.txt] [--overview]
+##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
+## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --debug ouvre le menu de débogage (F1) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
 
@@ -20,6 +21,7 @@ var world: Node2D
 var hero: Hero
 var day_night: DayNight
 var camera: Camera2D
+var debug_menu: DebugMenu
 
 
 func _ready() -> void:
@@ -84,6 +86,9 @@ func load_map(m: MapData) -> void:
 	hero.add_child(camera)
 	day_night = DayNight.new()
 	add_child(day_night)
+	debug_menu = DebugMenu.new()
+	debug_menu.setup(self)
+	add_child(debug_menu)
 
 
 func _handle_capture_args(args: Dictionary) -> void:
@@ -91,6 +96,12 @@ func _handle_capture_args(args: Dictionary) -> void:
 		return
 	if args.has("phase"):
 		day_night.set_phase(int(args["phase"]))
+	if args.has("hour"):
+		day_night.set_hour(float(args["hour"]))
+	if args.has("debug"):
+		debug_menu.toggle()
+	if args.has("collisions"):
+		debug_menu.set_show_collisions(true)
 	if args.has("at"):
 		var xy: PackedStringArray = args["at"].split(",")
 		hero.position = Vector2(float(xy[0]), float(xy[1]))

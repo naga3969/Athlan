@@ -1,7 +1,8 @@
-# version 0.1.0
+# version 0.2.0
 # Déclare les actions clavier en code (plus lisible en diff que project.godot).
 # Touches physiques (position sur le clavier) : WASD en QWERTY = ZQSD en AZERTY.
 # Flèches également. T = changer le moment de la journée.
+# F1 ou la touche sous Échap (² en AZERTY) = menu de débogage.
 extends Node
 
 const BINDINGS := {
@@ -10,6 +11,7 @@ const BINDINGS := {
 	"move_left": [KEY_LEFT, KEY_A],
 	"move_right": [KEY_RIGHT, KEY_D],
 	"cycle_time": [KEY_T],
+	"debug_menu": [KEY_F1, KEY_QUOTELEFT],
 }
 
 

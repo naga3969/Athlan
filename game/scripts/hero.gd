@@ -1,9 +1,17 @@
-# version 0.2.0
+# version 0.3.0
 class_name Hero
 extends CharacterBody2D
 ## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
 
 const SPEED := 72.0
+
+## Multiplicateur de vitesse (menu de débogage).
+var speed_factor := 1.0
+## Passe-muraille (menu de débogage) : le héros ne heurte plus rien.
+var ghost := false:
+	set(v):
+		ghost = v
+		collision_mask = 0 if v else 1
 
 ## Direction imposée (tests automatiques, cinématiques). Vector2.ZERO = clavier.
 var input_override := Vector2.ZERO
@@ -38,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 	var dir := input_override
 	if dir == Vector2.ZERO:
 		dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = dir.normalized() * SPEED if dir != Vector2.ZERO else Vector2.ZERO
+	velocity = dir.normalized() * SPEED * speed_factor if dir != Vector2.ZERO else Vector2.ZERO
 	move_and_slide()
 	sprite.walking = dir != Vector2.ZERO
 	if sprite.walking:

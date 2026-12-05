@@ -1,9 +1,11 @@
-# version 0.5.0
+# version 0.6.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
 ## Deux calques de même taille : [terrain] puis [objets]. Lignes commençant par # = commentaires.
 ## Format pensé pour être lu et modifié en diff, par un humain comme par Claude.
+## Section facultative [reperes] : une ligne « Nom : x,y » par point d'intérêt (case), pour la
+## téléportation du menu de débogage.
 
 const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
@@ -39,6 +41,7 @@ var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dorm
 var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, cell: Vector2i}
 var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
 var spawn := Vector2i.ZERO
+var landmarks: Array[Dictionary] = []  ## repères nommés de la section [reperes] : {name, cell}
 var errors: PackedStringArray = []
 
 
@@ -62,7 +65,9 @@ static func parse(text: String) -> MapData:
 		if line.begins_with("[") and line.ends_with("]"):
 			current = line.substr(1, line.length() - 2)
 			continue
-		if current in layers and line != "":
+		if current == "reperes" and line != "":
+			m._parse_landmark(line)
+		elif current in layers and line != "":
 			layers[current].append(line)
 	var rows: Array = layers["terrain"]
 	if rows.is_empty():
@@ -107,7 +112,38 @@ static func parse(text: String) -> MapData:
 		m.errors.append("Le héros démarre dans une falaise (case %s)" % m.spawn)
 	m._check_cliffs()
 	m._place_buildings()
+	m._check_landmarks()
 	return m
+
+
+func _parse_landmark(line: String) -> void:
+	var parts := line.rsplit(":", true, 1)
+	var xy := parts[1].split(",") if parts.size() == 2 else PackedStringArray()
+	if xy.size() != 2 or not xy[0].strip_edges().is_valid_int() or not xy[1].strip_edges().is_valid_int():
+		errors.append("Repère mal écrit (attendu « Nom : x,y ») : " + line)
+		return
+	landmarks.append({"name": parts[0].strip_edges(), "cell": Vector2i(int(xy[0]), int(xy[1]))})
+
+
+## Un repère doit tomber sur une case où le héros peut se tenir.
+func _check_landmarks() -> void:
+	for l in landmarks:
+		var c: Vector2i = l["cell"]
+		if not Rect2i(0, 0, width, height).has_point(c):
+			errors.append("Repère « %s » hors de la carte (case %s)" % [l["name"], c])
+		elif is_blocked(c) or is_occupied(c):
+			errors.append("Repère « %s » sur une case infranchissable (case %s)" % [l["name"], c])
+
+
+## Points d'intérêt pour la téléportation : départ, devant chaque bâtiment, puis les repères.
+func points_of_interest() -> Array[Dictionary]:
+	var out: Array[Dictionary] = [{"name": "Départ", "cell": spawn}]
+	var names := {"inn": "Auberge", "house": "Maison"}
+	for o in objects:
+		if o["kind"] == "building":
+			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})
+	out.append_array(landmarks)
+	return out
 
 
 ## Emprise d'un bâtiment en cases, depuis sa case d'ancrage.
