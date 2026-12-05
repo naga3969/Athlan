@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -49,6 +49,16 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Le membre le plus éloigné (jambe ou bras du fond) est plus sombre.
 - Marche en **4 temps** (appui, passage, appui opposé, passage), 10 images par seconde ; le corps monte d'1 px au passage.
 - Visage lisible : yeux d'1 px, nez d'1 px de profil ; un détail distinctif par PNJ (moustache de l'aubergiste, capuche du héros).
+
+## Arbres et végétation *(proposé en M1-2a, à valider par la fusion de la PR)*
+
+- **Échelle** : un arbre fait **3 à 4 personnages de haut** (feuillu ≈ 100 px, épicéa ≈ 120 px, mélèze ≈ 110 px) ; on ne bute que sur le tronc.
+- Essences de Geberg : **épicéa** sombre et bleuté, **mélèze** plus clair et plus aéré (tronc visible entre les étages), **feuillus** dans les fonds de vallée.
+- Le feuillage est fait de **touffes** de 4 à 7 px, jamais d'un bruit plat. Chaque touffe prend la lumière de son volume (masses rondes du feuillu, étages tombants des conifères) et a son propre petit modelé (bord haut-gauche clair).
+- Couleurs en **rampes de 6 tons** dans la palette (`leaf_*`, `spruce_*`, `larch_*`, `bark_*`) : du sombre froid au clair jaune, avec tramage.
+- Un **noyau sombre** sous le feuillage : les trous laissent voir l'ombre intérieure et des **branches**. Les étages d'un conifère recouvrent le haut de l'étage du dessous.
+- **Ombre portée** en forme de la couronne, projetée vers la droite, posée au pied de l'arbre, bords tramés.
+- Les arbres ne se balancent pas (le balancement par sommets déformerait aussi le tronc) ; l'animation du feuillage viendra avec l'ambiance vivante (M1-9).
 
 ## À éviter
 

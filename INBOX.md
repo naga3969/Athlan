@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.3.0 — 2026-12-05
+Version : 0.4.0 — 2026-12-05
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,10 +10,13 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--j'ai un peu modifier vision tu peux jeter un coup d'oeil
+-
 
 ## Traité
 
+- 2026-12-05 — VISION.md modifiée (lue) → MECANIQUES.md § Idées (compétences sans niveaux, origines, alchimie et forge, rencontres sur la route, camp et compagnons, ascension sociale, mort non définitive, histoires croisées, souris), ROADMAP.md C-1, C-5, C-7, C-8 et « Plus tard » (monde d'un seul tenant, son), QUESTIONS.md Q9 (son et musique) et Q10 (cases vides de VISION)
+- 2026-12-05 — Q7 : « Aberu » = ancien mot savoyard pour l'abreuvoir → QUESTIONS.md Q7 (répondue), docs/monde/glossaire.md, ROADMAP.md M1-6 (abreuvoir proposé)
+- 2026-12-05 — Q8 : pilier 3 écrit par Antoine dans VISION ; les histoires peuvent emmener ailleurs, ou on reste et on monte son commerce (plus tard) → QUESTIONS.md Q8 (répondue), MECANIQUES.md § Validées
 - 2026-12-05 — Q2 : liberté de rôle, l'exploration au centre, artisanat façon La Guilde 2 → QUESTIONS.md Q2 (répondue), MECANIQUES.md § Validées et idée « Artisanat », ROADMAP.md C-7, QUESTIONS.md Q8 (pilier 3 de VISION)
 - 2026-12-05 — Q3 : personnages plus grands → ROADMAP.md M1-1b (fait : 16 × 32), DA.md § Format
 - 2026-12-05 — Q4 : combat au tour par tour → MECANIQUES.md § Validées, ROADMAP.md C-4

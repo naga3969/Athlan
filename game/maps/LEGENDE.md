@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.2.0
+# Légende des cartes — version 0.3.0
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -24,8 +24,9 @@ L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres ter
 | `N` | aubergiste (PNJ) | |
 | `B` | tonneau | |
 | `C` | caisse | |
-| `T` | chêne | |
-| `P` | sapin | |
+| `T` | feuillu (chêne) | environ 3 personnages de haut ; laisser 3 à 4 cases libres autour |
+| `P` | épicéa | environ 4 personnages de haut |
+| `M` | mélèze | plus clair et plus aéré que l'épicéa |
 | `R` | rocher | |
 | `b` | buisson | |
 | `L` | lampadaire | s'allume au crépuscule |
