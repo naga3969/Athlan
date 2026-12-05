@@ -1,10 +1,18 @@
 # Questions ouvertes
 
-Version : 0.8.0 — 2026-12-05
+Version : 0.9.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q15 — Que je fusionne moi-même mes PR ?
+Tu demandes dans l'INBOX : « possible que tu push toi-même en auto ? ». Techniquement oui : la séance a l'accès en écriture au dépôt (je peux d'ailleurs maintenant **ouvrir** les PR moi-même), et GitHub sait fusionner tout seul une PR dès que la CI est verte. Mais deux de tes consignes l'interdisent aujourd'hui : `CLAUDE.md` § 3 (« Jamais de push sur `main`, jamais de merge. Antoine fusionne : la fusion vaut validation ») et le texte de la séance planifiée. Je ne change pas ces règles moi-même. Trois possibilités :
+- **(a) Rien ne change** : tu fusionnes, la fusion vaut validation (2 PR en attente au plus).
+- **(b) Mixte** : je fusionne seul, CI verte, ce qui ne change rien à ton jeu (tests, outils, corrections de bugs, docs de suivi) ; tu gardes la main sur les nouvelles mécaniques, la DA et le monde.
+- **(c) Tout automatique** : je fusionne chaque PR quand la CI est verte, tu relis après coup et tu me signales les retours dans l'INBOX ; le risque est d'empiler du travail non validé.
+Si tu choisis (b) ou (c), il faut modifier toi-même `CLAUDE.md` § 3 et le texte de la séance planifiée (ou me dire précisément quoi y écrire, et tu fusionnes ce changement).
+*Bloque : rien ; je continue en (a) en attendant.*
 
 ### Q12 — Intérieurs : une carte à part, ou sur place sans le toit ?
 Pour entrer dans l'auberge, je propose une **carte d'intérieur à part** : on passe la porte, court fondu au noir, on est dans la salle commune (qui peut être plus grande que la façade ne le laisse croire, comme dans la plupart des jeux du genre). L'autre façon : enlever le toit et voir l'intérieur sur place, mais l'auberge ne fait que 7 × 4 cases dehors, trop peu pour une salle avec comptoir, tables et cheminée. Ça te va ?

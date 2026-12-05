@@ -1,13 +1,15 @@
-# version 0.9.0
+# version 0.10.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
 ## Mode capture (utilisé par la CI et par Claude pour « voir » le jeu) :
 ##   godot --path game --rendering-driver opengl3 -- --capture=out.png [--phase=2] [--at=x,y] [--frames=20]
 ##     [--map=res://maps/bac_a_sable.txt] [--overview] [--hour=18.5] [--debug] [--collisions] [--no-ambience]
+##     [--face=up] [--interact]
 ## --map charge une autre carte que la carte par défaut ; --overview photographie la carte
 ## entière à l'échelle 1 (plusieurs vues assemblées, héros masqué) au lieu d'un seul écran.
 ## Le temps est arrêté en mode capture (heure fixe). --phase : 0 jour, 1 crépuscule, 2 nuit, 3 aube.
+## --face tourne le héros (up, down, left, right) ; --interact ouvre la boîte de la cible (E).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -25,6 +27,7 @@ var clock: ClockHud
 var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
+var interaction: Interaction
 
 
 func _ready() -> void:
@@ -97,6 +100,9 @@ func load_map(m: MapData) -> void:
 	ambience = Ambience.new()
 	add_child(ambience)
 	ambience.setup(m, ground, day_night)
+	interaction = Interaction.new()
+	interaction.setup(hero, day_night)
+	add_child(interaction)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
@@ -119,6 +125,12 @@ func _handle_capture_args(args: Dictionary) -> void:
 	if args.has("at"):
 		var xy: PackedStringArray = args["at"].split(",")
 		hero.position = Vector2(float(xy[0]), float(xy[1]))
+	if args.has("face"):
+		hero.sprite.direction = args["face"]
+	if args.has("interact"):
+		for i in 3:
+			await get_tree().physics_frame
+		interaction.activate()
 	var frames := int(args.get("frames", "20"))
 	var img: Image
 	if args.has("overview"):
@@ -141,6 +153,7 @@ func _overview(frames: int) -> Image:
 			c.visible = false
 	hero.set_physics_process(false)
 	clock.visible = false
+	interaction.visible = false
 	var view := get_viewport().get_visible_rect().size
 	var full := Vector2i(map.size_px())
 	var out: Image = null

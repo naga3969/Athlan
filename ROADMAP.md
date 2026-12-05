@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.21.0 — 2026-12-05
+Version : 0.22.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -119,8 +119,10 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : test (l'heure avance, le jour change à minuit, l'arrêt marche) ; captures aube / jour / crépuscule / nuit.*
   *Fait (PR claude/m2-temps) : l'horloge tourne seule au lancement ; le jour change à minuit (« Jour 1 » à « Jour 7 », Q13) ; « Jour 3 — 14 h » en haut à droite, hors de la lumière du monde ; aube lilas bleuté, distincte du crépuscule (quatrième moment, touche T et menu) ; menu de débogage : boutons Arrêt / Normal / ×30, jour affiché ; `paused` prêt pour les dialogues ; captures à heure fixe, `aube.png` en plus ; 5 tests (85 au total). D-032. À vérifier par Antoine : le rythme (24 min par journée) en jouant, la teinte de l'aube, la lisibilité de l'horloge.*
   *Reste pour plus tard : police pixel de l'horloge (M2-2) ; dormir, saisons, météo (hors M2).*
-- [ ] M2-2 *(en cours, claude/m2-interagir)* **Interagir** : touche E et clic gauche, choix de la cible la plus proche devant le héros, invite « E Verbe » au-dessus ; verbes et textes d'examen déclarés au manifeste ; puits, abreuvoir, enseigne et lavoir examinables (une phrase chacun, dans une boîte simple). Police pixel générée par `assetgen` (`DA.md` § Interface).
+- [x] M2-2 **Interagir** : touche E et clic gauche, choix de la cible la plus proche devant le héros, invite « E Verbe » au-dessus ; verbes et textes d'examen déclarés au manifeste ; puits, abreuvoir, enseigne et lavoir examinables (une phrase chacun, dans une boîte simple). Police pixel générée par `assetgen` (`DA.md` § Interface).
   *Fin : test du choix de la cible (devant, la plus proche, rien au-delà d'une case et demie) ; captures de l'invite et d'un texte d'examen, jour et nuit.*
+  *Fait (PR claude/m2-interagir) : E ou clic gauche ; cible = emprise au sol la plus proche devant le héros (cône de 60°, 24 px ; au contact, même de côté) ; invite « E Verbe » en cartouche de bois au-dessus de la cible ; boîte de texte en bas (nom en couleur d'accent, texte coupé en lignes, E / clic / Échap pour refermer) ; héros immobile et temps suspendu pendant la lecture ; puits, abreuvoir, lavoir (Examiner), enseigne (Lire) et aubergiste (Parler, une réplique d'accueil) déclarés dans `tools/assetgen/interactions.py` puis au manifeste ; police pixel générée (`ui.py` → `assets/ui/pixel_font.fnt`, 11 px, accents français), aussi pour l'horloge ; `tools/capture.sh` accepte des options (`--face=up --interact`) ; 5 tests (90 au total). D-033. Textes *(proposés)*. À vérifier par Antoine : lisibilité de la police, place de l'invite, ton des textes.*
+  *Reste pour plus tard : texte qui s'écrit, choix de réponses, nom en tête pour tous les PNJ (M2-3) ; invite à la manette (M13).*
 - [ ] M2-3 **Dialogues** : boîte de dialogue (nom, texte qui s'écrit, choix de réponses au clavier et à la souris), fichiers `game/dialogues/*.txt` (D-031), faits retenus pendant la partie ; le temps s'arrête pendant la conversation ; l'aubergiste a un premier dialogue *(répliques proposées, Q14)*.
   *Fin : tests du lecteur de dialogue (embranchement, fait retenu, condition) ; capture d'une conversation avec choix.*
 - [ ] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.

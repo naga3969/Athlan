@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Hero
 extends CharacterBody2D
 ## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
@@ -15,6 +15,8 @@ var ghost := false:
 
 ## Direction imposée (tests automatiques, cinématiques). Vector2.ZERO = clavier.
 var input_override := Vector2.ZERO
+## Immobilisé (boîte de texte ou dialogue ouverts, M2-2).
+var frozen := false
 var sprite: CharacterSprite
 var lantern: PointLight2D
 
@@ -43,6 +45,10 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if frozen:
+		velocity = Vector2.ZERO
+		sprite.walking = false
+		return
 	var dir := input_override
 	if dir == Vector2.ZERO:
 		dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -51,3 +57,26 @@ func _physics_process(_delta: float) -> void:
 	sprite.walking = dir != Vector2.ZERO
 	if sprite.walking:
 		sprite.direction = CharacterSprite.direction_from(dir)
+
+
+## Regard du héros (vecteur unitaire), d'après la direction de son image.
+func facing() -> Vector2:
+	match sprite.direction:
+		"up":
+			return Vector2.UP
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+	return Vector2.DOWN
+
+
+func face_towards(p: Vector2) -> void:
+	var to := p - reach_center()
+	if to.length() > 0.5:
+		sprite.direction = CharacterSprite.direction_from(to)
+
+
+## Centre de l'emprise au sol (rectangle de collision) : point de départ de la portée d'interaction.
+func reach_center() -> Vector2:
+	return global_position + Vector2(0, -2.5)

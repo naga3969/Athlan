@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.18.0 — 2026-12-05
+Version : 0.19.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -154,6 +154,7 @@ Le jeu n'a encore que le menu de débogage, qui n'est pas une interface de jeu. 
 - **Police pixel** générée par `tools/assetgen` (comme tout asset), à la taille du jeu (640 × 360) : majuscules de 7 px environ, accents français complets (é è ê à ç œ « »), un pixel d'ombre sous chaque lettre. Le nom du PNJ en couleur d'accent, le texte en clair.
 - **Invite** : un petit cartouche au-dessus de la cible, avec la touche et le verbe (« E Parler »), qui ne masque pas le visage du PNJ.
 - **Même rendu jour et nuit** : l'interface est hors de la lumière du monde (calque à part, non assombri par la nuit).
+- **Appliqué en M2-2** (`tools/assetgen/ui.py`, D-033) : police de 11 px de haut (majuscule 7 px, minuscule 5 px, jambage 2 px, interligne 1 px), lettres en lin (`linen`) avec ombre `timber_0`, nom en `lantern_glass` ; planche `wood_dark` veinée de `timber_1`, bord `wood_light` éclairé en `timber_4` en haut à gauche, coins coupés ; touche sur cartouche d'enduit (`plaster_a`). Boîte de 400 px de large en bas de l'écran, invite de 17 px de haut posée 2 px au-dessus de l'objet. Typographie française : espace insécable avant « : ; ! ? » et dans les guillemets.
 
 ## À éviter
 

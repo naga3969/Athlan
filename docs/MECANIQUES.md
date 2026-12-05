@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.9.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -13,6 +13,7 @@ Version : 0.9.0 — 2026-12-05
 | Profondeur | tri par position des pieds (y-sort) | `scripts/main.gd` | `test_monde.gd` |
 | Jour / nuit | heure continue (0 à 24 h), 4 moments repères (aube, jour, crépuscule, nuit), touche T ; lampes (18 h 30 – 7 h) et lanterne du héros (20 h 30 – 6 h) | `scripts/day_night.gd` | `test_monde.gd`, `test_debogage.gd`, `test_temps.gd` |
 | Le temps qui passe | l'horloge tourne seule : 1 min réelle = 1 h de jeu ; le jour change à minuit (semaine de 7 jours numérotés, Q13) ; « Jour 3 — 14 h » en haut à droite ; suspendu par `paused` (dialogues), arrêté ou accéléré par le menu de débogage, arrêté pendant les captures | `scripts/day_night.gd`, `scripts/clock_hud.gd` | `test_temps.gd` |
+| Interagir | E ou clic gauche ; cible = objet ou PNJ le plus proche devant le héros (≤ 24 px, cône de 60°) ; invite « E Verbe » au-dessus ; boîte de texte (E, clic ou Échap pour refermer), héros immobile et temps suspendu pendant la lecture ; verbes et textes dans `tools/assetgen/interactions.py` → manifeste | `scripts/interaction.gd`, `scripts/interact_prompt.gd`, `scripts/text_box.gd`, `scripts/ui_style.gd` | `test_interaction.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
@@ -42,7 +43,7 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - **Aube propre** : une teinte d'aube distincte du crépuscule (reste de M1-4b).
 - Hors champ pour M2 : dormir, les saisons, la météo.
 
-#### Interagir (M2-2)
+#### Interagir (M2-2) — **en place** (voir le tableau « En place »)
 - Une seule touche d'action : **E** (même place sur AZERTY et QWERTY), et le **clic gauche** sur la cible (VISION § 14 : clavier et souris).
 - La cible est l'objet ou le PNJ **le plus proche devant le héros**, à moins d'une case et demie. Une **invite** apparaît au-dessus d'elle : un verbe court (« Parler », « Ouvrir », « Examiner », « Lire »).
 - Premières cibles : PNJ (parler), porte (entrer, M2-5), puits et abreuvoir (examiner : une phrase), enseigne (lire), coffre (ouvrir, M2-4).

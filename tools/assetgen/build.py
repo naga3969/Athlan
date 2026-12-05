@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.9.0
+"""assetgen.build — version 0.10.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -26,9 +26,10 @@ import village  # noqa: E402,F401  (enregistre les props de Crest-Ogel dans prop
 import props  # noqa: E402
 import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
+import ui  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 
 def contact_sheet(manifest):
@@ -85,6 +86,7 @@ def main():
         "characters": characters.build(),
         "buildings": buildings.build(),
         "ambient": ambient.build(),
+        "ui": ui.build(),
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
