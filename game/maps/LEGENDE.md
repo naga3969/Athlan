@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.1.0
+# Légende des cartes — version 0.2.0
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -10,6 +10,10 @@ Les lignes qui commencent par `#` sont des commentaires.
 | `.` | herbe | `assets/terrains/grass.png` |
 | `:` | terre battue | `assets/terrains/dirt.png` |
 | `#` | pavés | `assets/terrains/cobble.png` |
+| `~` | eau dormante (mare) | `assets/terrains/water.png`, animée par le shader du sol |
+| `>` `<` `^` `v` | eau courante, le caractère donne le sens du courant (est, ouest, nord, sud) | idem |
+
+L'eau ne se traverse pas à pied. Ses bords sont déformés comme les autres terrains ; le shader ajoute des hauts-fonds clairs côté eau et une berge mouillée côté terre. Le héros ne peut pas démarrer dans l'eau.
 
 ## [objets]
 
@@ -25,6 +29,8 @@ Les lignes qui commencent par `#` sont des commentaires.
 | `R` | rocher | |
 | `b` | buisson | |
 | `L` | lampadaire | s'allume au crépuscule |
+| `i` | roseaux | à poser sur la terre au bord de l'eau ; on passe à travers ; bougent au vent |
+| `o` | galets | à plat sur la berge ; on passe dessus |
 
 Un objet est posé au milieu du bas de sa case : c'est son point de contact au sol, qui règle le tri en profondeur.
 

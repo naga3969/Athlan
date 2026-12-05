@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Le manifeste est cohérent et chaque asset a sa normal map.
 
@@ -31,7 +31,8 @@ func test_pivots_dans_le_sprite() -> void:
 		var d: Dictionary = props[key]
 		var p := Vector2(d["pivot"][0], d["pivot"][1])
 		check(Rect2(Vector2.ZERO, Vector2(d["size"][0], d["size"][1])).has_point(p), "%s : pivot hors du sprite" % key)
-		check(d["footprint"][2] > 0 and d["footprint"][3] > 0, "%s : emprise vide" % key)
+		if d.get("solid", true):
+			check(d["footprint"][2] > 0 and d["footprint"][3] > 0, "%s : emprise vide" % key)
 
 
 func test_terrains_identifiants_uniques() -> void:
@@ -39,3 +40,9 @@ func test_terrains_identifiants_uniques() -> void:
 	for t: Dictionary in AssetsDB.terrains():
 		check(not seen.has(t["id"]), "identifiant de terrain en double : %d" % t["id"])
 		seen[t["id"]] = true
+
+
+func test_couleurs_de_l_eau() -> void:
+	var w: Dictionary = AssetsDB.manifest().get("water", {})
+	for key in ["water_deep", "water_shallow", "water_glint", "bank_wet"]:
+		check(w.has(key), "couleur d'eau absente du manifeste : " + key)

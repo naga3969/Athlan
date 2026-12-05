@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.2.0 — 2026-12-05
+Version : 0.3.0 — 2026-12-05
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -14,6 +14,7 @@ Version : 0.2.0 — 2026-12-05
 | Jour / nuit | 3 moments, touche T ; lampes et lanterne du héros | `scripts/day_night.gd` | `test_monde.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
+| Eau | mare et ruisseau infranchissables à pied ; roseaux et galets traversables | `scripts/water_body.gd`, `shaders/ground.gdshader` | `test_monde.gd`, `test_carte.gd` |
 
 ## Validées
 

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "palette_version": "0.1.0",
+  "version": "0.2.0",
+  "palette_version": "0.2.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -18,7 +18,18 @@
       "id": 2,
       "albedo": "res://assets/terrains/cobble.png",
       "normal": "res://assets/terrains/cobble_n.png"
+    },
+    "water": {
+      "id": 3,
+      "albedo": "res://assets/terrains/water.png",
+      "normal": "res://assets/terrains/water_n.png"
     }
+  },
+  "water": {
+    "water_deep": "#253a44",
+    "water_shallow": "#5b7864",
+    "water_glint": "#b9cbbd",
+    "bank_wet": "#3b3629"
   },
   "props": {
     "barrel": {
@@ -38,7 +49,9 @@
         14,
         6
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "crate": {
       "texture": "res://assets/props/crate.png",
@@ -57,7 +70,9 @@
         16,
         10
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "oak": {
       "texture": "res://assets/props/oak.png",
@@ -76,7 +91,9 @@
         8,
         5
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "bush": {
       "texture": "res://assets/props/bush.png",
@@ -95,7 +112,9 @@
         12,
         4
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "pine": {
       "texture": "res://assets/props/pine.png",
@@ -114,7 +133,9 @@
         6,
         4
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "rock": {
       "texture": "res://assets/props/rock.png",
@@ -133,7 +154,9 @@
         12,
         4
       ],
-      "light": null
+      "light": null,
+      "solid": true,
+      "sway": 0.0
     },
     "lamp_post": {
       "texture": "res://assets/props/lamp_post.png",
@@ -165,7 +188,51 @@
           -33
         ],
         "glow_range": 22
-      }
+      },
+      "solid": true,
+      "sway": 0.0
+    },
+    "reeds": {
+      "texture": "res://assets/props/reeds.png",
+      "normal": "res://assets/props/reeds_n.png",
+      "size": [
+        22,
+        28
+      ],
+      "pivot": [
+        10,
+        25
+      ],
+      "footprint": [
+        -8,
+        -3,
+        16,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 1.5
+    },
+    "pebbles": {
+      "texture": "res://assets/props/pebbles.png",
+      "normal": "res://assets/props/pebbles_n.png",
+      "size": [
+        22,
+        14
+      ],
+      "pivot": [
+        10,
+        11
+      ],
+      "footprint": [
+        -8,
+        -7,
+        16,
+        8
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.0
     }
   },
   "characters": {

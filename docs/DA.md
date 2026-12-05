@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.2.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -24,6 +24,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Les pierres sont **irrégulières** (cellules de Voronoï), jamais en grille.
 - Les frontières entre sols sont **déformées** (shader du sol), jamais droites.
 - Des **imperfections partout** : mousse, taches, usure, objets pas parfaitement alignés.
+
+## Eau *(proposé en M1-1, à valider par la fusion de la PR)*
+
+- Eau de montagne **claire et froide** : bleu-vert sombre au milieu (`water_deep`), vert d'eau sur les hauts-fonds (`water_shallow`), jamais de bleu vif.
+- Les bords suivent la même déformation que les autres sols. **Deux paliers** de chaque côté : hauts-fonds clairs côté eau, **berge mouillée** sombre côté terre (`bank_wet`).
+- **Reflets en tirets horizontaux** de 3 × 1 px (`water_glint`), rares sur l'eau dormante, plus nombreux et emportés par le courant sur l'eau courante.
+- L'eau bouge toujours un peu, même dormante ; le mouvement se fait par pixels entiers (pas de glissement flou).
+- Les bords de l'eau s'habillent de **roseaux** (qui bougent au vent, par pixels entiers) et de **galets**.
 
 ## À éviter
 

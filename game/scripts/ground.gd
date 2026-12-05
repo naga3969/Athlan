@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Ground
 extends ColorRect
 ## Rectangle couvrant la carte, dessiné par shaders/ground.gdshader.
@@ -19,6 +19,23 @@ func setup(map: MapData) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter("splat", ImageTexture.create_from_image(img))
+	# Courant : rg = sens (0,5 = immobile), b = eau courante, a = eau. Lu en filtrage linéaire
+	# pour que le courant tourne en douceur dans les coudes du ruisseau.
+	var fimg := Image.create(map.width, map.height, false, Image.FORMAT_RGBA8)
+	for y in map.height:
+		for x in map.width:
+			var c := Vector2i(x, y)
+			var f := map.flow_at(c)
+			fimg.set_pixel(x, y, Color(f.x * 0.5 + 0.5, f.y * 0.5 + 0.5, 1.0 if f != Vector2.ZERO else 0.0, 1.0 if map.is_water(c) else 0.0))
+	mat.set_shader_parameter("flow_map", ImageTexture.create_from_image(fimg))
+	var wc: Dictionary = AssetsDB.manifest().get("water", {})
+	for key: String in wc:
+		mat.set_shader_parameter(key, Color(wc[key]))
+	var water_id := -1
+	for t: Dictionary in AssetsDB.terrains():
+		if t["name"] == MapData.WATER:
+			water_id = t["id"]
+	mat.set_shader_parameter("water_id", water_id)
 	mat.set_shader_parameter("map_cells", Vector2(map.width, map.height))
 	mat.set_shader_parameter("cell", float(map.cell))
 	mat.set_shader_parameter("tex_size", float(AssetsDB.manifest().get("terrain_texture", 128)))

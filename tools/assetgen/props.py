@@ -1,9 +1,10 @@
-"""assetgen.props — version 0.1.0
+"""assetgen.props — version 0.2.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
-- une emprise de collision relative au pivot,
-- éventuellement une source de lumière (position relative au pivot).
+- une emprise de collision relative au pivot (ignorée si solid=False : on marche à travers),
+- éventuellement une source de lumière (position relative au pivot),
+- éventuellement un balancement au vent (sway = amplitude en px au sommet).
 """
 import numpy as np
 
@@ -12,9 +13,9 @@ from core import Canvas, hash2, hx, lit, mix, noise, quant, relief
 PROPS = {}
 
 
-def prop(name, pivot, footprint, light=None):
+def prop(name, pivot, footprint, light=None, solid=True, sway=0.0):
     def deco(fn):
-        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light)
+        PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway)
         return fn
     return deco
 
@@ -181,6 +182,61 @@ def lamp_post():
     return c
 
 
+@prop("reeds", pivot=(10, 25), footprint=(-8, -3, 16, 4), solid=False, sway=1.5)
+def reeds():
+    """Touffe de roseaux et de massettes, posée au bord de l'eau."""
+    c = Canvas(22, 28)
+    c.paint((((c.x - 12) / 9) ** 2 + ((c.y - 25) / 2.5) ** 2) < 1, hx("drop_shadow"), alpha=0.3)
+    for i in range(14):
+        bx = 3 + hash2(i, 1, 300) * 15
+        top = 3 + hash2(i, 2, 300) * 13
+        lean = (hash2(i, 3, 300) - 0.5) * 0.35 + (bx - 10) * 0.03
+        dry = hash2(i, 4, 300) > 0.75
+        for yy in range(int(top), 26):
+            k = (25 - yy)
+            xx = int(round(bx + lean * k))
+            if 0 <= xx < c.w:
+                t = (yy - top) / max(1, 25 - top)
+                col = hx("reed_dry") if dry else mix(hx("reed_b"), hx("reed_a"), t)
+                l = 0.25 - t * 0.5 + (0.15 if xx < bx else 0)
+                c.paint((c.x == xx) & (c.y == yy), lit(col, quant(np.array(l), np.array(xx), np.array(yy), 3)), 1.5 + (1 - t))
+        if hash2(i, 5, 300) > 0.6:  # massette : épi brun en haut de tige
+            xx = int(round(bx + lean * (25 - top)))
+            for yy in range(int(top), int(top) + 4):
+                for dx in (0, 1):
+                    if 0 <= xx + dx < c.w:
+                        l = 0.2 if dx == 0 and yy == int(top) else (-0.3 if dx == 1 else 0)
+                        c.paint((c.x == xx + dx) & (c.y == yy), lit(hx("reed_head"), np.array(l)), 2.5)
+    return c
+
+
+@prop("pebbles", pivot=(10, 11), footprint=(-8, -7, 16, 8), solid=False)
+def pebbles():
+    """Galets ronds de rivière, à plat sur la berge, un peu espacés."""
+    c = Canvas(22, 14)
+    stones = []
+    for gy in range(3):
+        for gx in range(4):
+            i = gy * 4 + gx
+            if hash2(i, 0, 322) < 0.25:
+                continue
+            rx = 1.4 + hash2(i, 3, 322) * 1.3
+            cx = 3 + gx * 5 + (gy % 2) * 2 + (hash2(i, 1, 322) - 0.5) * 2
+            cy = 3 + gy * 3.5 + (hash2(i, 2, 322) - 0.5) * 1.5
+            stones.append((min(cx, 19 - rx), cy, rx, rx * 0.72, i))
+    for cx, cy, rx, ry, i in stones:
+        sh = (((c.x - cx - 0.9) / rx) ** 2 + ((c.y - cy - 0.9) / ry) ** 2) < 1
+        c.paint(sh, hx("drop_shadow"), alpha=0.4)
+    for cx, cy, rx, ry, i in stones:
+        dx, dy = (c.x - cx) / rx, (c.y - cy) / ry
+        d = dx * dx + dy * dy
+        m = d <= 1.05
+        base = [hx("pebble_a"), hx("pebble_b"), hx("pebble_c")][int(hash2(i, 4, 322) * 3)]
+        l = -(dx + dy) * 0.45 - ((d > 0.6) & (dx + dy > 0.4)) * 0.35
+        c.paint(m, lit(base, quant(l, c.x, c.y, 3)), np.sqrt(np.clip(1 - d, 0, 1)) * 1.5)
+    return c
+
+
 def build():
     entries = {}
     for name, p in PROPS.items():
@@ -193,5 +249,7 @@ def build():
             "pivot": list(p["pivot"]),
             "footprint": list(p["footprint"]),
             "light": p["light"],
+            "solid": p["solid"],
+            "sway": p["sway"],
         }
     return entries

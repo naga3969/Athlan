@@ -1,4 +1,4 @@
-"""assetgen.terrain — version 0.1.0
+"""assetgen.terrain — version 0.2.0
 
 Textures de sol raccordables (128 x 128) + normal maps.
 Les transitions entre terrains sont faites en jeu par le shader du sol,
@@ -6,7 +6,7 @@ pas ici : chaque texture doit se répéter sans couture.
 """
 import numpy as np
 
-from core import PAL, grid, hash2, hx, lit, mix, noise, normal_map, quant, relief, save_png, voronoi
+from core import PAL, grid, hash2, hx, lit, mix, noise, normal_map, quant, relief, save_png, voronoi  # noqa: F401
 
 S = PAL["pixel"]["terrain_texture"]
 
@@ -73,7 +73,26 @@ def cobble():
     _save("cobble", rgb, hgt * 2.5, 2.5)
 
 
-TERRAINS = [("grass", grass), ("dirt", dirt), ("cobble", cobble)]
+def water():
+    """Eau de montagne : fond sombre et ridules. L'animation (courant, reflets, berges)
+    est faite en jeu par le shader du sol ; cette texture n'en donne que la matière."""
+    x, y = grid(S, S)
+    big = noise(x, y, 40, 32, S // 32)
+    rip = noise(x, y, 41, 8, S // 8) * 0.6 + noise(x, y, 42, 4, S // 4) * 0.4
+    # ridules allongées horizontalement : une vague = une ligne claire au-dessus d'un creux
+    wave = noise(x * 0.5, y * 2.0, 43, 4, S // 8)
+    h = rip * 0.5 + wave * 0.5
+    base = mix(hx("water_deep"), hx("water_mid"), np.clip(big * 1.3 - 0.15, 0, 1))
+    base = mix(base, hx("water_light"), np.clip((wave - 0.68) * 4.0, 0, 1))
+    l = relief(h, wrap=True) * 1.6
+    rgb = lit(base, quant(np.clip(l, -0.3, 0.3), x, y, 3))
+    _save("water", rgb, h * 1.5, 2.0)
+
+
+TERRAINS = [("grass", grass), ("dirt", dirt), ("cobble", cobble), ("water", water)]
+
+# Teintes de l'eau passées au shader du sol (berges, hauts-fonds, reflets).
+WATER_COLORS = ["water_deep", "water_shallow", "water_glint", "bank_wet"]
 
 
 def build():
@@ -86,3 +105,7 @@ def build():
             "normal": f"res://assets/terrains/{name}_n.png",
         }
     return entries
+
+
+def water_colors():
+    return {name: PAL["colors"][name] for name in WATER_COLORS}
