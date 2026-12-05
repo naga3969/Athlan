@@ -10,7 +10,7 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
--
+-j'ai un peu modifier vision tu peux jeter un coup d'oeil
 
 ## Traité
 
