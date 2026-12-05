@@ -14,6 +14,8 @@ Trois voies, combinables, sans service payant :
 Je propose : 1 pour les ambiances naturelles, 3 (morceaux libres) pour la musique, au moment d'un jalon « Son » après M1. D'accord ?
 *Bloque : rien pour l'instant (le son est dans « Plus tard »).*
 
+Oui pour l'instant c'est pas la prio mais on va prendre du libre de droit 
+
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
