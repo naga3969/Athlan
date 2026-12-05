@@ -13,6 +13,9 @@ Tu demandes dans l'INBOX d'agrandir l'auberge pour en faire un complexe, et que 
 Ça te va ? Veux-tu autre chose dans le complexe (bains, brasserie, chapelle, forge de maréchal-ferrant) ?
 *Bloque : rien tout de suite ; M2-4b suivra cette proposition si tu ne dis rien d'autre.*
 
+oui on peux essaye d'etre a l'echelle 1 pour 1 
+pour le complexe ta description est bien la forgerons pas trop loin pour les fers un grand cheminé et cusinie pour pouvoir exercé le metier de cuisiner
+
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
