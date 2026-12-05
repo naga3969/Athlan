@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.14.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-023 — Grange : porte charretière et claire-voie (2026-12-05)
+La grange (`barn`, lettre `F` comme fenil, `G` étant déjà le gros rocher) reprend la construction `log` (D-022) avec deux nouvelles travées : `C` **porte charretière**, au rez-de-chaussée, où deux `C` côte à côte ou plus forment **une seule** porte (le générateur refuse un `C` isolé : une charrette ne passe pas dans une case), et `s` **bardage à claire-voie** à l'étage, peint par-dessus les madriers comme dans les granges savoyardes, où le fenil doit respirer. La porte fait 35 px de haut : elle monte jusqu'à la sablière du plancher, ce qui suffit à faire lire « grange » à côté de l'écurie sans changer la mise en page commune (rez-de-chaussée 38 px). Pas de nouvelle couleur. Placée sur la carte de l'auberge à droite de l'écurie, alignée sur elle, avec un chemin de terre jusqu'à la route (les ornières du shader s'y dessinent) ; un chêne, un buisson et un rocher ont été déplacés pour lui faire place. À revoir si Antoine veut une grange à rampe (accès au fenil par l'arrière, sur un terrain en pente) : il faudrait des niveaux de hauteur (D-017).
 
 ## D-022 — Maisons de madriers et menu de débogage sur B (2026-12-05)
 Les bâtiments ont une **construction** (`stone` ou `log`) en plus de leur forme et de leur matière de toit (D-021). `log` réutilise la même mise en page (rez-de-chaussée 38 px, étage 30 px, travées d'une case) : un bâtiment change de construction en un mot, et les toits, l'ombre portée, le pied de mur, les lumières et l'emprise ne changent pas. Deux nouvelles travées propres au bois : `D` porte d'écurie et `h` porte de fenil. Pas de nouvelle couleur dans `palette.json` : les madriers reprennent la rampe `timber` (le mélèze bruni des colombages), le bois de bout des abouts `wood_light`, le foin `grass_dry` et `reed_dry`. Deux modèles : `log_house` (`W`, maison modeste, pignon en bardeaux) et `stable` (`E`, écurie 5 × 3, toit végétalisé) ; l'écurie remplace la maison provisoire à côté de l'auberge. La grange suivra (M1-5c) sur la même base. À revoir si Antoine veut des maisons de planches (et non de madriers) pour les plus pauvres : une troisième construction.

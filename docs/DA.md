@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.10.0 — 2026-12-05
+Version : 0.11.0 — 2026-12-05
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -100,6 +100,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
   - **solin de pierre sèche** de 7 px sous les madriers (grosses pierres plates, sans mortier, moussues) ;
   - deux étages séparés par la **sablière du plancher**, en saillie ; fenêtres à appui et linteau de bois au rez-de-chaussée, volets et géraniums à l'étage ; porte à poteaux de bois ;
   - **écurie** : porte à deux vantaux superposés (celui du haut ouvert sur la pénombre et le foin du râtelier), **porte de fenil** à l'étage avec sa poutre de levage et du foin qui dépasse ; aucune fenêtre éclairée la nuit.
+  - **grange** *(proposé en M1-5c)* : plus grande (6 × 4 cases), **porte charretière** de deux cases de large et de 35 px de haut (une charrette de foin y passe) sous un linteau massif, vantail droit entrouvert sur la pénombre ; étage de fenil en **planches à claire-voie** (jours sombres où l'on devine le foin) et deux portes de fenil ; toit de bardeaux à pignon ; un **chemin de terre** mène à la porte ; aucune fenêtre éclairée la nuit.
 
 ## À éviter
 

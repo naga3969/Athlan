@@ -1,6 +1,6 @@
-"""assetgen.buildings — version 0.3.0
+"""assetgen.buildings — version 0.4.0
 
-Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b) : « pierre et bois se marient ».
+Bâtiments modulaires de Geberg (M1-4, toits M1-5, bois M1-5b, grange M1-5c) : « pierre et bois se marient ».
 Deux constructions (Antoine, Q11 : la pierre est réservée aux bâtiments assez riches) :
 - `stone` : rez-de-chaussée en moellons, étage à colombages (auberge, maison de notable) ;
 - `log` : tout en madriers de mélèze assemblés aux angles, sur un solin de pierre sèche
@@ -13,6 +13,8 @@ Un bâtiment se décrit en quelques lignes (voir BUILDINGS en bas du fichier) :
     étage à colombages : `w` mur (croix de Saint-André ou décharge), `f` fenêtre à volets et jardinière ;
     en madriers (`log`) : mêmes lettres, plus `D` porte d'écurie à deux vantaux (haut ouvert)
     au rez-de-chaussée et `h` porte de fenil (foin qui dépasse) à l'étage ;
+    `C` porte charretière (deux `C` côte à côte ou plus = une seule grande porte à deux vantaux)
+    au rez-de-chaussée et `s` bardage de planches à claire-voie (aération du foin) à l'étage ;
 - les fenêtres éclairées la nuit (`lit`, indices de travées) ;
 - la forme du toit (`front` ou `gable`) et sa matière (`shingle` ou `sod`), voir « Toits ».
 
@@ -24,6 +26,8 @@ Le générateur produit trois images par bâtiment :
   l'efface quand le héros passe derrière.
 Lumière peinte du haut-gauche, comme partout (DA.md).
 """
+import re
+
 import numpy as np
 
 from core import BAYER, PAL, Canvas, hash2, hx, lit, mix, noise, quant, voronoi
@@ -44,8 +48,9 @@ def building(name, cells, ground, upper, lit=(), roof="front", material="shingle
     assert len(ground) == cells[0] and len(upper) == cells[0], name
     assert roof in ("front", "gable") and material in ("shingle", "sod"), name
     assert construction in ("stone", "log"), name
-    assert set(ground) <= set("wfdD") and set(upper) <= set("wfh"), name
-    assert construction == "log" or not (set(ground + upper) & set("Dh")), name
+    assert set(ground) <= set("wfdDC") and set(upper) <= set("wfhs"), name
+    assert construction == "log" or not (set(ground + upper) & set("DhCs")), name
+    assert all(len(r) >= 2 for r in re.findall("C+", ground)), name   # porte charretière : 2 travées au moins
     spec = dict(cells=cells, ground=ground, upper=upper, lit=tuple(lit), roof=roof, material=material,
                 chimney=chimney, seed=seed, construction=construction)
     spec["roof_h"] = roof_h or roof_height(spec)
@@ -450,10 +455,101 @@ def hayloft_door(c, cx, top, w, h, seed):
     c.paint(rect(c, cx, top - 2, 1, 6), lit(hx("reed_dry"), np.full(c.x.shape, -0.1)), 4.6)
 
 
+def carriage_door(c, x0, x1, bottom, h, seed):
+    """Porte charretière (M1-5c) : deux grands vantaux de planches entre de gros poteaux, sous un
+    linteau massif ; chaque vantail est raidi par deux traverses et une écharpe qui descend vers
+    la penture ; le vantail droit, un peu entrouvert, laisse voir la pénombre et le foin."""
+    w = x1 - x0
+    top = bottom - h
+    for s in (-1, 1):
+        jx = x0 - 3 if s < 0 else x1
+        beam(c, rect(c, jx, top, 3, h), "y", seed + 5 + s, light=0.15 if s < 0 else -0.25)
+    beam(c, rect(c, x0 - 5, top - 4, w + 10, 4), "x", seed, light=0.1)
+    # ombre du linteau sur le haut des vantaux
+    half = w // 2
+    gap = 3                                          # le vantail droit est entrouvert
+    dark = rect(c, x0 + half, top, gap, h)
+    c.paint(dark, mix(hx("timber_0"), hx("shadow_tint"), 0.3), 0.5)
+    hay = dark & (c.y > top + h * 0.45) & (hash2(c.x, c.y, seed + 1) < 0.35)
+    c.paint(hay, lit(hx("grass_dry"), np.full(c.x.shape, -0.5)), 0.8)
+    for k, (lx, lw, light) in enumerate(((x0, half, 0.05), (x0 + half + gap, w - half - gap, -0.2))):
+        leaf = rect(c, lx, top, lw, h)
+        board = np.floor((c.x - lx) / 4)
+        base = mix(hx("wood_a"), hx("wood_b"), hash2(board, k, seed + 3))
+        grain = noise(c.x * 3, c.y * 0.3, seed + 4 + k, 1.5)
+        groove = ((c.x - lx) % 4 == 3)
+        l = light + (grain - 0.5) * 0.4 - groove * 0.45 + ((c.x - lx) % 4 == 0) * 0.12 - (c.y < top + 2) * 0.5
+        c.paint(leaf, lit(base, quant(l, c.x, c.y, 4)), 2.0)
+        rails = rect(c, lx, top + 4, lw, 3) | rect(c, lx, bottom - 7, lw, 3)
+        if k == 0:
+            brace = line_mask(c, lx + 1, bottom - 6, lx + lw - 1, top + 6, 2.6)
+        else:
+            brace = line_mask(c, lx + lw - 1, bottom - 6, lx + 1, top + 6, 2.6)
+        beam(c, leaf & (rails | brace), "d", seed + 6 + k, light=light + 0.1)
+        # pentures de fer du côté des gonds
+        for ry in (top + 5, bottom - 6):
+            hx0 = lx if k == 0 else lx + lw - 7
+            c.paint(rect(c, hx0, ry, 7, 1), lit(hx("iron"), np.full(c.x.shape, 0.15 + light)), 2.8)
+    # poignée et verrou sur le vantail gauche, au bord
+    c.paint(rect(c, x0 + half - 3, top + h // 2, 1, 4), lit(hx("iron"), np.full(c.x.shape, 0.2)), 3.0)
+    # passage de terre usé devant la porte : gravier plus large que le seuil d'une porte d'homme
+    c.paint(rect(c, x0 - 2, bottom - 1, w + 4, 2) & (c.a == 0), lit(hx("dirt_b"), np.full(c.x.shape, -0.2)), 0.5)
+
+
+def slat_cladding(c, x0, y0, w, h, seed):
+    """Bardage à claire-voie de l'étage d'une grange : planches verticales de largeur inégale,
+    clouées sur les madriers, avec un jour sombre entre deux, où l'on devine le foin."""
+    m = rect(c, x0, y0, w, h)
+    xs, k = [], 0
+    x = x0
+    while x < x0 + w:
+        bw = 3 + int(hash2(k, 0, seed) * 2.5)
+        xs.append((x, min(bw, x0 + w - x)))
+        x += bw + 1
+        k += 1
+    # jours entre les planches : pénombre, foin par endroits
+    gap = lit(mix(hx("timber_0"), hx("shadow_tint"), 0.25), np.full(c.x.shape, 0.0))
+    hay = hash2(c.x, c.y // 2, seed + 1) < 0.3
+    gap = np.where(hay[..., None], lit(hx("grass_dry"), np.full(c.x.shape, -0.6)), gap)
+    c.paint(m, gap, 0.8)
+    for k, (bx, bw) in enumerate(xs):
+        board = rect(c, bx, y0, bw, h - (hash2(k, 2, seed) < 0.3))
+        base = mix(hx("wood_a"), hx("timber_3"), 0.3 + hash2(k, 1, seed) * 0.5)
+        grain = noise(c.x * 3, c.y * 0.3, seed + 2, 1.5)
+        l = -0.05 + (grain - 0.5) * 0.4 + (c.x == bx) * 0.25 - (c.x == bx + bw - 1) * 0.3
+        l = l - (c.y < y0 + 4) * 0.4                 # ombre du débord du toit
+        c.paint(board, lit(base, quant(l, c.x, c.y, 4)), 3.0)
+    # deux lisses horizontales qui tiennent les planches, clous en tête
+    for ly in (y0 + 6, y0 + h - 6):
+        beam(c, rect(c, x0, ly, w, 2), "x", seed + 3 + ly, light=-0.05)
+
+
 def log_storey(c, x0, y0, w, h, bays, seed, glass_mask, lit_bays, ground):
     """Un étage en madriers : le mur, puis les ouvertures de chaque travée."""
     log_wall(c, x0, y0, w, h, seed)
+    # bardage à claire-voie : par suites de travées `s`, posé sur les madriers
+    i = 0
+    while i < len(bays):
+        if bays[i] == "s":
+            j = i
+            while j < len(bays) and bays[j] == "s":
+                j += 1
+            slat_cladding(c, x0 + i * CELL + (2 if i == 0 else 0), y0 + 1,
+                          (j - i) * CELL - (2 if i == 0 else 0) - (2 if j == len(bays) else 0), h - 1, seed + 60 + i)
+            i = j
+        else:
+            i += 1
     out = []
+    i = 0
+    while i < len(bays):
+        if bays[i] == "C":
+            j = i
+            while j < len(bays) and bays[j] == "C":
+                j += 1
+            carriage_door(c, x0 + i * CELL + 5, x0 + j * CELL - 5, y0 + h + PLINTH_H, 35, seed + 70 + i)
+            i = j
+        else:
+            i += 1
     for i, b in enumerate(bays):
         cx = x0 + i * CELL + CELL // 2
         if b == "f":
@@ -825,3 +921,6 @@ building("log_house", cells=(4, 3), ground="fdwf", upper="fwwf", lit=(0, 103),
          roof="gable", material="shingle", chimney=1, seed=7200, construction="log")
 building("stable", cells=(5, 3), ground="wfDfw", upper="wwhww", lit=(),
          roof="gable", material="sod", seed=7300, construction="log")
+# grange (M1-5c) : porte charretière sur deux travées, étage de fenil en planches à claire-voie.
+building("barn", cells=(6, 4), ground="wwCCwd", upper="shsshs", lit=(),
+         roof="gable", material="shingle", seed=7400, construction="log")
