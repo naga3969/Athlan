@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.1.0 — 2026-12-04
+Version : 0.1.1 — 2026-12-05
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -32,6 +32,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 6. **La réaliser** sur une branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`), depuis `main` à jour.
 7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige.
 8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
+   Si aucun outil de la séance ne permet d'ouvrir une PR, pousse la branche et donne à Antoine le lien `https://github.com/naga3969/athlan/compare/main...<branche>?expand=1`, avec le texte du gabarit prêt à coller.
 9. **Mettre à jour** `JOURNAL.md`, `ROADMAP.md` (cocher, ajuster), `docs/QUESTIONS.md`, `docs/DECISIONS.md` si besoin, dans la même PR.
 10. **Résumer** la séance à Antoine en 5 lignes max : fait, à relire, questions.
 
