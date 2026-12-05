@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -10,9 +10,16 @@ extends CanvasLayer
 ## sol, coordonnées du monde), `prompt_anchor()` (haut de l'objet) et `sprite_rect()` (image,
 ## pour le clic). Calque à part : la nuit n'assombrit pas l'interface (DA § Interface).
 ## Pendant que la boîte est ouverte, le héros ne bouge plus et le temps est suspendu.
+##
+## Dialogues (M2-3) : si l'entrée `interact` porte `dialogue` (nom d'un fichier de
+## `res://dialogues/`), E ouvre une conversation (Dialogue) au lieu d'un simple texte.
+## E, Entrée ou clic : écrire tout le texte, puis continuer ou valider la réponse retenue ;
+## haut / bas (ou ZQSD), chiffres 1 à 4 ou souris pour choisir ; Échap pour couper court.
 
 signal opened(target: Node2D)
 signal closed
+
+const DIALOGUE_DIR := "res://dialogues/"
 
 ## Portée : une case et demie (16 px la case).
 const REACH := 24.0
@@ -28,6 +35,10 @@ var target: Node2D
 var showing: Node2D
 var prompt: InteractPrompt
 var box: TextBox
+## Conversation en cours (null = simple texte d'examen).
+var dialogue: Dialogue
+## Étape déjà lue mais pas encore montrée (la réplique suivante, après celle à l'écran).
+var _pending: Dictionary = {}
 
 
 func setup(p_hero: Hero, dn: DayNight) -> void:
@@ -98,17 +109,22 @@ func _refresh_prompt() -> void:
 	prompt.show_for(str(target.interact.get("verb", "")), screen, get_viewport().get_visible_rect().size)
 
 
-## Ouvre la boîte de la cible (ou d'un nœud donné) ; la referme si elle est déjà ouverte.
+## Ouvre la boîte de la cible (ou d'un nœud donné) ; si elle est déjà ouverte, fait avancer.
 func activate(node: Node2D = null) -> void:
 	if showing != null:
-		close()
+		advance()
 		return
 	var t := node if node != null else target
 	if t == null:
 		return
-	showing = t
 	var d: Dictionary = t.interact
-	box.show_text(str(d.get("name", "")), str(d.get("text", "")))
+	dialogue = null
+	if d.has("dialogue"):
+		dialogue = Dialogue.load_file(DIALOGUE_DIR + str(d["dialogue"]) + ".txt")
+		for e in dialogue.errors:
+			push_error("Dialogue %s : %s" % [dialogue.path, e])
+		dialogue.start()
+	showing = t
 	hero.frozen = true
 	hero.face_towards(closest_point(t.reach_rect(), hero.reach_center()))
 	if t.has_method("face_towards"):
@@ -116,7 +132,59 @@ func activate(node: Node2D = null) -> void:
 	if day_night:
 		day_night.paused = true
 	prompt.visible = false
-	opened.emit(t)
+	if dialogue != null:
+		_pending = {}
+		_show(dialogue.step())
+	else:
+		box.show_text(str(d.get("name", "")), str(d.get("text", "")))
+	if showing != null:
+		opened.emit(t)
+
+
+## E, Entrée ou clic : finit d'écrire le texte, sinon passe à la suite (ou valide la réponse).
+func advance() -> void:
+	if showing == null:
+		return
+	if box.typing:
+		box.reveal()
+	elif dialogue == null:
+		close()
+	elif box.has_choices():
+		choose(box.selected)
+	elif not _pending.is_empty():
+		var p := _pending
+		_pending = {}
+		_show(p)
+	else:
+		_show(dialogue.step())
+
+
+## Valide la réponse `i` (0 = la première affichée).
+func choose(i: int) -> void:
+	if dialogue == null or not box.has_choices() or box.typing:
+		return
+	_show(dialogue.choose(i))
+
+
+## Montre une étape du dialogue. Après une réplique, on lit l'étape suivante : si c'est une
+## question, ses réponses s'affichent sous la réplique ; sinon elle attend le prochain E.
+func _show(st: Dictionary) -> void:
+	match st.get("kind", "end"):
+		"line":
+			var who: String = st["speaker"]
+			box.show_text(who, st["text"])
+			var nxt := dialogue.step()
+			if nxt["kind"] == "choices":
+				box.set_choices(nxt["options"])
+			elif nxt["kind"] == "line":
+				_pending = nxt
+		"choices":
+			if box.visible and not box.lines.is_empty():
+				box.set_choices(st["options"])
+			else:
+				box.show_text(str(showing.interact.get("name", "")), "", st["options"])
+		_:
+			close()
 
 
 func close() -> void:
@@ -125,6 +193,8 @@ func close() -> void:
 	if showing.has_method("end_interaction"):
 		showing.end_interaction()
 	showing = null
+	dialogue = null
+	_pending = {}
 	box.visible = false
 	hero.frozen = false
 	if day_night:
@@ -151,6 +221,9 @@ func node_at(world_pos: Vector2) -> Node2D:
 func _unhandled_input(event: InputEvent) -> void:
 	if hero == null:
 		return
+	if showing != null and _dialogue_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("interact"):
 		activate()
 		get_viewport().set_input_as_handled()
@@ -159,7 +232,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if showing != null:
-			close()
+			var i := box.choice_at(event.position)
+			if i >= 0:
+				choose(i)
+			elif not box.has_choices() or box.typing:
+				advance()
 		else:
 			var world_pos: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * event.position
 			var n := node_at(world_pos)
@@ -167,3 +244,33 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			activate(n)
 		get_viewport().set_input_as_handled()
+
+
+## Touches propres à la boîte ouverte : choix des réponses, Entrée, survol de la souris.
+## Renvoie vrai si l'évènement est consommé.
+func _dialogue_input(event: InputEvent) -> bool:
+	if event is InputEventMouseMotion:
+		var i := box.choice_at(event.position)
+		if i >= 0 and i != box.selected:
+			box.selected = i
+			box.queue_redraw()
+		return false
+	if not event.is_pressed() or event.is_echo():
+		return false
+	if box.has_choices() and not box.typing:
+		if event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
+			box.move_selection(-1)
+			return true
+		if event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
+			box.move_selection(1)
+			return true
+		if event is InputEventKey:
+			var k: int = event.physical_keycode
+			for n in box.choices.size():
+				if k == KEY_1 + n or k == KEY_KP_1 + n:
+					choose(n)
+					return true
+	if event.is_action_pressed("ui_accept") and not event.is_action_pressed("interact"):
+		advance()
+		return true
+	return false

@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.22.0 — 2026-12-05
+Version : 0.23.0 — 2026-12-05
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-034 — Dialogues : format arrêté, faits retenus en mémoire, une seule boîte (2026-12-05)
+- **Format** (affine D-031, documenté pour Antoine dans `game/dialogues/LISEZMOI.md`) : `== nœud`, `Nom : texte` (nom de 3 mots au plus, sans ponctuation ; sinon c'est une description, comme une ligne entre parenthèses), `* réponse -> nœud`, `-> nœud` / `-> fin`, `~ retiens fait` / `~ oublie fait`, conditions `[si fait]` et `[si non fait]` placées n'importe où sur la ligne (plusieurs = toutes). On commence à `== debut`. Le lecteur pose lui-même les espaces insécables (D-033) : on écrit avec des espaces ordinaires.
+- **Contrôles** : le lecteur signale chaque faute avec son numéro de ligne (nœud inconnu, choix sans cible, plus de 4 réponses **visibles ensemble** — deux réponses qui s'excluent par leurs conditions comptent pour une) ; un test lit tous les fichiers de `game/dialogues/` et vérifie aussi que la police a chaque caractère. Une faute fait donc échouer `check.sh` et la CI, pas le jeu.
+- **Faits** : un simple ensemble de noms (`Facts`, statique), sans valeur chiffrée ; la sauvegarde (M3) l'écrira tel quel. Suffisant pour « a déjà parlé », « sait que… » ; les variables chiffrées attendront C-5 (comme prévu par D-031).
+- **Boîte** : la boîte de texte de M2-2 devient la boîte de dialogue (une seule, `TextBox`) : le texte s'écrit à 55 caractères par seconde, aussi pour les textes d'examen, par cohérence. Les réponses s'affichent **sous la dernière réplique** (on garde la question sous les yeux), la réponse retenue en clair avec une marque d'accent, les autres en sourdine (`dim`). La réponse choisie n'est pas répétée par le héros (pas de voix du héros tant que C-1 n'a pas défini qui il est).
+- **Commandes** : E, Entrée ou clic = tout écrire, puis continuer ; haut / bas (ZQSD aussi), chiffres 1 à 4, survol et clic de la souris pour les réponses ; Échap coupe court.
+- À revoir : si les histoires (C-5) demandent des variables, des tests de compétence ou des traductions (alors Ink, D-031) ; si 55 car./s paraît lent ou rapide en jouant (`TextBox.CHARS_PER_SECOND`).
 
 ## D-033 — Interagir : police BMFont générée, interactions dans assetgen, cible par emprise au sol (2026-12-05)
 - **Police** : glyphes dessinés à la main dans `tools/assetgen/ui.py` (majuscule 7 px, minuscule 5 px, jambage 2 px, 2 rangs d'accents au-dessus des majuscules), accents composés par programme (base + accent), exportés en planche PNG + fichier **BMFont texte** (`assets/ui/pixel_font.fnt`), format que Godot importe nativement en `FontFile` : pas de greffon, pas de police externe à licencier. Lettres blanches, colorées par le jeu ; l'ombre d'un pixel est dessinée par le jeu (et non cuite dans la planche) pour garder la couleur libre (nom en accent). `verify.py` compare aussi les `.fnt`.

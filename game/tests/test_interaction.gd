@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Interagir (M2-2) : choix de la cible, invite, boîte de texte, police pixel.
 
@@ -113,6 +113,9 @@ func test_invite_et_boite() -> void:
 	var p := hero.position
 	await frames(5)
 	check_eq(hero.position, p, "le héros ne bouge pas pendant la lecture")
+	check(it.box.typing, "le texte s'écrit (M2-3)")
+	it._unhandled_input(ev)
+	check(it.box.visible and not it.box.typing, "un premier E écrit tout le texte")
 	it._unhandled_input(ev)
 	check(not it.box.visible, "E referme la boîte")
 	check(not main.day_night.paused, "le temps reprend")
@@ -122,6 +125,7 @@ func test_invite_et_boite() -> void:
 
 
 func test_clic_et_aubergiste() -> void:
+	Facts.clear()
 	var main := _monde()
 	await frames(3)
 	var hero: Hero = main.hero
@@ -142,7 +146,12 @@ func test_clic_et_aubergiste() -> void:
 	check_eq(it.box.speaker, "Aubergiste", "son nom en tête de la boîte")
 	check_eq(hero.sprite.direction, "left", "le héros se tourne vers lui")
 	it._unhandled_input(click)
-	check(it.showing == null, "un second clic referme")
+	check(it.showing == npc and not it.box.typing, "un second clic écrit tout le texte (M2-3)")
+	var esc := InputEventAction.new()
+	esc.action = "ui_cancel"
+	esc.pressed = true
+	it._unhandled_input(esc)
+	check(it.showing == null, "Échap referme la conversation")
 	# Clic sur l'abreuvoir, hors de portée : rien.
 	var trough: Prop = null
 	for n in main.world.get_children():

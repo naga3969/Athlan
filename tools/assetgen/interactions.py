@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.1.0
+"""assetgen.interactions — version 0.2.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -30,11 +30,13 @@ PROPS = {
     },
 }
 
-# Personnages : le verbe « Parler » ; une réplique d'accueil en attendant les dialogues (M2-3, Q14).
+# Personnages : le verbe « Parler ». `dialogue` nomme le fichier de `game/dialogues/` (sans
+# « .txt ») joué à la place du texte (M2-3) ; `text` reste la réplique de secours.
 CHARACTERS = {
     "innkeeper": {
         "verb": "Parler",
         "name": "Aubergiste",
+        "dialogue": "aubergiste",
         "text": "Bienvenue à l'Aberu, voyageur\u00a0! Entre te réchauffer, la soupe est sur le feu.",
     },
 }

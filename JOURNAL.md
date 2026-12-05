@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.22.0 — 2026-12-05
+Version : 0.23.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M2-3 Dialogues (séance planifiée)
+- Fait : aucune séance concurrente, aucune PR ouverte, INBOX vide, `main` vert (90 tests). Lecteur de dialogues au format maison (D-031 affiné en D-034), faits retenus pour la partie, boîte qui écrit le texte et propose 2 à 4 réponses (clavier, chiffres, souris), premier dialogue de l'aubergiste *(proposé, Q14)*, guide `game/dialogues/LISEZMOI.md` pour Antoine, option de capture `--talk` ; 5 tests (95 au total).
+- Appris / piégeux : limiter les réponses par le nombre de lignes `*` est faux (deux réponses qui s'excluent par leurs conditions n'apparaissent jamais ensemble) : on compte le pire cas sur toutes les combinaisons des faits concernés. Après une réplique, lire tout de suite l'étape suivante permet d'afficher la question sous la réplique ; si c'est une autre réplique, on la garde en attente. La police n'a ni `>` ni `[` : la marque de la réponse est dessinée en rectangles, les crochets sont réservés aux conditions. `Interaction.target` n'est recalculé qu'aux images physiques : dans un test, attendre une ou deux images après la fermeture avant de reparler.
+- Prochaine étape : M2-4 (coffres).
 
 ## 2026-12-05 — M2-2 Interagir (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, pas de nouvelle note. INBOX triée (« push toi-même en auto ? » → Q15). Police pixel générée (`tools/assetgen/ui.py` → BMFont `assets/ui/pixel_font.fnt`, 11 px, accents français), planche de bois et cartouche de touche ; table `tools/assetgen/interactions.py` → manifeste. Jeu : `Interaction` (choix de la cible, E, clic, Échap), `InteractPrompt`, `TextBox`, `UiStyle` ; horloge passée à la police pixel ; options `--face` et `--interact` des captures, `tools/capture.sh` les transmet. 5 tests (90 au total). D-033.

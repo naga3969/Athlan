@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.22.0 — 2026-12-05
+Version : 0.23.0 — 2026-12-05
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une tâche = une séance = une PR, avec un critère de fin vérifiable.
 
@@ -123,8 +123,10 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : test du choix de la cible (devant, la plus proche, rien au-delà d'une case et demie) ; captures de l'invite et d'un texte d'examen, jour et nuit.*
   *Fait (PR claude/m2-interagir) : E ou clic gauche ; cible = emprise au sol la plus proche devant le héros (cône de 60°, 24 px ; au contact, même de côté) ; invite « E Verbe » en cartouche de bois au-dessus de la cible ; boîte de texte en bas (nom en couleur d'accent, texte coupé en lignes, E / clic / Échap pour refermer) ; héros immobile et temps suspendu pendant la lecture ; puits, abreuvoir, lavoir (Examiner), enseigne (Lire) et aubergiste (Parler, une réplique d'accueil) déclarés dans `tools/assetgen/interactions.py` puis au manifeste ; police pixel générée (`ui.py` → `assets/ui/pixel_font.fnt`, 11 px, accents français), aussi pour l'horloge ; `tools/capture.sh` accepte des options (`--face=up --interact`) ; 5 tests (90 au total). D-033. Textes *(proposés)*. À vérifier par Antoine : lisibilité de la police, place de l'invite, ton des textes.*
   *Reste pour plus tard : texte qui s'écrit, choix de réponses, nom en tête pour tous les PNJ (M2-3) ; invite à la manette (M13).*
-- [ ] M2-3 **Dialogues** : boîte de dialogue (nom, texte qui s'écrit, choix de réponses au clavier et à la souris), fichiers `game/dialogues/*.txt` (D-031), faits retenus pendant la partie ; le temps s'arrête pendant la conversation ; l'aubergiste a un premier dialogue *(répliques proposées, Q14)*.
+- [x] M2-3 **Dialogues** : boîte de dialogue (nom, texte qui s'écrit, choix de réponses au clavier et à la souris), fichiers `game/dialogues/*.txt` (D-031), faits retenus pendant la partie ; le temps s'arrête pendant la conversation ; l'aubergiste a un premier dialogue *(répliques proposées, Q14)*.
   *Fin : tests du lecteur de dialogue (embranchement, fait retenu, condition) ; capture d'une conversation avec choix.*
+  *Fait (PR claude/m2-dialogues) : lecteur `scripts/dialogue.gd` (passages, répliques, descriptions entre parenthèses, réponses, sauts, `~ retiens` / `~ oublie`, `[si …]` / `[si non …]`, typographie automatique, fautes signalées à la ligne) ; faits de la partie (`scripts/facts.gd`) ; la boîte de M2-2 écrit le texte lettre à lettre et propose les réponses sous la réplique (haut / bas, chiffres 1 à 4, survol et clic, Entrée, Échap) ; `game/dialogues/aubergiste.txt` (accueil, retour, soupe, le nom de l'Aberu, nouvelles des montagnes ; *proposé*, Q14) et `LISEZMOI.md` (le format, pour qu'Antoine écrive les siens) ; `--talk` pour les captures ; 5 tests (95 au total). D-034. À vérifier par Antoine : la vitesse d'écriture, le choix au clavier et à la souris, le ton de l'aubergiste.*
+  *Reste pour plus tard : portraits ; variables chiffrées et tests de compétence (C-1, C-5) ; dialogues des habitants (M2-8).*
 - [ ] M2-4 **Coffres** : coffre `x` au manifeste (images ouvert et fermé, contenu en texte), qui s'ouvre et dit ce qu'il contient, sans inventaire ; un coffre dans la grange ou l'écurie.
   *Fin : test (fermé, ouvert, reste ouvert) ; captures.*
 - [ ] M2-5 **Portes et cartes d'intérieur** : entrer par la porte d'un bâtiment (E ou en marchant dessus), fondu au noir, chargement d'une carte d'intérieur, sortie devant le seuil ; lien porte → carte déclaré dans la carte (`[portes]`). Premier intérieur minimal (une pièce vide) pour l'auberge.
