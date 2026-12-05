@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.9.0 — 2026-12-05
+Version : 0.10.0 — 2026-12-05
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-05 — M1-7 Grande carte de l'auberge (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte. INBOX triée : Antoine demande d'agrandir la carte tout de suite pour voir le rendu (M1-7 avancée avant M1-5), des outils pour faciliter la suite, un menu de débogage (nouvelle tâche M1-4b, priorité haute) ; Q11 répondue (toit de face pour les bâtiments importants, pignon sinon ; pierre réservée aux bâtiments riches) → `DA.md`, M1-5 et nouvelle M1-5b (maison tout en bois). Carte `game/maps/auberge.txt` (100 × 50) devenue la carte par défaut : plateau et falaises, torrent et lac sans exutoire, auberge, cour, dépendance, route ouest-est, chemin du lac, forêt au sud, est laissé libre pour Crest-Ogel. `main.gd` : options `--map` et `--overview` ; outil `tools/carte.sh`. 4 tests (44 au total). D-019.
+- Appris / piégeux : un cours d'eau qui traverse la carte la coupe en deux tant qu'il n'y a ni pont ni gué : d'où le lac sans exutoire. La vue d'ensemble assemble des vues de 640 × 360 : la nuit, une lumière hors de la vue courante n'est pas dessinée (halo coupé aux raccords, sans effet en jeu). Les arbres sont hauts : un arbre dont la case est hors d'une zone réservée peut quand même la recouvrir à l'écran (compter ≈ 4 cases au-dessus du pied).
+- Prochaine étape : M1-4b (menu de débogage), puis M1-5 (toitures).
 
 ## 2026-12-05 — M1-4 Bâtiment modulaire pierre et bois (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte ni commentée, INBOX vide. Nouveau module `tools/assetgen/buildings.py` : un bâtiment = emprise en cases + travées par étage (`w`, `f`, `d`), assemblé à partir de morceaux (maçonnerie de moellons, chaînes d'angle, pan de bois, enduit, fenêtres à volets et jardinière, porte, seuil, bande de gravier), murs et toit (provisoire) en deux images. Auberge `A` (7 × 4) et maison `H` (4 × 3) sur la carte de test. `scripts/building.gd` (collision sur l'emprise, fenêtres éclairées dans le groupe `lamps`), contrôle de l'emprise dans `MapData`. 19 couleurs ajoutées à la palette (0.7.0). 7 tests (40 au total). Règles « Bâtiments » dans `DA.md`, D-018, question Q11 (orientation des toits).
