@@ -10,6 +10,7 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+- met le menu sur une autre touche ganre B pour le moment de tout facon c'est probisoire
 ## Traité
 
 - 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
