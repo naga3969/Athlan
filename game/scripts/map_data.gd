@@ -1,4 +1,4 @@
-# version 0.16.0
+# version 0.17.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -13,19 +13,22 @@ extends RefCounted
 ## son seuil). Une porte est la case de porte d'un bâtiment (dehors) ou une case de mur qui
 ## touche le plancher (dedans) ; son seuil est la case franchissable voisine.
 ##
-## Intérieurs (M2-5) : `_` = plancher, `X` = mur (infranchissable). Une carte qui a du plancher
-## est un intérieur : dessinée par Interior au lieu du shader du sol.
+## Intérieurs (M2-5) : `_` = plancher, `X` = mur (infranchissable), `F` = mur percé d'une
+## fenêtre (M2-6 : le jour entre par là, selon l'heure). Une carte qui a du plancher est un
+## intérieur : dessinée par Interior au lieu du shader du sol.
 
 const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
 	"~": "water", ">": "water", "<": "water", "^": "water", "v": "water",
 	"%": "grass",
 	"=": "water",
-	"_": "dirt", "X": "dirt",
+	"_": "dirt", "X": "dirt", "F": "dirt",
 }
 ## Intérieurs (M2-5) : plancher et mur. Le terrain de la case ne sert pas (pas de shader du sol).
 const FLOOR_CHAR := "_"
 const WALL_CHAR := "X"
+## Fenêtre (M2-6) : une case de mur percée d'une fenêtre (mur du fond ou mur de devant).
+const WINDOW_CHAR := "F"
 ## Ponton (`=`, M2-3b) : de l'eau dessous (dessinée par le shader), mais on y marche ; le jeu
 ## y pose une planche à plat choisie selon les cases de ponton voisines (pier_tiles()).
 const PIER_CHAR := "="
@@ -56,6 +59,9 @@ const OBJECT_CHARS := {
 	"u": "awning",
 	# forge du maréchal-ferrant (M2-4d)
 	"g": "forge",
+	# mobilier des intérieurs (M2-6) : cheminées, comptoir, tables, banc, vaisselier, escalier
+	"h": "hearth", "w": "kitchen_hearth", "r": "counter", "t": "table", "v": "kitchen_table",
+	"z": "inn_bench", "d": "dresser", "S": "stairs",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
@@ -82,6 +88,7 @@ var cliff := PackedByteArray()     ## 1 si la case est une falaise (infranchissa
 var pier := PackedByteArray()      ## 1 si la case est un ponton (eau dessous, mais on y marche)
 var floor_cells := PackedByteArray()  ## 1 si la case est du plancher (intérieur, M2-5)
 var wall := PackedByteArray()      ## 1 si la case est un mur d'intérieur (infranchissable)
+var window := PackedByteArray()    ## 1 si ce mur est percé d'une fenêtre (M2-6)
 var interior := false              ## vrai si la carte a du plancher : c'est un intérieur
 var doors := {}  ## section [portes] : case de la porte (Vector2i) → {map: String, door: Vector2i}
 var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dormante ou terre)
@@ -140,6 +147,7 @@ static func parse(text: String) -> MapData:
 	m.pier.resize(m.width * m.height)
 	m.floor_cells.resize(m.width * m.height)
 	m.wall.resize(m.width * m.height)
+	m.window.resize(m.width * m.height)
 	for y in m.height:
 		var row: String = rows[y]
 		if row.length() != m.width:
@@ -152,7 +160,8 @@ static func parse(text: String) -> MapData:
 			m.cliff[y * m.width + x] = 1 if ch == CLIFF_CHAR else 0
 			m.pier[y * m.width + x] = 1 if ch == PIER_CHAR else 0
 			m.floor_cells[y * m.width + x] = 1 if ch == FLOOR_CHAR else 0
-			m.wall[y * m.width + x] = 1 if ch == WALL_CHAR else 0
+			m.wall[y * m.width + x] = 1 if ch == WALL_CHAR or ch == WINDOW_CHAR else 0
+			m.window[y * m.width + x] = 1 if ch == WINDOW_CHAR else 0
 			m.interior = m.interior or ch == FLOOR_CHAR
 			m.flow[y * m.width + x] = FLOW_CHARS.get(ch, Vector2.ZERO)
 	var orows: Array = layers["objets"]
@@ -382,6 +391,11 @@ func is_blocked(c: Vector2i) -> bool:
 
 func is_wall(c: Vector2i) -> bool:
 	return wall.size() == width * height and wall[c.y * width + c.x] == 1
+
+
+func is_window(c: Vector2i) -> bool:
+	return window.size() == width * height and Rect2i(0, 0, width, height).has_point(c) \
+		and window[c.y * width + c.x] == 1
 
 
 func is_floor(c: Vector2i) -> bool:

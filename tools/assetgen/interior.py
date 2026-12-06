@@ -1,17 +1,18 @@
-"""assetgen.interior — version 0.1.0
+"""assetgen.interior — version 0.2.0
 
 Intérieurs (M2-5, Q12 : « une carte à part ») : de quoi dessiner une pièce vue en trois-quarts.
 - `floor` : plancher de mélèze, planches d'est en ouest à joints décalés, raccordable (64 × 64) ;
 - `wall` : mur du fond vu de face, deux cases de haut (enduit à la chaux au-dessus d'une
   sablière, lambris de planches en bas, plinthe), raccordable de gauche à droite (16 × 32) ;
 - `sill` : seuil de pierre d'une porte percée dans le mur de devant (16 × 16) ;
+- `wall_window` : le mur du fond percé d'une fenêtre à petits carreaux sertis de plomb (M2-6) ;
 - couleurs du vide (au-delà des murs) et de l'arête des murs vus d'en haut.
 
 Lumière du haut-gauche, ombres froides, tramage Bayer, comme le reste.
 """
 import numpy as np
 
-from buildings import ramp, ramp_pick
+from buildings import ramp, ramp_pick, rect
 from core import PAL, Canvas, hash2, hx, lit, mix, noise, quant
 
 FLOOR = 64
@@ -71,6 +72,31 @@ def wall():
     return c
 
 
+def wall_window():
+    """Mur du fond percé d'une fenêtre (M2-6) : embrasure profonde dans l'enduit, petits carreaux
+    sertis de plomb (le jour du dehors), appui de chêne ; le lambris continue dessous.
+    La lumière qui entre est une vraie lumière du jeu (Interior, selon l'heure)."""
+    c = wall()
+    x0, x1, y0, y1 = 3, 13, 2, 14
+    # embrasure : l'épaisseur du mur, plus claire à gauche (lumière du haut-gauche)
+    emb = rect(c, x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 1)
+    c.paint(emb, lit(hx("plaster_a"), np.where(c.x < x0, 0.25, np.where(c.x >= x1, -0.45, -0.1))), 0.6)
+    # carreaux en losange, plomb sombre
+    glass = rect(c, x0 + 1, y0 + 1, x1 - x0 - 2, y1 - y0 - 2)
+    u, v = c.x - x0, c.y - y0
+    lead = ((u + v) % 4 == 0) | ((u - v) % 4 == 0)
+    sky = mix(hx("glass_sky"), hx("plaster_a"), np.clip((c.y - y0) / (y1 - y0), 0, 1) * 0.25)
+    c.paint(glass, lit(sky, 0.25 - (c.y - y0) * 0.03 + (hash2(u // 2, v // 2, 925) - 0.5) * 0.1), 0.2)
+    c.paint(glass & lead, lit(hx("glass_dark"), np.full(c.x.shape, -0.3)), 0.4)
+    # dormant et meneau de bois
+    frame = emb & ~glass & rect(c, x0, y0, x1 - x0, y1 - y0)
+    c.paint(frame, lit(hx("timber_1"), np.where(c.x == x0, 0.2, -0.25)), 1.2)
+    c.paint(rect(c, 7, y0 + 1, 2, y1 - y0 - 2), lit(hx("timber_1"), np.where(c.x == 7, 0.15, -0.3)), 1.4)
+    # appui : planche de chêne qui déborde
+    c.paint(rect(c, x0 - 2, y1, x1 - x0 + 4, 2), lit(hx("wood_light"), np.where(c.y == y1, 0.3, -0.3)), 2.8)
+    return c
+
+
 def sill():
     """Seuil d'une porte du mur de devant : dalle de pierre usée au milieu, entre deux
     montants de bois ; on y voit le jour (bord du bas plus clair)."""
@@ -86,10 +112,11 @@ def sill():
 
 def build():
     out = {}
-    for name, fn in (("floor", floor), ("wall", wall), ("sill", sill)):
+    for name, fn in (("floor", floor), ("wall", wall), ("wall_window", wall_window), ("sill", sill)):
         cv = fn()
         cv.save(f"interior/{name}.png", k=2.0)
         out[name] = {"texture": f"res://assets/interior/{name}.png", "normal": f"res://assets/interior/{name}_n.png",
                      "size": [cv.w, cv.h]}
-    out["colors"] = {"void": PAL["colors"]["void"], "rim": PAL["colors"]["timber_1"]}
+    out["colors"] = {"void": PAL["colors"]["void"], "rim": PAL["colors"]["timber_1"],
+                     "cap": PAL["colors"]["plaster_b"], "glass": PAL["colors"]["glass_sky"]}
     return out

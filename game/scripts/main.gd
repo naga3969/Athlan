@@ -1,4 +1,4 @@
-# version 0.13.0
+# version 0.14.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -136,6 +136,7 @@ func load_map(m: MapData) -> void:
 	hero.add_child(camera)
 	camera.make_current()
 	day_night = DayNight.new()
+	day_night.indoor = m.interior  # M2-6 : ni soleil ni ciel sous un toit, le jour entre par les fenêtres
 	add_child(day_night)
 	clock = ClockHud.new()
 	clock.setup(day_night)

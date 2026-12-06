@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.27.0 — 2026-12-06
+Version : 0.28.0 — 2026-12-06
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-06 — M2-6 Intérieur de l'auberge (séance planifiée)
+- Fait : aucune séance en cours ; une PR ouverte (#28, forge et portes, sans commentaire) ; `main` vert (110 tests) ; INBOX vide, pas de nouvelle note. M2-6 dépend de M2-5, pas encore fusionné : branche `claude/m2-interieur-auberge` partie de `claude/m2-forge-portes` (PR empilée, à fusionner après #28). Mobilier généré, fenêtres, chaperon des murs, cuisine 4 × 4 dans la même carte que la salle, porte de la cuisine sur la cour, lumière d'intérieur ; 5 tests (120 au total). D-041.
+- Appris / piégeux : `mix()` ajoute lui-même l'axe de couleur : ne pas lui passer un `t[..., None]`. Avec la même portée qu'une lampe de dehors, le feu éclaire toute la salle et la nuit ressemble au jour : portée courte (≈ 8 cases) et ambiance de nuit très sombre. Un meuble de 2 cases centré sur sa case (pivot au milieu) tombe à cheval sur deux cases : pivot à 8 px du bord gauche. Il ne reste que quatre lettres libres pour les objets (D-041).
+- Prochaine étape : M2-7 (les PNJ se déplacent : l'aubergiste entre et sort par les portes), après la fusion de #28 et de cette PR.
 
 ## 2026-12-06 — M2-4d Forge du maréchal-ferrant et M2-5 Portes et intérieurs (séance planifiée)
 - Fait : aucune PR ouverte, `main` vert (110 tests), INBOX vide, pas de nouvelle note. La branche `claude/m2-forge-portes` avait été réservée la veille (21 h UTC) par une séance qui n'a rien poussé d'autre : plus de 2 h, pas de PR, je l'ai reprise plutôt que d'en ouvrir une seconde pour le même lot. Forge ouverte (`g`, foyer qui rougeoie la nuit, hotte qui fume) à l'ouest du complexe (D-039) ; portes à double sens (`[portes]`), fondu au noir, intérieurs dessinés à part, salle vide de l'auberge (D-040) ; 5 tests (115 au total).

@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.24.1 — 2026-12-06
+Version : 0.25.0 — 2026-12-06
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -110,6 +110,13 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Gabarits : chalet et cabane 3 × 3 (une pièce) ; maison modeste 4 × 3 (une pièce et un coin) ; maison de notable 4 × 3 avec étage ; longère et maison à appentis 6 × 3 (logis et bûcher) ; écurie 5 × 3 (trois stalles) ; grange 6 × 4 ; **auberge 11 × 6** avec étage (salle commune 7 × 6 et réserve, escalier et office 4 × 6 en bas, chambres en haut) ; **cuisine de l'auberge 4 × 4** en aile (M2-4c) ; **aile de l'auberge 6 × 4** (dortoir des rouliers 4 × 4, remise 2 × 4 pour une charrette).
 - Un bâtiment qui doit abriter plus grandit sur la carte : on n'agrandit pas l'intérieur au-delà de la façade (la convention « plus grand dedans que dehors » est abandonnée, D-037).
 - **L'auberge en complexe** : corps principal en pierre et colombages ; aile du dortoir et de la remise en madriers à sa gauche, **en retrait d'une case** (toit de face en bardeaux, auvent devant la porte du dortoir) ; **cuisine en L** qui avance vers la route devant la gauche du corps ; **porche** (auvent) devant la porte de l'auberge ; écurie tournée et avancée, puis la grange, à droite ; une seule cour pavée court devant le tout.
+
+## Intérieurs *(proposé en M2-6, à valider par la fusion de la PR)*
+
+- **Vue** : la même trois-quarts que dehors. Le mur du fond se voit de face sur deux cases de haut (enduit à la chaux au-dessus d'une sablière, lambris de planches à hauteur d'appui) ; les murs de côté et de devant se voient d'en haut : un **chaperon d'enduit** de 4 px bordé d'une arête de bois, le reste est du vide sombre. Pas de plafond : on regarde la pièce comme une maquette sans toit.
+- **Mobilier** : bois de mélèze et de chêne bruni (rampe `timber`), pierre des moellons pour les cheminées, grès et bois pour la vaisselle ; quelques objets posés (chopes, écuelles, pain) pour dire à quoi sert le meuble, jamais plus de trois ou quatre par meuble. Les meubles adossés montent devant le mur du fond ; aucun ne dépasse le haut du mur.
+- **Lumière** : pas de soleil sous un toit. L'ambiance va d'un brun chaud et sourd le jour à une nuit presque noire. Le jour entre par les **fenêtres**, comme une vraie lumière posée devant chacune, qui prend la couleur du soleil (blanche à midi, dorée au crépuscule) et s'éteint la nuit. Le **feu** des cheminées brûle jour et nuit et vacille ; c'est lui qui tient la pièce la nuit. Couleurs vives réservées au feu, comme dehors.
+- **Échelle** : une case dehors = une case dedans (§ Échelle des bâtiments) ; deux pièces voisines dehors le sont aussi dedans (la cuisine de l'aile en L sous la gauche de la salle, reliées par un passage).
 
 ## Props de la cour *(proposé en M1-6, à valider par la fusion de la PR)*
 

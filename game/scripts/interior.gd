@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Interior
 extends Node2D
 ## Dessin d'une carte d'intérieur (M2-5), à la place du shader du sol : plancher (`_`), mur du
@@ -6,18 +6,34 @@ extends Node2D
 ## percées dans le mur de devant, et le vide sombre partout ailleurs (au-delà des murs et autour
 ## de la carte, pour qu'une petite pièce soit cernée de noir quand la caméra la centre).
 ## Les murs sont rendus infranchissables par un StaticBody2D (mêmes rectangles que l'eau).
+##
+## M2-6 : les murs de côté et de devant ont un chaperon d'enduit (le dessus du mur, vu d'en haut,
+## sur WALL_CAP px) ; un passage percé dans un mur du fond a ses jambages de bois. Les fenêtres
+## (`F`) du mur du fond montrent leurs carreaux ; celles du mur de devant, vues d'en haut, un
+## liseré de verre. Chaque fenêtre pose une lumière du groupe « windows » tournée vers la pièce :
+## DayNight règle son énergie selon l'heure (le jour entre, la nuit rien).
 ## Textures et couleurs : section « interior » du manifeste (tools/assetgen/interior.py).
 
 ## Marge de vide dessinée autour de la carte (px).
 const MARGIN := 2048.0
 ## Hauteur du mur du fond, en cases.
 const WALL_CELLS := 2
+## Épaisseur du chaperon des murs vus d'en haut (px).
+const WALL_CAP := 4
+## Lumière d'une fenêtre en plein jour : énergie et portée (px).
+const WINDOW_ENERGY := 1.3
+const WINDOW_RANGE := 128.0
 
 var map: MapData
 var body: StaticBody2D
 var _floor: CanvasTexture
 var _wall: CanvasTexture
 var _sill: CanvasTexture
+var _wall_window: CanvasTexture
+var _cap := Color("#c9b99a")
+var _glass := Color("#a9c3c8")
+## Lumières des fenêtres (groupe « windows »).
+var window_lights: Array[PointLight2D] = []
 var _floor_size := 64
 var _void := Color("#120e0d")
 var _rim := Color("#5a3f2c")
@@ -34,13 +50,46 @@ func setup(m: MapData) -> void:
 		_floor.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 		_wall = AssetsDB.canvas_texture(d["wall"]["texture"], d["wall"]["normal"])
 		_sill = AssetsDB.canvas_texture(d["sill"]["texture"], d["sill"]["normal"])
+		if d.has("wall_window"):
+			_wall_window = AssetsDB.canvas_texture(d["wall_window"]["texture"], d["wall_window"]["normal"])
 		_void = Color(d["colors"]["void"])
 		_rim = Color(d["colors"]["rim"])
+		_cap = Color(d["colors"].get("cap", _cap.to_html()))
+		_glass = Color(d["colors"].get("glass", _glass.to_html()))
 	body = StaticBody2D.new()
 	body.name = "Walls"
 	add_child(body)
 	WaterBody.add_rows(body, m, m.is_wall)
+	_add_window_lights()
 	queue_redraw()
+
+
+## Une lumière par fenêtre, posée dans la pièce juste devant elle : sous le mur du fond (elle
+## éclaire le plancher vers le bas), ou juste au-dessus du mur de devant.
+func _add_window_lights() -> void:
+	var cs := float(map.cell)
+	for y in map.height:
+		for x in map.width:
+			var c := Vector2i(x, y)
+			if not map.is_window(c):
+				continue
+			var part := wall_part(c)
+			var pos := Vector2((x + 0.5) * cs, 0.0)
+			if part["kind"] == "face":
+				pos.y = (y + WALL_CELLS - int(part["row"])) * cs + cs * 0.5   # premier rang du plancher
+			else:
+				pos.y = y * cs - cs * 0.5                                      # rang du plancher au-dessus
+			var l := PointLight2D.new()
+			l.name = "Window_%d_%d" % [x, y]
+			l.texture = AssetsDB.light_texture()
+			l.texture_scale = WINDOW_RANGE / 128.0
+			l.position = pos
+			l.height = 16.0
+			l.energy = WINDOW_ENERGY
+			l.set_meta("base_energy", WINDOW_ENERGY)
+			l.add_to_group("windows")
+			add_child(l)
+			window_lights.append(l)
 
 
 ## Rôle d'une case de mur pour le dessin : « face » (mur du fond, `row` = 0 en haut, 1 en bas),
@@ -76,21 +125,52 @@ func _draw() -> void:
 				continue
 			var part := wall_part(c)
 			if part["kind"] == "face" and _wall:
-				draw_texture_rect_region(_wall, r, Rect2(0, int(part["row"]) * cs, cs, cs))
+				var tex := _wall
+				if _wall_window and _face_has_window(c, int(part["row"])):
+					tex = _wall_window
+				draw_texture_rect_region(tex, r, Rect2(0, int(part["row"]) * cs, cs, cs))
+				_draw_jambs(c, r)
 			elif part["kind"] == "sill" and _sill:
 				draw_texture_rect(_sill, r, false)
 			else:
 				_draw_rims(c, r)
 
 
-## Arête claire d'un mur vu d'en haut, du côté où il touche le plancher (murs de côté, mur de devant).
-func _draw_rims(c: Vector2i, r: Rect2) -> void:
+## Une colonne du mur du fond est percée d'une fenêtre si l'une de ses deux cases est un `F`.
+func _face_has_window(c: Vector2i, row: int) -> bool:
+	var top := c - Vector2i(0, row)
+	for k in WALL_CELLS:
+		if map.is_window(top + Vector2i(0, k)):
+			return true
+	return false
+
+
+## Jambages de bois d'un passage percé dans le mur du fond (plancher à gauche ou à droite).
+func _draw_jambs(c: Vector2i, r: Rect2) -> void:
 	if _touches_floor(c + Vector2i.RIGHT):
-		draw_rect(Rect2(r.end.x - 2, r.position.y, 2, r.size.y), _rim)
+		draw_rect(Rect2(r.end.x - 3, r.position.y, 3, r.size.y), _rim.darkened(0.2))
+		draw_rect(Rect2(r.end.x - 1, r.position.y, 1, r.size.y), _rim.darkened(0.5))
 	if _touches_floor(c + Vector2i.LEFT):
-		draw_rect(Rect2(r.position.x, r.position.y, 2, r.size.y), _rim.darkened(0.35))
+		draw_rect(Rect2(r.position.x, r.position.y, 3, r.size.y), _rim.lightened(0.15))
+
+
+## Chaperon d'un mur vu d'en haut, du côté où il touche le plancher (murs de côté, mur de devant) :
+## une bande d'enduit claire bordée d'une arête de bois ; une fenêtre du mur de devant y montre
+## un liseré de verre.
+func _draw_rims(c: Vector2i, r: Rect2) -> void:
+	var t := float(WALL_CAP)
+	if _touches_floor(c + Vector2i.RIGHT):
+		draw_rect(Rect2(r.end.x - t, r.position.y, t, r.size.y), _cap.darkened(0.25))
+		draw_rect(Rect2(r.end.x - t, r.position.y, 1, r.size.y), _rim.darkened(0.35))
+	if _touches_floor(c + Vector2i.LEFT):
+		draw_rect(Rect2(r.position.x, r.position.y, t, r.size.y), _cap.darkened(0.45))
+		draw_rect(Rect2(r.position.x + t - 1, r.position.y, 1, r.size.y), _rim.darkened(0.5))
 	if _touches_floor(c + Vector2i.UP):
-		draw_rect(Rect2(r.position.x, r.position.y, r.size.x, 2), _rim.lightened(0.1))
+		draw_rect(Rect2(r.position.x, r.position.y, r.size.x, t), _cap)
+		draw_rect(Rect2(r.position.x, r.position.y + t - 1, r.size.x, 1), _rim.lightened(0.1))
+		if map.is_window(c):
+			draw_rect(Rect2(r.position.x + 3, r.position.y + 1, r.size.x - 6, 2), _glass)
+			draw_rect(Rect2(r.position.x + 7, r.position.y + 1, 2, 2), _rim)
 
 
 func _touches_floor(c: Vector2i) -> bool:

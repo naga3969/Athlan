@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.5.0
+"""assetgen.interactions — version 0.6.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -47,6 +47,27 @@ PROPS = {
     "net_rack": {
         "verb": "Examiner",
         "text": "Des filets de chanvre mis à sécher, lestés de pierres percées. Quelques mailles déchirées attendent d'être reprisées.",
+    },
+    # intérieur de l'auberge (M2-6)
+    "hearth": {
+        "verb": "Examiner",
+        "text": "Une bonne flambée de mélèze. Les voyageurs du col s'y sèchent les bottes, et l'aubergiste ne la laisse jamais mourir.",
+    },
+    "kitchen_hearth": {
+        "verb": "Examiner",
+        "text": "La grande cheminée de la cuisine. Le chaudron mijote sur la crémaillère, et la gueule du four à pain garde la chaleur jusqu'au matin.",
+    },
+    "counter": {
+        "verb": "Examiner",
+        "text": "Le comptoir de l'Aberu, poli par les coudes. Un petit tonneau de bière brune y est couché, robinet de laiton en avant.",
+    },
+    "stairs": {
+        "verb": "Examiner",
+        "text": "L'escalier monte aux chambres. Les marches craquent au moindre pas\u00a0: personne ne monte sans que l'aubergiste le sache.",
+    },
+    "dresser": {
+        "verb": "Examiner",
+        "text": "Le vaisselier\u00a0: des écuelles de bois et de grès, deux pichets et quelques bouteilles d'eau-de-vie de gentiane.",
     },
 }
 
