@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -14,11 +14,15 @@ extends StaticBody2D
 ## si la carte est rechargée : le fait « ouvert:<carte>:x,y » est retenu (Facts, M2-3), et la
 ## sauvegarde (M3) l'écrira avec les autres faits. Son contenu vient de la section [contenus] de
 ## la carte, sinon du texte du manifeste.
+##
+## Un décor avec « chimney » au manifeste (hotte de la forge, M2-4d) fume comme une cheminée
+## de bâtiment (ChimneySmoke).
 
 const SWAY_SHADER := preload("res://shaders/sway.gdshader")
 
 var prop_name := ""
 var light: PointLight2D
+var smoke: ChimneySmoke
 ## Interaction déclarée au manifeste (verb, text, name) ; vide = décor inerte.
 var interact: Dictionary = {}
 var _data: Dictionary = {}
@@ -70,6 +74,11 @@ func setup(p_name: String) -> void:
 	else:
 		collision_layer = 0
 	_add_lights(d)
+	if d.get("chimney") is Array:
+		smoke = ChimneySmoke.new()
+		smoke.setup(float(p_name.hash() % 1000) / 100.0)
+		smoke.position = Vector2(d["chimney"][0], d["chimney"][1])
+		add_child(smoke)
 
 
 func _add_lights(d: Dictionary) -> void:

@@ -1,6 +1,6 @@
 {
-  "version": "0.11.0",
-  "palette_version": "0.9.1",
+  "version": "0.12.0",
+  "palette_version": "0.10.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -553,6 +553,51 @@
       "flat": false,
       "shelter": false,
       "top": 4
+    },
+    "forge": {
+      "texture": "res://assets/props/forge.png",
+      "normal": "res://assets/props/forge_n.png",
+      "size": [
+        88,
+        92
+      ],
+      "pivot": [
+        44,
+        88
+      ],
+      "footprint": [
+        -40,
+        -18,
+        80,
+        19
+      ],
+      "light": {
+        "offset": [
+          -24,
+          -32
+        ],
+        "color": "#ff8a3c",
+        "energy": 1.25,
+        "range": 104,
+        "glow_offset": [
+          -24,
+          -44
+        ],
+        "glow_range": 26
+      },
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 3,
+      "chimney": [
+        -24,
+        -80
+      ],
+      "interact": {
+        "verb": "Examiner",
+        "text": "La forge du maréchal-ferrant. Les braises couvent sous la cendre, et des fers neufs attendent les chevaux qui montent au col."
+      }
     },
     "jetty_0_0": {
       "texture": "res://assets/props/jetty_0_0.png",
@@ -1942,6 +1987,36 @@
       "shadow": "#241913",
       "key_text": "#241913",
       "dim": "#a3926f"
+    }
+  },
+  "interior": {
+    "floor": {
+      "texture": "res://assets/interior/floor.png",
+      "normal": "res://assets/interior/floor_n.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "wall": {
+      "texture": "res://assets/interior/wall.png",
+      "normal": "res://assets/interior/wall_n.png",
+      "size": [
+        16,
+        32
+      ]
+    },
+    "sill": {
+      "texture": "res://assets/interior/sill.png",
+      "normal": "res://assets/interior/sill_n.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "colors": {
+      "void": "#120e0d",
+      "rim": "#3a2a1d"
     }
   }
 }

@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.4.0
+"""assetgen.interactions — version 0.5.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -39,6 +39,10 @@ PROPS = {
         "open_verb": "Regarder",
         "name": "Coffre",
         "text": "Une couverture de laine pliée et trois chandelles de suif.",
+    },
+    "forge": {
+        "verb": "Examiner",
+        "text": "La forge du maréchal-ferrant. Les braises couvent sous la cendre, et des fers neufs attendent les chevaux qui montent au col.",
     },
     "net_rack": {
         "verb": "Examiner",

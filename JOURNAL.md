@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.26.0 — 2026-12-05
+Version : 0.27.0 — 2026-12-06
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-06 — M2-4d Forge du maréchal-ferrant et M2-5 Portes et intérieurs (séance planifiée)
+- Fait : aucune PR ouverte, `main` vert (110 tests), INBOX vide, pas de nouvelle note. La branche `claude/m2-forge-portes` avait été réservée la veille (21 h UTC) par une séance qui n'a rien poussé d'autre : plus de 2 h, pas de PR, je l'ai reprise plutôt que d'en ouvrir une seconde pour le même lot. Forge ouverte (`g`, foyer qui rougeoie la nuit, hotte qui fume) à l'ouest du complexe (D-039) ; portes à double sens (`[portes]`), fondu au noir, intérieurs dessinés à part, salle vide de l'auberge (D-040) ; 5 tests (115 au total).
+- Appris / piégeux : `load_map` libère tous les enfants de la scène : le calque du fondu doit être épargné, et l'heure, le jour et les réglages du menu B recopiés à la main après le chargement. Le shader du sol code l'identifiant de terrain sur deux bits (`id * 64 / 255`) : pas de cinquième terrain sans le retoucher, d'où un nœud `Interior` à part. Une porte-déclencheur « en marchant dessus » renverrait dedans le héros qui sort sur le seuil : on pousse vers la porte depuis le seuil. En GDScript typé, `var d := dict.get(...)` est refusé (Variant) : annoter `: Dictionary`, sinon le lanceur de tests tourne sans fin. Une lumière posée dans un décor éclaire tout le décor, toit compris : la placer bas (devant le foyer) avec une portée courte.
+- Prochaine étape : M2-6 (intérieur de l'auberge : lumière propre aux intérieurs, murs de côté, mobilier, cuisine).
 
 ## 2026-12-05 — M2-4c Des bâtiments qui cassent la ligne (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte, `main` vert (106 tests). INBOX triée : pêche → `MECANIQUES.md` § Idées et C-7a ; bâtiments en L, ressauts, auvents → M2-4c (retour d'Antoine, prioritaire sur M2-5) ; question « vraies lumières ? » → réponse dans `DA.md` § Lumière ; réponse à Q17 reportée (échelle 1 pour 1, forge près du complexe → M2-4d, grande cheminée et cuisine → cuisine en L et M2-6). Aile de la cuisine en L, écurie tournée, aile du dortoir en retrait, deux auvents ; 4 tests (110 au total). D-038.

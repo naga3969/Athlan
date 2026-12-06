@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.24.0 — 2026-12-05
+Version : 0.24.1 — 2026-12-06
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -28,7 +28,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 
 ## Couleurs et matières
 
-- Palette **terreuse et désaturée** : verts olive, bruns, gris chauds. Couleurs vives réservées aux points d'intérêt (lanternes, fleurs, enseignes).
+- Palette **terreuse et désaturée** : verts olive, bruns, gris chauds. Couleurs vives réservées aux points d'intérêt (lanternes, fleurs, enseignes, braises du feu : `ember_*`, D-039).
 - Les pierres sont **irrégulières** (cellules de Voronoï), jamais en grille.
 - Les frontières entre sols sont **déformées** (shader du sol), jamais droites.
 - Des **imperfections partout** : mousse, taches, usure, objets pas parfaitement alignés.

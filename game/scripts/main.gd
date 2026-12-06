@@ -1,4 +1,4 @@
-# version 0.12.1
+# version 0.13.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -12,9 +12,13 @@ extends Node2D
 ## --face tourne le héros (up, down, left, right) ; --interact ouvre la boîte de la cible (E).
 ## --talk enchaîne ensuite des gestes dans la conversation : « e » = E (continuer), un chiffre
 ## = choisir cette réponse (1 = la première) ; le texte est montré entièrement écrit.
+## --door=x,y franchit la porte de cette case (M2-5) avant la capture : on photographie l'arrivée.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
+const MAP_DIR := "res://maps/"
+## Durée du fondu au noir, dans chaque sens, quand on franchit une porte (s).
+const FADE_TIME := 0.25
 
 ## Carte imposée avant l'entrée dans l'arbre (tests). Sinon DEFAULT_MAP.
 var map_override: MapData
@@ -30,9 +34,25 @@ var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
 var interaction: Interaction
+## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
+var interior: Interior
+var doors: Array[Door] = []
+## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
+var fader: ColorRect
+## Vrai pendant un passage de porte (fondu, chargement) : une seconde porte est ignorée.
+var travelling := false
 
 
 func _ready() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "Fade"
+	layer.layer = 20
+	fader = ColorRect.new()
+	fader.color = Color(0, 0, 0, 0)
+	fader.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fader.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(fader)
+	add_child(layer)
 	var args := _user_args()
 	var path: String = args.get("map", DEFAULT_MAP)
 	load_map(map_override if map_override else MapData.load_file(path))
@@ -51,17 +71,27 @@ func load_map(m: MapData) -> void:
 	for e in m.errors:
 		push_error("Carte : " + e)
 	for c in get_children():
-		c.queue_free()
+		if fader == null or c != fader.get_parent():
+			c.queue_free()
 	map = m
-	ground = Ground.new()
-	add_child(ground)
-	ground.setup(m)
-	water = WaterBody.new()
-	add_child(water)
-	water.setup(m)
-	cliffs = CliffBody.new()
-	add_child(cliffs)
-	cliffs.setup(m)
+	ground = null
+	water = null
+	cliffs = null
+	interior = null
+	if m.interior:
+		interior = Interior.new()
+		add_child(interior)
+		interior.setup(m)
+	else:
+		ground = Ground.new()
+		add_child(ground)
+		ground.setup(m)
+		water = WaterBody.new()
+		add_child(water)
+		water.setup(m)
+		cliffs = CliffBody.new()
+		add_child(cliffs)
+		cliffs.setup(m)
 	world = Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true
@@ -94,12 +124,17 @@ func load_map(m: MapData) -> void:
 		jp.setup(t["name"])
 		jp.position = m.cell_to_feet(t["cell"])
 		world.add_child(jp)
+	doors.clear()
+	for c: Vector2i in m.doors:
+		var door := Door.new()
+		door.setup(m, c, m.doors[c], hero)
+		door.used.connect(go_through)
+		world.add_child(door)
+		doors.append(door)
 	camera = Camera2D.new()
-	camera.limit_left = 0
-	camera.limit_top = 0
-	camera.limit_right = int(m.size_px().x)
-	camera.limit_bottom = int(m.size_px().y)
+	_set_camera_limits(m)
 	hero.add_child(camera)
+	camera.make_current()
 	day_night = DayNight.new()
 	add_child(day_night)
 	clock = ClockHud.new()
@@ -109,12 +144,76 @@ func load_map(m: MapData) -> void:
 	ambience = Ambience.new()
 	add_child(ambience)
 	ambience.setup(m, ground, day_night)
+	if m.interior:
+		ambience.indoor = true  # ni ombres de nuages ni lucioles sous un toit
 	interaction = Interaction.new()
 	interaction.setup(hero, day_night)
 	add_child(interaction)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
+
+
+## Limites de la caméra : les bords de la carte ; une carte plus petite que l'écran (une pièce)
+## est centrée, entourée du vide dessiné par Interior.
+func _set_camera_limits(m: MapData) -> void:
+	var view := get_viewport().get_visible_rect().size
+	var size := m.size_px()
+	var pad := ((view - size) * 0.5).max(Vector2.ZERO)
+	camera.limit_left = int(-pad.x)
+	camera.limit_top = int(-pad.y)
+	camera.limit_right = int(size.x + pad.x)
+	camera.limit_bottom = int(size.y + pad.y)
+
+
+## Porte de la carte courante dont la case est `c` (null s'il n'y en a pas).
+func door_at(c: Vector2i) -> Door:
+	for d in doors:
+		if is_instance_valid(d) and d.cell == c:
+			return d
+	return null
+
+
+## Franchit une porte (M2-5) : fondu au noir, chargement de la carte de destination, héros posé
+## sur le seuil de la porte d'arrivée, tourné à l'opposé de celle-ci, puis retour de l'image.
+## L'heure, le jour, la vitesse du temps et les réglages du menu de débogage sont gardés.
+func go_through(door: Door) -> void:
+	if travelling:
+		return
+	travelling = true
+	hero.frozen = true
+	await _fade_to(1.0)
+	var link := door.link
+	var m := MapData.load_file(MAP_DIR + str(link["map"]) + ".txt")
+	if not m.errors.is_empty() or not m.doors.has(link["door"]):
+		push_error("Porte %s : destination invalide (%s %s) %s" % [door.cell, link["map"], link["door"], ", ".join(m.errors)])
+		hero.frozen = false
+		await _fade_to(0.0)
+		travelling = false
+		return
+	var keep := {"hour": day_night.hour, "day": day_night.day, "speed": day_night.time_speed,
+		"hero_speed": hero.speed_factor, "ghost": hero.ghost, "ambience": ambience.enabled}
+	load_map(m)
+	day_night.day = keep["day"]
+	day_night.set_hour(keep["hour"])
+	debug_menu.set_time_speed(keep["speed"] * 60.0)
+	debug_menu.set_hero_speed(keep["hero_speed"])
+	debug_menu.set_ghost(keep["ghost"])
+	ambience.set_enabled(keep["ambience"])
+	var to: Vector2i = link["door"]
+	var sill := m.threshold(to)
+	hero.position = m.cell_to_feet(sill)
+	hero.sprite.direction = CharacterSprite.direction_from(Vector2(sill - to))
+	camera.reset_smoothing()
+	await get_tree().process_frame
+	await _fade_to(0.0)
+	travelling = false
+
+
+func _fade_to(alpha: float) -> void:
+	var tw := create_tween()
+	tw.tween_property(fader, "color:a", alpha, FADE_TIME)
+	await tw.finished
 
 
 func _handle_capture_args(args: Dictionary) -> void:
@@ -134,6 +233,13 @@ func _handle_capture_args(args: Dictionary) -> void:
 	if args.has("at"):
 		var xy: PackedStringArray = args["at"].split(",")
 		hero.position = Vector2(float(xy[0]), float(xy[1]))
+	if args.has("door"):
+		var dxy: PackedStringArray = args["door"].split(",")
+		var d := door_at(Vector2i(int(dxy[0]), int(dxy[1])))
+		if d == null:
+			push_error("--door : pas de porte en " + args["door"])
+		else:
+			await go_through(d)
 	if args.has("face"):
 		hero.sprite.direction = args["face"]
 	if args.has("interact"):

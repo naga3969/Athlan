@@ -1,8 +1,22 @@
 # Journal des décisions
 
-Version : 0.27.0 — 2026-12-05
+Version : 0.28.0 — 2026-12-06
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-040 — Portes : section `[portes]` à double sens, seuil calculé, intérieurs dessinés à part (2026-12-06)
+- **Format** : `x,y : carte x,y` dans chaque carte (case de la porte, carte de destination, case de la porte d'arrivée). Le lien est écrit **des deux côtés** plutôt qu'une seule fois : chaque carte se lit seule, et un test vérifie que chaque porte a sa porte retour. On arrive sur le **seuil** de la porte d'arrivée (la case libre voisine, d'abord au sud), tourné à l'opposé : pas de case d'arrivée à écrire, et on ne peut pas arriver dans un mur.
+- **Franchir** : E (verbe « Entrer » / « Sortir », sans boîte de texte : entrée `silent` de `interact`) ou **pousser 0,12 s vers la porte depuis son seuil**. Marcher sur une case-déclencheur aurait renvoyé dedans le héros qui sort (il arrive sur le seuil) ; pousser vers la porte, non. La porte de dehors est la case de la travée `d` du bâtiment, dans son emprise (infranchissable) : rien à dessiner, elle est déjà peinte sur la façade.
+- **Passage** : fondu au noir de 0,25 s dans chaque sens, rechargement complet de la scène par `load_map` (comme au lancement) ; l'heure, le jour, la vitesse du temps et les réglages du menu de débogage passent d'une carte à l'autre. Les faits (coffres ouverts) sont déjà gardés par `Facts`.
+- **Intérieurs** : une carte avec du plancher (`_`) est dessinée par `Interior` (plancher, mur du fond de deux cases, seuil, vide sombre) au lieu du shader du sol, qui ne prend que quatre terrains (identifiant codé sur deux bits) : ajouter plancher et murs au shader l'aurait alourdi pour des cases qui n'ont besoin d'aucune transition. Une pièce plus petite que l'écran est centrée, cernée de vide.
+- À revoir : murs de côté dessinés et lumière propre aux intérieurs (le soleil y éclaire encore comme dehors) en M2-6 ; une porte qui s'ouvre à l'image ; des portes entre deux pièces d'une même carte.
+
+## D-039 — La forge est un décor, pas un bâtiment ; couleurs du feu à la palette (2026-12-06)
+- La forge du maréchal-ferrant (Q17) est une **forge ouverte** : un toit sur poteaux au-dessus d'un foyer, d'une enclume et d'un baquet, sans murs de façade ni intérieur. Elle est donc faite comme le lavoir couvert : un décor (`forge`, lettre `g`, `tools/assetgen/forge.py`), à l'ouest du complexe de l'Aberu, côté route (on la voit en arrivant de l'ouest), à côté du chemin de l'écurie et de la cour.
+- Le foyer porte une **lumière** du groupe des lampes (allumée de 18 h 30 à 7 h) et une petite lueur sur les braises : il rougeoie au crépuscule et la nuit. Les braises, elles, sont peintes et se voient aussi le jour.
+- Les décors peuvent maintenant **fumer** (`chimney` au manifeste, même fumée que les cheminées des bâtiments) : la hotte de la forge.
+- Palette 0.10.0 : `ember_0` à `ember_3` (braises, du rouge sombre au jaune), `soot` (suie) et `void` (vide sombre au-delà des murs d'un intérieur, D-040). Couleurs vives réservées au feu, un point d'intérêt (`DA.md` § Couleurs et matières).
+- À revoir : le forgeron lui-même arrive avec M2-8 ; une forge fermée (atelier) si le métier de forgeron (C-7a) a besoin d'un intérieur.
 
 ## D-038 — Casser la ligne avec ce que le générateur sait déjà faire : pignons profonds, ressauts, auvents (2026-12-05)
 - **Retour d'Antoine** (INBOX) : des bâtiments moins carrés, avec des avancées, des L vers l'avant, des auvents, l'écurie pas forcément vue de face. Sans murs de côté (reste de M1-4), une vraie aile en retour ne se dessine pas ; mais un bâtiment **à pignon plus profond que large** se lit déjà comme une aile vue par son bout : son toit fuit vers l'arrière jusqu'au toit principal. D'où l'aile de la cuisine (`inn_kitchen`, lettre `J`, 4 × 4, pierre et colombages, **grande cheminée** de 13 × 24 px, Q17) posée **devant** la façade de l'auberge, son fond contre elle : un L. Les travées de l'auberge cachées derrière elle n'ont plus de lumière.

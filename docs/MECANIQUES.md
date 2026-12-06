@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.14.0 — 2026-12-05
+Version : 0.15.0 — 2026-12-06
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -16,6 +16,7 @@ Version : 0.14.0 — 2026-12-05
 | Interagir | E ou clic gauche ; cible = objet ou PNJ le plus proche devant le héros (≤ 24 px, cône de 60°) ; invite « E Verbe » au-dessus ; boîte de texte (E, clic ou Échap pour refermer), héros immobile et temps suspendu pendant la lecture ; verbes et textes dans `tools/assetgen/interactions.py` → manifeste | `scripts/interaction.gd`, `scripts/interact_prompt.gd`, `scripts/text_box.gd`, `scripts/ui_style.gd` | `test_interaction.gd` |
 | Dialogues | E sur un PNJ qui a un fichier `game/dialogues/<nom>.txt` : répliques qui s'écrivent, descriptions, 2 à 4 réponses (haut / bas, chiffres, souris), passages, conditions `[si fait]`, faits retenus pour la partie (`~ retiens`) ; le temps s'arrête, le PNJ regarde le héros ; format dans `game/dialogues/LISEZMOI.md` (D-034). Premier dialogue : l'aubergiste *(répliques proposées, Q14)* | `scripts/dialogue.gd`, `scripts/facts.gd`, `scripts/text_box.gd`, `scripts/interaction.gd` | `test_dialogues.gd` |
 | Coffres | E ou clic : le coffre s'ouvre (image ouverte) et dit ce qu'il contient, sans inventaire ; il reste ouvert pour la partie, même si la carte est rechargée (fait `ouvert:<carte>:x,y`) ; verbe « Ouvrir » puis « Regarder » ; contenu par coffre dans la section `[contenus]` de la carte, sinon le texte du manifeste (D-036) | `scripts/prop.gd`, `scripts/map_data.gd`, `scripts/interaction.gd` | `test_coffres.gd` |
+| Portes et intérieurs | E sur une porte (« Entrer », « Sortir ») ou pousser vers elle depuis son seuil : fondu au noir, carte d'intérieur à part (Q12), arrivée sur le seuil de la porte d'arrivée, tourné à l'opposé ; l'heure et le jour sont gardés ; liens dans la section `[portes]` des cartes, dans les deux sens (D-040). Premier intérieur : la salle de l'auberge, une pièce vide de 11 × 6 cases (M2-5) | `scripts/door.gd`, `scripts/interior.gd`, `scripts/main.gd`, `scripts/map_data.gd` | `test_portes.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
