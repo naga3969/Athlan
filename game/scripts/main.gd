@@ -1,4 +1,4 @@
-# version 0.14.0
+# version 0.15.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -13,6 +13,7 @@ extends Node2D
 ## --talk enchaîne ensuite des gestes dans la conversation : « e » = E (continuer), un chiffre
 ## = choisir cette réponse (1 = la première) ; le texte est montré entièrement écrit.
 ## --door=x,y franchit la porte de cette case (M2-5) avant la capture : on photographie l'arrivée.
+## --paths dessine le chemin des PNJ (M2-7, comme le menu de débogage).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -34,6 +35,8 @@ var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
 var interaction: Interaction
+## PNJ qui suivent leur emploi du temps sur cette carte (M2-7).
+var town: TownLife
 ## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
 var interior: Interior
 var doors: Array[Door] = []
@@ -70,6 +73,9 @@ func _user_args() -> Dictionary:
 func load_map(m: MapData) -> void:
 	for e in m.errors:
 		push_error("Carte : " + e)
+	if town != null and is_instance_valid(town):
+		town.save_states()  # M2-7 : où en sont les PNJ de la carte qu'on quitte
+	town = null
 	for c in get_children():
 		if fader == null or c != fader.get_parent():
 			c.queue_free()
@@ -111,6 +117,8 @@ func load_map(m: MapData) -> void:
 			b.setup(o["name"])
 			b.watched = hero
 			node = b
+		elif Townsfolk.manages(o["name"], m.id):
+			continue  # M2-7 : c'est son emploi du temps qui le place (TownLife)
 		else:
 			var n := Npc.new()
 			n.setup(o["name"])
@@ -147,6 +155,9 @@ func load_map(m: MapData) -> void:
 	ambience.setup(m, ground, day_night)
 	if m.interior:
 		ambience.indoor = true  # ni ombres de nuages ni lucioles sous un toit
+	town = TownLife.new()
+	add_child(town)
+	town.setup(m, world, hero, day_night, doors)
 	interaction = Interaction.new()
 	interaction.setup(hero, day_night)
 	add_child(interaction)
@@ -211,6 +222,18 @@ func go_through(door: Door) -> void:
 	travelling = false
 
 
+## Replace les PNJ d'après l'heure courante, comme au début d'une partie (captures).
+func reset_town() -> void:
+	Townsfolk.clear()
+	for n in town.npcs.values():
+		if is_instance_valid(n):
+			n.queue_free()
+	town.queue_free()
+	town = TownLife.new()
+	add_child(town)
+	town.setup(map, world, hero, day_night, doors)
+
+
 func _fade_to(alpha: float) -> void:
 	var tw := create_tween()
 	tw.tween_property(fader, "color:a", alpha, FADE_TIME)
@@ -225,10 +248,14 @@ func _handle_capture_args(args: Dictionary) -> void:
 		day_night.set_phase(int(args["phase"]))
 	if args.has("hour"):
 		day_night.set_hour(float(args["hour"]))
+	# M2-7 : les PNJ sont replacés pour l'heure de la capture (sinon ils partiraient de midi).
+	reset_town()
 	if args.has("no-ambience"):
 		ambience.set_enabled(false)
 	if args.has("debug"):
 		debug_menu.toggle()
+	if args.has("paths"):
+		debug_menu.set_show_paths(true)
 	if args.has("collisions"):
 		debug_menu.set_show_collisions(true)
 	if args.has("at"):

@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.28.0 — 2026-12-06
+Version : 0.29.0 — 2026-12-06
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-06 — M2-7 Les PNJ se déplacent (séance planifiée)
+- Fait : aucune séance en cours (dernière branche touchée il y a 4 h), aucune PR ouverte (#28 et #29 fusionnées), `main` vert (120 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Emplois du temps en texte (`game/pnj/`), grille A*, état des PNJ entre les cartes, portes, saut hors de vue, détour autour du héros ; l'aubergiste suit le sien *(proposé)* ; menu B « Chemins des PNJ » ; 8 tests (128 au total). D-042.
+- Appris / piégeux : `hidden` est déjà une propriété de `CanvasItem` (erreur « Member redefined ») : d'où `asleep`. Sur la grande carte, plusieurs pas de physique passent par image : un test qui attend des `physics_frame` peut ne voir aucun `_process` ; attendre des `process_frame`. `load_map` recrée `DayNight` à midi : un test qui change de carte à la main doit remettre l'heure (comme `go_through`). Une capture règle l'heure après le chargement : sans `reset_town`, les PNJ partent de leur place de midi. `--at` sur un lampadaire : le héros est éjecté hors de l'écran. Tout nouveau dossier de `.txt` lu par le jeu doit être ajouté au filtre d'export web (`export_presets.cfg`), sinon la version web ne le voit pas.
+- Prochaine étape : M2-8 (habitants : servante, palefrenier, lavandière, jardinier, ancien, forgeron, avec leurs emplois du temps).
 
 ## 2026-12-06 — M2-6 Intérieur de l'auberge (séance planifiée)
 - Fait : aucune séance en cours ; une PR ouverte (#28, forge et portes, sans commentaire) ; `main` vert (110 tests) ; INBOX vide, pas de nouvelle note. M2-6 dépend de M2-5, pas encore fusionné : branche `claude/m2-interieur-auberge` partie de `claude/m2-forge-portes` (PR empilée, à fusionner après #28). Mobilier généré, fenêtres, chaperon des murs, cuisine 4 × 4 dans la même carte que la salle, porte de la cuisine sur la cour, lumière d'intérieur ; 5 tests (120 au total). D-041.

@@ -1,4 +1,4 @@
-# version 0.1.1
+# version 0.1.2
 extends TestCase
 ## Grande carte de l'auberge (M1-7) : carte par défaut, valide, d'un seul tenant.
 
@@ -40,8 +40,10 @@ func test_carte_auberge_valide() -> void:
 	var names := {}
 	for o in m.objects:
 		names[o["name"]] = true
-	for n in ["inn", "innkeeper", "lamp_post"]:
+	for n in ["inn", "lamp_post"]:
 		check(names.has(n), "il manque %s sur la carte" % n)
+	# M2-7 : l'aubergiste n'est plus une lettre de la carte, son emploi du temps l'y fait passer.
+	check(Townsfolk.manages("innkeeper", "auberge"), "l'aubergiste passe par la carte de l'auberge")
 
 
 func test_route_traverse_la_carte_d_ouest_en_est() -> void:

@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.15.0 — 2026-12-06
+Version : 0.16.0 — 2026-12-06
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -18,7 +18,8 @@ Version : 0.15.0 — 2026-12-06
 | Coffres | E ou clic : le coffre s'ouvre (image ouverte) et dit ce qu'il contient, sans inventaire ; il reste ouvert pour la partie, même si la carte est rechargée (fait `ouvert:<carte>:x,y`) ; verbe « Ouvrir » puis « Regarder » ; contenu par coffre dans la section `[contenus]` de la carte, sinon le texte du manifeste (D-036) | `scripts/prop.gd`, `scripts/map_data.gd`, `scripts/interaction.gd` | `test_coffres.gd` |
 | Portes et intérieurs | E sur une porte (« Entrer », « Sortir ») ou pousser vers elle depuis son seuil : fondu au noir, carte d'intérieur à part (Q12), arrivée sur le seuil de la porte d'arrivée, tourné à l'opposé ; l'heure et le jour sont gardés ; liens dans la section `[portes]` des cartes, dans les deux sens (D-040). Premier intérieur : la salle de l'auberge, une pièce vide de 11 × 6 cases (M2-5) | `scripts/door.gd`, `scripts/interior.gd`, `scripts/main.gd`, `scripts/map_data.gd` | `test_portes.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
-| PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | — |
+| PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | `test_interaction.gd` |
+| Les PNJ se déplacent | emploi du temps par PNJ (`game/pnj/*.txt` : heure → carte et case → regard → action, `~ cache` pour disparaître) ; chemin A* sur la grille (bâtiments, eau, falaises, murs, meubles solides ; pas de coin coupé) ; marche à 40 px/s ; passage des portes dans les deux sens ; saut direct hors de vue ; le héros barre la route → attente 0,8 s puis détour, abandon au bout de 3 s s'il est planté sur l'arrivée ; arrêt pendant un dialogue ; menu de débogage : chemins et état des PNJ. Premier emploi du temps : l'aubergiste *(proposé, Q14)* (D-042) | `scripts/schedule.gd`, `scripts/walk_grid.gd`, `scripts/townsfolk.gd`, `scripts/town_life.gd`, `scripts/npc.gd` | `test_pnj.gd` |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
 | Eau | mare et ruisseau infranchissables à pied ; roseaux et galets traversables | `scripts/water_body.gd`, `shaders/ground.gdshader` | `test_monde.gd`, `test_carte.gd` |
 
@@ -69,7 +70,7 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - Les fenêtres, la cheminée et les lampes éclairent l'intérieur selon l'heure.
 - Pourquoi pas sur place, toit enlevé : Antoine a choisi une carte à part (Q12). L'intérieur a la taille de la façade (une case dehors = une case dedans, `DA.md` § Échelle des bâtiments) : l'auberge a été agrandie à 11 × 6 cases pour tenir sa salle commune (M2-4b).
 
-#### Les PNJ vivent (M2-7, M2-8)
+#### Les PNJ vivent (M2-7, M2-8) — M2-7 **en place** (voir le tableau « En place »), M2-8 à venir
 - Chaque PNJ suit un **emploi du temps** : des lieux par tranche horaire (« 6 h : écurie ; 8 h : salle commune ; 22 h : chambre »), écrit dans un fichier texte par PNJ.
 - Il s'y rend **à pied**, par un chemin calculé sur la grille (il contourne bâtiments, eau et objets), passe les portes, et fait une petite action sur place (balayer, puiser de l'eau, s'asseoir).
 - S'il est hors de vue, il peut sauter directement à destination (le monde reste cohérent sans calculer chaque pas).

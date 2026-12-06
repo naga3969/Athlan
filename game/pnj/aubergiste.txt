@@ -1,0 +1,11 @@
+# version 0.1.0
+# L'aubergiste de l'Aberu : emploi du temps (M2-7). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier. Une ligne = l'heure où il part, où il va, ce qu'il y fait.
+personnage : innkeeper
+
+5 h 30 : auberge 101,27 haut : soigne les chevaux à l'écurie
+7 h : auberge 95,29 haut : tire de l'eau au puits
+8 h : auberge_salle 3,3 : sert au comptoir
+12 h : auberge_salle 9,5 gauche : sert la soupe en salle
+14 h : auberge_salle 3,3 : sert au comptoir
+22 h : auberge_salle 1,3 haut : monte se coucher ~ cache
