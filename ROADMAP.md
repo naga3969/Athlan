@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.28.0 — 2026-12-06
+Version : 0.28.1 — 2026-12-06
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -151,7 +151,7 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : test aller-retour (on ressort devant la bonne porte, à la bonne place) ; captures avant / après la porte.* Dépend de Q12 (non bloquante : la proposition s'applique si Antoine ne dit rien d'autre).
   *Fait (PR claude/m2-forge-portes) : section `[portes]` (`x,y : carte x,y`, écrite dans les deux cartes) ; porte = case de la travée `d` / `D` d'un bâtiment dehors, case de mur dedans ; seuil calculé (case libre voisine) ; on franchit avec E (« Entrer », « Sortir », sans boîte) ou en poussant vers la porte depuis le seuil ; fondu au noir de 0,25 s, heure, jour et réglages du menu B gardés ; arrivée sur le seuil, tourné à l'opposé de la porte. Intérieurs : plancher `_` et murs `X` dessinés par `Interior` (plancher de mélèze, mur du fond enduit et lambrissé, seuil de pierre, vide sombre ; `tools/assetgen/interior.py`), pas de nuages ni de lucioles ; pièce centrée à l'écran. Premier intérieur : `auberge_salle.txt`, pièce vide de 11 × 6 cases derrière la porte de l'auberge. Option de capture `--door=x,y`. 5 tests (115 au total). D-040, `LEGENDE.md` § [portes] et § Intérieurs. À vérifier par Antoine : entrer sous le porche de l'auberge (repère « Porte vers auberge_salle » du menu B) en marchant vers la porte ou avec E, ressortir.*
   *Reste pour plus tard (M2-6) : le soleil éclaire encore l'intérieur comme dehors (lumière propre aux intérieurs, fenêtres) ; murs de côté dessinés ; mobilier, cuisine. Portes des autres bâtiments quand ils auront un intérieur.*
-- [ ] M2-6 **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit ; la **cuisine** dans l'aile en L, avec une **grande cheminée** où l'on pourra exercer le métier de cuisinier (Q17).
+- [ ] M2-6 *(en cours, branche claude/m2-interieur-auberge)* **Intérieur de l'auberge** : sols de plancher et murs intérieurs (vue de trois-quarts, mur du fond visible, murs de côté fins), mobilier généré (comptoir, tables, bancs, tonneaux, cheminée allumée, escalier), lumière des fenêtres selon l'heure et de la cheminée la nuit ; la **cuisine** dans l'aile en L, avec une **grande cheminée** où l'on pourra exercer le métier de cuisinier (Q17).
   *Fin : planche d'aperçu du mobilier ; captures jour / nuit de la salle commune ; `DA.md` § Intérieurs proposé.*
 - [ ] M2-7 **Les PNJ se déplacent** : recherche de chemin sur la grille (bâtiments, eau, objets, héros), emploi du temps par PNJ (`game/pnj/*.txt` : heure → lieu → action), passage des portes, saut direct quand le PNJ est hors de vue ; l'aubergiste suit le sien (écurie le matin, salle commune le jour, chambre la nuit).
   *Fin : tests (chemin trouvé autour d'un bâtiment, arrivée à l'heure, passage d'une porte) ; capture ou GIF d'un trajet ; menu de débogage : afficher le chemin des PNJ.*
