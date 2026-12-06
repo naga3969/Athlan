@@ -1,0 +1,41 @@
+# version 0.1.0
+# Le doyen de Crest-Ogel (M2-8).
+# Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier. Canon utilisé : les montagnes Moyard, les hivers longs
+# qui isolent les villages, le culte de l'Ancien (notes/Empire § 5 et § Croyance) ; le reste est proposé.
+
+== debut
+[si a_parle_doyen] -> retour
+~ retiens a_parle_doyen
+Doyen : Approche, approche. Mes yeux ne valent plus rien, mais j'aime voir des visages nouveaux.
+-> menu
+
+== retour
+Doyen : Te revoilà. Les jeunes ont toujours une question de plus, c'est bien.
+-> menu
+
+== menu
+* Parlez-moi de Crest-Ogel. -> village
+* Les hivers sont durs, ici ? -> hiver
+* Qui est l'Ancien qu'on prie ici ? [si non sait_ancien] -> ancien
+* Merci, grand-père. -> au_revoir
+
+== village
+Doyen : Quelques maisons, un lavoir, une forge. Et l'Aberu en bas, qui voit passer tout le monde.
+Doyen : On n'est pas nombreux. Mais personne ici n'a jamais eu faim un hiver entier.
+-> menu
+
+== hiver
+Doyen : Le col ferme à la première grosse neige. Après, plus personne ne monte ni ne descend.
+Doyen : Cinq mois entre nous. On apprend à s'aimer, ou à se taire.
+-> menu
+
+== ancien
+~ retiens sait_ancien
+Doyen : Ah. Ça, c'est une longue histoire, et je ne la raconte qu'au coin du feu.
+Doyen : Reviens un soir à l'Aberu. Je suis toujours près de la cheminée.
+-> menu
+
+== au_revoir
+Doyen : Que les Moyard te gardent.
+-> fin

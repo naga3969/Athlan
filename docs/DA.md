@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.25.0 — 2026-12-06
+Version : 0.26.0 — 2026-12-06
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -50,6 +50,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Le membre le plus éloigné (jambe ou bras du fond) est plus sombre.
 - Marche en **4 temps** (appui, passage, appui opposé, passage), 10 images par seconde ; le corps monte d'1 px au passage.
 - Visage lisible : yeux d'1 px, nez d'1 px de profil ; un détail distinctif par PNJ (moustache de l'aubergiste, capuche du héros).
+- *(proposé en M2-8, à valider par la fusion de la PR)* **Habitants de Geberg** : laines teintes sourdes (bleu-vert des potiers, garance, ocre, mousse, ardoise), lin écru pour les coiffes et les tabliers, cuir pour le forgeron. Chaque habitant se reconnaît de loin par **sa tête** (coiffe, fichu, bonnet, chapeau de paille, crâne dégarni et barbe blanche, barbe noire) et **sa silhouette** (robe longue, blouse courte, épaules larges, bâton). Les choix possibles sont listés en tête de `tools/assetgen/characters.py` ; un nouveau PNJ se fait en les combinant.
 
 ## Arbres et végétation *(proposé en M1-2a, à valider par la fusion de la PR)*
 

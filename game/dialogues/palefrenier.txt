@@ -1,0 +1,32 @@
+# version 0.1.0
+# Le palefrenier de l'Aberu (M2-8).
+# Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+
+== debut
+[si a_parle_palefrenier] -> retour
+~ retiens a_parle_palefrenier
+Palefrenier : Salut ! T'as pas de cheval, toi ? Dommage, j'ai de la place à l'écurie.
+-> menu
+
+== retour
+Palefrenier : Toujours à pied ? Courageux.
+-> menu
+
+== menu
+* Qui loge à l'écurie, en ce moment ? -> chevaux
+* Tu dors vraiment dans le foin ? -> foin
+* À plus tard. -> au_revoir
+
+== chevaux
+Palefrenier : Deux mules d'un roulier qui monte au col, et la vieille jument du patron.
+Palefrenier : Elle mord, la jument. Pas méchamment. Juste un peu.
+-> menu
+
+== foin
+Palefrenier : Et comment ! C'est plus chaud que le dortoir, et personne n'y ronfle. Sauf les mules.
+-> menu
+
+== au_revoir
+Palefrenier : À plus ! Si tu vois le forgeron, dis-lui que la jument a perdu un fer.
+-> fin

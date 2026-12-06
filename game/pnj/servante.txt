@@ -1,0 +1,12 @@
+# version 0.1.0
+# La servante de l'Aberu : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : maid
+
+6 h : auberge_salle 2,11 haut : rallume la grande cheminée de la cuisine
+9 h : auberge_salle 9,3 haut : balaie la salle commune
+11 h : auberge_salle 3,12 gauche : épluche les légumes de la soupe
+12 h 30 : auberge_salle 6,4 droite : sert les tables
+15 h : auberge 94,27 : secoue les nappes dans la cour
+16 h : auberge_salle 2,11 haut : surveille la marmite
+21 h 30 : auberge_salle 2,3 haut : monte se coucher ~ cache

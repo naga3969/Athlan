@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.6.0
+"""assetgen.interactions — version 0.7.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -80,4 +80,17 @@ CHARACTERS = {
         "dialogue": "aubergiste",
         "text": "Bienvenue à l'Aberu, voyageur\u00a0! Entre te réchauffer, la soupe est sur le feu.",
     },
+    # Habitants (M2-8) : rôles et répliques *(proposés)*, Q14.
+    "maid": {"verb": "Parler", "name": "Servante", "dialogue": "servante",
+             "text": "Pardon, je file\u00a0: la marmite n'attend pas."},
+    "stableboy": {"verb": "Parler", "name": "Palefrenier", "dialogue": "palefrenier",
+                  "text": "Ton cheval\u00a0? Je m'en occupe, si tu en as un."},
+    "washerwoman": {"verb": "Parler", "name": "Lavandière", "dialogue": "lavandiere",
+                    "text": "L'eau est glacée ce matin, mais elle lave mieux que n'importe quel savon."},
+    "gardener": {"verb": "Parler", "name": "Jardinier", "dialogue": "jardinier",
+                 "text": "Attention où tu mets les pieds, les poireaux sont jeunes."},
+    "elder": {"verb": "Parler", "name": "Doyen", "dialogue": "doyen",
+              "text": "Assieds-toi un moment, si tu as le temps d'écouter un vieux."},
+    "smith": {"verb": "Parler", "name": "Forgeron", "dialogue": "forgeron",
+              "text": "Un fer à reprendre\u00a0? Laisse-le sur l'enclume."},
 }

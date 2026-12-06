@@ -1,0 +1,12 @@
+# version 0.1.0
+# Le palefrenier de l'Aberu : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : stableboy
+
+5 h : auberge 104,27 haut : ouvre l'écurie
+7 h : auberge 99,28 haut : fait boire les chevaux à l'abreuvoir
+9 h : auberge 106,27 haut : rentre le foin
+12 h : auberge_salle 6,6 droite : mange sa soupe
+13 h : auberge 112,29 droite : graisse les roues de la charrette
+17 h : auberge 102,27 haut : panse les chevaux
+21 h : auberge 103,27 haut : dort dans le foin de l'écurie ~ cache

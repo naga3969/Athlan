@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Les PNJ se déplacent (M2-7) : emploi du temps, chemin sur la grille, passage des portes,
 ## héros qui barre la route, saut hors de vue, menu de débogage.
@@ -56,9 +56,11 @@ func _essai(text: String, schedule: String) -> Node2D:
 	return main
 
 
-func _pnj(main: Node2D) -> Npc:
+## Le PNJ présent sur la carte (le premier venu, ou celui qui porte ce nom au manifeste : depuis M2-8,
+## plusieurs habitants peuvent être là).
+func _pnj(main: Node2D, npc_name := "") -> Npc:
 	for n in main.world.get_children():
-		if n is Npc and not n.is_queued_for_deletion():
+		if n is Npc and not n.is_queued_for_deletion() and (npc_name == "" or n.npc_name == npc_name):
 			return n
 	return null
 
@@ -190,20 +192,20 @@ func test_passage_d_une_porte() -> void:
 	main.debug_menu.set_time_speed(0.0)
 	await _images(2)
 	main.hero.position = main.map.cell_to_feet(Vector2i(9, 3))  # loin de la porte
-	var n := _pnj(main)
+	var n := _pnj(main, "innkeeper")
 	check(n != null and not n.asleep, "l'aubergiste est dans la salle")
 	main.debug_menu.set_hour(5.6)  # il part soigner les chevaux
 	var st: Dictionary = Townsfolk.states["innkeeper"]
 	var out := await _attendre(func() -> bool: return st["map"] == "auberge", 900)
 	check(out, "il franchit la porte de la salle")
-	check(_pnj(main) == null, "il a quitté la carte")
+	check(_pnj(main, "innkeeper") == null, "il a quitté la carte")
 	check_eq(st["cell"], Vector2i(91, 25), "il est sur le seuil de la porte de l'auberge, dehors")
 	check(not st["arrived"], "pas encore arrivé à l'écurie")
 	# Le héros sort à son tour : l'aubergiste reprend sa marche depuis le seuil.
 	_changer_de_carte(main, "res://maps/auberge.txt")
 	main.hero.position = main.map.cell_to_feet(Vector2i(90, 29))
 	await _images(5)
-	n = _pnj(main)
+	n = _pnj(main, "innkeeper")
 	check(n != null, "dehors, l'aubergiste est là")
 	if n != null:
 		check(n.is_walking(), "il marche vers l'écurie")
@@ -225,18 +227,18 @@ func test_saut_hors_de_vue_et_coucher() -> void:
 	await _images(1)
 	main.debug_menu.set_hour(7.1)
 	await _images(2)
-	var n := _pnj(main)
+	var n := _pnj(main, "innkeeper")
 	check(n != null and n.cell() == Vector2i(95, 29) and not n.is_walking(), "hors de vue, il saute au puits")
 	main.debug_menu.set_hour(8.1)
 	await _images(2)
-	check(_pnj(main) == null, "hors de vue, il entre dans l'auberge sans marcher")
+	check(_pnj(main, "innkeeper") == null, "hors de vue, il entre dans l'auberge sans marcher")
 	check_eq(Townsfolk.states["innkeeper"]["map"], "auberge_salle", "il est dans la salle")
 	main.debug_menu.set_hour(23.0)
 	await _images(2)
 	check(Townsfolk.states["innkeeper"]["hidden"], "la nuit, il est couché")
 	_changer_de_carte(main, "res://maps/auberge_salle.txt")
 	await _images(2)
-	n = _pnj(main)
+	n = _pnj(main, "innkeeper")
 	check(n != null and n.asleep and not n.visible, "dans la salle, il n'est pas visible")
 	check(n != null and not n.is_in_group("interactable"), "on ne peut pas lui parler")
 	_fin(main)
