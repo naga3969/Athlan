@@ -1,0 +1,10 @@
+# version 0.1.0
+# La lavandière de Crest-Ogel : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : washerwoman
+
+7 h : auberge 125,38 haut : lave le linge au lavoir
+12 h : auberge 124,25 : mange un morceau devant chez elle
+13 h 30 : auberge 126,38 haut : lave le linge au lavoir
+17 h : auberge 128,31 : rapporte le linge propre
+19 h : auberge 125,24 haut : rentre chez elle ~ cache

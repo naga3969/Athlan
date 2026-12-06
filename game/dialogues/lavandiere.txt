@@ -1,0 +1,34 @@
+# version 0.1.0
+# La lavandière de Crest-Ogel (M2-8).
+# Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier. Canon utilisé : les sources sacrées et les Gardiens des
+# Eaux de Geberg (notes/Empire § 5) ; le reste est proposé.
+
+== debut
+[si a_parle_lavandiere] -> retour
+~ retiens a_parle_lavandiere
+Lavandière : Un voyageur ! Ne reste pas planté là, tu me fais de l'ombre sur le linge.
+-> menu
+
+== retour
+Lavandière : Toi encore. Tu n'aurais pas une chemise à laver, par hasard ?
+-> menu
+
+== menu
+* L'eau n'est pas trop froide ? -> eau
+* D'où vient l'eau du lavoir ? [si non sait_source] -> source
+* Bon courage ! -> au_revoir
+
+== eau
+Lavandière : Elle descend des neiges, alors oui, elle mord. Mais elle lave mieux que n'importe quel savon.
+-> menu
+
+== source
+~ retiens sait_source
+Lavandière : D'une source, là-haut, derrière le village. On n'y lave rien, on n'y puise qu'à la cruche.
+Lavandière : C'est la règle des Gardiens des Eaux. Ici, personne n'a envie de leur désobéir.
+-> menu
+
+== au_revoir
+Lavandière : Merci. Et si tu passes à l'Aberu, dis à ma fille de venir me voir dimanche.
+-> fin

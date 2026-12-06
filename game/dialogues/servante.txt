@@ -1,0 +1,35 @@
+# version 0.1.0
+# La servante de l'Aberu (M2-8).
+# Répliques *(proposées)* par Claude (Q14 : Antoine laisse inventer) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier. Canon utilisé : la céramique bleu-vert des potiers de
+# Geberg (notes/Empire § 5) ; le reste est proposé.
+
+== debut
+[si a_parle_servante] -> retour
+~ retiens a_parle_servante
+Servante : Oh ! Pardon, je ne t'avais pas vu. Tu cherches le patron ? Il n'est jamais bien loin du comptoir.
+-> menu
+
+== retour
+Servante : Encore toi ! Il te manque quelque chose ?
+-> menu
+
+== menu
+* Tu travailles ici depuis longtemps ? -> depuis
+* Ces bols bleu-vert, ils viennent d'où ? [si non sait_bols] -> bols
+* Je te laisse travailler. -> au_revoir
+
+== depuis
+Servante : Depuis la fonte des neiges, l'an passé. Avant, j'aidais ma mère au lavoir de Crest-Ogel.
+Servante : Ici, au moins, on a chaud les mains. Et on entend toutes les histoires des voyageurs.
+-> menu
+
+== bols
+~ retiens sait_bols
+Servante : Des potiers de Hauss. On dit que leur glaçure garde la soupe chaude et le lait frais.
+Servante : Le patron en casse un, il fait la tête une semaine. Alors fais attention, hein.
+-> menu
+
+== au_revoir
+Servante : Bonne journée ! Et essuie tes bottes en entrant.
+-> fin

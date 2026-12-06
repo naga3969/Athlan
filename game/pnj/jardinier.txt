@@ -1,0 +1,11 @@
+# version 0.1.0
+# Le jardinier de Crest-Ogel : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : gardener
+
+6 h : auberge 131,41 : bine le potager du bas
+10 h : auberge 138,27 : arrose le potager du haut
+12 h : auberge 131,39 haut : mange sur le banc
+14 h : auberge 132,41 : arrache les mauvaises herbes
+18 h : auberge 130,30 gauche : bavarde au coin de la rue
+20 h : auberge 137,44 haut : rentre chez lui ~ cache

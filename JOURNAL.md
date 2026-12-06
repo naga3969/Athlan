@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.29.0 — 2026-12-06
+Version : 0.30.0 — 2026-12-06
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-06 — M2-8 Habitants (séance planifiée)
+- Fait : aucune séance en cours (`claude/m2-pnj-deplacement`, touchée il y a 40 min, avait sa PR #30 fusionnée), aucune PR ouverte, `main` vert (128 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Générateur de personnages étendu (coiffes, chapeaux, barbes, robes, blouses, tablier de cuir, bâton, carrures) sans changer un pixel du héros ni de l'aubergiste ; six habitants avec emploi du temps et dialogue *(proposés)* ; 4 tests (132 au total) ; Q18 (noms). D-043.
+- Appris / piégeux : `_pnj(main)` des tests de M2-7 prenait le premier PNJ venu : avec plusieurs habitants, il faut le chercher par son nom. Une case de destination doit être libre **et** reliée : un test parcourt chaque trajet d'une tranche à la suivante, porte comprise. Dans la salle, les bancs et les tables font deux cases : la colonne 11 est prise. La caméra est bornée au bord de la carte : en capture près du bord est, les coordonnées écran ne se lisent plus depuis `--at`. « Ancien » aurait prêté à confusion avec le culte de l'Ancien : « Doyen ».
+- Prochaine étape : M2-9 (passe de DA de M2 : interface, intérieur, habitants).
 
 ## 2026-12-06 — M2-7 Les PNJ se déplacent (séance planifiée)
 - Fait : aucune séance en cours (dernière branche touchée il y a 4 h), aucune PR ouverte (#28 et #29 fusionnées), `main` vert (120 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Emplois du temps en texte (`game/pnj/`), grille A*, état des PNJ entre les cartes, portes, saut hors de vue, détour autour du héros ; l'aubergiste suit le sien *(proposé)* ; menu B « Chemins des PNJ » ; 8 tests (128 au total). D-042.
