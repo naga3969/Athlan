@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.30.0 — 2026-12-06
+Version : 0.30.1 — 2026-12-06
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -159,7 +159,7 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : tests (chemin trouvé autour d'un bâtiment, arrivée à l'heure, passage d'une porte) ; capture ou GIF d'un trajet ; menu de débogage : afficher le chemin des PNJ.*
   *Fait (PR claude/m2-pnj-deplacement) : emplois du temps `game/pnj/*.txt` et leur `LISEZMOI.md` ; grille de marche A* (`WalkGrid`) ; état des PNJ gardé d'une carte à l'autre (`Townsfolk`) ; marche, portes, saut hors de vue, attente et détour derrière le héros (`TownLife`, `Npc`) ; l'aubergiste suit le sien *(proposé)* : écurie à 5 h 30, puits à 7 h, comptoir à 8 h, soupe en salle à 12 h, comptoir à 14 h, coucher à 22 h ; menu B : « Chemins des PNJ » et où en est chaque PNJ ; `--paths` pour les captures ; 8 tests (128 au total). D-042. À vérifier par Antoine : menu B, temps ×30, suivre l'aubergiste de l'écurie au comptoir (et entrer dans l'auberge pendant qu'il y va).*
   *Reste pour plus tard : petites actions animées sur place (balayer, puiser) ; PNJ qui se gênent entre eux (un seul PNJ pour l'instant) ; trajets à plusieurs portes (carte → carte → carte) ; l'étage pour le coucher.*
-- [ ] M2-8 **Habitants** : 4 à 5 nouveaux personnages au générateur (variations de vêtements, de silhouettes et de coiffes de Geberg), placés avec leur emploi du temps et quelques répliques : servante et palefrenier à l'auberge, lavandière, jardinier, ancien et forgeron à Crest-Ogel (Q14 : Antoine laisse inventer Crest-Ogel en s'inspirant de la culture de Geberg dans `notes/Empire`, et ajoute un forgeron ; tout reste *proposé*).
+- [ ] M2-8 **Habitants** *(en cours, claude/m2-habitants)* : 4 à 5 nouveaux personnages au générateur (variations de vêtements, de silhouettes et de coiffes de Geberg), placés avec leur emploi du temps et quelques répliques : servante et palefrenier à l'auberge, lavandière, jardinier, ancien et forgeron à Crest-Ogel (Q14 : Antoine laisse inventer Crest-Ogel en s'inspirant de la culture de Geberg dans `notes/Empire`, et ajoute un forgeron ; tout reste *proposé*).
   *Fin : planche d'aperçu des personnages ; captures du village habité à trois heures de la journée.*
 - [ ] M2-9 **Passe de DA de M2** (D-029) : relecture de l'interface et de l'intérieur contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
