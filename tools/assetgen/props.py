@@ -1,4 +1,4 @@
-"""assetgen.props — version 0.8.0
+"""assetgen.props — version 0.9.0
 
 Décors posés au sol. Chaque prop a :
 - un pivot (point de contact au sol, sert au tri en profondeur),
@@ -7,7 +7,8 @@ Décors posés au sol. Chaque prop a :
 - éventuellement un balancement au vent (sway = amplitude en px au sommet),
 - éventuellement une interaction (verbe et texte, table de interactions.py, M2-2),
 - éventuellement `flat` : posé à plat, dessiné sous les personnages (planches du ponton, M2-3b) ;
-- éventuellement `shelter` : un abri (auvent, M2-4c), que les lampes et les fenêtres n'éclairent pas.
+- éventuellement `shelter` : un abri (auvent, M2-4c), que les lampes et les fenêtres n'éclairent pas ;
+- éventuellement `chimney` : bouche d'une cheminée qui fume (hotte de la forge, M2-4d), relative au pivot.
 
 Les arbres et buissons sont dans trees.py (M1-2).
 """
@@ -19,12 +20,12 @@ from core import Canvas, hash2, hx, lit, mix, noise, quant
 PROPS = {}
 
 
-def prop(name, pivot, footprint, light=None, solid=True, sway=0.0, flat=False, opened=None, shelter=False):
+def prop(name, pivot, footprint, light=None, solid=True, sway=0.0, flat=False, opened=None, shelter=False, chimney=None):
     """`opened` (facultatif) : fonction qui dessine l'objet ouvert (coffre, M2-4), même toile et
     même pivot ; elle donne `<nom>_open.png` et l'entrée `open_texture` du manifeste."""
     def deco(fn):
         PROPS[name] = dict(fn=fn, pivot=pivot, footprint=footprint, light=light, solid=solid, sway=sway, flat=flat,
-                           opened=opened, shelter=shelter)
+                           opened=opened, shelter=shelter, chimney=chimney)
         return fn
     return deco
 
@@ -240,6 +241,8 @@ def build():
             "shelter": p["shelter"],
             "top": int(np.argmax(c.a.max(axis=1) > 0)),  # rangs vides en haut de la toile
         }
+        if p["chimney"] is not None:
+            entries[name]["chimney"] = list(p["chimney"])
         if p["opened"] is not None:
             o = p["opened"]()
             assert (o.w, o.h) == (c.w, c.h), f"{name} : l'image ouverte doit avoir la taille de l'image fermée"

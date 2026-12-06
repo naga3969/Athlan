@@ -1,4 +1,4 @@
-# version 0.4.1
+# version 0.5.0
 class_name Hero
 extends CharacterBody2D
 ## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
@@ -50,14 +50,22 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		sprite.walking = false
 		return
-	var dir := input_override
-	if dir == Vector2.ZERO:
-		dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var dir := move_input()
 	velocity = dir.normalized() * SPEED * speed_factor if dir != Vector2.ZERO else Vector2.ZERO
 	move_and_slide()
 	sprite.walking = dir != Vector2.ZERO
 	if sprite.walking:
 		sprite.direction = CharacterSprite.direction_from(dir)
+
+
+## Direction demandée (imposée, sinon le clavier) ; zéro si le héros est immobilisé.
+## Sert aussi aux portes (M2-5) : pousser vers une porte depuis son seuil la fait franchir.
+func move_input() -> Vector2:
+	if frozen:
+		return Vector2.ZERO
+	if input_override != Vector2.ZERO:
+		return input_override
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 
 ## Regard du héros (vecteur unitaire), d'après la direction de son image.

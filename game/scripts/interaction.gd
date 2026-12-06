@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -17,7 +17,8 @@ extends CanvasLayer
 ## haut / bas (ou ZQSD), chiffres 1 à 4 ou souris pour choisir ; Échap pour couper court.
 ##
 ## Une cible qui a `on_activate()` (coffre, M2-4) est prévenue avant l'affichage : elle peut
-## changer d'état (s'ouvrir) et de verbe.
+## changer d'état (s'ouvrir) et de verbe. Une cible dont l'entrée `interact` porte `silent`
+## (porte, M2-5) n'ouvre pas de boîte : l'activation suffit.
 
 signal opened(target: Node2D)
 signal closed
@@ -120,9 +121,11 @@ func activate(node: Node2D = null) -> void:
 	var t := node if node != null else target
 	if t == null:
 		return
+	var d: Dictionary = t.interact
 	if t.has_method("on_activate"):
 		t.on_activate()
-	var d: Dictionary = t.interact
+	if d.get("silent", false):
+		return
 	dialogue = null
 	if d.has("dialogue"):
 		dialogue = Dialogue.load_file(DIALOGUE_DIR + str(d["dialogue"]) + ".txt")

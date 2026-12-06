@@ -1,4 +1,4 @@
-# version 0.15.0
+# version 0.16.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -8,13 +8,24 @@ extends RefCounted
 ## téléportation du menu de débogage.
 ## Section facultative [contenus] (M2-4) : une ligne « x,y : texte » par coffre, qui remplace le
 ## contenu par défaut du manifeste pour le coffre de cette case.
+## Section facultative [portes] (M2-5) : une ligne « x,y : carte x,y » par porte : la case de la
+## porte, la carte où elle mène et la case de la porte d'arrivée dans cette carte (on arrive sur
+## son seuil). Une porte est la case de porte d'un bâtiment (dehors) ou une case de mur qui
+## touche le plancher (dedans) ; son seuil est la case franchissable voisine.
+##
+## Intérieurs (M2-5) : `_` = plancher, `X` = mur (infranchissable). Une carte qui a du plancher
+## est un intérieur : dessinée par Interior au lieu du shader du sol.
 
 const TERRAIN_CHARS := {
 	".": "grass", ":": "dirt", "#": "cobble",
 	"~": "water", ">": "water", "<": "water", "^": "water", "v": "water",
 	"%": "grass",
 	"=": "water",
+	"_": "dirt", "X": "dirt",
 }
+## Intérieurs (M2-5) : plancher et mur. Le terrain de la case ne sert pas (pas de shader du sol).
+const FLOOR_CHAR := "_"
+const WALL_CHAR := "X"
 ## Ponton (`=`, M2-3b) : de l'eau dessous (dessinée par le shader), mais on y marche ; le jeu
 ## y pose une planche à plat choisie selon les cases de ponton voisines (pier_tiles()).
 const PIER_CHAR := "="
@@ -43,6 +54,8 @@ const OBJECT_CHARS := {
 	"x": "chest",
 	# auvent devant une façade (M2-4c)
 	"u": "awning",
+	# forge du maréchal-ferrant (M2-4d)
+	"g": "forge",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade
@@ -67,6 +80,10 @@ var terrain := PackedByteArray()   ## identifiant de terrain par case (cf. manif
 var water := PackedByteArray()     ## 1 si la case est de l'eau (infranchissable à pied)
 var cliff := PackedByteArray()     ## 1 si la case est une falaise (infranchissable)
 var pier := PackedByteArray()      ## 1 si la case est un ponton (eau dessous, mais on y marche)
+var floor_cells := PackedByteArray()  ## 1 si la case est du plancher (intérieur, M2-5)
+var wall := PackedByteArray()      ## 1 si la case est un mur d'intérieur (infranchissable)
+var interior := false              ## vrai si la carte a du plancher : c'est un intérieur
+var doors := {}  ## section [portes] : case de la porte (Vector2i) → {map: String, door: Vector2i}
 var flow := PackedVector2Array()   ## sens du courant par case (zéro = eau dormante ou terre)
 var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, cell: Vector2i}
 var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
@@ -103,6 +120,8 @@ static func parse(text: String) -> MapData:
 			m._parse_landmark(line)
 		elif current == "contenus" and line != "":
 			m._parse_contents(line)
+		elif current == "portes" and line != "":
+			m._parse_door(line)
 		elif current in layers and line != "":
 			layers[current].append(line)
 	var rows: Array = layers["terrain"]
@@ -119,6 +138,8 @@ static func parse(text: String) -> MapData:
 	m.cliff.resize(m.width * m.height)
 	m.flow.resize(m.width * m.height)
 	m.pier.resize(m.width * m.height)
+	m.floor_cells.resize(m.width * m.height)
+	m.wall.resize(m.width * m.height)
 	for y in m.height:
 		var row: String = rows[y]
 		if row.length() != m.width:
@@ -130,6 +151,9 @@ static func parse(text: String) -> MapData:
 			m.water[y * m.width + x] = 1 if t_name == WATER else 0
 			m.cliff[y * m.width + x] = 1 if ch == CLIFF_CHAR else 0
 			m.pier[y * m.width + x] = 1 if ch == PIER_CHAR else 0
+			m.floor_cells[y * m.width + x] = 1 if ch == FLOOR_CHAR else 0
+			m.wall[y * m.width + x] = 1 if ch == WALL_CHAR else 0
+			m.interior = m.interior or ch == FLOOR_CHAR
 			m.flow[y * m.width + x] = FLOW_CHARS.get(ch, Vector2.ZERO)
 	var orows: Array = layers["objets"]
 	for y in orows.size():
@@ -152,6 +176,7 @@ static func parse(text: String) -> MapData:
 	m._place_buildings()
 	m._check_landmarks()
 	m._check_contents()
+	m._check_doors()
 	return m
 
 
@@ -173,6 +198,64 @@ func _parse_contents(line: String) -> void:
 		errors.append("Contenu mal écrit (attendu « x,y : texte ») : " + line)
 		return
 	contents[Vector2i(int(xy[0]), int(xy[1]))] = Dialogue.typo(parts[1].strip_edges())
+
+
+## « x,y : carte x,y » (M2-5).
+func _parse_door(line: String) -> void:
+	var parts := line.split(":", true, 1)
+	var xy := parts[0].split(",") if parts.size() == 2 else PackedStringArray()
+	var rest := parts[1].strip_edges().split(" ", false) if parts.size() == 2 else PackedStringArray()
+	var to := rest[1].split(",") if rest.size() == 2 else PackedStringArray()
+	if xy.size() != 2 or to.size() != 2 or not (xy[0].strip_edges().is_valid_int() and xy[1].strip_edges().is_valid_int()
+			and to[0].is_valid_int() and to[1].is_valid_int()):
+		errors.append("Porte mal écrite (attendu « x,y : carte x,y ») : " + line)
+		return
+	doors[Vector2i(int(xy[0]), int(xy[1]))] = {"map": rest[0], "door": Vector2i(int(to[0]), int(to[1]))}
+
+
+## Une porte doit être une case de porte de bâtiment (dehors) ou un mur qui touche le plancher
+## (dedans), et avoir un seuil où le héros peut se tenir.
+func _check_doors() -> void:
+	var building_doors := {}
+	for o in objects:
+		if o["kind"] == "building":
+			for c in door_cells(o["name"], o["cell"]):
+				building_doors[c] = true
+	for c: Vector2i in doors:
+		if not Rect2i(0, 0, width, height).has_point(c):
+			errors.append("Porte hors de la carte (case %s)" % c)
+		elif not building_doors.has(c) and not is_wall(c):
+			errors.append("Porte en %s : ni une porte de bâtiment ni un mur d'intérieur" % c)
+		elif threshold(c) == c:
+			errors.append("Porte en %s : aucune case libre devant (seuil)" % c)
+
+
+## Cases de porte d'un bâtiment posé en `anchor` : les travées « d » (porte) et « D » (porte
+## d'écurie) du rez-de-chaussée, sur le rang du bas de l'emprise (la façade).
+static func door_cells(b_name: String, anchor: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var d := AssetsDB.building(b_name)
+	if d.is_empty():
+		return out
+	var r := building_rect(b_name, anchor)
+	var left := 0
+	if d.get("lean_to") is Dictionary and d["lean_to"]["side"] == "l":
+		left = int(d["lean_to"]["cells"])
+	var ground := String(d.get("ground", ""))
+	for i in ground.length():
+		if ground[i] == "d" or ground[i] == "D":
+			out.append(Vector2i(r.position.x + left + i, r.end.y - 1))
+	return out
+
+
+## Seuil d'une porte : la case voisine où le héros se tient pour la franchir (d'abord au sud,
+## puis au nord, à l'ouest, à l'est). Renvoie la porte elle-même s'il n'y en a pas.
+func threshold(door: Vector2i) -> Vector2i:
+	for dir in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+		var c: Vector2i = door + dir
+		if Rect2i(0, 0, width, height).has_point(c) and not is_blocked(c) and not is_occupied(c):
+			return c
+	return door
 
 
 ## Un contenu doit désigner la case d'un objet qui s'ouvre (coffre).
@@ -206,6 +289,8 @@ func points_of_interest() -> Array[Dictionary]:
 	for o in objects:
 		if o["kind"] == "building":
 			out.append({"name": names.get(o["name"], o["name"]), "cell": o["cell"] + Vector2i(0, 1)})
+	for c: Vector2i in doors:
+		out.append({"name": "Porte vers %s" % doors[c]["map"], "cell": threshold(c)})
 	out.append_array(landmarks)
 	return out
 
@@ -290,9 +375,17 @@ func is_open_water(c: Vector2i) -> bool:
 	return is_water(c) and not is_pier(c)
 
 
-## Case infranchissable par le terrain (eau hors ponton, ou falaise).
+## Case infranchissable par le terrain (eau hors ponton, falaise ou mur d'intérieur).
 func is_blocked(c: Vector2i) -> bool:
-	return is_open_water(c) or is_cliff(c)
+	return is_open_water(c) or is_cliff(c) or is_wall(c)
+
+
+func is_wall(c: Vector2i) -> bool:
+	return wall.size() == width * height and wall[c.y * width + c.x] == 1
+
+
+func is_floor(c: Vector2i) -> bool:
+	return floor_cells.size() == width * height and floor_cells[c.y * width + c.x] == 1
 
 
 ## Planches du ponton : une par case `=`, nommée `jetty_<bords>_<variante>` (voir assetgen/lake.py) :

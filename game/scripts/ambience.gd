@@ -1,4 +1,4 @@
-# version 0.1.1
+# version 0.2.0
 class_name Ambience
 extends Node2D
 ## Ambiance vivante (M1-9) : chef d'orchestre des effets qui suivent l'heure du jour.
@@ -15,6 +15,11 @@ const CLOUD_STRENGTH := 0.26
 const WIND_STRENGTH := 1.0
 
 var enabled := true
+## Sous un toit (carte d'intérieur, M2-5) : ni ombres de nuages ni lucioles.
+var indoor := false:
+	set(v):
+		indoor = v
+		refresh_light()
 var clouds: ColorRect
 var fireflies: Fireflies
 var _ground: Ground
@@ -54,14 +59,14 @@ func daylight() -> float:
 
 
 func cloud_strength() -> float:
-	if not enabled:
+	if not enabled or indoor:
 		return 0.0
 	var k := clampf((daylight() - 0.35) / 0.65, 0.0, 1.0)
 	return CLOUD_STRENGTH * k
 
 
 func firefly_strength() -> float:
-	if not enabled:
+	if not enabled or indoor:
 		return 0.0
 	return clampf((0.3 - daylight()) / 0.2, 0.0, 1.0)
 

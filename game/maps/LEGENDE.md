@@ -1,6 +1,6 @@
-# Légende des cartes — version 0.17.0
+# Légende des cartes — version 0.18.0
 
-Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
+Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 : une pièce vide pour l'instant) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -55,6 +55,7 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 | `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
 | `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
 | `x` | coffre de chêne | ≈ 1 case ; s'ouvre (E) et dit ce qu'il contient ; contenu propre dans la section `[contenus]` (sinon texte par défaut) |
+| `g` | forge du maréchal-ferrant (M2-4d) | forge ouverte sous un toit de bardeaux, ≈ 5 cases de large ; foyer et hotte à gauche (le foyer rougeoie au crépuscule et la nuit, la hotte fume), enclume, soufflet, baquet ; on bute sur toute sa largeur ; s'examine (E) ; ≈ 5 cases de haut avec le toit : rien derrière dans les mêmes colonnes |
 | `u` | auvent sur poteaux (M2-4c) | 3 cases de large, à poser sur la case juste devant une façade (devant une porte, un banc) ; on passe dessous |
 | `k` | clôture de piquets | une case ; des `k` côte à côte (d'ouest en est) forment une clôture continue |
 | `A` | auberge (l'Aberu) | bâtiment de 11 × 6 cases (M2-4b) ; porte sur la 6e case (au milieu) ; ≈ 9 cases de haut avec le toit |
@@ -81,5 +82,25 @@ Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à part
 ## [contenus] (facultatif)
 
 Une ligne par coffre, `x,y : texte` (case du coffre, à partir de 0) : ce que le coffre dit quand on l'ouvre. Sans ligne, il dit le texte par défaut (`tools/assetgen/interactions.py`). Espaces ordinaires : le jeu met les espaces insécables avant « : ; ! ? ». La carte est refusée si une ligne est mal écrite ou ne désigne pas une case de coffre.
+
+## [portes] (facultatif, M2-5)
+
+Une ligne par porte, `x,y : carte x,y` : la case de la porte, la carte où elle mène (nom du fichier sans « .txt ») et la case de la **porte d'arrivée** dans cette carte. On arrive sur le **seuil** de la porte d'arrivée (sa case voisine libre : d'abord au sud, puis au nord, à l'ouest, à l'est), tourné à l'opposé de la porte. Chaque porte doit avoir sa porte retour dans l'autre carte (un test le vérifie).
+
+- **Dehors**, une porte est la case de porte d'un bâtiment : sur le rang du bas de son emprise (la façade), dans la colonne de sa travée `d` (porte) ou `D` (porte d'écurie) ; pour l'auberge `A`, c'est la case de la lettre.
+- **Dedans**, une porte est une case de mur (`X`) percée dans le mur de devant, au-dessus d'une case de plancher (son seuil).
+
+On franchit une porte avec E (invite « Entrer » ou « Sortir ») ou en marchant dedans depuis son seuil. La carte est refusée si une ligne est mal écrite, si la case n'est ni une porte de bâtiment ni un mur, ou si elle n'a pas de seuil libre.
+
+## Intérieurs (M2-5)
+
+Une carte qui contient du plancher est un **intérieur** (une carte à part, Q12) : pas de shader du sol, pas d'ombres de nuages ni de lucioles ; ce qui est au-delà des murs et autour de la carte est un vide sombre, et une pièce plus petite que l'écran est centrée.
+
+| Car. | Terrain | Remarque |
+|---|---|---|
+| `_` | plancher | `assets/interior/floor.png` |
+| `X` | mur | infranchissable ; les deux cases de `X` juste au-dessus du plancher forment le **mur du fond** vu de face (`assets/interior/wall.png`) ; une porte du mur de devant montre un seuil de pierre ; le reste est du vide, bordé d'une arête claire contre le plancher |
+
+Une pièce : un rang de `X` en haut, puis un second (le mur du fond fait deux cases de haut), le plancher entouré de `X` à gauche, à droite et en bas, et la porte dans le rang du bas. La pièce a la taille du bâtiment dehors (une case dehors = une case dedans, `docs/DA.md` § Échelle des bâtiments).
 
 Pour ajouter un terrain ou un objet : le générer dans `tools/assetgen`, puis ajouter son caractère dans `game/scripts/map_data.gd` et ici.

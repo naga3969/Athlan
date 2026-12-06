@@ -1,5 +1,5 @@
 {
-  "_version": "0.9.1",
+  "_version": "0.10.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -138,6 +138,12 @@
     "smoke_1": "#959196",
     "smoke_2": "#bfb8ad",
     "firefly_core": "#f2eca2",
-    "firefly_glow": "#a9c95a"
+    "firefly_glow": "#a9c95a",
+    "soot": "#2b2522",
+    "void": "#120e0d",
+    "ember_0": "#5c1d16",
+    "ember_1": "#a8401e",
+    "ember_2": "#e2772e",
+    "ember_3": "#ffc861"
   }
 }
