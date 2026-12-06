@@ -1,5 +1,5 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.0",
   "palette_version": "0.10.0",
   "cell": 16,
   "terrain_texture": 128,
@@ -598,6 +598,248 @@
         "verb": "Examiner",
         "text": "La forge du maréchal-ferrant. Les braises couvent sous la cendre, et des fers neufs attendent les chevaux qui montent au col."
       }
+    },
+    "hearth": {
+      "texture": "res://assets/props/hearth.png",
+      "normal": "res://assets/props/hearth_n.png",
+      "size": [
+        48,
+        47
+      ],
+      "pivot": [
+        24,
+        46
+      ],
+      "footprint": [
+        -22,
+        -6,
+        44,
+        7
+      ],
+      "light": {
+        "color": "#ff9446",
+        "energy": 1.2,
+        "range": 124,
+        "always": true,
+        "flicker": 0.12,
+        "offset": [
+          0,
+          -9
+        ],
+        "glow_offset": [
+          0,
+          -6
+        ],
+        "glow_range": 34
+      },
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 1,
+      "interact": {
+        "verb": "Examiner",
+        "text": "Une bonne flambée de mélèze. Les voyageurs du col s'y sèchent les bottes, et l'aubergiste ne la laisse jamais mourir."
+      }
+    },
+    "kitchen_hearth": {
+      "texture": "res://assets/props/kitchen_hearth.png",
+      "normal": "res://assets/props/kitchen_hearth_n.png",
+      "size": [
+        48,
+        47
+      ],
+      "pivot": [
+        24,
+        46
+      ],
+      "footprint": [
+        -22,
+        -6,
+        44,
+        7
+      ],
+      "light": {
+        "color": "#ff9446",
+        "energy": 1.3,
+        "range": 124,
+        "always": true,
+        "flicker": 0.12,
+        "offset": [
+          0,
+          -9
+        ],
+        "glow_offset": [
+          0,
+          -6
+        ],
+        "glow_range": 38
+      },
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 1,
+      "interact": {
+        "verb": "Examiner",
+        "text": "La grande cheminée de la cuisine. Le chaudron mijote sur la crémaillère, et la gueule du four à pain garde la chaleur jusqu'au matin."
+      }
+    },
+    "counter": {
+      "texture": "res://assets/props/counter.png",
+      "normal": "res://assets/props/counter_n.png",
+      "size": [
+        48,
+        31
+      ],
+      "pivot": [
+        24,
+        29
+      ],
+      "footprint": [
+        -23,
+        -11,
+        46,
+        12
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 4,
+      "interact": {
+        "verb": "Examiner",
+        "text": "Le comptoir de l'Aberu, poli par les coudes. Un petit tonneau de bière brune y est couché, robinet de laiton en avant."
+      }
+    },
+    "table": {
+      "texture": "res://assets/props/table.png",
+      "normal": "res://assets/props/table_n.png",
+      "size": [
+        32,
+        26
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "footprint": [
+        -6,
+        -10,
+        28,
+        11
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 5
+    },
+    "kitchen_table": {
+      "texture": "res://assets/props/kitchen_table.png",
+      "normal": "res://assets/props/kitchen_table_n.png",
+      "size": [
+        32,
+        26
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "footprint": [
+        -6,
+        -10,
+        28,
+        11
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 7
+    },
+    "dresser": {
+      "texture": "res://assets/props/dresser.png",
+      "normal": "res://assets/props/dresser_n.png",
+      "size": [
+        32,
+        47
+      ],
+      "pivot": [
+        8,
+        46
+      ],
+      "footprint": [
+        -6,
+        -6,
+        28,
+        7
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 6,
+      "interact": {
+        "verb": "Examiner",
+        "text": "Le vaisselier : des écuelles de bois et de grès, deux pichets et quelques bouteilles d'eau-de-vie de gentiane."
+      }
+    },
+    "stairs": {
+      "texture": "res://assets/props/stairs.png",
+      "normal": "res://assets/props/stairs_n.png",
+      "size": [
+        32,
+        47
+      ],
+      "pivot": [
+        8,
+        46
+      ],
+      "footprint": [
+        -6,
+        -14,
+        28,
+        15
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 0,
+      "interact": {
+        "verb": "Examiner",
+        "text": "L'escalier monte aux chambres. Les marches craquent au moindre pas : personne ne monte sans que l'aubergiste le sache."
+      }
+    },
+    "inn_bench": {
+      "texture": "res://assets/props/inn_bench.png",
+      "normal": "res://assets/props/inn_bench_n.png",
+      "size": [
+        32,
+        24
+      ],
+      "pivot": [
+        8,
+        21
+      ],
+      "footprint": [
+        -6,
+        -5,
+        28,
+        5
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 8
     },
     "jetty_0_0": {
       "texture": "res://assets/props/jetty_0_0.png",
@@ -2006,6 +2248,14 @@
         32
       ]
     },
+    "wall_window": {
+      "texture": "res://assets/interior/wall_window.png",
+      "normal": "res://assets/interior/wall_window_n.png",
+      "size": [
+        16,
+        32
+      ]
+    },
     "sill": {
       "texture": "res://assets/interior/sill.png",
       "normal": "res://assets/interior/sill_n.png",
@@ -2016,7 +2266,9 @@
     },
     "colors": {
       "void": "#120e0d",
-      "rim": "#3a2a1d"
+      "rim": "#3a2a1d",
+      "cap": "#a3926f",
+      "glass": "#56636e"
     }
   }
 }

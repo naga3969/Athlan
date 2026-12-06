@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.28.0 — 2026-12-06
+Version : 0.29.0 — 2026-12-06
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-041 — Intérieur de l'auberge : une seule carte pour la salle et la cuisine, lumière propre aux intérieurs (2026-12-06)
+- **Salle et cuisine dans la même carte** (`auberge_salle.txt`) : la cuisine (4 × 4, l'aile en L) est posée sous la gauche de la salle, comme dehors, et l'on y descend par un **passage** percé dans son mur du fond. Une carte par pièce aurait demandé des portes entre pièces (non prévues par D-040) et un fondu au noir pour trois pas. La cuisine a aussi sa porte sur la cour (`88,28` dehors ↔ `3,14` dedans). Les deux rangs du mur du fond de la cuisine décalent la cuisine d'une case vers le bas par rapport à dehors : l'emprise (4 × 4) est respectée, pas la position exacte.
+- **Lumière** : `DayNight.indoor` coupe le soleil et donne une ambiance d'intérieur (de `INDOOR_DAY` à `INDOOR_NIGHT` selon `daylight`) ; chaque fenêtre (`F`) pose une `PointLight2D` du groupe `windows` dont l'énergie suit `daylight` et qui prend la couleur du soleil. Les feux ont une lumière `always` (hors du groupe des lampes) qui `flicker` (trois sinus). Aucune ombre portée ni occlusion : à revoir si la lumière traverse des meubles de façon gênante.
+- **Mobilier** : un module `tools/assetgen/furniture.py` (cheminées, comptoir, tables, vaisselier, escalier ; le banc de la cour recalé sur la grille). Les meubles de 2 cases ont leur pivot à 8 px du bord gauche (leur case et celle de droite) pour tomber juste sur la grille, contrairement aux décors de dehors, centrés sur leur case.
+- **Lettres** : `F` (fenêtre, terrain) ; `h w r t v z d S` (objets). Il reste peu de lettres libres pour les objets (`y`, `I`, `O`, `Z`) : au prochain lot de décors, passer à un calque d'objets à deux caractères ou à une section de décors nommés.
+- À revoir : l'étage (chambres) ; l'aubergiste à son comptoir (M2-7, emploi du temps) ; des portes entre pièces si une carte en a besoin.
 
 ## D-040 — Portes : section `[portes]` à double sens, seuil calculé, intérieurs dessinés à part (2026-12-06)
 - **Format** : `x,y : carte x,y` dans chaque carte (case de la porte, carte de destination, case de la porte d'arrivée). Le lien est écrit **des deux côtés** plutôt qu'une seule fois : chaque carte se lit seule, et un test vérifie que chaque porte a sa porte retour. On arrive sur le **seuil** de la porte d'arrivée (la case libre voisine, d'abord au sud), tourné à l'opposé : pas de case d'arrivée à écrire, et on ne peut pas arriver dans un mur.

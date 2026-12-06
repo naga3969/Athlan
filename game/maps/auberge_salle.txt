@@ -1,26 +1,47 @@
-# auberge_salle — version 0.1.0
-# Intérieur de l'auberge de l'Aberu (M2-5) : premier intérieur, une pièce vide à l'échelle de l'auberge (11 × 6 cases, règle « une case dehors = une case dedans », DA.md § Échelle).
-# Le mobilier, la cuisine et la lumière des fenêtres viendront avec M2-6. Légende : voir game/maps/LEGENDE.md (§ Intérieurs).
+# auberge_salle — version 0.2.0
+# Intérieur de l'auberge de l'Aberu : salle commune (M2-5, M2-6) et cuisine de l'aile en L (M2-6).
+# Une case dehors = une case dedans (DA.md § Échelle) : la salle fait 11 × 6 cases comme l'auberge,
+# la cuisine 4 × 4 comme son aile ; elle est sous la gauche de la salle, comme dehors, et l'on y
+# descend par un passage percé dans son mur du fond. Légende : voir game/maps/LEGENDE.md (§ Intérieurs).
+# Salle : escalier et vaisselier derrière le comptoir à gauche (l'office), cheminée au fond, deux
+# tables et leurs bancs ; fenêtres au fond et sur la cour. Cuisine : grande cheminée (Q17), table
+# de travail, réserves ; sa porte donne sur la cour, devant l'aile.
 [terrain]
 XXXXXXXXXXXXX
-XXXXXXXXXXXXX
+XXXXXFXXXXXFX
 X___________X
 X___________X
 X___________X
 X___________X
 X___________X
 X___________X
-XXXXXXXXXXXXX
+XXXX_XXXFXFXX
+XXXX_XXXXXXXX
+X____XXXXXXXX
+X____XXXXXXXX
+X____XXXXXXXX
+X____XXXXXXXX
+XFXXXXXXXXXXX
 [objets]
 .............
 .............
+.S.d....h..B.
+.............
+...r...z..z..
+.C.....t..t..
+.B.....z..z..
+.B....@......
 .............
 .............
+..w..........
 .............
-.............
-.............
-......@......
+.v...........
+.C..B........
 .............
 [portes]
 # « x,y : carte x,y » : case de la porte, carte de destination, case de la porte d'arrivée.
 6,8 : auberge 91,24
+3,14 : auberge 88,28
+[reperes]
+Salle commune : 6,3
+Cuisine : 3,11

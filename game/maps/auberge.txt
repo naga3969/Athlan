@@ -1,4 +1,4 @@
-# auberge — version 0.12.0
+# auberge — version 0.13.0
 # Grande carte de l'auberge de l'Aberu (M1-7) : plateau et falaises au nord, grand lac alimenté par un torrent qui ferme la carte à l'ouest (cabane du pêcheur, ponton, barque, séchoir à filets, M2-3b ; un coffre devant, M2-4),
 # auberge en complexe (corps principal de 11 × 6 cases, aile du dortoir et de la remise en retrait, M2-4b ; aile de la cuisine en L qui avance vers la route, auvents, écurie vue par son pignon, M2-4c ; forge du maréchal-ferrant à l'ouest, côté route, M2-4d) et sa cour pavée (puits, banc, enseigne, abreuvoir), écurie (un coffre devant, M2-4) et grange en madriers, route ouest-est, entrée du village de Crest-Ogel à l'est (six maisons de hauteurs et de retraits différents, M1-8b ; lavoir couvert, potagers clos, M1-8), muret de pierre sèche et forêt au sud. Légende : voir game/maps/LEGENDE.md
 [terrain]
@@ -126,3 +126,4 @@ Rive ouest du grand lac : 6,27
 [portes]
 # Portes vers les intérieurs (M2-5) : « x,y : carte x,y » (case de la porte, carte de destination, case de la porte d'arrivée).
 91,24 : auberge_salle 6,8
+88,28 : auberge_salle 3,14

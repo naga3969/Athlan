@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.12.0
+"""assetgen.build — version 0.13.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -25,6 +25,7 @@ import courtyard  # noqa: E402,F401  (enregistre les props de la cour dans props
 import village  # noqa: E402,F401  (enregistre les props de Crest-Ogel dans props.PROPS)
 import interior  # noqa: E402
 import forge  # noqa: E402,F401  (enregistre la forge du maréchal-ferrant dans props.PROPS)
+import furniture  # noqa: E402,F401  (enregistre le mobilier des intérieurs dans props.PROPS, M2-6)
 import lake  # noqa: E402,F401  (enregistre le ponton, la barque et le séchoir dans props.PROPS)
 import props  # noqa: E402
 import terrain  # noqa: E402
@@ -32,7 +33,7 @@ import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 import ui  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 
 
 def contact_sheet(manifest):

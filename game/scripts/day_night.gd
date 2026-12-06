@@ -1,4 +1,4 @@
-# version 0.4.1
+# version 0.5.0
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -34,6 +34,9 @@ const LAMPS_ON := 18.5
 const LAMPS_OFF := 7.0
 const LANTERN_ON := 20.5
 const LANTERN_OFF := 6.0
+## Ambiance d'un intérieur en plein jour et en pleine nuit (M2-6).
+const INDOOR_DAY := Color(0.6, 0.56, 0.52)
+const INDOOR_NIGHT := Color(0.08, 0.08, 0.13)
 
 var phase := 0
 var hour := 12.0
@@ -46,6 +49,8 @@ var daylight := 1.0
 var time_speed := NORMAL_SPEED
 ## Temps suspendu (dialogue) sans toucher à la vitesse réglée.
 var paused := false
+## Vrai dans une carte d'intérieur (M2-6) : ni soleil ni ciel, le jour entre par les fenêtres.
+var indoor := false
 var sun: DirectionalLight2D
 var _lamps_on := false
 var _lantern_on := false
@@ -112,9 +117,14 @@ func set_hour(h: float) -> void:
 	var e_night: float = PHASES[2]["sun_energy"]
 	var e_day: float = PHASES[0]["sun_energy"]
 	daylight = clampf((energy - e_night) / (e_day - e_night), 0.0, 1.0)
+	var sun_color: Color = pa["sun"].lerp(pb["sun"], t)
 	if sun:
-		sun.color = pa["sun"].lerp(pb["sun"], t)
+		sun.color = sun_color
 		sun.energy = energy
+		sun.enabled = not indoor
+	if indoor:
+		color = INDOOR_NIGHT.lerp(INDOOR_DAY, daylight)
+		_apply_windows(sun_color)
 	var lamps := hour >= LAMPS_ON or hour < LAMPS_OFF
 	var lantern := hour >= LANTERN_ON or hour < LANTERN_OFF
 	# Le temps tourne à chaque image : on ne reparcourt les lampes que si elles changent.
@@ -139,6 +149,17 @@ func apply_lights() -> void:
 		(l as Light2D).enabled = _lamps_on
 	for l in get_tree().get_nodes_in_group("hero_light"):
 		(l as Light2D).enabled = _lantern_on
+
+
+## Lumière du jour qui entre par les fenêtres d'un intérieur (M2-6) : énergie de base × daylight.
+func _apply_windows(sun_color: Color) -> void:
+	if not is_inside_tree():
+		return
+	for l in get_tree().get_nodes_in_group("windows"):
+		var w := l as Light2D
+		w.color = sun_color
+		w.energy = float(w.get_meta("base_energy", 1.0)) * daylight
+		w.enabled = daylight > 0.02
 
 
 ## Moment de la journée le plus proche d'une heure (pour la touche T et l'affichage).

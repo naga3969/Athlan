@@ -1,6 +1,6 @@
-# Légende des cartes — version 0.18.0
+# Légende des cartes — version 0.19.0
 
-Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 : une pièce vide pour l'instant) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
+Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
 Une carte est un fichier texte avec deux calques de même taille. Un caractère = une case de 16 × 16 px.
 Les lignes qui commencent par `#` sont des commentaires.
@@ -99,7 +99,23 @@ Une carte qui contient du plancher est un **intérieur** (une carte à part, Q12
 | Car. | Terrain | Remarque |
 |---|---|---|
 | `_` | plancher | `assets/interior/floor.png` |
-| `X` | mur | infranchissable ; les deux cases de `X` juste au-dessus du plancher forment le **mur du fond** vu de face (`assets/interior/wall.png`) ; une porte du mur de devant montre un seuil de pierre ; le reste est du vide, bordé d'une arête claire contre le plancher |
+| `X` | mur | infranchissable ; les deux cases de `X` juste au-dessus du plancher forment le **mur du fond** vu de face (`assets/interior/wall.png`) ; une porte du mur de devant montre un seuil de pierre ; le reste est du vide, bordé d'un chaperon d'enduit (le dessus du mur, 4 px) contre le plancher (M2-6) |
+| `F` | fenêtre (M2-6) | un mur percé d'une fenêtre, infranchissable comme `X`. Au mur du fond (sur l'une de ses deux cases), on voit les carreaux ; au mur de devant, un liseré de verre sur le chaperon. Le jour entre par là : une vraie lumière, forte à midi, dorée au crépuscule, éteinte la nuit |
+
+Mobilier (M2-6), dans le calque `[objets]` : un meuble de 3 cases est centré sur sa case, un meuble de 2 cases occupe sa case et celle de droite. Les meubles **adossés** (cheminées, vaisselier, escalier) se posent sur le premier rang du plancher : leur image monte devant le mur du fond.
+
+| Car. | Meuble | Remarque |
+|---|---|---|
+| `h` | cheminée de la salle | adossée, 3 cases ; feu allumé jour et nuit, qui vacille ; s'examine (E) |
+| `w` | grande cheminée de la cuisine | adossée, 3 cases ; chaudron sur la crémaillère, four à pain ; feu jour et nuit ; s'examine (E) |
+| `r` | comptoir | 3 cases ; tonneau à robinet, chopes, pichet ; s'examine (E) |
+| `t` | table sur tréteaux | 2 cases ; écuelles, chope, chandelle |
+| `v` | table de travail (cuisine) | 2 cases ; planche, couteau, pain, oignons |
+| `z` | banc de la salle | 2 cases, calé sur les tables : un `z` au-dessus et un au-dessous d'un `t`, mêmes colonnes |
+| `d` | vaisselier | adossé, 2 cases ; s'examine (E) |
+| `S` | escalier vers l'étage | adossé, 2 cases ; s'examine (E) (l'étage viendra plus tard) |
+
+Dans un intérieur, on peut aussi poser les tonneaux `B` et les caisses `C` de dehors. Deux pièces d'une même carte communiquent par un **passage** : une colonne de `_` percée dans le mur du fond de la pièce du bas (ses jambages sont dessinés).
 
 Une pièce : un rang de `X` en haut, puis un second (le mur du fond fait deux cases de haut), le plancher entouré de `X` à gauche, à droite et en bas, et la porte dans le rang du bas. La pièce a la taille du bâtiment dehors (une case dehors = une case dedans, `docs/DA.md` § Échelle des bâtiments).
 

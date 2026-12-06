@@ -1,4 +1,4 @@
-# version 0.7.0
+# version 0.8.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -17,11 +17,18 @@ extends StaticBody2D
 ##
 ## Un décor avec « chimney » au manifeste (hotte de la forge, M2-4d) fume comme une cheminée
 ## de bâtiment (ChimneySmoke).
+##
+## Feu (cheminées des intérieurs, M2-6) : une lumière « always » reste allumée jour et nuit (hors
+## du groupe « lamps ») ; « flicker » la fait vaciller (part de son énergie, sommes de sinus).
 
 const SWAY_SHADER := preload("res://shaders/sway.gdshader")
 
 var prop_name := ""
 var light: PointLight2D
+## Lumières qui vacillent (feu) et leur énergie de base.
+var _flicker: Array[PointLight2D] = []
+var _flicker_amount := 0.0
+var _t := 0.0
 var smoke: ChimneySmoke
 ## Interaction déclarée au manifeste (verb, text, name) ; vide = décor inerte.
 var interact: Dictionary = {}
@@ -91,8 +98,10 @@ func _add_lights(d: Dictionary) -> void:
 		light.energy = ld["energy"]
 		light.texture_scale = float(ld["range"]) / 128.0
 		light.height = 24.0
-		light.enabled = false
-		light.add_to_group("lamps")
+		var always: bool = ld.get("always", false)
+		light.enabled = always
+		if not always:
+			light.add_to_group("lamps")
 		add_child(light)
 		if ld.has("glow_offset"):
 			# Petit halo sur la vitre elle-même, pour qu'elle brille malgré la nuit.
@@ -103,9 +112,28 @@ func _add_lights(d: Dictionary) -> void:
 			glow.energy = 1.4
 			glow.texture_scale = float(ld["glow_range"]) / 128.0
 			glow.height = 4.0
-			glow.enabled = false
-			glow.add_to_group("lamps")
+			glow.enabled = always
+			if not always:
+				glow.add_to_group("lamps")
 			add_child(glow)
+			if ld.get("flicker", 0.0) > 0.0:
+				_flicker.append(glow)
+		if ld.get("flicker", 0.0) > 0.0:
+			_flicker.append(light)
+			_flicker_amount = float(ld["flicker"])
+			light.set_meta("base_energy", light.energy)
+			for l in _flicker:
+				l.set_meta("base_energy", l.energy)
+			_t = float(prop_name.hash() % 1000) / 10.0
+	set_process(not _flicker.is_empty())
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	# Vacillement du feu : trois sinus de périodes premières entre elles, jamais tout à fait pareil.
+	var f := (sin(_t * 7.3) * 0.5 + sin(_t * 13.1 + 1.7) * 0.3 + sin(_t * 23.9 + 0.4) * 0.2) * _flicker_amount
+	for l in _flicker:
+		l.energy = float(l.get_meta("base_energy")) * (1.0 + f)
 
 
 func is_openable() -> bool:
