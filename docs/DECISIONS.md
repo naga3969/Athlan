@@ -1,8 +1,17 @@
 # Journal des décisions
 
-Version : 0.29.0 — 2026-12-06
+Version : 0.30.0 — 2026-12-06
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-042 — Les PNJ se déplacent : emploi du temps en texte, grille A*, une seule carte vivante (2026-12-06)
+- **Emploi du temps** : un fichier texte par PNJ (`game/pnj/*.txt`, format dans son `LISEZMOI.md`), une ligne par tranche : heure de départ, carte et case, regard, action, `~ cache`. Même esprit que les dialogues (D-031) : lisible en diff, écrit par Antoine s'il le veut. L'heure est celle du **départ** : on n'essaie pas de faire arriver le PNJ à l'heure pile.
+- **Chemin** : `AStarGrid2D` de Godot sur la grille des cases (pas de `NavigationServer`) : tout le monde est déjà sur une grille de 16 px, les cartes sont petites, et les règles se testent sans scène. Bloquent : eau, falaises, murs et vide des intérieurs, emprise des bâtiments (porte comprise), cases touchées par l'emprise au sol d'un décor solide. Diagonales seulement sans coin coupé. Le PNJ reste un `StaticBody2D` déplacé à la main (pas de physique) : le chemin évite déjà les obstacles, seul le héros peut gêner.
+- **Une seule carte vivante** : le jeu ne charge qu'une carte à la fois (D-040). L'état des PNJ (`Townsfolk`, comme `Facts`) dit pour chacun sa carte, sa case, sa tranche, s'il est arrivé et s'il est caché ; seuls ceux de la carte courante marchent (`TownLife`). Hors de vue, ou sur une autre carte, un PNJ **saute** à destination. Un PNJ qui franchit une porte attend sur le seuil d'en face et finit son trajet si le héros l'y rejoint ; un PNJ qui vient d'une autre carte entre par la porte qui en vient. Les trajets à plusieurs portes ne sont pas calculés (saut).
+- **Le héros gêne** : le PNJ s'arrête devant lui, cherche un détour au bout de 0,8 s ; si le héros est planté sur la case d'arrivée (un seuil de porte), il abandonne au bout de 3 s et s'arrête là.
+- **La lettre `N`** n'est plus lue sur les cartes où passe l'emploi du temps du PNJ (sinon il serait en double) ; elle sert encore aux cartes de test.
+- Premier placement d'une partie : le PNJ est sur le lieu de sa tranche ; si elle a commencé il y a moins d'une demi-heure, il part du lieu de la précédente (en chemin). Les captures replacent les PNJ pour leur heure (`reset_town`).
+- À revoir : plusieurs PNJ qui se croisent (M2-8) ; actions animées ; un temps de trajet hors de vue plutôt qu'un saut, si les arrivées instantanées se remarquent.
 
 ## D-041 — Intérieur de l'auberge : une seule carte pour la salle et la cuisine, lumière propre aux intérieurs (2026-12-06)
 - **Salle et cuisine dans la même carte** (`auberge_salle.txt`) : la cuisine (4 × 4, l'aile en L) est posée sous la gauche de la salle, comme dehors, et l'on y descend par un **passage** percé dans son mur du fond. Une carte par pièce aurait demandé des portes entre pièces (non prévues par D-040) et un fondu au noir pour trois pas. La cuisine a aussi sa porte sur la cour (`88,28` dehors ↔ `3,14` dedans). Les deux rangs du mur du fond de la cuisine décalent la cuisine d'une case vers le bas par rapport à dehors : l'emprise (4 × 4) est respectée, pas la position exacte.

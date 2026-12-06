@@ -1,11 +1,12 @@
-# version 0.3.0
+# version 0.4.0
 class_name DebugMenu
 extends CanvasLayer
 ## Menu de débogage (M1-4b) : B (provisoire) l'ouvre et le ferme,
 ## en jeu comme dans la version web. Il sert à tester ce qui est en place :
 ## heure du jour et vitesse du temps, passe-muraille, vitesse du héros,
 ## téléportation aux points d'intérêt de la carte, affichage des collisions,
-## effets d'ambiance (M1-9 : nuages, lucioles, herbe, fumée) pour mesurer leur coût.
+## effets d'ambiance (M1-9 : nuages, lucioles, herbe, fumée) pour mesurer leur coût,
+## chemin des PNJ (M2-7 : trait jaune jusqu'à leur destination).
 ## Les commandes ne prennent pas le focus clavier : les flèches et ZQSD restent au héros.
 ## Chaque réglage est aussi une méthode publique (utilisée par les tests).
 
@@ -24,6 +25,7 @@ var time_label: Label
 var ghost_box: Button
 var collisions_box: Button
 var ambience_box: Button
+var paths_box: Button
 var _syncing := false
 
 
@@ -62,6 +64,21 @@ func _process(_delta: float) -> void:
 	var p: Vector2 = main.hero.position
 	var c := Vector2i(int(p.x) / main.map.cell, int(p.y) / main.map.cell)
 	info.text = "Position %d, %d — case %d, %d\n%d images/s" % [p.x, p.y, c.x, c.y, Engine.get_frames_per_second()]
+	info.text += npc_report()
+
+
+## Où en est chaque PNJ qui a un emploi du temps (M2-7) : une ligne par PNJ.
+func npc_report() -> String:
+	var out := ""
+	for n: String in Townsfolk.states:
+		var st: Dictionary = Townsfolk.states[n]
+		var s := Townsfolk.schedule(n)
+		if s == null or st["slot"] < 0:
+			continue
+		var e: Dictionary = s.entries[st["slot"]]
+		var where := "arrivé" if st["arrived"] else "en route"
+		out += "\n%s : %s (%s, %s %d,%d)" % [AssetsDB.character(n).get("interact", {}).get("name", n), e["action"], where, st["map"], st["cell"].x, st["cell"].y]
+	return out
 
 
 # --- Réglages -----------------------------------------------------------------
@@ -107,6 +124,13 @@ func set_show_collisions(on: bool) -> void:
 func set_ambience(on: bool) -> void:
 	main.ambience.set_enabled(on)
 	ambience_box.set_pressed_no_signal(on)
+
+
+func set_show_paths(on: bool) -> void:
+	Townsfolk.show_paths = on
+	paths_box.set_pressed_no_signal(on)
+	if main.town:
+		main.town.queue_redraw()
 
 
 func teleport(cell: Vector2i) -> void:
@@ -165,6 +189,10 @@ func _build() -> void:
 	toggles.add_child(collisions_box)
 	ambience_box = _check("Ambiance", set_ambience)
 	toggles.add_child(ambience_box)
+	var toggles2 := HBoxContainer.new()
+	box.add_child(toggles2)
+	paths_box = _check("Chemins des PNJ", set_show_paths)
+	toggles2.add_child(paths_box)
 
 	var go := Label.new()
 	go.text = "Aller à :"
@@ -182,6 +210,7 @@ func _build() -> void:
 	set_ghost(main.hero.ghost)
 	collisions_box.set_pressed_no_signal(get_tree().debug_collisions_hint)
 	ambience_box.set_pressed_no_signal(main.ambience.enabled)
+	paths_box.set_pressed_no_signal(Townsfolk.show_paths)
 
 
 func _on_hour_changed(h: float) -> void:

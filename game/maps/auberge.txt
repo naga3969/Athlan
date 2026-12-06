@@ -1,6 +1,7 @@
-# auberge — version 0.13.0
+# auberge — version 0.14.0
 # Grande carte de l'auberge de l'Aberu (M1-7) : plateau et falaises au nord, grand lac alimenté par un torrent qui ferme la carte à l'ouest (cabane du pêcheur, ponton, barque, séchoir à filets, M2-3b ; un coffre devant, M2-4),
 # auberge en complexe (corps principal de 11 × 6 cases, aile du dortoir et de la remise en retrait, M2-4b ; aile de la cuisine en L qui avance vers la route, auvents, écurie vue par son pignon, M2-4c ; forge du maréchal-ferrant à l'ouest, côté route, M2-4d) et sa cour pavée (puits, banc, enseigne, abreuvoir), écurie (un coffre devant, M2-4) et grange en madriers, route ouest-est, entrée du village de Crest-Ogel à l'est (six maisons de hauteurs et de retraits différents, M1-8b ; lavoir couvert, potagers clos, M1-8), muret de pierre sèche et forêt au sud. Légende : voir game/maps/LEGENDE.md
+# L'aubergiste n'est plus posé par une lettre N : son emploi du temps le place (M2-7, game/pnj/aubergiste.txt).
 [terrain]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:vv:%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:vv:%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -81,7 +82,7 @@
 ..................o.....................................M......................u...........A.................F...........b......b........B..
 .......i..o...iii......................b..........T.................................BB.....u.n..CC......xB..................................
 ...........i...............................................................P........B................E...Cf..............................j..
-...........................................M....................M............................N....a.........................................
+...........................................M....................M.................................a.........................................
 ...............M...................s...................................................J...@...p.................c....V..........K.....kkkkk
 .....................f..Y..BC............b.....b.....b......................................................................................
 ......................x.....................b....R......................g..........e.L...........L...............R....................L.....

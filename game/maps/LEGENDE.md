@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.19.0
+# Légende des cartes — version 0.19.1
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -31,7 +31,7 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 |---|---|---|
 | `.` | rien | |
 | `@` | départ du héros | un seul par carte |
-| `N` | aubergiste (PNJ) | |
+| `N` | aubergiste (PNJ) | ignoré sur les cartes où passe son emploi du temps (`game/pnj/`, M2-7) : c'est lui qui le place |
 | `B` | tonneau | |
 | `C` | caisse | |
 | `T` | feuillu (chêne) | environ 3 personnages de haut ; laisser 3 à 4 cases libres autour |
