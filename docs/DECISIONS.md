@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.30.0 — 2026-12-06
+Version : 0.31.0 — 2026-12-06
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-043 — Habitants : silhouettes au générateur, six emplois du temps, rôles sans noms propres (2026-12-06)
+- **Silhouettes** : `characters.py` décrit un personnage par ses matières et quelques choix (`hair` court, long ou dégarni ; `hat` coiffe, fichu, bonnet, chapeau de paille ; `face` moustache ou barbe ; `body` cape, tablier, robe longue, longue robe ceinturée, blouse, tablier de cuir ; largeur d'épaules et de taille ; avant-bras nus ; bâton ; tête basse). Le héros et l'aubergiste sortent **au pixel près** comme avant. Sous une jupe longue, le pas de profil est plus court et l'ourlet balance d'un pixel.
+- **Couleurs** : 14 couleurs ajoutées à `palette.json` (0.11.0) : laines teintes (bleu-vert, garance, ocre, mousse, ardoise), fichu bleu, feutre, tablier de forge, deux teints, quatre cheveux. Le bleu-vert de la servante reprend la céramique des potiers de Geberg (`notes/Empire` § 5).
+- **Six habitants** *(proposés, Q14)* : servante et palefrenier à l'Aberu ; lavandière, jardinier, doyen et forgeron à Crest-Ogel. Chacun a son emploi du temps (`game/pnj/`), son dialogue (`game/dialogues/`) et rentre dormir une fois par jour. La tâche disait « 4 à 5 » mais en nommait six : les six sont faits.
+- **Rôles, pas de noms propres** : la boîte de dialogue dit « Servante », « Doyen »… Inventer des prénoms engagerait le canon (glossaire) : c'est à Antoine (Q18). « Doyen » plutôt qu'« Ancien », pour ne pas confondre avec le **culte de l'Ancien** de Geberg.
+- **Plusieurs PNJ à la fois** : ils se croisent sans se gêner (chacun ne voit que le héros) ; leurs lieux d'arrivée sont choisis distincts. Aucun changement de code du jeu n'a été nécessaire : `Townsfolk` lisait déjà tous les fichiers de `game/pnj/`.
+- À revoir : des PNJ qui s'évitent si les croisements se remarquent ; des noms (Q18) ; des actions animées (balayer, laver, battre le fer).
 
 ## D-042 — Les PNJ se déplacent : emploi du temps en texte, grille A*, une seule carte vivante (2026-12-06)
 - **Emploi du temps** : un fichier texte par PNJ (`game/pnj/*.txt`, format dans son `LISEZMOI.md`), une ligne par tranche : heure de départ, carte et case, regard, action, `~ cache`. Même esprit que les dialogues (D-031) : lisible en diff, écrit par Antoine s'il le veut. L'heure est celle du **départ** : on n'essaie pas de faire arriver le PNJ à l'heure pile.

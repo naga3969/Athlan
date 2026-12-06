@@ -1,0 +1,10 @@
+# version 0.1.0
+# Le forgeron (maréchal-ferrant) de Crest-Ogel : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : smith
+
+6 h : auberge 72,31 haut : allume le foyer de la forge
+12 h : auberge_salle 8,3 : mange à l'auberge
+13 h : auberge 73,31 haut : bat le fer sur l'enclume
+18 h 30 : auberge_salle 11,3 gauche : boit une chope
+21 h : auberge 118,29 haut : rentre chez lui ~ cache

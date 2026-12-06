@@ -1,0 +1,33 @@
+# version 0.1.0
+# Le forgeron (maréchal-ferrant) de Crest-Ogel (M2-8).
+# Répliques *(proposées)* par Claude (Q14 et Q17 : « le forgeron pas trop loin pour les fers ») : à
+# réécrire librement. Format : voir LISEZMOI.md dans ce dossier. Le reste est proposé.
+
+== debut
+[si a_parle_forgeron] -> retour
+~ retiens a_parle_forgeron
+Forgeron : Hm. Un fer à reprendre ? Une lame à redresser ? Sinon, laisse-moi travailler.
+-> menu
+
+== retour
+Forgeron : Encore toi. Parle, le fer refroidit.
+-> menu
+
+== menu
+* La jument de l'Aberu a perdu un fer. [si a_parle_palefrenier] [si non a_signale_fer] -> fer
+* Vous forgez des armes ? -> armes
+* Rien, je regardais. -> au_revoir
+
+== fer
+~ retiens a_signale_fer
+Forgeron : Encore elle ? Elle les jette exprès, cette bête. Dis au petit que je passe avant la nuit.
+-> menu
+
+== armes
+Forgeron : Des fers, des clous, des gonds, des socs. Une hache, quand on me la demande.
+Forgeron : Les épées, c'est pour les gens des villes. Ici, on se bat surtout contre l'hiver.
+-> menu
+
+== au_revoir
+Forgeron : Hm.
+-> fin

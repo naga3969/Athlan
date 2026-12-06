@@ -1,0 +1,32 @@
+# version 0.1.0
+# Le jardinier de Crest-Ogel (M2-8).
+# Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+
+== debut
+[si a_parle_jardinier] -> retour
+~ retiens a_parle_jardinier
+Jardinier : Hé, doucement ! Les poireaux sont jeunes, ils n'aiment pas les bottes.
+-> menu
+
+== retour
+Jardinier : Ah, c'est toi. Regarde où tu marches, cette fois.
+-> menu
+
+== menu
+* Qu'est-ce qui pousse, si haut ? -> potager
+* Tu fournis l'auberge ? -> auberge
+* Pardon, je m'en vais. -> au_revoir
+
+== potager
+Jardinier : Choux, poireaux, raves, un peu de salade. Ce qui supporte le gel d'avril.
+Jardinier : Et les herbes, sur les toits. Les toits, c'est le meilleur jardin de Geberg.
+-> menu
+
+== auberge
+Jardinier : Les légumes de la soupe, oui. L'aubergiste les paie en eau-de-vie. Je n'ai pas à me plaindre.
+-> menu
+
+== au_revoir
+Jardinier : Va. Et ne cueille rien sur les toits sans demander.
+-> fin

@@ -1,6 +1,6 @@
 {
-  "version": "0.13.0",
-  "palette_version": "0.10.0",
+  "version": "0.14.0",
+  "palette_version": "0.11.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -1421,6 +1421,156 @@
         "name": "Aubergiste",
         "dialogue": "aubergiste",
         "text": "Bienvenue à l'Aberu, voyageur ! Entre te réchauffer, la soupe est sur le feu."
+      }
+    },
+    "maid": {
+      "texture": "res://assets/characters/maid.png",
+      "normal": "res://assets/characters/maid_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Servante",
+        "dialogue": "servante",
+        "text": "Pardon, je file : la marmite n'attend pas."
+      }
+    },
+    "stableboy": {
+      "texture": "res://assets/characters/stableboy.png",
+      "normal": "res://assets/characters/stableboy_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Palefrenier",
+        "dialogue": "palefrenier",
+        "text": "Ton cheval ? Je m'en occupe, si tu en as un."
+      }
+    },
+    "washerwoman": {
+      "texture": "res://assets/characters/washerwoman.png",
+      "normal": "res://assets/characters/washerwoman_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Lavandière",
+        "dialogue": "lavandiere",
+        "text": "L'eau est glacée ce matin, mais elle lave mieux que n'importe quel savon."
+      }
+    },
+    "gardener": {
+      "texture": "res://assets/characters/gardener.png",
+      "normal": "res://assets/characters/gardener_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Jardinier",
+        "dialogue": "jardinier",
+        "text": "Attention où tu mets les pieds, les poireaux sont jeunes."
+      }
+    },
+    "elder": {
+      "texture": "res://assets/characters/elder.png",
+      "normal": "res://assets/characters/elder_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Doyen",
+        "dialogue": "doyen",
+        "text": "Assieds-toi un moment, si tu as le temps d'écouter un vieux."
+      }
+    },
+    "smith": {
+      "texture": "res://assets/characters/smith.png",
+      "normal": "res://assets/characters/smith_n.png",
+      "frame": [
+        24,
+        36
+      ],
+      "pivot": [
+        12,
+        34
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": 5,
+      "interact": {
+        "verb": "Parler",
+        "name": "Forgeron",
+        "dialogue": "forgeron",
+        "text": "Un fer à reprendre ? Laisse-le sur l'enclume."
       }
     }
   },

@@ -1,0 +1,11 @@
+# version 0.1.0
+# Le doyen de Crest-Ogel : emploi du temps (M2-8). *(proposé, Q14)* : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+personnage : elder
+
+8 h : auberge 131,29 : prend l'air devant sa porte
+10 h : auberge 129,39 gauche : regarde laver le linge
+12 h : auberge 126,21 haut : contemple les montagnes
+15 h : auberge 92,26 : vient à l'Aberu écouter les voyageurs
+17 h : auberge_salle 7,3 haut : se chauffe près de la cheminée
+20 h : auberge 131,29 haut : rentre chez lui ~ cache

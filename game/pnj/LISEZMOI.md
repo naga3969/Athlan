@@ -1,6 +1,6 @@
 # Écrire un emploi du temps de PNJ
 
-Version : 0.1.0 — 2026-12-06
+Version : 0.2.0 — 2026-12-06
 
 Un fichier par PNJ dans ce dossier (`game/pnj/<nom>.txt`), lu au lancement du jeu (M2-7). Chaque ligne dit **à quelle heure** le PNJ part, **où** il va et **ce qu'il y fait**. Il s'y rend à pied, en contournant bâtiments, eau et meubles, et passe les portes tout seul.
 
@@ -27,3 +27,17 @@ Quand il change de carte :
 - s'il arrive sur la carte où est le héros, il entre par la porte qui vient de sa carte, puis marche.
 
 Pour voir les trajets en jeu : menu de débogage (B), case « Chemins des PNJ » ; l'heure se règle dans le même menu.
+
+## Les fichiers d'aujourd'hui *(proposés, Q14 et Q18)*
+
+| Fichier | Personnage | Où |
+|---|---|---|
+| `aubergiste.txt` | `innkeeper` | l'Aberu : écurie, puits, comptoir |
+| `servante.txt` | `maid` | l'Aberu : cuisine, salle, cour |
+| `palefrenier.txt` | `stableboy` | l'Aberu : écurie, abreuvoir, foin, charrette ; dort dans le foin |
+| `lavandiere.txt` | `washerwoman` | Crest-Ogel : lavoir, sa maison (le chalet) |
+| `jardinier.txt` | `gardener` | Crest-Ogel : les deux potagers, le banc ; habite la longère |
+| `doyen.txt` | `elder` | Crest-Ogel (maison haute), le haut du village ; l'après-midi à l'Aberu |
+| `forgeron.txt` | `smith` | la forge, l'Aberu à midi et le soir ; habite la maison à appentis |
+
+Pour ajouter un personnage : sa silhouette dans `tools/assetgen/characters.py`, son verbe et son dialogue dans `tools/assetgen/interactions.py`, puis `python3 tools/assetgen/build.py`, puis son fichier ici.

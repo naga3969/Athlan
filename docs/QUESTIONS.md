@@ -1,10 +1,14 @@
 # Questions ouvertes
 
-Version : 0.12.0 — 2026-12-05
+Version : 0.13.0 — 2026-12-05
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q18 — Des noms pour les habitants ?
+Les six habitants de M2-8 (servante, palefrenier, lavandière, jardinier, doyen, forgeron) n'ont qu'un rôle : la boîte de dialogue affiche « Servante », « Forgeron »… Veux-tu leur donner des prénoms (ou me laisser en proposer, à la manière de Geberg) ? Et leurs répliques, leurs couleurs, leurs horaires te conviennent-ils ? Tout est dans `game/dialogues/` et `game/pnj/`, à réécrire librement.
+*Bloque : rien (les noms s'ajouteront au glossaire).*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
