@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.36.0 — 2026-12-07
+Version : 0.37.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -181,7 +181,7 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **Tab** ou **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
   *Fin : tests (ajouter, empiler, retirer, poids et surcharge, sac spécialisé qui allège son type et refuse les autres, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
   *Fait (PR claude/m3-inventaire) : `Inventory` (sac principal, deux sacs spécialisés, équipement, bourse, gardé d'une carte à l'autre) et `InventoryScreen` (onglets, liste, détail, E Manger / Équiper / Ôter, X Jeter) ; champs `emplacement`, `accepte`, `contenance`, `compte` dans les fiches ; sac à herbes et chaperon (icônes) ; paquetage de départ *(proposé)* ; la lanterne n'éclaire que tenue ; glyphe « × » ; 10 tests (149 au total) ; D-046. Jeter fait disparaître l'objet jusqu'à M3-3.*
-- [ ] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
+- [ ] M3-3 **Prendre et poser** *(en cours, claude/m3-prendre-poser)* : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
   *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
 - [ ] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
   *Fin : tests du lecteur (condition sur l'inventaire, don, prise refusée si on n'a pas l'objet) ; capture d'un échange.*
