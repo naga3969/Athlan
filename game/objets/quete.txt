@@ -1,0 +1,8 @@
+# Objets de quête (M3-1). Ils ne se jettent pas et ne se vendent pas.
+# Format : LISEZMOI.md
+
+== lettre_cachetee
+nom : Lettre cachetée
+poids : 0,02
+valeur : aucune
+Une lettre pliée, fermée d'un cachet de cire rouge. Le nom écrit dessus est à demi effacé.

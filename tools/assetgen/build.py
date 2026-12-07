@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.14.0
+"""assetgen.build — version 0.15.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -8,6 +8,7 @@ Sorties :
 - game/assets/**.png (+ *_n.png = normal maps)
 - game/assets/manifest.json (lu par le jeu)
 - docs/apercu_assets.png (planche de relecture)
+- docs/apercu_objets.png (icônes d'objets et leurs noms, M3-1)
 """
 import json
 import os
@@ -24,6 +25,7 @@ import characters  # noqa: E402
 import courtyard  # noqa: E402,F401  (enregistre les props de la cour dans props.PROPS)
 import village  # noqa: E402,F401  (enregistre les props de Crest-Ogel dans props.PROPS)
 import interior  # noqa: E402
+import items  # noqa: E402
 import forge  # noqa: E402,F401  (enregistre la forge du maréchal-ferrant dans props.PROPS)
 import furniture  # noqa: E402,F401  (enregistre le mobilier des intérieurs dans props.PROPS, M2-6)
 import lake  # noqa: E402,F401  (enregistre le ponton, la barque et le séchoir dans props.PROPS)
@@ -33,7 +35,7 @@ import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 import ui  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.14.0"
+VERSION = "0.15.0"
 
 
 def contact_sheet(manifest):
@@ -92,6 +94,7 @@ def main():
         "ambient": ambient.build(),
         "ui": ui.build(),
         "interior": interior.build(),
+        "items": items.build(),
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)

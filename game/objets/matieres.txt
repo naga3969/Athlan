@@ -1,0 +1,28 @@
+# Matières premières — objets de départ (M3-1). Noms, poids, valeurs et descriptions proposés.
+# Format : LISEZMOI.md
+
+== buche
+nom : Bûche
+poids : 2,5
+valeur : 1 piastre
+types : bois
+Une bûche de mélèze fendue, sèche et odorante.
+
+== cuir
+nom : Peau tannée
+poids : 3
+valeur : 6 deniers
+Une peau de chèvre tannée à l'écorce, souple et encore un peu raide sur les bords.
+
+== laine
+nom : Pelote de laine
+poids : 0,5
+valeur : 3 deniers
+Une pelote de laine écrue, filée au rouet, qui sent encore le suint.
+
+== minerai_fer
+nom : Minerai de fer
+poids : 3
+valeur : 6 piastres
+types : minerai
+Un bloc de roche veiné de rouille. Il faudra un bon feu pour en tirer quelque chose.

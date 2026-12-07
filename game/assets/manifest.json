@@ -1,6 +1,6 @@
 {
-  "version": "0.14.0",
-  "palette_version": "0.11.0",
+  "version": "0.15.0",
+  "palette_version": "0.12.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -2420,5 +2420,28 @@
       "cap": "#a3926f",
       "glass": "#56636e"
     }
+  },
+  "items": {
+    "pain_seigle": "res://assets/items/pain_seigle.png",
+    "fromage": "res://assets/items/fromage.png",
+    "pomme": "res://assets/items/pomme.png",
+    "truite": "res://assets/items/truite.png",
+    "faucille": "res://assets/items/faucille.png",
+    "hache": "res://assets/items/hache.png",
+    "couteau": "res://assets/items/couteau.png",
+    "canne_peche": "res://assets/items/canne_peche.png",
+    "lanterne": "res://assets/items/lanterne.png",
+    "chandelle": "res://assets/items/chandelle.png",
+    "couverture": "res://assets/items/couverture.png",
+    "corde": "res://assets/items/corde.png",
+    "cle_fer": "res://assets/items/cle_fer.png",
+    "lettre_cachetee": "res://assets/items/lettre_cachetee.png",
+    "arnica": "res://assets/items/arnica.png",
+    "gentiane": "res://assets/items/gentiane.png",
+    "millepertuis": "res://assets/items/millepertuis.png",
+    "buche": "res://assets/items/buche.png",
+    "cuir": "res://assets/items/cuir.png",
+    "laine": "res://assets/items/laine.png",
+    "minerai_fer": "res://assets/items/minerai_fer.png"
   }
 }

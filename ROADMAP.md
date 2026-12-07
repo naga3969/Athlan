@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.33.1 — 2026-12-07
+Version : 0.34.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -175,10 +175,11 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-0 Découpage de M3 et fiche C-6 (inventaire) proposée.
   *Fin : tâches M3-1 à M3-9 écrites avec leur critère de fin ; fiche « proposée » dans `MECANIQUES.md` ; questions dans `QUESTIONS.md`.*
   *Fait (PR claude/m3-decoupage) : neuf tâches ; fiche « Inventaire et objets » (objets en texte, poids plutôt que cases, équipement minimal, écran de liste, coffres à deux colonnes, objets au sol, vol noté, `[si a …]` / `~ donne` / `~ prends` dans les dialogues) ; INBOX triée (caractéristiques, alchimie, ordre de la piste C) ; D-044 ; Q19 à Q21. À relire par Antoine : la fiche (la fusion la valide), Q20 (poids ou cases).*
-- [ ] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format. — **en cours** (claude/m3-objets, avec le report des réponses à Q19, Q20, Q21).
+- [x] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format.
   *Fin : test (lecture d'une fiche, ligne fautive refusée, icône présente pour chaque objet) ; planche d'aperçu des icônes.*
-- [ ] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
-  *Fin : tests (ajouter, empiler, retirer, poids et surcharge, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
+  *Fait (PR claude/m3-objets) : 21 objets en sept fichiers (une fiche en bloc par objet, avec un champ `types` pour les sacs spécialisés), `ItemDB` et `Money` (valeurs en piastres), 21 icônes (`tools/assetgen/items.py`), planche `docs/apercu_objets.png` ; 5 tests (139 au total) ; réponses à Q19, Q20, Q21 reportées (`docs/monde/monnaie.md`, fiche inventaire) ; D-045 ; Q22, Q23. Rien ne s'affiche encore en jeu : l'écran d'inventaire est M3-2.*
+- [ ] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
+  *Fin : tests (ajouter, empiler, retirer, poids et surcharge, sac spécialisé qui allège son type et refuse les autres, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
 - [ ] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
   *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
 - [ ] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
@@ -201,7 +202,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 **Ordre** (INBOX du 2026-12-07) : C-6 et C-7 passent avant C-2 ; C-7 est un très gros morceau, découpé en une fiche par métier (C-7a). C-5a passe avant M3-6, qui en dépend.
 
 - [ ] C-1 **Compétences et caractéristiques** du personnage, sans niveaux (VISION § 7), avec le choix d'origine au départ (VISION § 8) ; base commune au combat, au commerce et à la réputation.
-  *Précisions d'Antoine (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité (peut-être d'autres), de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (`MECANIQUES.md` § Idées, « Caractéristiques et jets »). Force : Q19.*
+  *Précisions d'Antoine (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité (peut-être d'autres), de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (`MECANIQUES.md` § Idées, « Caractéristiques et jets »). Q19 : la « Force » est la Constitution ; jet de 1 à 100, −10 par point de difficulté, réussi sous le total.*
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
