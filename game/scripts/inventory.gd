@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -12,7 +12,8 @@ extends RefCounted
 ## peut plus rien ramasser (M3-3).
 ##
 ## L'inventaire du héros est gardé ici (`Inventory.hero()`), comme les faits : il survit aux
-## changements de carte (le héros est recréé à chaque carte). La sauvegarde (M3-5) écrira `to_dict()`.
+## changements de carte (le héros est recréé à chaque carte). La sauvegarde (M3-5) écrit `to_dict()`
+## et relit `from_dict()`.
 
 ## Charge de base, en grammes (≈ 30 kg proposés ; la Constitution la modifiera, C-1).
 const BASE_CAPACITY_G := 30000
@@ -327,6 +328,51 @@ func categories() -> PackedStringArray:
 func to_dict() -> Dictionary:
 	return {"main": main.duplicate(), "bags": bags.duplicate(true), "equipped": equipped.duplicate(),
 		"purse": purse, "capacity_g": capacity_g}
+
+
+## Inventaire relu d'une sauvegarde (M3-5). Un objet qui n'existe plus dans les fiches est laissé
+## de côté (son identifiant va dans `dropped_ids`) ; les nombres lus en JSON redeviennent entiers.
+static func from_dict(d: Dictionary, dropped_ids: PackedStringArray = []) -> Inventory:
+	var inv := Inventory.new()
+	inv.main = _counts(d.get("main", {}), dropped_ids)
+	var bags_in: Dictionary = d.get("bags", {}) if d.get("bags") is Dictionary else {}
+	for s in BAG_SLOTS:
+		var b: Dictionary = bags_in.get(s, {}) if bags_in.get(s) is Dictionary else {}
+		inv.bags[s] = {"id": _known(str(b.get("id", "")), dropped_ids), "items": _counts(b.get("items", {}), dropped_ids)}
+	var eq: Dictionary = d.get("equipped", {}) if d.get("equipped") is Dictionary else {}
+	for s in EQUIP_SLOTS:
+		inv.equipped[s] = _known(str(eq.get(s, "")), dropped_ids)
+	inv.purse = maxi(int(d.get("purse", 0)), 0)
+	inv.capacity_g = int(d.get("capacity_g", BASE_CAPACITY_G))
+	return inv
+
+
+## Remplace l'inventaire du héros (chargement d'une sauvegarde).
+static func set_hero(inv: Inventory) -> void:
+	_hero = inv
+
+
+static func _counts(raw, dropped_ids: PackedStringArray) -> Dictionary:
+	var out := {}
+	if not raw is Dictionary:
+		return out
+	for id in raw:
+		var n := int(raw[id])
+		if n <= 0:
+			continue
+		if ItemDB.has(str(id)):
+			out[str(id)] = n
+		elif not dropped_ids.has(str(id)):
+			dropped_ids.append(str(id))
+	return out
+
+
+static func _known(id: String, dropped_ids: PackedStringArray) -> String:
+	if id.is_empty() or ItemDB.has(id):
+		return id
+	if not dropped_ids.has(id):
+		dropped_ids.append(id)
+	return ""
 
 
 # --- Interne ---------------------------------------------------------------------------------

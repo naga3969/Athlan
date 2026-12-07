@@ -1,8 +1,11 @@
-# version 0.1.0
+# version 0.2.0
 extends SceneTree
 ## Lanceur de tests sans dépendance.
 ##   godot --headless --path game -s res://tests/run_tests.gd
 ## Code de sortie 0 = tout passe, 1 = au moins un échec.
+
+const TEST_SLOT := "user://essai_sauvegarde.json"
+const TEST_AUTO := "user://essai_sauvegarde_auto.json"
 
 var _passed := 0
 var _failed := 0
@@ -13,6 +16,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Les tests ne touchent pas aux sauvegardes du joueur (M3-5 : sauvegarde auto aux portes).
+	SaveGame.slot_path = TEST_SLOT
+	SaveGame.auto_path = TEST_AUTO
 	var files: Array[String] = []
 	for f in DirAccess.get_files_at("res://tests"):
 		if f.begins_with("test_") and f.ends_with(".gd") and f != "test_case.gd":

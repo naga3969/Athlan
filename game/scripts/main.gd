@@ -1,4 +1,4 @@
-# version 0.18.0
+# version 0.19.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -19,6 +19,8 @@ extends Node2D
 ## --purse="1 ob 3 deniers" remplit la bourse (M3-3b) ; --purse-hover y pose la souris (noms des pièces).
 ## --drop=pomme,pain_seigle jette ces objets aux pieds du héros, puis --step=x,y le déplace de x,y px
 ## (M3-3 : photographier un objet au sol) ; avec --interact, un coffre ouvre sa fenêtre.
+## --pause ouvre le menu Échap (M3-5) ; --pause-row=2 y choisit la ligne (1 = la première) et
+## --pause-do la choisit (E) ; --save sauvegarde la partie avant (emplacement du joueur).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -49,6 +51,10 @@ var town: TownLife
 ## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
 var interior: Interior
 var doors: Array[Door] = []
+## Menu Échap (M3-5) : reprendre, sauvegarder, charger, quitter.
+var pause_menu: PauseMenu
+## Sauvegarde automatique au passage des portes (M3-5) ; coupée pendant une capture.
+var autosave := true
 ## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
 var fader: ColorRect
 ## Vrai pendant un passage de porte (fondu, chargement) : une seconde porte est ignorée.
@@ -188,6 +194,9 @@ func load_map(m: MapData) -> void:
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
+	pause_menu = PauseMenu.new()
+	pause_menu.setup(self)
+	add_child(pause_menu)
 
 
 ## Pose une pile au sol (nœud GroundItem) ; `index` = rang de la pile sur sa case.
@@ -257,23 +266,70 @@ func go_through(door: Door) -> void:
 		await _fade_to(0.0)
 		travelling = false
 		return
-	var keep := {"hour": day_night.hour, "day": day_night.day, "speed": day_night.time_speed,
-		"hero_speed": hero.speed_factor, "ghost": hero.ghost, "ambience": ambience.enabled}
+	var keep := _keep_settings()
 	load_map(m)
-	day_night.day = keep["day"]
-	day_night.set_hour(keep["hour"])
-	debug_menu.set_time_speed(keep["speed"] * 60.0)
-	debug_menu.set_hero_speed(keep["hero_speed"])
-	debug_menu.set_ghost(keep["ghost"])
-	ambience.set_enabled(keep["ambience"])
+	_restore_settings(keep, keep["day"], keep["hour"])
 	var to: Vector2i = link["door"]
 	var sill := m.threshold(to)
 	hero.position = m.cell_to_feet(sill)
 	hero.sprite.direction = CharacterSprite.direction_from(Vector2(sill - to))
 	camera.reset_smoothing()
+	if autosave:
+		var err := save_game(SaveGame.auto_path)  # M3-5 : à chaque porte franchie
+		if not err.is_empty():
+			push_warning(err)
 	await get_tree().process_frame
 	await _fade_to(0.0)
 	travelling = false
+
+
+## Heure, jour et réglages du menu de débogage, à garder quand la carte est rechargée.
+func _keep_settings() -> Dictionary:
+	return {"hour": day_night.hour, "day": day_night.day, "speed": day_night.time_speed,
+		"hero_speed": hero.speed_factor, "ghost": hero.ghost, "ambience": ambience.enabled}
+
+
+func _restore_settings(keep: Dictionary, day: int, hour: float) -> void:
+	day_night.day = day
+	day_night.set_hour(hour)
+	debug_menu.set_time_speed(keep["speed"] * 60.0)
+	debug_menu.set_hero_speed(keep["hero_speed"])
+	debug_menu.set_ghost(keep["ghost"])
+	ambience.set_enabled(keep["ambience"])
+
+
+## Sauvegarde la partie (M3-5) dans `path` (par défaut l'emplacement du joueur). Rend "" si tout
+## va bien, sinon le message d'erreur.
+func save_game(path := SaveGame.slot_path) -> String:
+	return SaveGame.write(path, SaveGame.capture(self))
+
+
+## Charge une sauvegarde (M3-5) : la partie en cours est remplacée par celle du fichier (faits,
+## PNJ, inventaire, coffres, objets au sol, carte, case et regard du héros, jour et heure). Les
+## réglages du menu de débogage restent ceux du moment. Rend "" si tout va bien, sinon le message
+## d'erreur : la partie en cours n'a alors pas changé.
+func load_game(path := SaveGame.slot_path) -> String:
+	var r := SaveGame.read(path, map_override)
+	if r.has("error"):
+		return r["error"]
+	var d: Dictionary = r["data"]
+	var keep := _keep_settings()
+	# Les PNJ de la carte qu'on quitte ne doivent pas réécrire leur état par-dessus la sauvegarde.
+	if town != null and is_instance_valid(town):
+		town.set_process(false)
+	town = null
+	var dropped := SaveGame.restore_state(d)
+	for id in dropped:
+		push_warning("Sauvegarde : l'objet « %s » n'existe plus, laissé de côté." % id)
+	var m: MapData = r["map"]
+	load_map(m)
+	_restore_settings(keep, maxi(int(d["day"]), 1), float(d["hour"]))
+	var h: Dictionary = d["hero"]
+	hero.position = Vector2(float(h.get("x", 0.0)), float(h.get("y", 0.0)))
+	var facing := str(h.get("facing", "down"))
+	hero.sprite.direction = facing if facing in ["up", "down", "left", "right"] else "down"
+	camera.reset_smoothing()
+	return ""
 
 
 ## Replace les PNJ d'après l'heure courante, comme au début d'une partie (captures).
@@ -298,6 +354,7 @@ func _handle_capture_args(args: Dictionary) -> void:
 	if not args.has("capture"):
 		return
 	debug_menu.set_time_speed(0.0)  # heure fixe pendant une capture
+	autosave = false
 	if args.has("phase"):
 		day_night.set_phase(int(args["phase"]))
 	if args.has("hour"):
@@ -360,6 +417,17 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
+	if args.has("save"):
+		var err := save_game()
+		if not err.is_empty():
+			push_error("--save : " + err)
+	if args.has("pause"):
+		await get_tree().process_frame
+		pause_menu.open()
+		if args.has("pause-row"):
+			pause_menu.select(int(args["pause-row"]) - 1)
+		if args.has("pause-do"):
+			pause_menu.activate()
 	var frames := int(args.get("frames", "20"))
 	var img: Image
 	if args.has("overview"):

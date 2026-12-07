@@ -1,10 +1,10 @@
-# version 0.1.0
+# version 0.2.0
 class_name Townsfolk
 extends RefCounted
 ## Où sont les PNJ qui ont un emploi du temps (M2-7), y compris sur les cartes qui ne sont pas
 ## chargées. Le monde ne garde qu'une carte à la fois : la scène (TownLife) fait marcher les PNJ
 ## de la carte courante ; les autres « sautent » d'un lieu à l'autre sans calculer leurs pas.
-## État de partie, comme Facts (la sauvegarde, M3, l'écrira).
+## État de partie, comme Facts : la sauvegarde (M3-5) l'écrit (`to_dict()`) et le relit (`from_dict()`).
 ##
 ## État d'un PNJ : {map, cell, slot, arrived, hidden}
 ##   map, cell : où il est (ou, s'il n'est pas arrivé, le seuil par où il entre dans `map`) ;
@@ -95,3 +95,30 @@ static func reset_schedules() -> void:
 static func clear() -> void:
 	states.clear()
 	hold = false
+
+
+## États des PNJ, prêts pour une sauvegarde (cases en [x, y]).
+static func to_dict() -> Dictionary:
+	var out := {}
+	for npc: String in states:
+		var st: Dictionary = states[npc]
+		out[npc] = {"map": st["map"], "cell": [st["cell"].x, st["cell"].y], "slot": st["slot"],
+			"arrived": st["arrived"], "hidden": st["hidden"]}
+	return out
+
+
+## Relit les états d'une sauvegarde. Un PNJ qui n'a plus d'emploi du temps, ou dont la tranche
+## n'existe plus, est oublié : il sera replacé d'après l'heure, comme en début de partie.
+static func from_dict(d: Dictionary) -> void:
+	states.clear()
+	for npc in d:
+		var st = d[npc]
+		var s := schedule(str(npc))
+		if s == null or not st is Dictionary:
+			continue
+		var c = st.get("cell", [])
+		var slot := int(st.get("slot", -1))
+		if not c is Array or c.size() != 2 or slot < 0 or slot >= s.entries.size():
+			continue
+		states[str(npc)] = {"map": str(st.get("map", "")), "cell": Vector2i(int(c[0]), int(c[1])),
+			"slot": slot, "arrived": bool(st.get("arrived", true)), "hidden": bool(st.get("hidden", false))}

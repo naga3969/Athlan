@@ -1,9 +1,9 @@
-# version 0.1.0
+# version 0.2.0
 class_name Facts
 extends RefCounted
 ## Faits retenus pendant la partie (M2-3) : « a_parle_aubergiste », « a_mange_soupe »…
 ## Posés et lus par les dialogues (`~ retiens`, `[si …]`). Ils durent le temps de la partie ;
-## la sauvegarde (M3) les écrira tels quels (`all()`).
+## la sauvegarde (M3-5) les écrit tels quels (`all()`) et les relit (`set_all()`).
 
 static var _facts: Dictionary = {}
 
@@ -28,3 +28,10 @@ static func all() -> PackedStringArray:
 
 static func clear() -> void:
 	_facts.clear()
+
+
+## Remplace tous les faits (chargement d'une sauvegarde).
+static func set_all(list: PackedStringArray) -> void:
+	_facts.clear()
+	for f in list:
+		_facts[f] = true

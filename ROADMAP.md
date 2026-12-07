@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.39.0 — 2026-12-07
+Version : 0.41.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -190,8 +190,10 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
   *Fin : tests du lecteur (condition sur l'inventaire, don, prise refusée si on n'a pas l'objet) ; capture d'un échange.*
   *Fait (PR claude/m3-pieces-echanges) : `[si a objet]`, `[si a N objet]`, `[si a 2 deniers]`, `~ donne`, `~ prends` (tout ou rien) ; `Inventory.give_away` et `pay` ; notification `ExchangeNotice` (dialogues et objets ramassés) ; soupe de l'aubergiste à un denier, chandelle contre pain avec la servante *(proposés)* ; `LISEZMOI.md` ; 6 tests (163 au total) ; D-048.*
-- [ ] M3-5 **Sauvegarde** : tout l'état de la partie (carte, case, regard, heure, jour, faits, PNJ, inventaire, coffres, objets au sol) dans `user://` (aussi dans la version web) ; menu **Échap** (Reprendre, Sauvegarder, Charger, Quitter) ; un emplacement de sauvegarde plus une sauvegarde automatique au passage des portes ; numéro de version du format, refus propre d'une sauvegarde illisible.
+- [x] M3-5 **Sauvegarde** : tout l'état de la partie (carte, case, regard, heure, jour, faits, PNJ, inventaire, coffres, objets au sol) dans `user://` (aussi dans la version web) ; menu **Échap** (Reprendre, Sauvegarder, Charger, Quitter) ; un emplacement de sauvegarde plus une sauvegarde automatique au passage des portes ; numéro de version du format, refus propre d'une sauvegarde illisible.
   *Fin : test aller-retour (sauvegarder, changer l'état, recharger : tout est revenu) ; capture du menu.*
+  *Fait (PR claude/m3-sauvegarde) : `SaveGame` (JSON lisible dans `user://`, format 1, vérification complète avant chargement), `to_dict()` / `from_dict()` pour les faits, les PNJ, l'inventaire et les objets du monde ; menu Échap `PauseMenu` (Reprendre, Sauvegarder, Charger, Charger l'auto, Quitter avec confirmation ; moment sauvegardé à droite) ; sauvegarde auto à chaque porte ; 3 tests (166 au total) ; D-049, Q25.*
+
 - [ ] M3-6 **Quêtes** (après la fiche C-5a) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
   *Fin : tests (une quête démarre sur un fait, avance d'étape, se termine) ; captures du journal.*
 - [ ] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
