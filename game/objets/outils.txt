@@ -1,0 +1,37 @@
+# Outils — objets de départ (M3-1). Noms, poids, valeurs et descriptions proposés.
+# Format : LISEZMOI.md
+
+== faucille
+nom : Faucille
+poids : 0,6
+valeur : 6 deniers
+types : outil
+Une lame courbe au tranchant entretenu, pour couper les herbes et les plantes sans les arracher.
+
+== hache
+nom : Hache
+poids : 1,8
+valeur : 1 liard 4 deniers
+types : outil
+Une hache de bûcheron au manche de frêne, noirci par les mains.
+
+== couteau
+nom : Couteau
+poids : 0,2
+valeur : 3 deniers
+types : outil
+Un couteau à manche de cuir rivé. Il sert à tout : le pain, la corde, le gibier.
+
+== canne_peche
+nom : Canne à pêche
+poids : 0,8
+valeur : 2 deniers
+types : outil
+Une longue perche de noisetier, une ligne de crin et un flotteur de liège peint.
+
+== lanterne
+nom : Lanterne
+poids : 1,2
+valeur : 1 liard
+types : lumiere
+Une lanterne de fer aux vitres de corne. Elle éclaire les chemins de nuit et ne craint pas le vent.

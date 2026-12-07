@@ -1,0 +1,27 @@
+# Objets du quotidien — objets de départ (M3-1). Noms, poids, valeurs et descriptions proposés.
+# Format : LISEZMOI.md
+
+== chandelle
+nom : Chandelle de suif
+poids : 0,1
+valeur : 4 piastres
+types : lumiere
+Une chandelle de suif dans son bougeoir de laiton. Elle fume un peu et sent le mouton.
+
+== couverture
+nom : Couverture de laine
+poids : 2
+valeur : 4 deniers
+Une couverture de laine teinte à la garance, rayée d'ocre. Lourde, mais chaude au bivouac.
+
+== corde
+nom : Corde de chanvre
+poids : 1,5
+valeur : 2 deniers
+Dix toises de corde de chanvre, bien roulées.
+
+== cle_fer
+nom : Clé de fer
+poids : 0,1
+valeur : 2 piastres
+Une clé de fer forgé, au panneton simple. Elle doit bien ouvrir quelque chose.

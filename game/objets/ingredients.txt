@@ -1,0 +1,24 @@
+# Ingrédients — plantes de départ (M3-1). Noms, poids, valeurs et descriptions proposés ;
+# leurs composants viendront avec la botanique et l'alchimie (C-7).
+# Format : LISEZMOI.md
+
+== arnica
+nom : Arnica
+poids : 0,05
+valeur : 3 piastres
+types : plante
+Une fleur jaune des prés d'altitude. Les anciens en frottent les coups et les foulures.
+
+== gentiane
+nom : Gentiane
+poids : 0,05
+valeur : 4 piastres
+types : plante
+De petites trompettes d'un bleu profond, qui ne poussent qu'au-dessus des derniers mélèzes.
+
+== millepertuis
+nom : Millepertuis
+poids : 0,05
+valeur : 2 piastres
+types : plante
+Des grappes de fleurs jaunes aux feuilles piquées de points clairs quand on les tient au jour.

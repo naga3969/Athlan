@@ -1,50 +1,38 @@
 # Questions ouvertes
 
-Version : 0.14.0 — 2026-12-07
+Version : 0.15.0 — 2026-12-07
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q19 — Caractéristiques : et la Force ?
-Ta liste (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité. Mais ton exemple du précipice repose sur « athlète (force) ». Faut-il ajouter la **Force** (six caractéristiques), ou l'athlétisme repose-t-il sur la Constitution ou la Dextérité ? Et je lis le jet comme un **dé de 1 à 100**, chaque point de difficulté valant −10, réussite si le dé est **sous** le total (40 → il faut 39 ou moins) : c'est bien ça ?
-*Bloque : rien tout de suite (la fiche C-1).*
+### Q22 — La monnaie : graphies et métaux
+Ta réponse à Q21 écrit une fois « liar » et une fois « liard » : je retiens **liard** (le nom de l'ancienne pièce française), sauf avis contraire. Tu donnes le métal du denier (bronze) et du liard (argent) : l'**ob** et le **tournoi** sont-ils en or ? Et la **piastre**, en cuivre ? Enfin, au pluriel : « des obs » ou « des ob » ?
+*Bloque : rien (j'écris « liard », « des obs », et je dessinerai l'ob en or s'il le faut).*
 
-oui c'est bien ca pour le calcul. je me suis tromper pour moi force = constitution
-
-### Q20 — Inventaire : au poids ou en cases ?
-La fiche « Inventaire et objets » (`MECANIQUES.md`, C-6) propose un sac **au poids** (≈ 30 kg, plus selon la Constitution ; trop chargé, on marche lentement), à la *Kingdom Come*, plutôt qu'une **grille de cases** à la *Diablo* où l'on range les objets selon leur taille. Le poids est plus réaliste et pousse à revenir déposer au camp ou chez soi ; la grille est plus « jeu ». Ça te va ?
-*Bloque : M3-2 (le sac). Sans réponse, j'applique le poids.*
-
-alors c'est une bonne question l'invenaire a cases est tres contraignant mais a poid est trop libre et four tout j'aimerais un inventaire a poid mais avec des spécialité. je m'explique: un sac global a poids puis des sac specialisé que l'on peut gagener et equipé en fonctione de nos besioin un sac a herbe un sac a potion un cassier a poisson. c'est sac son aussi a poid mais reduit le poid si l'objet est du bon type. 
-
-### Q21 — La monnaie de l'Empire
-Les notes ne nomment pas la monnaie. Pour M3 j'écris « pièces » (la bourse). Veux-tu des noms (une pièce d'or, d'argent, de cuivre, comme l'écu, le sou et le denier) ? Je peux en proposer, marqués *(proposé)*.
-*Bloque : rien (« pièces » en attendant).*
-
-voici les differente monnais de l'empire : 
-16 Piastre = 1 denier
-8 denier (piece de bronze) = 1 liar
-16 liar (piece d’argent) = 1 Ob 
-8 Ob = 1 tournoi
-
-
-1 piastre = 40 centime 
-1 denier = un repas 6 euro
-1 liard  = deux ou trois nuit dans une auberge 50 euro
-1 ob  = un salaire de paysan 800 euro
-1 tournoi = un attelage ( 2 chevaux + carriole et sangle)
-
-apres il y a les monnais etrangaire
-
+### Q23 — Les sacs spécialisés : combien à la fois, et combien ils allègent ?
+J'ai écrit ta réponse à Q20 dans la fiche inventaire (`MECANIQUES.md` § « Ce qu'on porte »), avec des chiffres **proposés** : on porte **deux** sacs spécialisés au départ (ceinture et bandoulière), un sac ordinaire compte **la moitié** du poids des objets de son type, un meilleur sac moins encore ; un objet d'un autre type n'y entre pas (il va dans le sac principal). Ça te va, ou veux-tu qu'on puisse y mettre n'importe quoi au poids plein ?
+*Bloque : rien tout de suite ; M3-2 suivra la fiche si la PR est fusionnée.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
-oui je rajouterais au fur et a mesure hesite pas remonter si c'est bloquant ou si tu a un manque de vision 
+Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q21 — La monnaie de l'Empire
+Réponse (dans QUESTIONS.md, 2026-12-07) : 16 piastres = 1 denier (pièce de bronze) ; 8 deniers = 1 liard (pièce d'argent) ; 16 liards = 1 ob ; 8 obs = 1 tournoi. Ordres de grandeur : 1 piastre ≈ 40 centimes, 1 denier ≈ un repas (6 €), 1 liard ≈ deux ou trois nuits à l'auberge (50 €), 1 ob ≈ un salaire de paysan (800 €), 1 tournoi ≈ un attelage (deux chevaux, carriole et sangles). Il y a aussi des monnaies étrangères.
+→ `docs/monde/monnaie.md`, `docs/monde/glossaire.md`, valeurs des objets en piastres (`game/objets/LISEZMOI.md`, D-045). Graphies et métaux : Q22.
+
+### Q20 — Inventaire : au poids ou en cases ?
+Réponse (dans QUESTIONS.md, 2026-12-07) : la grille est trop contraignante, le poids seul trop libre et fourre-tout ; un **sac global au poids**, plus des **sacs spécialisés** qu'on gagne et qu'on équipe selon ses besoins (sac à herbes, sac à potions, casier à poissons) ; eux aussi au poids, mais ils **réduisent le poids** des objets du bon type.
+→ `MECANIQUES.md` § Inventaire et objets (« Ce qu'on porte »), `ROADMAP.md` M3-2, étiquettes de type dans les fiches d'objets (M3-1, D-045). Chiffres proposés : Q23.
+
+### Q19 — Caractéristiques : et la Force ?
+Réponse (dans QUESTIONS.md, 2026-12-07) : « oui c'est bien ça pour le calcul ; je me suis trompé : pour moi force = constitution ».
+→ `MECANIQUES.md` § Idées (« Caractéristiques et jets ») et `ROADMAP.md` C-1 : cinq caractéristiques, l'athlétisme repose sur la Constitution ; jet de 1 à 100, chaque point de difficulté vaut −10, réussite si le dé est sous le total.
 
 ### Q18 — Des noms pour les habitants ?
 Réponse (dans QUESTIONS.md, 2026-12-07) : « ce sera à mettre dans une seconde partie "vie", où ce sera plus avancé ; pour les PNJ on construira leur caractère et leur histoire ; pour l'instant on reste comme ça, c'est bon ».

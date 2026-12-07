@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.32.0 — 2026-12-07
+Version : 0.33.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-1 Objets, et réponses à Q19 à Q21 (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #33 fusionnée), aucune PR ouverte ni commentée, `main` vert (134 tests) ; INBOX vide, mais Antoine a répondu dans `QUESTIONS.md` à Q19 (Force = Constitution, lecture du jet confirmée), Q20 (sac global au poids **et sacs spécialisés** qui allègent leur type), Q21 (monnaie : piastre, denier, liard, ob, tournoi) et Q10 (il complétera VISION au fil de l'eau). Réponses reportées : `docs/monde/monnaie.md`, glossaire, fiche inventaire, C-1, M3-2. M3-1 : 21 objets en texte (`game/objets/`), `ItemDB` et `Money`, 21 icônes, planche `docs/apercu_objets.png` ; 5 tests (139 au total). D-045, Q22 (graphies et métaux), Q23 (chiffres des sacs).
+- Appris / piégeux : à 16 × 16, un motif régulier (brins de laine en diagonale tous les 3 px) devient un damier : dessiner à la main les courbes. Deux icônes de même forme (bûche, cuir roulé) se confondent à l'échelle 1 : changer la silhouette (peau étendue). Des entailles courtes sur une miche font un visage. Lire les icônes **sur le fond des panneaux** (`wood_dark`), là où elles vivront : les fers sombres y restent lisibles grâce au gris clair du tranchant. Une seconde planche d'aperçu doit être écartée par `verify.py`, sinon elle compte comme un asset « absent du dépôt ».
+- Prochaine étape : M3-2 (le sac, les sacs spécialisés et l'écran d'inventaire), après la fusion et si possible la réponse à Q23.
 
 ## 2026-12-07 — M3-0 Découpage de M3 et C-6 Inventaire (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #32 fusionnée à 7 h 50), aucune PR ouverte, `main` vert (134 tests). INBOX triée : caractéristiques → `MECANIQUES.md` § Idées, C-1, Q19 (la Force manque à la liste) ; alchimie → § Idées, C-7a ; « C-6 et C-7 avant C-2 » → piste C réordonnée ; réponse à Q18 reportée. Lot de documentation : M3 découpé en neuf tâches (M3-1 à M3-9), fiche « Inventaire et objets » proposée (C-6), C-5a ajoutée avant les quêtes ; D-044 ; Q19 à Q21.

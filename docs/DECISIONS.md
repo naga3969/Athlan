@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.32.0 — 2026-12-07
+Version : 0.33.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-045 — Objets : fiches en blocs, valeurs en piastres, types pour les sacs, icônes en grilles de lettres (2026-12-07)
+- **Fiches en blocs** (`== id`, puis `nom :`, `poids :`, `valeur :`, `types :`, puis la description) plutôt qu'« une ligne par objet » comme le proposait la fiche C-6 : une ligne à six colonnes devient illisible dès que la description est longue, et la qualité, les composants ou la fraîcheur (C-7) s'ajouteront comme de nouveaux champs sans casser les fichiers. Même esprit que les dialogues (D-031). Un fichier par catégorie : le nom du fichier est la catégorie.
+- **Nombres entiers** : le poids est gardé en **grammes**, la valeur en **piastres** (la plus petite pièce, Q21). Pas de flottant qui dérive quand on additionne cent plantes. `Money` lit « 1 liard 4 deniers » et écrit dans les plus grandes pièces possibles.
+- **Types** (`plante`, `poisson`…) : étiquettes libres dans la fiche ; ce sont elles que regarderont les sacs spécialisés de la réponse à Q20 (M3-2). Le jeu ne les contrôle pas contre une liste : un type ne fait rien tant qu'aucun sac ou métier ne le lit.
+- **Icônes dessinées au pixel** dans des grilles de lettres (`tools/assetgen/items.py`), une lettre par couleur de la palette, plutôt que modelées par le bruit et le relief comme les décors : à 16 × 16, chaque pixel compte et un volume calculé devient une tache. Le contour sombre est ajouté par le générateur, côté ombre seulement (DA). Les icônes entrent au manifeste (`items`) ; `verify.py` compare aussi la planche des icônes à part.
+- **Valeurs et descriptions proposées** à partir des ordres de grandeur d'Antoine (un repas ≈ 1 denier) ; elles se corrigent dans les fichiers, sans code.
+- À revoir : le format quand arriveront qualité et composants ; des icônes de 24 px si l'écran d'inventaire les montre en grand (M3-2).
 
 ## D-044 — Découpage de M3 : objets en texte, sauvegarde avant les quêtes, une fiche quêtes à part (2026-12-07)
 - **Ordre** : objets (M3-1), sac (M3-2), coffres et sol (M3-3), dialogues qui donnent et prennent (M3-4), **sauvegarde** (M3-5), quêtes (M3-6), mini-carte (M3-7), petite quête de démonstration (M3-8), passe de DA (M3-9). La sauvegarde vient dès que l'inventaire existe et **avant** les quêtes : chaque système ajouté ensuite y branche son état tout de suite, au lieu de tout reprendre à la fin.

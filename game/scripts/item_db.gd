@@ -1,0 +1,210 @@
+# version 0.1.0
+class_name ItemDB
+extends RefCounted
+## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
+## Format complet : `game/objets/LISEZMOI.md`.
+##
+##   == pain_seigle               ouvre la fiche d'un objet (identifiant)
+##   nom : Pain de seigle         champs : nom, poids (kg), valeur (pièces), types
+##   Une miche dense et brune…    toute autre ligne : la description
+##   # …                          commentaire
+##
+## Un objet est un Dictionary : {id, name, category, weight_g (grammes, entier),
+## value (piastres, entier), tags (PackedStringArray), description, icon (chemin), file, line}.
+
+const FOLDER := "res://objets"
+## Catégories, dans l'ordre des onglets de l'inventaire ; une par fichier.
+const CATEGORIES := ["outils", "armes", "vetements", "nourriture", "ingredients", "matieres", "objets", "quete"]
+const CATEGORY_NAMES := {
+	"outils": "Outils", "armes": "Armes", "vetements": "Vêtements", "nourriture": "Nourriture",
+	"ingredients": "Ingrédients", "matieres": "Matières", "objets": "Objets", "quete": "Quête",
+}
+const FIELDS := ["nom", "poids", "valeur", "types"]
+
+static var _items: Dictionary = {}
+static var _errors: PackedStringArray = []
+static var _loaded := false
+## Les textures d'icônes sont gardées ici : une texture libérée s'affiche en blanc (JOURNAL M2-9).
+static var _icons: Dictionary = {}
+static var _id_re: RegEx
+static var _field_re: RegEx
+static var _weight_re: RegEx
+
+
+static func _regexes() -> void:
+	if _id_re == null:
+		_id_re = RegEx.create_from_string("^[a-z0-9_]+$")
+		_field_re = RegEx.create_from_string("^([a-zàâçéèêëîïôûù]+)\\s*:\\s*(.*)$")
+		_weight_re = RegEx.create_from_string("^(\\d+)(?:[.,](\\d{1,3}))?(?:\\s*kg)?$")
+
+
+## Lit tous les fichiers du dossier (une seule fois, sauf `force`).
+static func load_all(force := false) -> void:
+	if _loaded and not force:
+		return
+	_items = {}
+	_errors = []
+	_loaded = true
+	var files := DirAccess.get_files_at(FOLDER)
+	for f in files:
+		if not f.ends_with(".txt"):
+			continue
+		var category := f.get_basename()
+		var fa := FileAccess.open("%s/%s" % [FOLDER, f], FileAccess.READ)
+		if fa == null:
+			_errors.append("%s : illisible" % f)
+			continue
+		var res := parse(fa.get_as_text(), category, f)
+		_errors.append_array(res["errors"])
+		for it: Dictionary in res["items"]:
+			if _items.has(it["id"]):
+				var other: Dictionary = _items[it["id"]]
+				_errors.append("%s ligne %d : objet « %s » déjà défini dans %s ligne %d" % [f, it["line"], it["id"], other["file"], other["line"]])
+				continue
+			_items[it["id"]] = it
+
+
+static func errors() -> PackedStringArray:
+	load_all()
+	return _errors
+
+
+static func has(id: String) -> bool:
+	load_all()
+	return _items.has(id)
+
+
+## Fiche d'un objet ({} s'il n'existe pas).
+static func item(id: String) -> Dictionary:
+	load_all()
+	return _items.get(id, {})
+
+
+## Identifiants, rangés par catégorie (ordre des onglets) puis par ordre du fichier.
+static func ids() -> Array[String]:
+	load_all()
+	var list: Array[String] = []
+	for id: String in _items:
+		list.append(id)
+	list.sort_custom(func(a: String, b: String) -> bool:
+		var ia: Dictionary = _items[a]
+		var ib: Dictionary = _items[b]
+		var ca := CATEGORIES.find(ia["category"])
+		var cb := CATEGORIES.find(ib["category"])
+		return ca < cb if ca != cb else int(ia["line"]) < int(ib["line"]))
+	return list
+
+
+## Icône d'un objet (null si absente du manifeste).
+static func icon(id: String) -> Texture2D:
+	if _icons.has(id):
+		return _icons[id]
+	var path: String = AssetsDB.manifest().get("items", {}).get(id, "")
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var tex: Texture2D = load(path)
+	_icons[id] = tex
+	return tex
+
+
+## Poids lisible : 500 → « 0,5 kg », 2000 → « 2 kg », 50 → « 0,05 kg ».
+static func format_weight(grams: int) -> String:
+	var kg := grams / 1000
+	var rest := grams % 1000
+	if rest == 0:
+		return "%d kg" % kg
+	var dec := ("%03d" % rest).rstrip("0")
+	return "%d,%s kg" % [kg, dec]
+
+
+## Lit le texte d'un fichier de la catégorie `category`. Rend {items: Array, errors: PackedStringArray}.
+static func parse(text: String, category: String, file := "") -> Dictionary:
+	_regexes()
+	var where := file if not file.is_empty() else "%s.txt" % category
+	var items: Array = []
+	var errors: PackedStringArray = []
+	if not CATEGORIES.has(category):
+		errors.append("%s : catégorie inconnue « %s » (le nom du fichier doit être l'une de : %s)" % [where, category, ", ".join(CATEGORIES)])
+		return {"items": items, "errors": errors}
+	var cur: Dictionary = {}
+	var seen := {}
+	var n := 0
+	for raw in text.split("\n"):
+		n += 1
+		var line := raw.strip_edges()
+		if line.is_empty() or line.begins_with("#"):
+			continue
+		if line.begins_with("=="):
+			if not cur.is_empty():
+				_finish(cur, items, errors, where)
+			var id := line.trim_prefix("==").strip_edges()
+			cur = {"id": id, "category": category, "file": where, "line": n, "name": "", "weight_g": -1,
+				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "_fields": {}}
+			if not _id_re.search(id):
+				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [where, n, id])
+				cur["_bad"] = true
+			elif seen.has(id):
+				errors.append("%s ligne %d : objet « %s » déjà défini ligne %d" % [where, n, id, seen[id]])
+				cur["_bad"] = true
+			seen[id] = n
+			continue
+		if cur.is_empty():
+			errors.append("%s ligne %d : texte avant le premier « == identifiant »" % [where, n])
+			continue
+		var m := _field_re.search(line)
+		if m != null and String(cur["description"]).is_empty():
+			var key := m.get_string(1)
+			var val := m.get_string(2).strip_edges()
+			if not FIELDS.has(key):
+				errors.append("%s ligne %d : champ inconnu « %s » (%s)" % [where, n, key, ", ".join(FIELDS)])
+				continue
+			if cur["_fields"].has(key):
+				errors.append("%s ligne %d : champ « %s » déjà donné" % [where, n, key])
+				continue
+			cur["_fields"][key] = n
+			match key:
+				"nom":
+					if val.is_empty():
+						errors.append("%s ligne %d : nom vide" % [where, n])
+					cur["name"] = val
+				"poids":
+					var wm := _weight_re.search(val)
+					if wm == null:
+						errors.append("%s ligne %d : poids illisible « %s » (en kg : 2, 0,5 ou 0,05)" % [where, n, val])
+					else:
+						var dec := wm.get_string(2).rpad(3, "0") if not wm.get_string(2).is_empty() else "000"
+						cur["weight_g"] = int(wm.get_string(1)) * 1000 + int(dec)
+				"valeur":
+					var v := Money.parse(val)
+					if v < 0:
+						errors.append("%s ligne %d : valeur illisible « %s » (ex. « 5 piastres », « 1 liard 4 deniers », « aucune »)" % [where, n, val])
+					cur["value"] = v
+				"types":
+					for t in val.replace(",", " ").split(" ", false):
+						if not _id_re.search(t):
+							errors.append("%s ligne %d : type invalide « %s » (minuscules sans accent)" % [where, n, t])
+						else:
+							cur["tags"].append(t)
+			continue
+		var d: String = cur["description"]
+		cur["description"] = line if d.is_empty() else d + " " + line
+	if not cur.is_empty():
+		_finish(cur, items, errors, where)
+	return {"items": items, "errors": errors}
+
+
+static func _finish(cur: Dictionary, items: Array, errors: PackedStringArray, where: String) -> void:
+	var missing: PackedStringArray = []
+	for key in ["nom", "poids", "valeur"]:
+		if not cur["_fields"].has(key):
+			missing.append(key)
+	if String(cur["description"]).is_empty():
+		missing.append("description")
+	if not missing.is_empty():
+		errors.append("%s ligne %d : objet « %s » sans %s" % [where, cur["line"], cur["id"], ", ".join(missing)])
+		return
+	if cur.has("_bad") or int(cur["weight_g"]) < 0 or int(cur["value"]) < 0 or String(cur["name"]).is_empty():
+		return
+	cur.erase("_fields")
+	cur["icon"] = "res://assets/items/%s.png" % cur["id"]
+	items.append(cur)
