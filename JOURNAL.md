@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.31.0 — 2026-12-07
+Version : 0.32.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-0 Découpage de M3 et C-6 Inventaire (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #32 fusionnée à 7 h 50), aucune PR ouverte, `main` vert (134 tests). INBOX triée : caractéristiques → `MECANIQUES.md` § Idées, C-1, Q19 (la Force manque à la liste) ; alchimie → § Idées, C-7a ; « C-6 et C-7 avant C-2 » → piste C réordonnée ; réponse à Q18 reportée. Lot de documentation : M3 découpé en neuf tâches (M3-1 à M3-9), fiche « Inventaire et objets » proposée (C-6), C-5a ajoutée avant les quêtes ; D-044 ; Q19 à Q21.
+- Appris / piégeux : le dépôt local était sur un `HEAD` détaché, en retard et divergent de `origin/main` : `git reset --hard origin/main` avant de brancher. Séance de documentation seule : pas de capture à faire (aucun rendu ne change), `check.sh` suffit.
+- Prochaine étape : M3-1 (objets en texte et icônes) après la fusion de cette PR ; sans réponse à Q20, le sac sera au poids.
 
 ## 2026-12-07 — M2-9 Passe de DA de M2 (séance planifiée)
 - Fait : aucune séance en cours (dernière branche touchée il y a 10 h, PR #31 fusionnée), aucune PR ouverte ni commentée, `main` vert (132 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Relecture de l'interface, de l'intérieur et des habitants aux quatre moments : cinq écarts (`DA.md` § Passe de DA de M2), trois corrigés à la source (cartouche de touche, halo dans le vide, chaperon brûlé) ; 2 tests (134 au total). M2 est terminé à la fusion.

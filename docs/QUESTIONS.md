@@ -1,22 +1,32 @@
 # Questions ouvertes
 
-Version : 0.13.0 — 2026-12-05
+Version : 0.14.0 — 2026-12-07
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q18 — Des noms pour les habitants ?
-Les six habitants de M2-8 (servante, palefrenier, lavandière, jardinier, doyen, forgeron) n'ont qu'un rôle : la boîte de dialogue affiche « Servante », « Forgeron »… Veux-tu leur donner des prénoms (ou me laisser en proposer, à la manière de Geberg) ? Et leurs répliques, leurs couleurs, leurs horaires te conviennent-ils ? Tout est dans `game/dialogues/` et `game/pnj/`, à réécrire librement.
-*Bloque : rien (les noms s'ajouteront au glossaire).*
+### Q19 — Caractéristiques : et la Force ?
+Ta liste (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité. Mais ton exemple du précipice repose sur « athlète (force) ». Faut-il ajouter la **Force** (six caractéristiques), ou l'athlétisme repose-t-il sur la Constitution ou la Dextérité ? Et je lis le jet comme un **dé de 1 à 100**, chaque point de difficulté valant −10, réussite si le dé est **sous** le total (40 → il faut 39 ou moins) : c'est bien ça ?
+*Bloque : rien tout de suite (la fiche C-1).*
 
-Alors ce seras a mette dans une seconde partie vie ou ce sera plus avancé ou pour de pnj on contruiras leur caractere et leur histoire pour l'instanton reste comme ca c'est bon 
+### Q20 — Inventaire : au poids ou en cases ?
+La fiche « Inventaire et objets » (`MECANIQUES.md`, C-6) propose un sac **au poids** (≈ 30 kg, plus selon la Constitution ; trop chargé, on marche lentement), à la *Kingdom Come*, plutôt qu'une **grille de cases** à la *Diablo* où l'on range les objets selon leur taille. Le poids est plus réaliste et pousse à revenir déposer au camp ou chez soi ; la grille est plus « jeu ». Ça te va ?
+*Bloque : M3-2 (le sac). Sans réponse, j'applique le poids.*
+
+### Q21 — La monnaie de l'Empire
+Les notes ne nomment pas la monnaie. Pour M3 j'écris « pièces » (la bourse). Veux-tu des noms (une pièce d'or, d'argent, de cuivre, comme l'écu, le sou et le denier) ? Je peux en proposer, marqués *(proposé)*.
+*Bloque : rien (« pièces » en attendant).*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
 
 ## Répondues
+
+### Q18 — Des noms pour les habitants ?
+Réponse (dans QUESTIONS.md, 2026-12-07) : « ce sera à mettre dans une seconde partie "vie", où ce sera plus avancé ; pour les PNJ on construira leur caractère et leur histoire ; pour l'instant on reste comme ça, c'est bon ».
+→ Les six habitants gardent leur rôle pour nom, leurs répliques, couleurs et horaires restent tels quels. Noms, caractères et histoires des PNJ : plus tard, avec les histoires (C-5, M7).
 
 ### Q17 — L'auberge en complexe : quelle taille, quels bâtiments ?
 Réponse (dans QUESTIONS.md, 2026-12-05) : « oui, on peut essayer d'être à l'échelle 1 pour 1. Pour le complexe, ta description est bien ; le forgeron pas trop loin pour les fers ; une grande cheminée et une cuisine pour pouvoir exercer le métier de cuisinier. »

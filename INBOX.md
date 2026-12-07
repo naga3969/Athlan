@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.12.0 — 2026-12-05
+Version : 0.13.0 — 2026-12-07
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,14 +10,12 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-- Coté caracteristique on part sur le classique Constitution, Charsime, preception, insteligence, dexterité. peut-etre il y en auras plus je ne suis pas encore sur. elle vont de 50 a -50 elle serve simple de boost au competence. en effet chaque competence seras basse sur un de ces caractéristique lorsque l'on doit savoir si un action est reussi alors on lance le jet sur la competence + la caracteristque - la difficulté. exemple : sauté au dessus d'un précipice (difficulte 2 donc -20) c'est la competence athlete (force) 50 + 10 -20 = le joueur doit faire moins de 40 pour reussir 
-
-- Niveau alchimie il faudras des ingredient (plante venant des botaniste pratie d'animaux venant du chasseur) chaque ingrediant a un ou plusieur composant. c'est compossant on chaqu'un leur prorpe capactié en fonction de la concentration. on pourras donc extrait le compossant qui nous interesse le concentré voir meme le combiné pour avoir un autre composant.
-
-- Aussi dans la road map on va passer C6 et C7 avant C2 sachant que C7 c'est un tres tres gros morceau a voir 
-
 ## Traité
 
+- 2026-12-07 — Caractéristiques : Constitution, Charisme, Perception, Intelligence, Dextérité, de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (exemple du précipice) → MECANIQUES.md § Idées (« Caractéristiques et jets »), ROADMAP.md C-1, QUESTIONS.md Q19 (la Force de l'exemple n'est pas dans la liste ; lecture du jet)
+- 2026-12-07 — Alchimie : ingrédients (plantes du botaniste, parties d'animaux du chasseur), composants à effets selon la concentration ; extraire, concentrer, combiner → MECANIQUES.md § Idées (« Alchimie : composants et concentration »), ROADMAP.md C-7a ; la fiche objets (C-6) garde la place des composants
+- 2026-12-07 — Passer C-6 et C-7 avant C-2, C-7 étant un très gros morceau → ROADMAP.md § C (C-2 déplacée après C-7b ; C-6 faite dans la PR claude/m3-decoupage ; C-7 en une fiche par métier)
+- 2026-12-07 — Q18 : les noms et le caractère des PNJ viendront dans une seconde partie « vie », on reste comme ça pour l'instant → QUESTIONS.md Q18 (répondue)
 - 2026-12-05 — Pêche au flotteur ou au leurre : lancer chargé avec Espace, ferrer, ramener sans casser la ligne en orientant la canne à l'opposé du poisson ; poissons selon technique, eau, heure, temps, région ; espèces et rareté à proposer → MECANIQUES.md § Idées (« Pêche »), ROADMAP.md C-7a (fiche pêcheur) puis M4
 - 2026-12-05 — Bâtiments moins carrés : avancées, bâtiments en L vers l'avant, auvents devant, écurie pas forcément vue de face → ROADMAP.md M2-4c, faite dans la PR claude/m2-batiments-relief (DA.md § Bâtiments, DECISIONS.md D-038)
 - 2026-12-05 — « Ce ne sont pas de vraies lumières mais 3 dessins différents ? » → réponse dans la PR claude/m2-batiments-relief et ajoutée à DA.md § Lumière (« Comment la lumière est faite ») : ce sont de vraies lumières calculées en temps réel ; les trois captures ne sont que trois heures d'un cycle continu
@@ -34,7 +32,3 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 - 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
 - 2026-12-05 — Faire des outils et assets qui facilitent les prochains développements → `tools/carte.sh` (vue d'ensemble d'une carte entière, DECISIONS.md D-019) ; les props de M1-6 suivront
 - 2026-12-05 — Menu de débogage pour tester ce qui est mis en place (lumière, etc.) → ROADMAP.md M1-4b (priorité haute, prochaine séance)
-- 2026-12-05 — Q11 : toit de face pour les bâtiments importants, pignon sinon ; pierre seulement pour les bâtiments riches, sinon tout en bois → QUESTIONS.md Q11 (répondue), DA.md § Bâtiments, ROADMAP.md M1-5 et M1-5b
-- 2026-12-05 — VISION.md modifiée (lue) → MECANIQUES.md § Idées (compétences sans niveaux, origines, alchimie et forge, rencontres sur la route, camp et compagnons, ascension sociale, mort non définitive, histoires croisées, souris), ROADMAP.md C-1, C-5, C-7, C-8 et « Plus tard » (monde d'un seul tenant, son), QUESTIONS.md Q9 (son et musique) et Q10 (cases vides de VISION)
-- 2026-12-05 — Q7 : « Aberu » = ancien mot savoyard pour l'abreuvoir → QUESTIONS.md Q7 (répondue), docs/monde/glossaire.md, ROADMAP.md M1-6 (abreuvoir proposé)
-- 2026-12-05 — Q8 : pilier 3 écrit par Antoine dans VISION ; les histoires peuvent emmener ailleurs, ou on reste et on monte son commerce (plus tard) → QUESTIONS.md Q8 (répondue), MECANIQUES.md § Validées

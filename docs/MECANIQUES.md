@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.16.0 — 2026-12-06
+Version : 0.17.0 — 2026-12-07
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -77,6 +77,41 @@ Cinq mécaniques qui font de l'auberge et de Crest-Ogel un lieu habité. Chacune
 - Le héros bloque un PNJ ? Le PNJ attend, puis contourne.
 - Habitants de départ *(proposés, Q14)* : l'aubergiste, une servante, un palefrenier à l'écurie, et deux ou trois habitants de Crest-Ogel (lavandière au lavoir, jardinier aux potagers, un vieux sur le banc).
 
+### Inventaire et objets (C-6, prépare M3) *(proposé le 2026-12-07, à valider par la fusion de la PR)*
+
+Ce qu'Antoine a demandé : « avoir un inventaire » (INBOX du 2026-12-05). Tout le reste est proposé, en pensant aux métiers (C-7), à l'alchimie (composants et concentration, INBOX du 2026-12-07) et au réalisme visé (*Kingdom Come*, *La Guilde 2*). Questions : Q20 (poids ou cases), Q21 (monnaie).
+
+#### Les objets
+- Chaque objet a une fiche : **identifiant** (`pain_seigle`), **nom** (« Pain de seigle »), **catégorie**, **poids** (en kg, au dixième), **valeur de base** (en pièces, Q21), **description** (une ou deux phrases, ce qu'on lit en l'examinant), **icône** 16 × 16 générée par `assetgen` (comme tous les assets).
+- Catégories : *outils* (faucille, hache, pioche, canne à pêche, couteau), *armes*, *vêtements*, *nourriture*, *ingrédients* (plantes, parties d'animaux), *matières* (bois, pierre, minerai, cuir, laine), *objets* (clé, lettre, babiole), *quête* (ne se jette pas, ne se vend pas).
+- Les fiches sont écrites en **texte** (`game/objets/*.txt`, un fichier par catégorie, une ligne par objet), comme les dialogues et les emplois du temps : lisibles en diff, et Antoine peut en ajouter sans toucher au code.
+- **Préparé pour plus tard, pas codé en M3** : la **qualité** (de 1 à 100, fixée par la compétence de celui qui récolte ou fabrique, C-1, C-7) ; les **composants** et leur **concentration** pour les ingrédients (alchimie, C-7) ; la **fraîcheur** (une plante, un poisson se gâtent) ; l'**usure** des outils et des armes. Le format des fiches laisse la place à ces colonnes.
+
+#### Ce qu'on porte : le poids, pas des cases
+- Le sac n'a pas de cases : on porte tant qu'on n'est pas **trop chargé**. Une charge de base (≈ 30 kg proposés), modifiée plus tard par la Constitution (C-1). Au-delà : on marche plus lentement ; au-delà d'une fois et demie : on ne peut plus rien ramasser.
+- Pourquoi le poids plutôt qu'une grille à la *Diablo* : c'est plus réaliste, ça pousse à revenir vendre ou déposer (le camp, sa maison, ses commerces : C-8, M10) et ça laisse ramasser des petites choses sans casse-tête de rangement. Q20 demande l'avis d'Antoine.
+- Les objets pareils s'**empilent** (« Pain de seigle × 3 »). Plus tard, deux objets de qualité ou de concentration différentes ne s'empilent pas.
+- Les **pièces** vont dans la bourse, à part : affichées en haut de l'écran d'inventaire, sans poids.
+
+#### Équipement (le minimum pour M3)
+- Emplacements : **main** (arme ou outil tenu), **autre main** (bouclier, lanterne, torche), **tête**, **corps**, **pieds**. Le reste (ceinture, bagues, sac plus grand) viendra avec le combat et les métiers.
+- Les outils de récolte servent **depuis le sac** (avoir une faucille suffit pour couper), sauf ceux qui ont une mécanique à eux, qu'on tient en main : la canne à pêche (pêche au flotteur ou au leurre).
+- En M3, l'équipement ne change pas encore l'image du héros ; seuls la lanterne et l'outil en main seront dessinés (avec M4).
+
+#### L'écran d'inventaire
+- **I** l'ouvre et le ferme (Échap ferme aussi). Le temps s'arrête, comme pendant un dialogue.
+- À gauche, la **liste** des objets, rangés par catégorie (onglets en haut, flèches ou clic) : icône, nom, quantité, poids. À droite, l'objet choisi : grande icône, description, poids, valeur, et ses **actions** : *Utiliser* (manger), *Équiper* / *Ôter*, *Jeter*, *Examiner*. En bas : poids porté / charge, et la bourse.
+- Une liste plutôt qu'une grille d'icônes : avec des centaines d'ingrédients plus tard, on lit mieux des noms ; et la police pixel tient. Même habillage que la boîte de dialogue (`DA.md` § Interface).
+
+#### Prendre, poser, donner
+- **Coffres** : les coffres de M2 deviennent de vrais contenants. Le texte de `[contenus]` devient une liste d'objets (`x,y : pain_seigle 2, chandelle 3`). Ouvrir un coffre ouvre une fenêtre à deux colonnes (coffre / sac) : *Prendre*, *Déposer*, *Tout prendre*.
+- **Au sol** : un objet posé sur la carte se ramasse avec E (« Ramasser »). Un objet jeté reste par terre, là où on l'a jeté, et y est encore à la sauvegarde.
+- **Ce qui appartient à quelqu'un** : un coffre ou un objet peut avoir un propriétaire ; l'invite dit alors « Voler » (en rouge). En M3, ça ne fait que retenir un fait (`vole:…`) ; les conséquences arrivent avec la réputation (C-2).
+- **Dialogues** : deux mots de plus pour les fichiers de `game/dialogues/` : la condition `[si a pain_seigle]` (ou `[si a 3 truite]`) et les actions `~ donne pain_seigle` (le PNJ donne au héros) et `~ prends 5 pieces` (le héros donne au PNJ). C'est ce dont les premières quêtes ont besoin.
+
+#### Hors champ pour M3
+- Acheter et vendre (C-3, M5) ; qualité, composants, fraîcheur, usure (C-7, M4) ; cheval et chariot comme contenants (plus tard) ; poids des pièces.
+
 ## Idées
 
 Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée » (tâches C-1 à C-8 de `ROADMAP.md`).
@@ -84,8 +119,9 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Idée | Ce qu'Antoine a demandé | Date | Tâche |
 |---|---|---|---|
 | Interactions | Interagir avec les objets et les PNJ | 2026-12-05 | fiche proposée « Vie du coin de monde » (M2) |
-| Inventaire | Avoir un inventaire | 2026-12-05 | C-6, puis M3 |
+| Inventaire | Avoir un inventaire | 2026-12-05 | C-6 (fiche proposée ci-dessus, « Inventaire et objets »), puis M3 |
 | Caractéristiques | Préparer un système de caractéristiques du personnage (elles pèsent sur le commerce) | 2026-12-05 | C-1 |
+| Caractéristiques et jets | Caractéristiques « classiques » : **Constitution, Charisme, Perception, Intelligence, Dextérité** (peut-être d'autres). Elles vont de **−50 à +50** et ne servent qu'à **renforcer les compétences** : chaque compétence repose sur une caractéristique. Pour savoir si une action réussit, on lance un jet sur *compétence + caractéristique − difficulté*. Exemple d'Antoine : sauter un précipice, difficulté 2 (soit −20), compétence « athlète » (Force) à 50, caractéristique à +10 : 50 + 10 − 20 = 40, il faut faire moins de 40 pour réussir. Lecture proposée : jet de 1 à 100, chaque point de difficulté vaut −10 ; la Force de l'exemple n'est pas dans la liste (Q19) | 2026-12-07 (INBOX) | C-1 |
 | Combat | Plusieurs styles selon l'arme : épée, hache, arc, magie (une description détaillée de la magie va arriver) ; au tour par tour (Q4) | 2026-12-05 | C-4 (attend la note sur la magie) |
 | Commerce | Classique : le prix dépend de l'objet, de la réputation et des caractéristiques | 2026-12-05 | C-3 |
 | Réputation | Différente selon le lieu et selon la classe sociale : artisans, commerçants, bandits, soldats, clergé, noblesse | 2026-12-05 | C-2 |
@@ -95,6 +131,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Origines | Au départ, un choix limité de passés qui donnent les premières compétences | 2026-12-05 (VISION § 8) | C-1 |
 | Récolte et fabrication | Cueillir des fleurs, faire de l'alchimie et des potions ; forger une épée ; chasser et récolter pour fabriquer. À terme : artisan de renom appelé par les rois, ou chaîne d'établissements (mine, fonderie, forge) et routes commerciales | 2026-12-05 (VISION § 5) | C-7a, C-7b |
 | Métiers : une mécanique propre à chacun | Chaque métier = une ou plusieurs compétences, avec une mécanique spécifique. **Botaniste** : toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques. **Pêcheur** : poissons selon le lieu, l'heure, le temps qu'il fait, l'appât. **Cuisinier** : recettes selon les aliments, plats qui donnent des bonus. **Alchimiste** : mécanique déjà pensée par Antoine, qu'il fournira, liée à la botanique. **Forgeron** : mécanique de forge inspirée de *Kingdom Come: Deliverance II*. **Chasseur** : traque, qualité des animaux. Aussi **mineur**, **tailleur**, **bijoutier** ; et en trouver d'autres | 2026-12-05 (INBOX) | C-7a, puis M4 ; l'alchimie attend le texte d'Antoine |
+| Alchimie : composants et concentration | Il faut des **ingrédients** : plantes (venant du botaniste), parties d'animaux (venant du chasseur). Chaque ingrédient contient **un ou plusieurs composants** ; chaque composant a ses **propres effets selon sa concentration**. On peut **extraire** le composant qui nous intéresse, le **concentrer**, voire en **combiner** deux pour obtenir un autre composant | 2026-12-07 (INBOX) | C-7a (fiche alchimiste, après la botanique), puis M4 ; la fiche objets de C-6 garde la place des composants |
 | Métiers et ressources | Commencer à rédiger les mécaniques de métier, avec les différents objets à récolter | 2026-12-05 (INBOX) | C-7a (prochaine de la piste C), puis M4 |
 | Pêche : lancer, ferrer, fatiguer le poisson | Près de l'eau, canne équipée, deux pêches : **au flotteur** et **au leurre**. Toujours un **lancer chargé** (Espace maintenu : plus on charge, plus on va loin). Au flotteur : Espace quand le flotteur s'enfonce. Au leurre : on ramène par appuis sur Espace (plus ils sont rapprochés, plus on ramène vite) ; si le leurre touche le fond, il casse ; une résistance signale une touche. Puis **ferrer** (au moins 3 appuis rapides), et **ramener** par appuis sans casser la ligne, en orientant la canne à gauche ou à droite (flèches ou ZQSD) **à l'opposé du poisson** pour le fatiguer sans trop de tension. Les poissons diffèrent selon la technique, rivière ou lac, jour ou nuit, pluie ou soleil, la région ; Antoine me laisse proposer les espèces et leur rareté | 2026-12-05 (INBOX) | C-7a (fiche pêcheur, espèces *proposées*), puis M4 |
 | Calendrier lunaire | « Ce sera plus un calendrier lunaire » : les mois suivent les lunes (noms des lunes et des jours à proposer) | 2026-12-05 (Q13) | M3 ou plus tard (l'horloge de M2-1 affiche « Jour N » en attendant) |
