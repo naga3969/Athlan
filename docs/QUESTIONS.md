@@ -10,6 +10,8 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Un objet au sol est dessiné avec son icône d'inventaire, à sa taille (16 × 16 px, une case) : on le voit bien, mais une pomme ou une miche paraît grosse à côté du héros (captures `docs/captures/claude-m3-prendre-poser/sol/`). Trois choix : (a) on garde ainsi, c'est un jeu, la lisibilité d'abord ; (b) de petits dessins « au sol » à part, à l'échelle du monde (une dizaine de pixels), pour chaque objet ; (c) un sac ou une besace générique par terre pour tout ce qu'on jette, l'objet exact n'apparaissant qu'à l'invite. Je pencherais pour (a) maintenant, (b) plus tard pour les objets qu'on trouve souvent par terre (plantes, champignons).
 *Bloque : rien (je garde (a) en attendant).*
 
+effectivment A pour tout objet posser par terre ou jeter. en revanche lorsque ce sera un element a rammasser type plante ou carcasse a depsser il faudrais un dessin.
+
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
