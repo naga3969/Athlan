@@ -10,6 +10,12 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+- Coté caracteristique on part sur le classique Constitution, Charsime, preception, insteligence, dexterité. peut-etre il y en auras plus je ne suis pas encore sur. elle vont de 50 a -50 elle serve simple de boost au competence. en effet chaque competence seras basse sur un de ces caractéristique lorsque l'on doit savoir si un action est reussi alors on lance le jet sur la competence + la caracteristque - la difficulté. exemple : sauté au dessus d'un précipice (difficulte 2 donc -20) c'est la competence athlete (force) 50 + 10 -20 = le joueur doit faire moins de 40 pour reussir 
+
+- Niveau alchimie il faudras des ingredient (plante venant des botaniste pratie d'animaux venant du chasseur) chaque ingrediant a un ou plusieur composant. c'est compossant on chaqu'un leur prorpe capactié en fonction de la concentration. on pourras donc extrait le compossant qui nous interesse le concentré voir meme le combiné pour avoir un autre composant.
+
+- Aussi dans la road map on va passer C6 et C7 avant C2 sachant que C7 c'est un tres tres gros morceau a voir 
+
 ## Traité
 
 - 2026-12-05 — Pêche au flotteur ou au leurre : lancer chargé avec Espace, ferrer, ramener sans casser la ligne en orientant la canne à l'opposé du poisson ; poissons selon technique, eau, heure, temps, région ; espèces et rareté à proposer → MECANIQUES.md § Idées (« Pêche »), ROADMAP.md C-7a (fiche pêcheur) puis M4
