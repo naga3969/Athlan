@@ -1,9 +1,10 @@
-# version 0.4.0
+# version 0.5.0
 # Déclare les actions clavier en code (plus lisible en diff que project.godot).
 # Touches physiques (position sur le clavier) : WASD en QWERTY = ZQSD en AZERTY.
 # Flèches également. T = changer le moment de la journée.
 # B = menu de débogage (provisoire, demande d'Antoine du 2026-12-05 ; remplace F1 et ²).
 # E = interagir (M2-2 ; même place sur AZERTY et QWERTY). Le clic gauche est lu par Interaction.
+# Tab ou I = inventaire (M3-2, Tab demandé par Antoine le 2026-12-07) ; X = jeter l'objet choisi.
 extends Node
 
 const BINDINGS := {
@@ -14,6 +15,8 @@ const BINDINGS := {
 	"cycle_time": [KEY_T],
 	"debug_menu": [KEY_B],
 	"interact": [KEY_E],
+	"inventory": [KEY_TAB, KEY_I],
+	"drop_item": [KEY_X],
 }
 
 

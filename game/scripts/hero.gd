@@ -1,7 +1,8 @@
-# version 0.5.0
+# version 0.6.0
 class_name Hero
 extends CharacterBody2D
-## Héros contrôlé au clavier. Porte une lanterne allumée la nuit.
+## Héros contrôlé au clavier. Porte une lanterne allumée la nuit (si elle est équipée, M3-2).
+## Trop chargé, il marche plus lentement (Inventory.speed_factor).
 
 const SPEED := 72.0
 
@@ -51,7 +52,7 @@ func _physics_process(_delta: float) -> void:
 		sprite.walking = false
 		return
 	var dir := move_input()
-	velocity = dir.normalized() * SPEED * speed_factor if dir != Vector2.ZERO else Vector2.ZERO
+	velocity = dir.normalized() * SPEED * speed_factor * Inventory.hero().speed_factor() if dir != Vector2.ZERO else Vector2.ZERO
 	move_and_slide()
 	sprite.walking = dir != Vector2.ZERO
 	if sprite.walking:

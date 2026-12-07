@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.13.0 — 2026-12-07
+Version : 0.14.0 — 2026-12-07
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,12 +10,10 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-je t'ai mis des exemple d'ingredient et de coposant avec mon livre alchemique
-
-on met une la touche d'inventaire sur tab
-
 ## Traité
 
+- 2026-12-07 — La touche d'inventaire sur Tab → appliqué en M3-2 (PR claude/m3-inventaire : Tab, et I garde le même effet), `MECANIQUES.md` § L'écran d'inventaire, D-046
+- 2026-12-07 — Exemples d'ingrédients et de composants dans le livre alchimique (`notes/alchemie`) → `ROADMAP.md` W-6 (structurer dans `docs/monde/alchimie.md`), `MECANIQUES.md` § Idées (« Alchimie »), C-7a
 - 2026-12-07 — Caractéristiques : Constitution, Charisme, Perception, Intelligence, Dextérité, de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (exemple du précipice) → MECANIQUES.md § Idées (« Caractéristiques et jets »), ROADMAP.md C-1, QUESTIONS.md Q19 (la Force de l'exemple n'est pas dans la liste ; lecture du jet)
 - 2026-12-07 — Alchimie : ingrédients (plantes du botaniste, parties d'animaux du chasseur), composants à effets selon la concentration ; extraire, concentrer, combiner → MECANIQUES.md § Idées (« Alchimie : composants et concentration »), ROADMAP.md C-7a ; la fiche objets (C-6) garde la place des composants
 - 2026-12-07 — Passer C-6 et C-7 avant C-2, C-7 étant un très gros morceau → ROADMAP.md § C (C-2 déplacée après C-7b ; C-6 faite dans la PR claude/m3-decoupage ; C-7 en une fiche par métier)
@@ -34,5 +32,3 @@ on met une la touche d'inventaire sur tab
 - 2026-12-05 — Commencer la rédaction des mécaniques de métier avec les objets à récolter → MECANIQUES.md § Idées (« Métiers et ressources »), ROADMAP.md C-7a (prochaine tâche de la piste C) puis M4
 - 2026-12-05 — Mettre le menu sur une autre touche, B par exemple, c'est provisoire → fait dans la PR claude/m1-maison-bois (`autoload/inputs.gd`, DECISIONS.md D-022)
 - 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)
-- 2026-12-05 — Faire des outils et assets qui facilitent les prochains développements → `tools/carte.sh` (vue d'ensemble d'une carte entière, DECISIONS.md D-019) ; les props de M1-6 suivront
-- 2026-12-05 — Menu de débogage pour tester ce qui est mis en place (lumière, etc.) → ROADMAP.md M1-4b (priorité haute, prochaine séance)

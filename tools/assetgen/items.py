@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.1.0
+"""assetgen.items — version 0.2.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -42,7 +42,7 @@ LEGEND = {
     # truite
     "j": "item_trout_belly", "R": "item_trout_side", "K": "item_trout_back", "J": "item_trout_dark",
     # plantes
-    "g": "leaf_4", "G": "leaf_3", "v": "leaf_2",
+    "H": "leaf_5", "g": "leaf_4", "G": "leaf_3", "v": "leaf_2",
     "y": "flower_yellow", "Y": "item_flower_yellow_light", "o": "wool_ochre",
     "u": "flower_blue", "U": "item_gentian_light", "X": "item_gentian_dark",
     # paille et corde, cuir, laine
@@ -209,6 +209,38 @@ ICONS = {
         "...77766666..6",
         "..7666666666.6",
         "...666666666666",
+    ],
+    # --- M3-2 : un sac spécialisé et un vêtement
+    "sac_herbes": [
+        "",
+        "....H..g",
+        "...HgH.Hg.H",
+        "..HgGgHgGHg",
+        ".TtttttttttT",
+        ".TttttttttttT",
+        ".qTttttttttTq",
+        ".pqTTtT67TTqq",
+        ".ppppTT6Tpqqq",
+        ".pPPPPPPPPPqq",
+        ".pPPPPPPPPPqq",
+        ".pPPPPPPPPqqq",
+        "..qqqqqqqqqq",
+    ],
+    "chaperon": [
+        "",
+        "......nnn",
+        "....nnnnNN",
+        "...nnnNNNNz",
+        "..nnNDDDDNz",
+        "..nNDDDDDDNz",
+        "..nNDDDDDDNz",
+        "..nNDDDDDNNz",
+        ".nnnNDDDNNNzz",
+        "nnnnnNNNNNNNzz",
+        "nnnnNNNNNNNNNz",
+        "nNNNNNNNNNNNzz",
+        ".zNNNNNNNNNzz",
+        "..zzzzzzzzzz",
     ],
     "couverture": [
         "", "", "",

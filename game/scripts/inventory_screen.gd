@@ -1,0 +1,511 @@
+# version 0.1.0
+class_name InventoryScreen
+extends CanvasLayer
+## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
+## l'ouvre et le ferme, Échap le ferme. Le temps s'arrête et le héros ne bouge plus, comme pendant
+## un dialogue. Calque à part : la nuit ne l'assombrit pas.
+##
+##   ┌ Sac ─────────────────────────────── Bourse : 1 liard 3 deniers ┐
+##   │ Tout  Outils  Nourriture  …  Équipé                            │
+##   │ liste (icône, nom, ×n, poids)   │  grande icône, nom, catégorie │
+##   │                                 │  description, poids, valeur   │
+##   │                                 │  E Manger / Équiper / Ôter    │
+##   │ Porté : 12,4 / 30 kg                              X Jeter       │
+##   └─────────────────────────────────────────────── Tab Fermer ─────┘
+##
+## Gauche / droite : onglets ; haut / bas : objets ; E ou Entrée : action principale (Manger,
+## Équiper, Ôter) ; X : Jeter ; souris : clic sur un onglet, un objet, une action ; molette.
+
+signal opened
+signal closed
+
+const PANEL := Rect2(70, 34, 500, 292)
+const PAD := 8
+const TABS_Y := 22
+const LIST_TOP := 40
+const ROW_H := 18
+const LIST_W := 262
+const DETAIL_X := 282
+const FOOTER_H := 20
+## Durée d'affichage d'un message (« Tu manges : pomme. »), en secondes.
+const MESSAGE_TIME := 2.5
+const TAB_ALL := ""
+const TAB_EQUIPPED := "equipe"
+
+var hero: Hero
+var day_night: DayNight
+var inventory: Inventory
+var is_open := false
+## Onglets affichés : "" (Tout), catégories non vides, "equipe".
+var tabs: PackedStringArray = []
+var tab := 0
+var selected := 0
+var scroll := 0
+## Lignes de l'onglet courant : {id, count, where} ; sur l'onglet Équipé : {slot, id}.
+var rows: Array[Dictionary] = []
+var message := ""
+var _message_left := 0.0
+var canvas: Control
+var _tab_rects: Array[Rect2] = []
+var _action_rects: Dictionary = {}
+## Voile sombre sur le monde, derrière le panneau.
+var _veil: ColorRect
+
+
+func setup(p_hero: Hero, dn: DayNight) -> void:
+	hero = p_hero
+	day_night = dn
+
+
+func _ready() -> void:
+	name = "InventoryScreen"
+	layer = 8
+	_veil = ColorRect.new()
+	_veil.color = Color(UiStyle.color("shadow"), 0.55)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_veil)
+	canvas = Control.new()
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.draw.connect(_draw_screen)
+	add_child(canvas)
+	visible = false
+
+
+# --- Ouvrir, fermer --------------------------------------------------------------------------
+
+func open() -> void:
+	if is_open:
+		return
+	inventory = Inventory.hero()
+	is_open = true
+	visible = true
+	if hero:
+		hero.frozen = true
+	if day_night:
+		day_night.paused = true
+	message = ""
+	_rebuild()
+	opened.emit()
+
+
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	visible = false
+	if hero:
+		hero.frozen = false
+	if day_night:
+		day_night.paused = false
+		day_night.apply_lights()  # la lanterne a pu être ôtée ou remise
+	closed.emit()
+
+
+func toggle() -> void:
+	if is_open:
+		close()
+	else:
+		open()
+
+
+# --- Onglets et lignes -----------------------------------------------------------------------
+
+func _rebuild() -> void:
+	var current := tabs[tab] if tab < tabs.size() else TAB_ALL
+	tabs = PackedStringArray([TAB_ALL])
+	tabs.append_array(inventory.categories())
+	tabs.append(TAB_EQUIPPED)
+	tab = maxi(0, tabs.find(current))
+	_fill_rows()
+
+
+func _fill_rows() -> void:
+	rows.clear()
+	if tabs[tab] == TAB_EQUIPPED:
+		for s: String in Inventory.EQUIP_SLOTS:
+			rows.append({"slot": s, "id": inventory.equipped[s]})
+		for s: String in Inventory.BAG_SLOTS:
+			rows.append({"slot": s, "id": inventory.bags[s]["id"]})
+	else:
+		rows.assign(inventory.entries(tabs[tab]))
+	selected = clampi(selected, 0, maxi(0, rows.size() - 1))
+	_keep_visible()
+	canvas.queue_redraw()
+
+
+func tab_name(t: String) -> String:
+	if t == TAB_ALL:
+		return "Tout"
+	if t == TAB_EQUIPPED:
+		return "Équipé"
+	return ItemDB.CATEGORY_NAMES.get(t, t)
+
+
+func set_tab(i: int) -> void:
+	tab = posmod(i, tabs.size())
+	selected = 0
+	scroll = 0
+	_fill_rows()
+
+
+func move_selection(d: int) -> void:
+	if rows.is_empty():
+		return
+	selected = clampi(selected + d, 0, rows.size() - 1)
+	_keep_visible()
+	canvas.queue_redraw()
+
+
+func visible_rows() -> int:
+	return int((PANEL.size.y - LIST_TOP - FOOTER_H - 4) / ROW_H)
+
+
+func _keep_visible() -> void:
+	var n := visible_rows()
+	if selected < scroll:
+		scroll = selected
+	elif selected >= scroll + n:
+		scroll = selected - n + 1
+	scroll = clampi(scroll, 0, maxi(0, rows.size() - n))
+
+
+## Identifiant de l'objet de la ligne choisie ("" s'il n'y en a pas).
+func selected_id() -> String:
+	if rows.is_empty():
+		return ""
+	return str(rows[selected].get("id", ""))
+
+
+# --- Actions ---------------------------------------------------------------------------------
+
+## Verbe de l'action principale pour la ligne choisie ("" = aucune).
+func primary_verb() -> String:
+	var id := selected_id()
+	if id.is_empty():
+		return ""
+	if tabs[tab] == TAB_EQUIPPED:
+		return "Ôter"
+	if inventory.can_use(id):
+		return "Manger"
+	if ItemDB.item(id).get("slot", "") != "":
+		return "Équiper"
+	return ""
+
+
+func can_drop_selected() -> bool:
+	var id := selected_id()
+	return tabs[tab] != TAB_EQUIPPED and not id.is_empty() and inventory.can_drop(id)
+
+
+func do_primary() -> void:
+	var id := selected_id()
+	match primary_verb():
+		"Manger":
+			_say(inventory.use(id))
+		"Équiper":
+			if inventory.equip(id):
+				_say("%s : %s." % [ItemDB.SLOT_NAMES.get(inventory.slot_of(id), ""), ItemDB.item(id)["name"]])
+		"Ôter":
+			if inventory.unequip(str(rows[selected]["slot"])):
+				_say("%s rangé dans le sac." % ItemDB.item(id)["name"])
+		_:
+			return
+	_after_change()
+
+
+func do_drop() -> void:
+	if not can_drop_selected():
+		return
+	var id := selected_id()
+	if inventory.drop(id):
+		_say("Tu jettes : %s." % String(ItemDB.item(id)["name"]).to_lower())
+	_after_change()
+
+
+func _after_change() -> void:
+	_rebuild()
+	if day_night:
+		day_night.apply_lights()
+
+
+func _say(text: String) -> void:
+	message = text
+	_message_left = MESSAGE_TIME if not text.is_empty() else 0.0
+	canvas.queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if _message_left > 0.0:
+		_message_left -= delta
+		if _message_left <= 0.0:
+			message = ""
+			canvas.queue_redraw()
+
+
+# --- Entrées ---------------------------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		if event.is_action_pressed("inventory") and _may_open():
+			open()
+			get_viewport().set_input_as_handled()
+		return
+	get_viewport().set_input_as_handled()  # rien ne passe au monde tant que l'écran est ouvert
+	if event is InputEventMouseButton and event.pressed:
+		_click(event)
+		return
+	if not event.is_pressed() or event.is_echo() and not _repeatable(event):
+		return
+	if event.is_action_pressed("inventory") or event.is_action_pressed("ui_cancel"):
+		close()
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
+		set_tab(tab - 1)
+	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+		set_tab(tab + 1)
+	elif event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
+		move_selection(-1)
+	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
+		move_selection(1)
+	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		do_primary()
+	elif event.is_action_pressed("drop_item"):
+		do_drop()
+
+
+func _repeatable(event: InputEvent) -> bool:
+	return event.is_action("move_up") or event.is_action("move_down") or event.is_action("ui_up") or event.is_action("ui_down")
+
+
+## On n'ouvre pas le sac au milieu d'une conversation, d'un passage de porte ou du menu B.
+func _may_open() -> bool:
+	if hero == null or not is_instance_valid(hero):
+		return false
+	var main := get_parent()
+	if main != null:
+		if main.get("travelling") == true:
+			return false
+		var inter = main.get("interaction")
+		if inter != null and is_instance_valid(inter) and inter.showing != null:
+			return false
+	return true
+
+
+func _click(event: InputEventMouseButton) -> void:
+	var p: Vector2 = event.position
+	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		move_selection(-1)
+		return
+	if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		move_selection(1)
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	for i in _tab_rects.size():
+		if _tab_rects[i].has_point(p):
+			set_tab(i)
+			return
+	if _action_rects.has("primary") and (_action_rects["primary"] as Rect2).has_point(p):
+		do_primary()
+		return
+	if _action_rects.has("drop") and (_action_rects["drop"] as Rect2).has_point(p):
+		do_drop()
+		return
+	var list := Rect2(PANEL.position + Vector2(PAD, LIST_TOP), Vector2(LIST_W, visible_rows() * ROW_H))
+	if list.has_point(p):
+		var i := scroll + int((p.y - list.position.y) / ROW_H)
+		if i < rows.size():
+			selected = i
+			canvas.queue_redraw()
+		return
+	if not PANEL.has_point(p):
+		close()
+
+
+# --- Dessin ----------------------------------------------------------------------------------
+
+func _draw_screen() -> void:
+	if inventory == null:
+		return
+	var ci := canvas
+	var o := PANEL.position
+	ci.draw_style_box(UiStyle.panel(), PANEL)
+	var asc := UiStyle.ascent()
+	var text := UiStyle.color("text")
+	var dim := UiStyle.color("dim")
+	var accent := UiStyle.color("accent")
+	# Titre et bourse
+	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), "Sac", accent)
+	var purse := "Bourse : " + (Money.format(inventory.purse) if inventory.purse > 0 else "vide")
+	UiStyle.draw_text(ci, o + Vector2(PANEL.size.x - PAD - UiStyle.text_width(purse) + 1, 4 + asc), purse, text)
+	# Onglets
+	_tab_rects.clear()
+	var x := o.x + PAD
+	for i in tabs.size():
+		var label := tab_name(tabs[i])
+		var w := UiStyle.text_width(label) - 1.0
+		var r := Rect2(x - 3, o.y + TABS_Y - 2, w + 6, 13)
+		_tab_rects.append(r)
+		var on := i == tab
+		UiStyle.draw_text(ci, Vector2(x, o.y + TABS_Y + asc - 1), label, accent if on else dim)
+		if on:
+			ci.draw_rect(Rect2(x, o.y + TABS_Y + asc + 2, w, 1), accent)
+		x += w + 12
+	_hline(ci, o.y + LIST_TOP - 4)
+	_hline(ci, o.y + PANEL.size.y - FOOTER_H)
+	ci.draw_rect(Rect2(o.x + DETAIL_X - 10, o.y + LIST_TOP - 3, 1, PANEL.size.y - LIST_TOP - FOOTER_H + 3), UiStyle.color("shadow"))
+	_draw_list(ci)
+	_draw_detail(ci)
+	_draw_footer(ci)
+
+
+func _hline(ci: CanvasItem, y: float) -> void:
+	ci.draw_rect(Rect2(PANEL.position.x + 4, y, PANEL.size.x - 8, 1), UiStyle.color("shadow"))
+
+
+func _draw_list(ci: CanvasItem) -> void:
+	var o := PANEL.position + Vector2(PAD, LIST_TOP)
+	var asc := UiStyle.ascent()
+	if rows.is_empty():
+		UiStyle.draw_text(ci, o + Vector2(10, 4 + asc), "Le sac est vide.", UiStyle.color("dim"))
+		return
+	var equipped_tab := tabs[tab] == TAB_EQUIPPED
+	for k in visible_rows():
+		var i := scroll + k
+		if i >= rows.size():
+			break
+		var row := rows[i]
+		var y := o.y + k * ROW_H
+		var on := i == selected
+		var id := str(row.get("id", ""))
+		if on:
+			_draw_marker(ci, Vector2(o.x, y + 6))
+		var ix := o.x + 6
+		var tx := ix + 20
+		var base := y + 4 + asc - 1
+		if equipped_tab:
+			UiStyle.draw_text(ci, Vector2(tx, base), ItemDB.SLOT_NAMES[row["slot"]], UiStyle.color("dim"))
+			tx += 62
+			if id.is_empty():
+				UiStyle.draw_text(ci, Vector2(tx, base), "—", UiStyle.color("dim"))
+				continue
+		var tex := ItemDB.icon(id)
+		if tex:
+			ci.draw_texture(tex, Vector2(ix, y + 1))
+		var item_name: String = ItemDB.item(id)["name"]
+		UiStyle.draw_text(ci, Vector2(tx, base), item_name, UiStyle.color("accent" if on else "text"))
+		if equipped_tab:
+			continue
+		var right := o.x + LIST_W - 2
+		var wtxt := ItemDB.format_weight(inventory.stack_counted_g(id, int(row["count"]), str(row["where"])))
+		UiStyle.draw_text(ci, Vector2(right - UiStyle.text_width(wtxt) + 1, base), wtxt, UiStyle.color("dim"))
+		var cx := right - 52
+		if int(row["count"]) > 1:
+			var ctxt := "×%d" % int(row["count"])
+			UiStyle.draw_text(ci, Vector2(cx - UiStyle.text_width(ctxt) + 1, base), ctxt, UiStyle.color("text"))
+	if rows.size() > visible_rows():
+		var more := "%d / %d" % [selected + 1, rows.size()]
+		UiStyle.draw_text(ci, Vector2(o.x + LIST_W - UiStyle.text_width(more), PANEL.end.y - FOOTER_H - 2), more, UiStyle.color("dim"))
+
+
+func _draw_detail(ci: CanvasItem) -> void:
+	_action_rects.clear()
+	var id := selected_id()
+	if id.is_empty():
+		return
+	var it := ItemDB.item(id)
+	var o := PANEL.position + Vector2(DETAIL_X, LIST_TOP)
+	var w := PANEL.size.x - DETAIL_X - PAD
+	var asc := UiStyle.ascent()
+	var lh := UiStyle.line_height()
+	var tex := ItemDB.icon(id)
+	if tex:
+		ci.draw_texture_rect(tex, Rect2(o, Vector2(32, 32)), false)
+	UiStyle.draw_text(ci, o + Vector2(38, 9 + asc - 2), it["name"], UiStyle.color("accent"))
+	var sub: String = ItemDB.CATEGORY_NAMES.get(it["category"], "")
+	var slot := inventory.slot_of(id) if tabs[tab] == TAB_EQUIPPED else ""
+	if not slot.is_empty():
+		sub += " — " + String(ItemDB.SLOT_NAMES.get(slot, slot)).to_lower()
+	UiStyle.draw_text(ci, o + Vector2(38, 21 + asc - 2), sub, UiStyle.color("dim"))
+	var y := o.y + 40 + asc
+	for l in UiStyle.wrap(it["description"], w):
+		UiStyle.draw_text(ci, Vector2(o.x, y), l, UiStyle.color("text"))
+		y += lh
+	y += 4
+	var facts: PackedStringArray = []
+	facts.append("Poids : " + ItemDB.format_weight(int(it["weight_g"])))
+	facts.append("Valeur : " + Money.format(int(it["value"])))
+	var row := rows[selected]
+	if str(row.get("where", "")) != "":
+		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
+		facts.append("Rangé dans : %s (compte %s)" % [String(bag["name"]).to_lower(), _fraction(bag["bag"])])
+	if not it["bag"].is_empty():
+		var info: Dictionary = it["bag"]
+		facts.append("Prend : %s, %s au plus" % [info["accept"], ItemDB.format_weight(int(info["capacity_g"]))])
+		facts.append("Le contenu compte " + _fraction(info))
+		var bs := inventory.slot_of(id)
+		if bs != "":
+			facts.append("Contenu : %s / %s" % [ItemDB.format_weight(inventory.bag_load_g(bs)), ItemDB.format_weight(int(info["capacity_g"]))])
+	for f in facts:
+		UiStyle.draw_text(ci, Vector2(o.x, y), f, UiStyle.color("dim"))
+		y += lh
+	# Actions, en bas de la colonne
+	var ay := PANEL.end.y - FOOTER_H - 16
+	var ax := o.x
+	var verb := primary_verb()
+	if not verb.is_empty():
+		var kw := UiStyle.draw_key_label(ci, Vector2(ax, ay), "E")
+		UiStyle.draw_text(ci, Vector2(ax + kw + 3, ay + 9), verb, UiStyle.color("text"))
+		var rw := kw + 3 + UiStyle.text_width(verb)
+		_action_rects["primary"] = Rect2(ax - 2, ay - 2, rw + 4, 15)
+		ax += rw + 14
+	if can_drop_selected():
+		var kw2 := UiStyle.draw_key_label(ci, Vector2(ax, ay), "X")
+		UiStyle.draw_text(ci, Vector2(ax + kw2 + 3, ay + 9), "Jeter", UiStyle.color("text"))
+		_action_rects["drop"] = Rect2(ax - 2, ay - 2, kw2 + 3 + UiStyle.text_width("Jeter") + 4, 15)
+
+
+func _draw_footer(ci: CanvasItem) -> void:
+	var y := PANEL.end.y - FOOTER_H + 4
+	var x := PANEL.position.x + PAD
+	var carried := inventory.carried_g()
+	# Au dixième de kilo près, arrondi au-dessus : on ne se croit pas plus léger qu'on n'est.
+	var tenths := ceili(carried / 100.0) * 100
+	var load_text := "Porté : %s / %s" % [ItemDB.format_weight(tenths).trim_suffix(" kg"), ItemDB.format_weight(inventory.capacity_g)]
+	UiStyle.draw_text(ci, Vector2(x, y + 9), load_text, UiStyle.color("text"))
+	var lx := x + UiStyle.text_width(load_text) + 8
+	if not inventory.can_pick_up():
+		UiStyle.draw_text(ci, Vector2(lx, y + 9), "Bien trop chargé", UiStyle.color("accent"))
+	elif inventory.overloaded():
+		UiStyle.draw_text(ci, Vector2(lx, y + 9), "Trop chargé : tu marches lentement", UiStyle.color("accent"))
+	elif not message.is_empty():
+		UiStyle.draw_text(ci, Vector2(lx, y + 9), message, UiStyle.color("dim"))
+	var close_label := "Fermer"
+	var cw := UiStyle.text_width(close_label)
+	var kx := PANEL.end.x - PAD - cw - 3
+	UiStyle.draw_text(ci, Vector2(kx, y + 9), close_label, UiStyle.color("dim"))
+	var key_w := UiStyle.text_width("Tab") + 3.0
+	UiStyle.draw_key_label(ci, Vector2(kx - key_w - 3, y), "Tab")
+
+
+func _fraction(info: Dictionary) -> String:
+	var n := int(info.get("num", 1))
+	var d := int(info.get("den", 1))
+	if n == 1 and d == 2:
+		return "pour moitié"
+	if n == 1 and d == 3:
+		return "pour un tiers"
+	if n == 1 and d == 4:
+		return "pour un quart"
+	return "pour %d/%d" % [n, d]
+
+
+## Marque de la ligne choisie : le même petit triangle que les réponses des dialogues.
+func _draw_marker(ci: CanvasItem, p: Vector2) -> void:
+	for pass_i in 2:
+		var col := UiStyle.color("shadow") if pass_i == 0 else UiStyle.color("accent")
+		var q := p + (Vector2(0, 1) if pass_i == 0 else Vector2.ZERO)
+		ci.draw_rect(Rect2(q, Vector2(1, 5)), col)
+		ci.draw_rect(Rect2(q + Vector2(1, 1), Vector2(1, 3)), col)
+		ci.draw_rect(Rect2(q + Vector2(2, 2), Vector2(1, 1)), col)

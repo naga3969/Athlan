@@ -1,6 +1,6 @@
 # Écrire une fiche d'objet
 
-Version : 0.1.0 — 2026-12-07
+Version : 0.2.0 — 2026-12-07
 
 Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et dans chaque fichier une petite fiche par objet. Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -10,11 +10,11 @@ Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et d
 |---|---|---|
 | `outils.txt` | Outils | faucille, hache, canne à pêche, lanterne |
 | `armes.txt` | Armes | (plus tard) |
-| `vetements.txt` | Vêtements | (plus tard) |
+| `vetements.txt` | Vêtements | chaperon |
 | `nourriture.txt` | Nourriture | pain, fromage, truite |
 | `ingredients.txt` | Ingrédients | plantes, parties d'animaux |
 | `matieres.txt` | Matières | bois, cuir, laine, minerai |
-| `objets.txt` | Objets | chandelle, corde, clé |
+| `objets.txt` | Objets | chandelle, corde, clé, sac à herbes |
 | `quete.txt` | Quête | ne se jette pas, ne se vend pas |
 
 Un fichier absent est une catégorie vide. Un fichier d'un autre nom est refusé.
@@ -38,12 +38,16 @@ Elle tient au corps toute une journée de marche.
 | `poids : 0,5` | En kilos : `2`, `0,5`, `0,05` (virgule ou point, trois chiffres après au plus, `kg` facultatif). **Obligatoire.** |
 | `valeur : 1 liard 4 deniers` | Valeur de base en pièces de l'Empire : `piastre`, `denier`, `liard`, `ob`, `tournoi` (au singulier ou au pluriel), une ou plusieurs ; `aucune` pour un objet sans valeur. **Obligatoire.** |
 | `types : plante, poisson` | Facultatif. Étiquettes de type (minuscules sans accent), séparées par des virgules ou des espaces. Les **sacs spécialisés** s'en servent (Q20) : le sac à herbes allège ce qui porte `plante`. |
+| `emplacement : main` | Facultatif (M3-2). Où l'objet s'équipe : `main`, `autre_main`, `tete`, `corps`, `pieds`, ou `sac` (un sac spécialisé, porté à la ceinture ou en bandoulière). Sans ce champ, l'objet ne s'équipe pas. Une lumière (`types : lumiere`) tenue dans l'autre main éclaire la nuit. |
+| `accepte : plante` | Pour un sac seulement (`emplacement : sac`), **obligatoire** : le type d'objet qu'il prend (un seul). |
+| `contenance : 3` | Pour un sac seulement, **obligatoire** : ce qu'il contient au plus, en kg de poids réel. |
+| `compte : 1/2` | Pour un sac seulement, **obligatoire** : la part du poids de son contenu qui compte dans la charge (Q23 : `1/2` pour un sac ordinaire, `1/3` pour un beau sac). |
 | toute autre ligne | La **description**, celle qu'on lit en examinant l'objet. **Obligatoire.** Plusieurs lignes se mettent bout à bout. |
 | `# …` | Commentaire (ignoré). |
 
 Les champs viennent avant la description. La première ligne de description ne doit pas commencer par « un mot : » (elle serait prise pour un champ inconnu).
 
-Types en usage : `plante`, `poisson`, `minerai`, `bois`, `outil`, `lumiere`. On peut en inventer : un type ne fait rien tant qu'aucun sac ou métier ne le regarde.
+Types en usage : `plante`, `poisson`, `minerai`, `bois`, `outil`, `lumiere`, `sac`, `vetement`. On peut en inventer : un type ne fait rien tant qu'aucun sac ou métier ne le regarde.
 
 ## La monnaie
 
@@ -52,6 +56,23 @@ Types en usage : `plante`, `poisson`, `minerai`, `bois`, `outil`, `lumiere`. On 
 ## L'icône
 
 Chaque objet a une icône de 16 × 16, dessinée dans `tools/assetgen/items.py` (grille de lettres, une lettre par couleur de la palette) sous le même identifiant. Un test vérifie que chaque fiche a son icône : un nouvel objet demande donc aussi son dessin (`python3 tools/assetgen/build.py`, puis la planche `docs/apercu_objets.png`).
+
+## Exemple de sac
+
+```
+== sac_herbes
+nom : Sac à herbes
+poids : 0,3
+valeur : 4 deniers
+types : sac
+emplacement : sac
+accepte : plante
+contenance : 3
+compte : 1/2
+Une petite besace de toile cirée…
+```
+
+Un objet du type accepté va tout seul dans le sac tant qu'il reste de la place, sinon dans le sac principal ; un objet d'un autre type n'y entre pas.
 
 ## Pas encore lu
 

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name ItemDB
 extends RefCounted
 ## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
@@ -10,7 +10,11 @@ extends RefCounted
 ##   # …                          commentaire
 ##
 ## Un objet est un Dictionary : {id, name, category, weight_g (grammes, entier),
-## value (piastres, entier), tags (PackedStringArray), description, icon (chemin), file, line}.
+## value (piastres, entier), tags (PackedStringArray), description, icon (chemin), file, line,
+## slot (emplacement d'équipement, "" sinon), bag ({} sauf pour un sac : accept, capacity_g, num, den)}.
+##
+## M3-2 : `emplacement` (main, autre_main, tete, corps, pieds, sac) ; un sac porte en plus
+## `accepte` (le type qu'il prend), `contenance` (kg) et `compte` (fraction du poids comptée : 1/2).
 
 const FOLDER := "res://objets"
 ## Catégories, dans l'ordre des onglets de l'inventaire ; une par fichier.
@@ -19,7 +23,13 @@ const CATEGORY_NAMES := {
 	"outils": "Outils", "armes": "Armes", "vetements": "Vêtements", "nourriture": "Nourriture",
 	"ingredients": "Ingrédients", "matieres": "Matières", "objets": "Objets", "quete": "Quête",
 }
-const FIELDS := ["nom", "poids", "valeur", "types"]
+const FIELDS := ["nom", "poids", "valeur", "types", "emplacement", "accepte", "contenance", "compte"]
+## Emplacements d'équipement (M3-2) ; « sac » = l'un des emplacements de sac de l'inventaire.
+const SLOTS := ["main", "autre_main", "tete", "corps", "pieds", "sac"]
+const SLOT_NAMES := {
+	"main": "Main", "autre_main": "Autre main", "tete": "Tête", "corps": "Corps", "pieds": "Pieds",
+	"sac": "Sac", "ceinture": "Ceinture", "bandouliere": "Bandoulière",
+}
 
 static var _items: Dictionary = {}
 static var _errors: PackedStringArray = []
@@ -29,6 +39,7 @@ static var _icons: Dictionary = {}
 static var _id_re: RegEx
 static var _field_re: RegEx
 static var _weight_re: RegEx
+static var _frac_re: RegEx
 
 
 static func _regexes() -> void:
@@ -36,6 +47,7 @@ static func _regexes() -> void:
 		_id_re = RegEx.create_from_string("^[a-z0-9_]+$")
 		_field_re = RegEx.create_from_string("^([a-zàâçéèêëîïôûù]+)\\s*:\\s*(.*)$")
 		_weight_re = RegEx.create_from_string("^(\\d+)(?:[.,](\\d{1,3}))?(?:\\s*kg)?$")
+		_frac_re = RegEx.create_from_string("^(\\d+)\\s*/\\s*(\\d+)$")
 
 
 ## Lit tous les fichiers du dossier (une seule fois, sauf `force`).
@@ -139,7 +151,8 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 				_finish(cur, items, errors, where)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "category": category, "file": where, "line": n, "name": "", "weight_g": -1,
-				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "_fields": {}}
+				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "slot": "", "bag": {},
+				"_fields": {}}
 			if not _id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [where, n, id])
 				cur["_bad"] = true
@@ -185,6 +198,32 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 							errors.append("%s ligne %d : type invalide « %s » (minuscules sans accent)" % [where, n, t])
 						else:
 							cur["tags"].append(t)
+				"emplacement":
+					if not SLOTS.has(val):
+						errors.append("%s ligne %d : emplacement inconnu « %s » (%s)" % [where, n, val, ", ".join(SLOTS)])
+						cur["_bad"] = true
+					cur["slot"] = val
+				"accepte":
+					if not _id_re.search(val):
+						errors.append("%s ligne %d : type accepté invalide « %s » (un seul type, minuscules sans accent)" % [where, n, val])
+						cur["_bad"] = true
+					cur["bag"]["accept"] = val
+				"contenance":
+					var cm := _weight_re.search(val)
+					if cm == null:
+						errors.append("%s ligne %d : contenance illisible « %s » (en kg : 4 ou 2,5)" % [where, n, val])
+						cur["_bad"] = true
+					else:
+						var cdec := cm.get_string(2).rpad(3, "0") if not cm.get_string(2).is_empty() else "000"
+						cur["bag"]["capacity_g"] = int(cm.get_string(1)) * 1000 + int(cdec)
+				"compte":
+					var fm := _frac_re.search(val)
+					if fm == null or int(fm.get_string(2)) == 0 or int(fm.get_string(1)) > int(fm.get_string(2)):
+						errors.append("%s ligne %d : « compte » illisible « %s » (une fraction : 1/2, 1/3)" % [where, n, val])
+						cur["_bad"] = true
+					else:
+						cur["bag"]["num"] = int(fm.get_string(1))
+						cur["bag"]["den"] = int(fm.get_string(2))
 			continue
 		var d: String = cur["description"]
 		cur["description"] = line if d.is_empty() else d + " " + line
@@ -202,6 +241,13 @@ static func _finish(cur: Dictionary, items: Array, errors: PackedStringArray, wh
 		missing.append("description")
 	if not missing.is_empty():
 		errors.append("%s ligne %d : objet « %s » sans %s" % [where, cur["line"], cur["id"], ", ".join(missing)])
+		return
+	var bag_fields := ["accepte", "contenance", "compte"].filter(func(k: String) -> bool: return cur["_fields"].has(k))
+	if cur["slot"] == "sac" and bag_fields.size() < 3:
+		errors.append("%s ligne %d : le sac « %s » demande accepte, contenance et compte" % [where, cur["line"], cur["id"]])
+		return
+	if cur["slot"] != "sac" and not bag_fields.is_empty():
+		errors.append("%s ligne %d : « %s » n'est pas un sac (emplacement : sac) mais a %s" % [where, cur["line"], cur["id"], ", ".join(bag_fields)])
 		return
 	if cur.has("_bad") or int(cur["weight_g"]) < 0 or int(cur["value"]) < 0 or String(cur["name"]).is_empty():
 		return

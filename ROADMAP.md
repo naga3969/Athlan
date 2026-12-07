@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.35.0 — 2026-12-07
+Version : 0.36.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -178,8 +178,9 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format.
   *Fin : test (lecture d'une fiche, ligne fautive refusée, icône présente pour chaque objet) ; planche d'aperçu des icônes.*
   *Fait (PR claude/m3-objets) : 21 objets en sept fichiers (une fiche en bloc par objet, avec un champ `types` pour les sacs spécialisés), `ItemDB` et `Money` (valeurs en piastres), 21 icônes (`tools/assetgen/items.py`), planche `docs/apercu_objets.png` ; 5 tests (139 au total) ; réponses à Q19, Q20, Q21 reportées (`docs/monde/monnaie.md`, fiche inventaire) ; D-045 ; Q22, Q23. Rien ne s'affiche encore en jeu : l'écran d'inventaire est M3-2.*
-- [ ] M3-2 **Le sac et l'écran d'inventaire** *(en cours, claude/m3-inventaire)* : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
+- [x] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **Tab** ou **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
   *Fin : tests (ajouter, empiler, retirer, poids et surcharge, sac spécialisé qui allège son type et refuse les autres, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
+  *Fait (PR claude/m3-inventaire) : `Inventory` (sac principal, deux sacs spécialisés, équipement, bourse, gardé d'une carte à l'autre) et `InventoryScreen` (onglets, liste, détail, E Manger / Équiper / Ôter, X Jeter) ; champs `emplacement`, `accepte`, `contenance`, `compte` dans les fiches ; sac à herbes et chaperon (icônes) ; paquetage de départ *(proposé)* ; la lanterne n'éclaire que tenue ; glyphe « × » ; 10 tests (149 au total) ; D-046. Jeter fait disparaître l'objet jusqu'à M3-3.*
 - [ ] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
   *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
 - [ ] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
@@ -212,7 +213,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
   *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (premier texte d'Antoine reçu le 2026-12-07), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
-  *Alchimie (INBOX du 2026-12-07) : ingrédients (plantes du botaniste, parties d'animaux du chasseur) à un ou plusieurs composants, dont les effets dépendent de la concentration ; extraire, concentrer, combiner (`MECANIQUES.md` § Idées). La fiche alchimiste suit la fiche botaniste.*
+  *Alchimie (INBOX du 2026-12-07) : ingrédients (plantes du botaniste, parties d'animaux du chasseur) à un ou plusieurs composants, dont les effets dépendent de la concentration ; extraire, concentrer, combiner (`MECANIQUES.md` § Idées). La fiche alchimiste suit la fiche botaniste. Exemples d'ingrédients et de composants : `notes/alchemie` (W-6).*
   *Pêche (INBOX du 2026-12-05) : la mécanique d'Antoine (lancer chargé, flotteur ou leurre, ferrer, fatiguer le poisson en tirant à l'opposé) est notée dans `MECANIQUES.md` § Idées ; la fiche pêcheur proposera les espèces et leur rareté (technique, eau, heure, temps, région).*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse). *Après C-6 et C-7 (demande d'Antoine, INBOX du 2026-12-07).*
@@ -227,6 +228,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
 - [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
 - [ ] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
+- [ ] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
 
 ## Plus tard (non planifié)
 

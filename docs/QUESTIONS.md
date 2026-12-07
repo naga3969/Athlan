@@ -1,22 +1,10 @@
 # Questions ouvertes
 
-Version : 0.15.0 — 2026-12-07
+Version : 0.16.0 — 2026-12-07
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
-
-### Q22 — La monnaie : graphies et métaux
-Ta réponse à Q21 écrit une fois « liar » et une fois « liard » : je retiens **liard** (le nom de l'ancienne pièce française), sauf avis contraire. Tu donnes le métal du denier (bronze) et du liard (argent) : l'**ob** et le **tournoi** sont-ils en or ? Et la **piastre**, en cuivre ? Enfin, au pluriel : « des obs » ou « des ob » ?
-*Bloque : rien (j'écris « liard », « des obs », et je dessinerai l'ob en or s'il le faut).*
-
-ob en or des obs et tournois un grosse piece avec plusieur metaux notamant de l'or
-
-### Q23 — Les sacs spécialisés : combien à la fois, et combien ils allègent ?
-J'ai écrit ta réponse à Q20 dans la fiche inventaire (`MECANIQUES.md` § « Ce qu'on porte »), avec des chiffres **proposés** : on porte **deux** sacs spécialisés au départ (ceinture et bandoulière), un sac ordinaire compte **la moitié** du poids des objets de son type, un meilleur sac moins encore ; un objet d'un autre type n'y entre pas (il va dans le sac principal). Ça te va, ou veux-tu qu'on puisse y mettre n'importe quoi au poids plein ?
-*Bloque : rien tout de suite ; M3-2 suivra la fiche si la PR est fusionnée.*
-
-ca me va. 
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
@@ -25,6 +13,14 @@ ca me va.
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q23 — Les sacs spécialisés : combien à la fois, et combien ils allègent ?
+Réponse (dans QUESTIONS.md, 2026-12-07) : « ça me va » : deux sacs spécialisés (ceinture, bandoulière), un sac ordinaire compte la moitié du poids de son contenu, un beau sac un tiers ; un objet d'un autre type n'y entre pas.
+→ Appliqué en M3-2 (PR claude/m3-inventaire) : `MECANIQUES.md` § « Ce qu'on porte », champs `accepte`, `contenance`, `compte` des fiches (`game/objets/LISEZMOI.md`), D-046.
+
+### Q22 — La monnaie : graphies et métaux
+Réponse (dans QUESTIONS.md, 2026-12-07) : « ob en or, des obs, et tournois une grosse pièce avec plusieurs métaux, notamment de l'or ». Graphie « liard » retenue (pas d'objection).
+→ `docs/monde/monnaie.md`, `docs/monde/glossaire.md`. Le métal de la piastre n'est pas précisé : je le laisse en blanc, rien n'en dépend avant qu'on dessine les pièces.
 
 ### Q21 — La monnaie de l'Empire
 Réponse (dans QUESTIONS.md, 2026-12-07) : 16 piastres = 1 denier (pièce de bronze) ; 8 deniers = 1 liard (pièce d'argent) ; 16 liards = 1 ob ; 8 obs = 1 tournoi. Ordres de grandeur : 1 piastre ≈ 40 centimes, 1 denier ≈ un repas (6 €), 1 liard ≈ deux ou trois nuits à l'auberge (50 €), 1 ob ≈ un salaire de paysan (800 €), 1 tournoi ≈ un attelage (deux chevaux, carriole et sangles). Il y a aussi des monnaies étrangères.

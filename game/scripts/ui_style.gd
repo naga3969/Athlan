@@ -1,4 +1,4 @@
-# version 0.1.1
+# version 0.2.0
 class_name UiStyle
 extends RefCounted
 ## Matières de l'interface (DA § Interface), toutes lues dans le manifeste (`ui`) :
@@ -82,6 +82,26 @@ static func draw_key(ci: CanvasItem, pos: Vector2, letter: String) -> void:
 	var w := text_width(letter) - 1.0  # sans le pixel d'espacement final
 	var x := pos.x + floorf((tex.get_width() - w) * 0.5)
 	ci.draw_string(font(), Vector2(x, pos.y + 9), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(), color("key_text"))
+
+
+## Cartouche élargi pour un mot (« Tab », « Échap », M3-2) : bords de 3 px de la texture,
+## milieu étiré. Rend la largeur dessinée.
+static func draw_key_label(ci: CanvasItem, pos: Vector2, label: String) -> float:
+	if label.length() <= 1:
+		draw_key(ci, pos, label)
+		return float(key_texture().get_width())
+	var tex := key_texture()
+	var th := float(tex.get_height())
+	var tw := float(tex.get_width())
+	var text_w := text_width(label) - 1.0
+	var w := maxf(tw, text_w + 4.0)
+	var edge := 3.0
+	ci.draw_texture_rect_region(tex, Rect2(pos, Vector2(edge, th)), Rect2(0, 0, edge, th))
+	ci.draw_texture_rect_region(tex, Rect2(pos + Vector2(edge, 0), Vector2(w - edge * 2.0, th)), Rect2(edge, 0, tw - edge * 2.0, th))
+	ci.draw_texture_rect_region(tex, Rect2(pos + Vector2(w - edge, 0), Vector2(edge, th)), Rect2(tw - edge, 0, edge, th))
+	var x := pos.x + floorf((w - text_w) * 0.5)
+	ci.draw_string(font(), Vector2(x, pos.y + 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(), color("key_text"))
+	return w
 
 
 ## Coupe un texte en lignes d'au plus `width` pixels (coupure aux espaces).
