@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -18,10 +18,18 @@ extends CanvasLayer
 ##
 ## Une cible qui a `on_activate()` (coffre, M2-4) est prévenue avant l'affichage : elle peut
 ## changer d'état (s'ouvrir) et de verbe. Une cible dont l'entrée `interact` porte `silent`
-## (porte, M2-5) n'ouvre pas de boîte : l'activation suffit.
+## (porte, M2-5) n'ouvre pas de boîte : l'activation suffit. Une cible qui disparaît en étant
+## activée (objet au sol ramassé, M3-3) n'ouvre rien non plus.
+##
+## Contenants (M3-3) : une cible dont l'entrée `interact` porte `container` (coffre) n'ouvre pas
+## de boîte mais émet `container_requested` : la scène principale ouvre la fenêtre du coffre.
+## `danger` (ce qui appartient à quelqu'un) met le verbe de l'invite en rouge. Tant que le héros
+## est figé (inventaire, coffre), l'invite est cachée.
 
 signal opened(target: Node2D)
 signal closed
+## Une cible contenant (coffre) a été activée (M3-3).
+signal container_requested(target: Node2D)
 
 const DIALOGUE_DIR := "res://dialogues/"
 
@@ -106,11 +114,14 @@ func _process(_delta: float) -> void:
 
 
 func _refresh_prompt() -> void:
-	if target == null or showing != null:
+	if target != null and (not is_instance_valid(target) or target.is_queued_for_deletion()):
+		target = null
+	if target == null or showing != null or hero.frozen:
 		prompt.visible = false
 		return
 	var screen: Vector2 = get_viewport().get_canvas_transform() * target.prompt_anchor()
-	prompt.show_for(str(target.interact.get("verb", "")), screen, get_viewport().get_visible_rect().size)
+	prompt.show_for(str(target.interact.get("verb", "")), screen, get_viewport().get_visible_rect().size,
+		target.interact.get("danger", false))
 
 
 ## Ouvre la boîte de la cible (ou d'un nœud donné) ; si elle est déjà ouverte, fait avancer.
@@ -124,6 +135,12 @@ func activate(node: Node2D = null) -> void:
 	var d: Dictionary = t.interact
 	if t.has_method("on_activate"):
 		t.on_activate()
+	if t.is_queued_for_deletion():
+		target = null
+		return
+	if d.get("container", false):
+		container_requested.emit(t)
+		return
 	if d.get("silent", false):
 		return
 	dialogue = null

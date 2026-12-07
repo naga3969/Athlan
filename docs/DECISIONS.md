@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.34.0 — 2026-12-07
+Version : 0.35.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-047 — Prendre et poser : état du monde à part, carte semée une fois, propriétaire par case (2026-12-07)
+- **Les objets hors du sac vivent dans `WorldItems`** (statique, comme `Facts` et `Inventory.hero()`) : contenu de chaque coffre (clé « carte:x,y ») et piles posées au sol, par carte. Une carte est **semée à sa première visite** depuis ses sections `[contenus]`, `[au_sol]` et `[proprietaires]` ; ensuite seul compte ce qui s'est passé en jeu (un coffre vidé reste vide quand on revient). `to_dict()` prépare la sauvegarde (M3-5). Conséquence : modifier la carte en cours de partie ne change pas une carte déjà visitée ; la sauvegarde devra noter la version des cartes si cela gêne.
+- **`[contenus]` devient une liste d'objets** (`x,y : pain_seigle 2, chandelle`) ; les textes libres de M2-4 sont remplacés (les objets décrits n'existaient pas en fiche). Un coffre sans ligne est vide ; le texte du manifeste sert de phrase « coffre vide ». Un objet inconnu est une erreur de carte, à la ligne.
+- **Propriétaire dans une section à part** (`[proprietaires]`, `x,y : qui`), valable pour un coffre comme pour des objets au sol : une seule syntaxe, et les listes d'objets restent simples. Le propriétaire est un mot libre (le rôle du PNJ : « palefrenier ») ; il sera relié aux PNJ quand ils auront des noms (Q18).
+- **Voler** : l'invite et l'action passent en rouge (couleur d'interface `danger`, `ui_danger` ajoutée à la palette 0.13.0) ; chaque prise retient `vole:<qui>` et `vole:<carte>:x,y`. Ouvrir et déposer ne sont pas voler. Simplification assumée : ce qu'on dépose dans le coffre de quelqu'un lui appartient (le reprendre, c'est voler), on ne suit pas l'origine de chaque objet.
+- **Fenêtre du coffre à deux colonnes** (coffre / sac), dessinée comme l'écran d'inventaire ; E prend ou dépose **un** exemplaire (tenir E répète), R prend tout ; on s'arrête net à une fois et demie la charge, le reste reste dans le coffre. Le coffre s'ouvre par un signal d'`Interaction` (`container_requested`) : la boîte de texte ne sert plus aux coffres.
+- **Objets au sol** : un nœud `GroundItem` par pile, l'icône de l'objet à sa taille (16 × 16) posée à plat sous les personnages, avec une petite ombre ; plusieurs piles d'une case s'écartent. On ramasse toute la pile avec E, sans boîte (la notification « + objet » vient en M3-4). Jeter pose l'objet aux pieds du héros et grossit la pile déjà jetée là. L'icône pleine taille est un choix de lisibilité (une icône réduite devient une tache) : à revoir si Antoine la trouve trop grosse à côté du héros.
 
 ## D-046 — Inventaire : état gardé hors du héros, sacs et emplacements dans les fiches, écran dessiné (2026-12-07)
 - **L'inventaire du héros vit dans `Inventory.hero()`** (une instance gardée en variable statique), comme les faits (`Facts`) : `load_map` recrée le héros à chaque carte, l'inventaire doit lui survivre. La classe reste instanciable (`Inventory.new()`) pour les tests et, plus tard, pour les coffres et les PNJ. `to_dict()` prépare la sauvegarde (M3-5).

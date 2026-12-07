@@ -1,6 +1,6 @@
 {
   "version": "0.15.0",
-  "palette_version": "0.12.0",
+  "palette_version": "0.13.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -473,9 +473,9 @@
       "open_top": 1,
       "interact": {
         "verb": "Ouvrir",
-        "open_verb": "Regarder",
+        "open_verb": "Fouiller",
         "name": "Coffre",
-        "text": "Une couverture de laine pliée et trois chandelles de suif."
+        "text": "Rien qu'un fond de paille et une odeur de vieux bois."
       }
     },
     "wash_house": {
@@ -2378,7 +2378,8 @@
       "accent": "#ffd27a",
       "shadow": "#241913",
       "key_text": "#241913",
-      "dim": "#a3926f"
+      "dim": "#a3926f",
+      "danger": "#d9694f"
     }
   },
   "interior": {

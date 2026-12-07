@@ -1,4 +1,4 @@
-# version 0.17.0
+# version 0.18.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -6,8 +6,13 @@ extends RefCounted
 ## Format pensé pour être lu et modifié en diff, par un humain comme par Claude.
 ## Section facultative [reperes] : une ligne « Nom : x,y » par point d'intérêt (case), pour la
 ## téléportation du menu de débogage.
-## Section facultative [contenus] (M2-4) : une ligne « x,y : texte » par coffre, qui remplace le
-## contenu par défaut du manifeste pour le coffre de cette case.
+## Section facultative [contenus] (M2-4, M3-3) : une ligne « x,y : objet n, objet n » par coffre,
+## la liste des objets qu'il contient au début de la partie (`pain_seigle 2, chandelle 3` ; sans
+## nombre, un seul). Un coffre sans ligne est vide.
+## Section facultative [au_sol] (M3-3) : une ligne « x,y : objet n, … » par case où des objets
+## sont posés par terre au début de la partie (case franchissable).
+## Section facultative [proprietaires] (M3-3) : une ligne « x,y : qui » : le coffre ou les objets
+## au sol de cette case appartiennent à quelqu'un ; les prendre, c'est voler.
 ## Section facultative [portes] (M2-5) : une ligne « x,y : carte x,y » par porte : la case de la
 ## porte, la carte où elle mène et la case de la porte d'arrivée dans cette carte (on arrive sur
 ## son seuil). Une porte est la case de porte d'un bâtiment (dehors) ou une case de mur qui
@@ -96,7 +101,9 @@ var objects: Array[Dictionary] = []  ## {kind: "prop"|"npc"|"building", name, ce
 var occupied := PackedByteArray()  ## 1 si la case est sous un bâtiment
 var spawn := Vector2i.ZERO
 var landmarks: Array[Dictionary] = []  ## repères nommés de la section [reperes] : {name, cell}
-var contents := {}  ## section [contenus] : case (Vector2i) → texte du coffre
+var contents := {}  ## section [contenus] : case (Vector2i) → {identifiant: nombre}
+var ground_items := {}  ## section [au_sol] : case (Vector2i) → {identifiant: nombre}
+var owners := {}  ## section [proprietaires] : case (Vector2i) → qui (texte)
 var id := ""  ## nom de la carte (fichier sans « .txt ») : sert aux faits retenus (coffre ouvert)
 var errors: PackedStringArray = []
 
@@ -126,7 +133,11 @@ static func parse(text: String) -> MapData:
 		if current == "reperes" and line != "":
 			m._parse_landmark(line)
 		elif current == "contenus" and line != "":
-			m._parse_contents(line)
+			m._parse_items_line(line, m.contents, "Contenu")
+		elif current == "au_sol" and line != "":
+			m._parse_items_line(line, m.ground_items, "Objet au sol")
+		elif current == "proprietaires" and line != "":
+			m._parse_owner(line)
 		elif current == "portes" and line != "":
 			m._parse_door(line)
 		elif current in layers and line != "":
@@ -198,15 +209,67 @@ func _parse_landmark(line: String) -> void:
 	landmarks.append({"name": parts[0].strip_edges(), "cell": Vector2i(int(xy[0]), int(xy[1]))})
 
 
-## « x,y : texte » ; le texte peut lui-même contenir des deux-points.
-func _parse_contents(line: String) -> void:
+## « x,y : objet n, objet n » (M3-3) dans `into` ; `what` nomme la section dans les erreurs.
+func _parse_items_line(line: String, into: Dictionary, what: String) -> void:
 	var parts := line.split(":", true, 1)
-	var xy := parts[0].split(",") if parts.size() == 2 else PackedStringArray()
-	if xy.size() != 2 or not xy[0].strip_edges().is_valid_int() or not xy[1].strip_edges().is_valid_int() \
-			or parts[1].strip_edges() == "":
-		errors.append("Contenu mal écrit (attendu « x,y : texte ») : " + line)
+	var cell := _parse_cell(parts[0]) if parts.size() == 2 else Vector2i(-1, -1)
+	if cell.x < 0 or parts[1].strip_edges() == "":
+		errors.append("%s mal écrit (attendu « x,y : objet n, objet n ») : %s" % [what, line])
 		return
-	contents[Vector2i(int(xy[0]), int(xy[1]))] = Dialogue.typo(parts[1].strip_edges())
+	var items := parse_item_list(parts[1])
+	for e: String in items["errors"]:
+		errors.append("%s en %d,%d : %s" % [what, cell.x, cell.y, e])
+	var d: Dictionary = into.get(cell, {})
+	for id: String in items["items"]:
+		d[id] = int(d.get(id, 0)) + int(items["items"][id])
+	into[cell] = d
+
+
+## Liste d'objets « pain_seigle 2, chandelle, corde 1 » → {items: {id: n}, errors}.
+static func parse_item_list(text: String) -> Dictionary:
+	var items := {}
+	var errs: PackedStringArray = []
+	for chunk in text.split(",", false):
+		var words := chunk.strip_edges().split(" ", false)
+		if words.is_empty():
+			continue
+		var n := 1
+		if words.size() == 2 and words[1].is_valid_int() and int(words[1]) > 0:
+			n = int(words[1])
+		elif words.size() != 1:
+			errs.append("« %s » : attendu « objet » ou « objet nombre »" % chunk.strip_edges())
+			continue
+		if not ItemDB.has(words[0]):
+			errs.append("objet inconnu « %s » (voir game/objets/)" % words[0])
+			continue
+		items[words[0]] = int(items.get(words[0], 0)) + n
+	return {"items": items, "errors": errs}
+
+
+## « x,y : qui » (M3-3).
+func _parse_owner(line: String) -> void:
+	var parts := line.split(":", true, 1)
+	var cell := _parse_cell(parts[0]) if parts.size() == 2 else Vector2i(-1, -1)
+	if cell.x < 0 or parts[1].strip_edges() == "":
+		errors.append("Propriétaire mal écrit (attendu « x,y : qui ») : " + line)
+		return
+	owners[cell] = parts[1].strip_edges()
+
+
+## « x,y » → case ; (-1, -1) si mal écrit.
+static func _parse_cell(text: String) -> Vector2i:
+	var xy := text.split(",")
+	if xy.size() != 2 or not xy[0].strip_edges().is_valid_int() or not xy[1].strip_edges().is_valid_int():
+		return Vector2i(-1, -1)
+	return Vector2i(int(xy[0]), int(xy[1]))
+
+
+## Vrai si un objet qui s'ouvre (coffre) est posé sur cette case.
+func is_container(c: Vector2i) -> bool:
+	for o in objects:
+		if o["cell"] == c and o["kind"] == "prop" and AssetsDB.prop(o["name"]).has("open_texture"):
+			return true
+	return false
 
 
 ## « x,y : carte x,y » (M2-5).
@@ -267,15 +330,19 @@ func threshold(door: Vector2i) -> Vector2i:
 	return door
 
 
-## Un contenu doit désigner la case d'un objet qui s'ouvre (coffre).
+## Un contenu doit désigner la case d'un objet qui s'ouvre (coffre) ; des objets au sol, une case
+## où le héros peut aller ; un propriétaire, un coffre ou des objets au sol (M3-3).
 func _check_contents() -> void:
+	var bounds := Rect2i(0, 0, width, height)
 	for c: Vector2i in contents:
-		var ok := false
-		for o in objects:
-			if o["cell"] == c and o["kind"] == "prop" and AssetsDB.prop(o["name"]).has("open_texture"):
-				ok = true
-		if not ok:
+		if not is_container(c):
 			errors.append("Contenu pour la case %s : il n'y a pas de coffre sur cette case" % c)
+	for c: Vector2i in ground_items:
+		if not bounds.has_point(c) or is_blocked(c) or is_occupied(c):
+			errors.append("Objets au sol en %s : case hors de la carte ou infranchissable" % c)
+	for c: Vector2i in owners:
+		if not is_container(c) and not ground_items.has(c):
+			errors.append("Propriétaire en %s : ni coffre ni objet au sol sur cette case" % c)
 
 
 ## Un repère doit tomber sur une case où le héros peut se tenir.

@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.9.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -12,8 +12,10 @@ extends StaticBody2D
 ## Objet qui s'ouvre (coffre, M2-4) : le manifeste porte `open_texture` et l'interaction
 ## `open_verb`. La première activation l'ouvre (image ouverte) ; il le reste pour la partie, même
 ## si la carte est rechargée : le fait « ouvert:<carte>:x,y » est retenu (Facts, M2-3), et la
-## sauvegarde (M3) l'écrira avec les autres faits. Son contenu vient de la section [contenus] de
-## la carte, sinon du texte du manifeste.
+## sauvegarde (M3) l'écrira avec les autres faits. M3-3 : c'est un contenant ; son contenu est
+## tenu par WorldItems (clé « carte:x,y », semé depuis la section [contenus] de la carte) et
+## l'activation ouvre la fenêtre du coffre (ContainerScreen). Un coffre qui appartient à quelqu'un
+## (section [proprietaires]) a son invite en rouge (`danger`) : y prendre, c'est voler.
 ##
 ## Un décor avec « chimney » au manifeste (hotte de la forge, M2-4d) fume comme une cheminée
 ## de bâtiment (ChimneySmoke).
@@ -37,6 +39,11 @@ var _sprite: Sprite2D
 ## Fait qui retient l'ouverture (vide = objet sans état, ou pas encore placé sur une carte).
 var _open_fact := ""
 var is_open := false
+## Contenant (M3-3) : clé du contenu dans WorldItems ("" = pas un contenant), propriétaire.
+var container_key := ""
+var owner_name := ""
+var map_id := ""
+var cell := Vector2i.ZERO
 
 
 func setup(p_name: String) -> void:
@@ -140,15 +147,19 @@ func is_openable() -> bool:
 	return _data.has("open_texture")
 
 
-## Place l'objet sur une carte : `map_id` (nom de la carte), `cell` (sa case) et `contents`
-## (texte de la section [contenus], vide = texte du manifeste). Un objet déjà ouvert pendant la
-## partie revient ouvert.
-func place(map_id: String, cell: Vector2i, contents: String = "") -> void:
+## Place l'objet sur une carte : `p_map` (nom de la carte) et `p_cell` (sa case). Un objet qui
+## s'ouvre devient un contenant (M3-3) ; déjà ouvert pendant la partie, il revient ouvert.
+func place(p_map: String, p_cell: Vector2i) -> void:
 	if not is_openable():
 		return
+	map_id = p_map
+	cell = p_cell
 	_open_fact = "ouvert:%s:%d,%d" % [map_id, cell.x, cell.y]
-	if contents != "":
-		interact["text"] = contents
+	container_key = WorldItems.key(map_id, cell)
+	owner_name = WorldItems.container_owner(container_key)
+	interact["container"] = true
+	if not owner_name.is_empty():
+		interact["danger"] = true
 	if Facts.has(_open_fact):
 		open()
 

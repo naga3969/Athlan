@@ -1,4 +1,4 @@
-"""assetgen.ui — version 0.2.0
+"""assetgen.ui — version 0.3.0
 
 Interface (M2-2, DA § Interface) : police pixel, planche de fond et touche.
 
@@ -293,5 +293,6 @@ def build():
             "shadow": _hex("timber_0"),
             "key_text": _hex("timber_0"),
             "dim": _hex("plaster_b"),
+            "danger": _hex("ui_danger"),
         },
     }

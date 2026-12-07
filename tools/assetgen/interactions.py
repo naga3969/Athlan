@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.7.0
+"""assetgen.interactions — version 0.8.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -36,9 +36,11 @@ PROPS = {
     },
     "chest": {
         "verb": "Ouvrir",
-        "open_verb": "Regarder",
+        "open_verb": "Fouiller",
         "name": "Coffre",
-        "text": "Une couverture de laine pliée et trois chandelles de suif.",
+        # M3-3 : le contenu est une liste d'objets (section [contenus] de la carte) ; ce texte
+        # est ce que dit la fenêtre du coffre quand il est vide.
+        "text": "Rien qu'un fond de paille et une odeur de vieux bois.",
     },
     "forge": {
         "verb": "Examiner",

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -15,9 +15,13 @@ extends CanvasLayer
 ##
 ## Gauche / droite : onglets ; haut / bas : objets ; E ou Entrée : action principale (Manger,
 ## Équiper, Ôter) ; X : Jeter ; souris : clic sur un onglet, un objet, une action ; molette.
+## Jeter (M3-3) : l'objet quitte le sac et le signal `dropped` le fait poser au sol, aux pieds du
+## héros (la scène principale s'en charge).
 
 signal opened
 signal closed
+## Un exemplaire de l'objet vient d'être jeté (M3-3) : à poser au sol.
+signal dropped(id: String)
 
 const PANEL := Rect2(70, 34, 500, 292)
 const PAD := 8
@@ -220,7 +224,8 @@ func do_drop() -> void:
 		return
 	var id := selected_id()
 	if inventory.drop(id):
-		_say("Tu jettes : %s." % String(ItemDB.item(id)["name"]).to_lower())
+		_say("Tu poses par terre : %s." % String(ItemDB.item(id)["name"]).to_lower())
+		dropped.emit(id)
 	_after_change()
 
 
@@ -288,6 +293,9 @@ func _may_open() -> bool:
 			return false
 		var inter = main.get("interaction")
 		if inter != null and is_instance_valid(inter) and inter.showing != null:
+			return false
+		var cs = main.get("container_screen")
+		if cs != null and is_instance_valid(cs) and cs.is_open:
 			return false
 	return true
 
