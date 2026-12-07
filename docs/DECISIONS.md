@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.35.0 — 2026-12-07
+Version : 0.36.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-048 — Pièces dessinées et échanges en parlant (2026-12-07)
+- **Une image par pièce, calculée** (`tools/assetgen/coins.py`) plutôt que dessinée à la main : un disque à tranche éclairée et un motif frappé suffisent, et la taille croît avec la valeur (8 à 13 px) pour qu'on reconnaisse une pièce aussi à sa forme, pas seulement à sa couleur. Les pièces vivent à l'échelle 1 à côté du texte (bourse, valeur) : jamais réduites (une icône réduite devient une tache, M3-2). Le nom des pièces reste lisible : bulle au survol de la bourse, et l'écriture en toutes lettres partout ailleurs (`Money.format`).
+- **Conditions d'inventaire dans la syntaxe des faits** : `[si a N objet]` réutilise le crochet `[si …]` ; le mot `a` suivi d'une espace la distingue d'un fait (`[si a_mange_soupe]` reste un fait). Les pièces s'écrivent comme dans les fiches d'objets (« 2 deniers ») et se comparent au total de la bourse, monnaie rendue d'office : la bourse est un nombre de piastres (D-045).
+- **`~ prends` est tout ou rien et silencieux s'il échoue** (avertissement dans la console, `refused` pour les tests) : c'est à l'auteur du dialogue de garder la réponse par `[si a …]`. Ce qu'on porte se donne aussi (ôté d'abord), pour que `[si a couteau]` et `~ prends couteau` disent la même chose.
+- **Une notification unique** (`ExchangeNotice`) pour les dialogues et le ramassage au sol, joignable sans câblage par `ExchangeNotice.announce` (statique, comme `Facts`) ; deux échanges du même objet se cumulent sur une ligne. Le signe « – » est le tiret demi-cadratin : le signe moins n'est pas dans la police.
+- **Les échanges du dialogue ont lieu quand la ligne précédente s'affiche** (la boîte lit l'étape suivante d'avance pour poser les réponses) : la notification arrive avec la réplique qui annonce le prix, ce qui se lit bien.
 
 ## D-047 — Prendre et poser : état du monde à part, carte semée une fois, propriétaire par case (2026-12-07)
 - **Les objets hors du sac vivent dans `WorldItems`** (statique, comme `Facts` et `Inventory.hero()`) : contenu de chaque coffre (clé « carte:x,y ») et piles posées au sol, par carte. Une carte est **semée à sa première visite** depuis ses sections `[contenus]`, `[au_sol]` et `[proprietaires]` ; ensuite seul compte ce qui s'est passé en jeu (un coffre vidé reste vide quand on revient). `to_dict()` prépare la sauvegarde (M3-5). Conséquence : modifier la carte en cours de partie ne change pas une carte déjà visitée ; la sauvegarde devra noter la version des cartes si cela gêne.

@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.35.0 — 2026-12-07
+Version : 0.36.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-3b Pièces dessinées et M3-4 Donner et recevoir en parlant (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #36 fusionnée à 20 h 57), aucune PR ouverte, `main` vert (154 tests). INBOX : une image par pièce (fer, bronze, argent, or, or et obsidienne) → nouvelle tâche M3-3b, faite en tête du lot ; elle complète Q22 (piastre en fer, tournoi d'or et d'obsidienne). M3-3b : `coins.py` (pièces calculées, 8 à 13 px), palette 0.14.0, bourse et valeur en pièces, bulle au survol. M3-4 : `[si a …]`, `~ donne`, `~ prends` (tout ou rien), notification d'échange (aussi au ramassage), soupe à un denier, chandelle contre pain avec la servante ; 9 tests (163 au total) ; D-048.
+- Appris / piégeux : le signe moins (U+2212) n'est pas dans la police pixel : il sort en carré « tofu » ; prendre le tiret demi-cadratin « – ». `Dialogue.typo` met une espace insécable avant « ? » : comparer une réplique dans un test avec `Dialogue.typo(...)`. La boîte lit l'étape suivante d'avance : un `~ prends` placé juste après une réplique s'exécute quand cette réplique s'affiche. Une piastre de fer sombre reste lisible sur le bois grâce à sa tranche claire, de justesse.
+- Prochaine étape : M3-5 (sauvegarde), après la fusion.
 
 ## 2026-12-07 — M3-3 Prendre et poser (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #35 fusionnée à 20 h 07), aucune PR ouverte, `main` vert (149 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-3 : `WorldItems` (coffres et sol, carte semée une fois), fenêtre du coffre `ContainerScreen` (E Prendre / Déposer, R Tout prendre), objets au sol `GroundItem` (Ramasser), jeter pose au sol ; `[contenus]` en listes d'objets, sections `[au_sol]` et `[proprietaires]` ; « Voler » en rouge (`ui_danger`, palette 0.13.0) et faits `vole:…` ; contenus des cartes ; 5 tests (154 au total) ; D-047, Q24.

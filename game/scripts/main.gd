@@ -1,4 +1,4 @@
-# version 0.17.0
+# version 0.18.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -16,6 +16,7 @@ extends Node2D
 ## --paths dessine le chemin des PNJ (M2-7, comme le menu de débogage).
 ## --inventory ouvre l'écran d'inventaire (M3-2) ; --inventory=nourriture choisit l'onglet,
 ## --row=3 la ligne (1 = la première) ; --inventory=equipe montre l'équipement.
+## --purse="1 ob 3 deniers" remplit la bourse (M3-3b) ; --purse-hover y pose la souris (noms des pièces).
 ## --drop=pomme,pain_seigle jette ces objets aux pieds du héros, puis --step=x,y le déplace de x,y px
 ## (M3-3 : photographier un objet au sol) ; avec --interact, un coffre ouvre sa fenêtre.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -355,6 +356,10 @@ func _handle_capture_args(args: Dictionary) -> void:
 				inventory_screen.set_tab(ti)
 		if args.has("row"):
 			inventory_screen.move_selection(int(args["row"]) - 1)
+		if args.has("purse"):
+			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
+		inventory_screen.purse_hover = args.has("purse-hover")
+		inventory_screen.canvas.queue_redraw()
 	var frames := int(args.get("frames", "20"))
 	var img: Image
 	if args.has("overview"):

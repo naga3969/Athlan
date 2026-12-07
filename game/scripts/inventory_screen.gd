@@ -1,11 +1,11 @@
-# version 0.2.0
+# version 0.3.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
 ## l'ouvre et le ferme, Échap le ferme. Le temps s'arrête et le héros ne bouge plus, comme pendant
 ## un dialogue. Calque à part : la nuit ne l'assombrit pas.
 ##
-##   ┌ Sac ─────────────────────────────── Bourse : 1 liard 3 deniers ┐
+##   ┌ Sac ─────────────────────────────────── Bourse  1 ◎ 3 ◎ 6 ◎ ┐
 ##   │ Tout  Outils  Nourriture  …  Équipé                            │
 ##   │ liste (icône, nom, ×n, poids)   │  grande icône, nom, catégorie │
 ##   │                                 │  description, poids, valeur   │
@@ -52,6 +52,9 @@ var _message_left := 0.0
 var canvas: Control
 var _tab_rects: Array[Rect2] = []
 var _action_rects: Dictionary = {}
+## Bourse (M3-3b) : sa place à l'écran, et la souris dessus (le nom des pièces s'affiche alors).
+var _purse_rect := Rect2()
+var purse_hover := false
 ## Voile sombre sur le monde, derrière le panneau.
 var _veil: ColorRect
 
@@ -258,6 +261,12 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	get_viewport().set_input_as_handled()  # rien ne passe au monde tant que l'écran est ouvert
+	if event is InputEventMouseMotion:
+		var hover := _purse_rect.has_point(event.position)
+		if hover != purse_hover:
+			purse_hover = hover
+			canvas.queue_redraw()
+		return
 	if event is InputEventMouseButton and event.pressed:
 		_click(event)
 		return
@@ -345,8 +354,18 @@ func _draw_screen() -> void:
 	var accent := UiStyle.color("accent")
 	# Titre et bourse
 	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), "Sac", accent)
-	var purse := "Bourse : " + (Money.format(inventory.purse) if inventory.purse > 0 else "vide")
-	UiStyle.draw_text(ci, o + Vector2(PANEL.size.x - PAD - UiStyle.text_width(purse) + 1, 4 + asc), purse, text)
+	# Bourse en pièces dessinées (M3-3b) ; leurs noms s'écrivent dessous au survol de la souris.
+	var right := o.x + PANEL.size.x - PAD
+	if inventory.purse > 0:
+		var cw := UiStyle.coins_width(inventory.purse)
+		UiStyle.draw_coins(ci, Vector2(right - cw, o.y + 4 + asc), inventory.purse, text)
+		_purse_rect = Rect2(right - cw - 2, o.y + 1, cw + 4, 15)
+		right -= cw + 8
+	else:
+		var empty := "vide"
+		UiStyle.draw_text(ci, Vector2(right - UiStyle.text_width(empty) + 1, o.y + 4 + asc), empty, dim)
+		right -= UiStyle.text_width(empty) + 7
+	UiStyle.draw_text(ci, Vector2(right - UiStyle.text_width("Bourse") + 1, o.y + 4 + asc), "Bourse", dim)
 	# Onglets
 	_tab_rects.clear()
 	var x := o.x + PAD
@@ -366,6 +385,16 @@ func _draw_screen() -> void:
 	_draw_list(ci)
 	_draw_detail(ci)
 	_draw_footer(ci)
+	if purse_hover and inventory.purse > 0:
+		_draw_tooltip(ci, Vector2(o.x + PANEL.size.x - 4, o.y + 17), Money.format(inventory.purse))
+
+
+## Bulle de texte sur une planche, coin haut droit en `top_right` (survol de la bourse).
+func _draw_tooltip(ci: CanvasItem, top_right: Vector2, label: String) -> void:
+	var w := UiStyle.text_width(label) + 9.0
+	var r := Rect2(top_right.x - w, top_right.y, w, 15)
+	ci.draw_style_box(UiStyle.panel(), r)
+	UiStyle.draw_text(ci, Vector2(r.position.x + 5, r.position.y + 2 + UiStyle.ascent()), label, UiStyle.color("text"))
 
 
 func _hline(ci: CanvasItem, y: float) -> void:
@@ -443,7 +472,6 @@ func _draw_detail(ci: CanvasItem) -> void:
 	y += 4
 	var facts: PackedStringArray = []
 	facts.append("Poids : " + ItemDB.format_weight(int(it["weight_g"])))
-	facts.append("Valeur : " + Money.format(int(it["value"])))
 	var row := rows[selected]
 	if str(row.get("where", "")) != "":
 		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
@@ -455,8 +483,15 @@ func _draw_detail(ci: CanvasItem) -> void:
 		var bs := inventory.slot_of(id)
 		if bs != "":
 			facts.append("Contenu : %s / %s" % [ItemDB.format_weight(inventory.bag_load_g(bs)), ItemDB.format_weight(int(info["capacity_g"]))])
+	# Valeur en pièces dessinées (M3-3b), sous le poids.
+	var value := int(it["value"])
+	var vlabel := "Valeur :" if value > 0 else "Valeur : aucune"
+	facts.insert(1, vlabel)
 	for f in facts:
 		UiStyle.draw_text(ci, Vector2(o.x, y), f, UiStyle.color("dim"))
+		if f == vlabel and value > 0:
+			UiStyle.draw_coins(ci, Vector2(o.x + UiStyle.text_width(vlabel) + 3, y), value, UiStyle.color("dim"))
+			y += 3  # les plus grosses pièces débordent un peu de la ligne
 		y += lh
 	# Actions, en bas de la colonne
 	var ay := PANEL.end.y - FOOTER_H - 16

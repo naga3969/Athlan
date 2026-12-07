@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name UiStyle
 extends RefCounted
 ## Matières de l'interface (DA § Interface), toutes lues dans le manifeste (`ui`) :
@@ -102,6 +102,38 @@ static func draw_key_label(ci: CanvasItem, pos: Vector2, label: String) -> float
 	var x := pos.x + floorf((w - text_w) * 0.5)
 	ci.draw_string(font(), Vector2(x, pos.y + 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size(), color("key_text"))
 	return w
+
+
+## Écart entre le nombre et sa pièce, puis entre deux pièces (M3-3b).
+const COIN_GAP := 2
+const COIN_SPACE := 6
+
+
+## Largeur d'un montant dessiné en pièces (« 1 ◎ 3 ◎ 6 ◎ »), voir `draw_coins`.
+static func coins_width(piastres: int) -> float:
+	var w := 0.0
+	for part in Money.split(piastres):
+		var tex := Money.coin_icon(part[0])
+		w += text_width(str(part[1])) - 1.0 + COIN_GAP + (tex.get_width() if tex else 0) + COIN_SPACE
+	return maxf(w - COIN_SPACE, 0.0)
+
+
+## Montant en pièces (M3-3b, INBOX du 2026-12-07) : pour chaque pièce, le nombre puis son image,
+## centrée sur le milieu des minuscules. `baseline` = ligne de base du texte, bord gauche.
+## Rend la largeur dessinée. Rien n'est dessiné pour 0.
+static func draw_coins(ci: CanvasItem, baseline: Vector2, piastres: int, col: Color) -> float:
+	var x := baseline.x
+	var mid := baseline.y - 3.0
+	for part in Money.split(piastres):
+		var n := str(part[1])
+		draw_text(ci, Vector2(x, baseline.y), n, col)
+		x += text_width(n) - 1.0 + COIN_GAP
+		var tex := Money.coin_icon(part[0])
+		if tex:
+			ci.draw_texture(tex, Vector2(x, floorf(mid - (tex.get_height() - 1) * 0.5)))
+			x += tex.get_width()
+		x += COIN_SPACE
+	return maxf(x - COIN_SPACE - baseline.x, 0.0)
 
 
 ## Coupe un texte en lignes d'au plus `width` pixels (coupure aux espaces).

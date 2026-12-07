@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -47,6 +47,8 @@ var target: Node2D
 var showing: Node2D
 var prompt: InteractPrompt
 var box: TextBox
+## « + Pain de seigle » quand un dialogue donne ou prend (M3-4).
+var notice: ExchangeNotice
 ## Conversation en cours (null = simple texte d'examen).
 var dialogue: Dialogue
 ## Étape déjà lue mais pas encore montrée (la réplique suivante, après celle à l'écran).
@@ -66,6 +68,8 @@ func _ready() -> void:
 	box = TextBox.new()
 	add_child(box)
 	box.visible = false
+	notice = ExchangeNotice.new()
+	add_child(notice)
 
 
 ## Choix de la cible parmi des candidats : `from` = centre de l'emprise du héros, `facing` = son
@@ -148,6 +152,7 @@ func activate(node: Node2D = null) -> void:
 		dialogue = Dialogue.load_file(DIALOGUE_DIR + str(d["dialogue"]) + ".txt")
 		for e in dialogue.errors:
 			push_error("Dialogue %s : %s" % [dialogue.path, e])
+		dialogue.exchanged.connect(notice.push)
 		dialogue.start()
 	showing = t
 	hero.frozen = true

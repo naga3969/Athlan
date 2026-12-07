@@ -1,6 +1,6 @@
 # Glossaire
 
-Version : 0.6.0 — 2026-12-07
+Version : 0.7.0 — 2026-12-07
 
 Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
@@ -17,5 +17,5 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | liard | pièce d'argent, 8 deniers (« liar » une fois dans la réponse à Q21 ; « liard » retenu, Q22) | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
 | Moyard | chaîne de montagnes au nord de l'Empire ; aussi un peuple et ses traditions | `notes/Empire` |
 | ob | pièce d'or, 16 liards ; un salaire de paysan ; pluriel « obs » | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
-| piastre | la plus petite pièce de l'Empire | `QUESTIONS.md` (Q21, 2026-12-07) |
-| tournoi | grosse pièce de plusieurs métaux dont l'or, 8 obs ; le prix d'un attelage ; pluriel « tournois » | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
+| piastre | la plus petite pièce de l'Empire, en fer | `QUESTIONS.md` (Q21), `INBOX.md` (2026-12-07) |
+| tournoi | grosse pièce d'or et d'obsidienne noire, 8 obs ; le prix d'un attelage ; pluriel « tournois » | `QUESTIONS.md` (Q21, Q22), `INBOX.md` (2026-12-07) |

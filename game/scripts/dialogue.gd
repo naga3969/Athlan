@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Dialogue
 extends RefCounted
 ## Dialogues (M2-3, D-031, D-034) : lecture d'un fichier `game/dialogues/<pnj>.txt` et
@@ -10,11 +10,20 @@ extends RefCounted
 ##   -> nœud                      va au nœud (« -> fin » termine la conversation)
 ##   ~ retiens fait / ~ oublie fait   mémorise ou efface un fait pour la partie (Facts)
 ##   [si fait] [si non fait]      condition, devant n'importe quelle ligne ou dans un choix
+##   [si a pomme] [si a 3 pomme] [si a 2 deniers] [si non a …]   condition sur le sac ou la bourse (M3-4)
+##   ~ donne [N] objet            le personnage donne au héros (objet ou pièces, M3-4)
+##   ~ prends [N] objet           le héros donne au personnage : tout ou rien
 ##   # …                          commentaire
 ##
 ## Utilisation : `var d := Dialogue.load_file(path)`, puis `d.start()`, et `d.step()` rend
 ## l'étape à montrer : {kind: "line", speaker, text}, {kind: "choices", options: [texte…]}
 ## ou {kind: "end"}. Après une réplique : `d.step()` ; après une question : `d.choose(i)`.
+## Les échanges touchent `inventory` (le héros, `Inventory.hero()`, si rien n'est donné) et
+## émettent `exchanged` pour la petite notification « + Pain de seigle ».
+
+## Un échange vient d'avoir lieu : {gain: vrai si le héros reçoit, id: objet ("" pour des pièces),
+## n: nombre d'objets, piastres: montant}.
+signal exchanged(change: Dictionary)
 
 const END := "fin"
 ## Réponses visibles en même temps, au plus (MECANIQUES § Dialogues : 2 à 4).
@@ -26,6 +35,10 @@ var nodes: Dictionary = {}
 var first_node := ""
 var errors: PackedStringArray = []
 var path := ""
+## Inventaire touché par les échanges (null = celui du héros).
+var inventory: Inventory
+## Dernière prise refusée (« ~ prends » sans avoir l'objet) : vrai jusqu'au prochain échange.
+var refused := false
 
 var _node := ""
 var _index := 0
@@ -39,7 +52,8 @@ static var _fact_re: RegEx
 
 static func _regexes() -> void:
 	if _cond_re == null:
-		_cond_re = RegEx.create_from_string("\\[\\s*si\\s+(non\\s+)?([A-Za-z0-9_]+)\\s*\\]")
+		_cond_re = RegEx.create_from_string(
+			"\\[\\s*si\\s+(non\\s+)?(?:a\\s+(?:(\\d+)\\s+)?([A-Za-z0-9_]+)|([A-Za-z0-9_]+))\\s*\\]")
 		_fact_re = RegEx.create_from_string("^[A-Za-z0-9_]+$")
 
 
@@ -80,7 +94,19 @@ static func parse(text: String) -> Dialogue:
 			continue
 		var conds: Array = []
 		for m in _cond_re.search_all(line):
-			conds.append({"fact": m.get_string(2), "neg": not m.get_string(1).is_empty()})
+			var neg := not m.get_string(1).is_empty()
+			if m.get_string(4).is_empty():
+				# [si a N objet] : condition sur le sac ou la bourse ; « fact » sert de clé unique.
+				var words := [m.get_string(2), m.get_string(3)] if not m.get_string(2).is_empty() else [m.get_string(3)]
+				var g := goods(words)
+				if g.has("error"):
+					d.errors.append("ligne %d : %s" % [n, g["error"]])
+					continue
+				g["neg"] = neg
+				g["fact"] = "a %d %s" % [int(g.get("n", 0)) + int(g.get("piastres", 0)), g.get("id", "pieces")]
+				conds.append(g)
+			else:
+				conds.append({"fact": m.get_string(4), "neg": neg})
 		line = _cond_re.sub(line, "", true).strip_edges()
 		var e := {"conds": conds, "line": n}
 		if line.begins_with("*"):
@@ -95,6 +121,14 @@ static func parse(text: String) -> Dialogue:
 		elif line.begins_with("->"):
 			e["kind"] = "goto"
 			e["target"] = line.substr(2).strip_edges()
+		elif line.begins_with("~ donne") or line.begins_with("~ prends") or line.begins_with("~donne") or line.begins_with("~prends"):
+			var words := line.substr(1).strip_edges().split(" ", false)
+			var g := goods(words.slice(1)) if words.size() in [2, 3] else {"error": "« ~ %s [nombre] objet » attendu" % words[0]}
+			if g.has("error"):
+				d.errors.append("ligne %d : %s" % [n, g["error"]])
+				continue
+			e.merge(g)
+			e["kind"] = "give" if words[0] == "donne" else "take"
 		elif line.begins_with("~"):
 			var words := line.substr(1).strip_edges().split(" ", false)
 			if words.size() != 2 or not words[0] in ["retiens", "oublie"] or not _fact_re.search(words[1]):
@@ -123,6 +157,25 @@ static func parse(text: String) -> Dialogue:
 			if e.has("target") and not e["target"].is_empty() and e["target"] != END and not d.nodes.has(e["target"]):
 				d.errors.append("ligne %d : nœud « %s » inconnu" % [e["line"], e["target"]])
 	return d
+
+
+## « [N] objet » d'une condition ou d'un échange → {id, n} pour un objet, {piastres} pour des
+## pièces (« 3 deniers », « 1 liard »), ou {error}. Sans nombre : un seul.
+static func goods(words: Array) -> Dictionary:
+	var count := 1
+	var what: String = words[-1] if not words.is_empty() else ""
+	if words.size() == 2:
+		if not str(words[0]).is_valid_int() or int(words[0]) <= 0:
+			return {"error": "nombre invalide « %s »" % words[0]}
+		count = int(words[0])
+	elif words.size() != 1:
+		return {"error": "« [nombre] objet » attendu"}
+	var coin := Money.unit_value(what.to_lower())
+	if coin > 0:
+		return {"piastres": count * coin}
+	if not ItemDB.has(what):
+		return {"error": "objet inconnu « %s » (voir game/objets/)" % what}
+	return {"id": what, "n": count}
 
 
 ## Nombre de réponses d'une question visibles ensemble dans le pire des cas (toutes les
@@ -187,11 +240,44 @@ func is_running() -> bool:
 	return not _ended
 
 
-static func _holds(conds: Array) -> bool:
+func _inv() -> Inventory:
+	return inventory if inventory != null else Inventory.hero()
+
+
+func _holds(conds: Array) -> bool:
 	for c: Dictionary in conds:
-		if Facts.has(c["fact"]) == c["neg"]:
+		var on: bool
+		if c.has("piastres"):
+			on = _inv().purse >= int(c["piastres"])
+		elif c.has("id"):
+			on = _inv().has(c["id"], int(c["n"]))
+		else:
+			on = Facts.has(c["fact"])
+		if on == c["neg"]:
 			return false
 	return true
+
+
+## « ~ donne » (gain) ou « ~ prends » : objet ou pièces. Une prise que le héros ne peut pas
+## honorer ne retire rien (`refused`).
+func _exchange(e: Dictionary, gain: bool) -> void:
+	var inv := _inv()
+	var piastres := int(e.get("piastres", 0))
+	var id := str(e.get("id", ""))
+	var n := int(e.get("n", 0))
+	var ok := true
+	if gain:
+		if id.is_empty():
+			inv.purse += piastres
+		else:
+			ok = inv.add(id, n) == n
+	else:
+		ok = inv.pay(piastres) if id.is_empty() else inv.give_away(id, n)
+	refused = not ok and not gain
+	if not ok:
+		push_warning("Dialogue %s, ligne %d : échange impossible (%s)" % [path, e["line"], "le héros n'a pas de quoi donner" if not gain else "le sac refuse l'objet"])
+		return
+	exchanged.emit({"gain": gain, "id": id, "n": n, "piastres": piastres})
 
 
 ## Avance jusqu'à la prochaine réplique ou question visible et la rend.
@@ -232,6 +318,10 @@ func step() -> Dictionary:
 				Facts.remember(e["fact"])
 			"forget":
 				Facts.forget(e["fact"])
+			"give":
+				_exchange(e, true)
+			"take":
+				_exchange(e, false)
 	return {"kind": "end"}
 
 

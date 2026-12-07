@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.14.0 — 2026-12-07
+Version : 0.15.0 — 2026-12-07
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -9,11 +9,11 @@ Pour les textes longs sur le monde, utilise plutôt le dossier `notes/` (un fich
 Exemples : « je veux un système de réputation par village », « les ombres sont trop bleues », « le héros va trop vite », « Q2 : oui, dépôt public ».
 
 ## À traiter
-il faudrais quel que chose de plus graphique pour les piece dans l'inventaire avec un image par piece fer bronze argent  or et or et noir obsidienne. 
 
 
 ## Traité
 
+- 2026-12-07 — Une image par pièce dans l'inventaire : fer, bronze, argent, or, or et noir obsidienne → `ROADMAP.md` M3-3b, faite dans la PR claude/m3-pieces-echanges (`DA.md` § Interface « Pièces de l'Empire », `docs/monde/monnaie.md` : piastre en fer, tournoi d'or et d'obsidienne, D-048)
 - 2026-12-07 — La touche d'inventaire sur Tab → appliqué en M3-2 (PR claude/m3-inventaire : Tab, et I garde le même effet), `MECANIQUES.md` § L'écran d'inventaire, D-046
 - 2026-12-07 — Exemples d'ingrédients et de composants dans le livre alchimique (`notes/alchemie`) → `ROADMAP.md` W-6 (structurer dans `docs/monde/alchimie.md`), `MECANIQUES.md` § Idées (« Alchimie »), C-7a
 - 2026-12-07 — Caractéristiques : Constitution, Charisme, Perception, Intelligence, Dextérité, de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (exemple du précipice) → MECANIQUES.md § Idées (« Caractéristiques et jets »), ROADMAP.md C-1, QUESTIONS.md Q19 (la Force de l'exemple n'est pas dans la liste ; lecture du jet)
@@ -33,4 +33,3 @@ il faudrais quel que chose de plus graphique pour les piece dans l'inventaire av
 - 2026-12-05 — La roadmap est courte, la revoir avec une vision plus grande → ROADMAP.md refondue en trois phases jusqu'à M13 (DECISIONS.md D-028), dans la même PR
 - 2026-12-05 — Commencer la rédaction des mécaniques de métier avec les objets à récolter → MECANIQUES.md § Idées (« Métiers et ressources »), ROADMAP.md C-7a (prochaine tâche de la piste C) puis M4
 - 2026-12-05 — Mettre le menu sur une autre touche, B par exemple, c'est provisoire → fait dans la PR claude/m1-maison-bois (`autoload/inputs.gd`, DECISIONS.md D-022)
-- 2026-12-05 — Commencer à agrandir la carte pour voir comment ça rend → ROADMAP.md M1-7 (faite dans cette séance : `game/maps/auberge.txt`, carte par défaut)

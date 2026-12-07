@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Money
 extends RefCounted
 ## Monnaie de l'Empire (Q21, `docs/monde/monnaie.md`, D-045) : le jeu compte tout en
@@ -17,6 +17,8 @@ const UNITS := [
 const NO_VALUE := "aucune"
 
 static var _token_re: RegEx
+## Images des pièces, gardées (une texture libérée avant le rendu sort blanche, cf. UiStyle).
+static var _coins := {}
 
 
 ## Texte d'une fiche (« 1 liard 4 deniers », « 5 piastres », « aucune ») → piastres.
@@ -51,6 +53,31 @@ static func unit_value(word: String) -> int:
 		if word == u[0] or word == u[1]:
 			return u[2]
 	return 0
+
+
+## Piastres → pièces, de la plus grande à la plus petite : [[« liard », 1], [« denier », 4], …]
+## (seulement celles qu'on a). C'est ce que montrent les images de la bourse (M3-3b).
+static func split(piastres: int) -> Array:
+	var out := []
+	var rest := maxi(piastres, 0)
+	for u in UNITS:
+		var n: int = rest / int(u[2])
+		if n > 0:
+			out.append([u[0], n])
+			rest -= n * int(u[2])
+	return out
+
+
+## Image d'une pièce (« piastre », « denier », …), lue dans le manifeste (`coins`) ; null si absente.
+static func coin_icon(unit: String) -> Texture2D:
+	if _coins.has(unit):
+		return _coins[unit]
+	var path: String = AssetsDB.manifest().get("coins", {}).get(unit, "")
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var tex: Texture2D = load(path)
+	_coins[unit] = tex
+	return tex
 
 
 ## Piastres → « 1 liard 4 deniers 12 piastres » ; « sans valeur » pour 0.
