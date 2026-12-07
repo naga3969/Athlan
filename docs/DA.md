@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.28.0 — 2026-12-07
+Version : 0.29.0 — 2026-12-07
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -201,6 +201,7 @@ Le jeu n'a encore que le menu de débogage, qui n'est pas une interface de jeu. 
 - **Appliqué en M2-2** (`tools/assetgen/ui.py`, D-033) : police de 11 px de haut (majuscule 7 px, minuscule 5 px, jambage 2 px, interligne 1 px), lettres en lin (`linen`) avec ombre `timber_0`, nom en `lantern_glass` ; planche `wood_dark` veinée de `timber_1`, bord `wood_light` éclairé en `timber_4` en haut à gauche, coins coupés ; touche sur cartouche d'enduit (`plaster_a`). Boîte de 400 px de large en bas de l'écran, invite de 17 px de haut posée 2 px au-dessus de l'objet. Typographie française : espace insécable avant « : ; ! ? » et dans les guillemets.
 - **Appliqué en M2-3** (D-034) : la même planche sert aux dialogues. Le texte s'écrit lettre à lettre ; les réponses s'alignent sous la réplique, en retrait de 10 px, après un écart de 4 px ; la réponse retenue en lin (`text`) précédée d'une marque triangulaire de 3 × 5 px en `lantern_glass` avec son ombre, les autres en sourdine (`dim`). Une description (sans nom en tête) s'écrit comme une réplique, sans nom. Pas de portrait (hors champ de M2).
 - **Icônes d'objets** (M3-1, D-045) : 16 × 16, dessin tenu dans 15 × 15, **contour sombre (`outline`) seulement en bas et à droite**, comme les volumes du monde ; lumière du haut à gauche déjà peinte dans le dessin ; outils et armes en diagonale, manche en bas à gauche ; pas de normal map (l'interface n'est pas éclairée). Couleurs `item_*` ajoutées à la palette (0.12.0). Elles sont relues sur le fond des panneaux (`wood_dark`), là où elles s'afficheront : `docs/apercu_objets.png`.
+- **Écran d'inventaire** (M3-2, D-046) : une seule planche de 500 × 292 px au centre, sur un voile uni sombre (`shadow` à 55 %) qui laisse deviner le monde ; titre « Sac » en accent, bourse en clair à droite ; onglets en sourdine, l'onglet courant en accent souligné d'un pixel ; filets d'un pixel en `shadow` pour séparer liste, détail et pied. Lignes de 18 px : icône 16 × 16, nom (accent pour la ligne choisie, marquée du même triangle que les réponses), « × n » et poids en sourdine alignés à droite. Détail : icône agrandie deux fois (32 × 32, pixels nets), nom en accent, catégorie et chiffres en sourdine, description en clair. Actions et « Fermer » sur cartouches de touche ; un mot de plusieurs lettres (« Tab ») allonge le cartouche par le milieu. Hors de la lumière du monde : identique de jour et de nuit.
 
 ## À éviter
 

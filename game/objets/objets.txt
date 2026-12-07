@@ -25,3 +25,14 @@ nom : Clé de fer
 poids : 0,1
 valeur : 2 piastres
 Une clé de fer forgé, au panneton simple. Elle doit bien ouvrir quelque chose.
+
+== sac_herbes
+nom : Sac à herbes
+poids : 0,3
+valeur : 4 deniers
+types : sac
+emplacement : sac
+accepte : plante
+contenance : 3
+compte : 1/2
+Une petite besace de toile cirée, à compartiments cousus, qui se porte à la ceinture. Les plantes y restent à plat et ne se froissent pas.

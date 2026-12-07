@@ -1,8 +1,19 @@
 # Journal des décisions
 
-Version : 0.33.0 — 2026-12-07
+Version : 0.34.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-046 — Inventaire : état gardé hors du héros, sacs et emplacements dans les fiches, écran dessiné (2026-12-07)
+- **L'inventaire du héros vit dans `Inventory.hero()`** (une instance gardée en variable statique), comme les faits (`Facts`) : `load_map` recrée le héros à chaque carte, l'inventaire doit lui survivre. La classe reste instanciable (`Inventory.new()`) pour les tests et, plus tard, pour les coffres et les PNJ. `to_dict()` prépare la sauvegarde (M3-5).
+- **Sacs spécialisés et emplacements décrits dans les fiches d'objets** (`emplacement`, `accepte`, `contenance`, `compte`) plutôt que dans le code : un nouveau sac (casier à poissons, sac à potions) s'ajoute en texte. Un sac prend un seul type ; le contenu est compté en poids réel pour la contenance, et pour une fraction (`1/2`) dans la charge, arrondie au gramme supérieur.
+- **Rangement automatique** : un objet du type d'un sac porté y va tant qu'il y a la place ; équiper un sac y fait passer ce qui lui revient ; l'ôter vide son contenu dans le sac principal. Pas de glisser-déposer entre sacs : rien à gérer à la main, ce qui suffit tant qu'un sac ne prend qu'un type.
+- **Écran dessiné à la main** (`_draw`, police pixel, planche de `UiStyle`) plutôt qu'avec les contrôles de Godot : même rendu que la boîte de dialogue, au pixel près, sans thème à maintenir. Calque 8 (au-dessus de l'interaction, sous le menu de débogage), voile sombre uni sur le monde.
+- **Pas d'action « Examiner »** : la description est toujours affichée à droite de la liste ; une action de plus ne montrerait rien de nouveau. **Utiliser** s'appelle « Manger » tant que seule la nourriture s'utilise (M4 ajoutera boire, lire…).
+- **Tab et I** ouvrent l'inventaire (Tab demandé par Antoine ; I gardé, c'était la touche de la fiche) ; **X** jette, E fait l'action principale ; l'écran lit les touches dans `_input` et les consomme toutes tant qu'il est ouvert, pour que rien ne passe au monde (T, B, E).
+- **La lanterne n'éclaire que tenue dans l'autre main** : premier effet visible de l'équipement. Un objet de type `lumiere` dans l'autre main suffit, pour qu'une torche marche de même plus tard.
+- **Charge** : 30 kg, vitesse de 0,8 à 0,45 entre 30 et 45 kg, plus rien à ramasser au-delà (la fiche C-6). Chiffres de réglage, à revoir en jouant.
+- À revoir : si un sac doit prendre plusieurs types, ou si Antoine veut choisir à la main où ranger un objet.
 
 ## D-045 — Objets : fiches en blocs, valeurs en piastres, types pour les sacs, icônes en grilles de lettres (2026-12-07)
 - **Fiches en blocs** (`== id`, puis `nom :`, `poids :`, `valeur :`, `types :`, puis la description) plutôt qu'« une ligne par objet » comme le proposait la fiche C-6 : une ligne à six colonnes devient illisible dès que la description est longue, et la qualité, les composants ou la fraîcheur (C-7) s'ajouteront comme de nouveaux champs sans casser les fichiers. Même esprit que les dialogues (D-031). Un fichier par catégorie : le nom du fichier est la catégorie.

@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -147,8 +147,16 @@ func apply_lights() -> void:
 	_lights_applied = true
 	for l in get_tree().get_nodes_in_group("lamps"):
 		(l as Light2D).enabled = _lamps_on
+	# M3-2 : la lanterne ne s'allume que si le héros la tient (autre main).
+	var held := hero_holds_light()
 	for l in get_tree().get_nodes_in_group("hero_light"):
-		(l as Light2D).enabled = _lantern_on
+		(l as Light2D).enabled = _lantern_on and held
+
+
+## Le héros tient-il une lumière (un objet de type `lumiere` dans l'autre main) ?
+static func hero_holds_light() -> bool:
+	var id: String = Inventory.hero().equipped.get("autre_main", "")
+	return not id.is_empty() and Array(ItemDB.item(id).get("tags", [])).has("lumiere")
 
 
 ## Lumière du jour qui entre par les fenêtres d'un intérieur (M2-6) : énergie de base × daylight.

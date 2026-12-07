@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.33.0 — 2026-12-07
+Version : 0.34.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-2 Le sac et l'écran d'inventaire (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (dernière branche touchée il y a 2 h, PR #34 fusionnée), aucune PR ouverte, `main` vert (139 tests). INBOX triée : Tab pour l'inventaire (appliqué) ; `notes/alchemie` (livre des ingrédients) → nouvelle tâche W-6, C-7a. Q22 (ob en or, « obs », tournoi de plusieurs métaux) et Q23 (« ça me va ») reportées. M3-2 : `Inventory` (sac principal, deux sacs spécialisés, équipement, bourse) et `InventoryScreen` (Tab / I) ; champs de sac et d'emplacement dans les fiches ; sac à herbes et chaperon ; la lanterne n'éclaire que tenue ; glyphe « × » ; 10 tests (149 au total) ; D-046.
+- Appris / piégeux : `load_map` recrée le héros : tout état qui doit durer (inventaire) vit hors de lui, en statique. Un glyphe ajouté à la police n'apparaît en capture qu'après un nouvel import (`check.sh` le fait) : avant, il sort en carré « tofu ». Une icône réduite à 8 × 8 devient une tache : pas d'icône sous 16 px. Le minerai pèse 3 kg : les tests de charge comptent en kilos réels, pas en nombre d'objets. `test_interieur_auberge :: test_lumiere_des_fenetres_et_du_feu` a échoué une fois sur trois lancers (vacillement du feu tiré au hasard, égal deux fois) : à surveiller.
+- Prochaine étape : M3-3 (prendre et poser : coffres, objets au sol, jeter au sol), après la fusion.
 
 ## 2026-12-07 — M3-1 Objets, et réponses à Q19 à Q21 (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #33 fusionnée), aucune PR ouverte ni commentée, `main` vert (134 tests) ; INBOX vide, mais Antoine a répondu dans `QUESTIONS.md` à Q19 (Force = Constitution, lecture du jet confirmée), Q20 (sac global au poids **et sacs spécialisés** qui allègent leur type), Q21 (monnaie : piastre, denier, liard, ob, tournoi) et Q10 (il complétera VISION au fil de l'eau). Réponses reportées : `docs/monde/monnaie.md`, glossaire, fiche inventaire, C-1, M3-2. M3-1 : 21 objets en texte (`game/objets/`), `ItemDB` et `Money`, 21 icônes, planche `docs/apercu_objets.png` ; 5 tests (139 au total). D-045, Q22 (graphies et métaux), Q23 (chiffres des sacs).

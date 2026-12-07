@@ -1,4 +1,4 @@
-# version 0.15.0
+# version 0.16.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -14,6 +14,8 @@ extends Node2D
 ## = choisir cette réponse (1 = la première) ; le texte est montré entièrement écrit.
 ## --door=x,y franchit la porte de cette case (M2-5) avant la capture : on photographie l'arrivée.
 ## --paths dessine le chemin des PNJ (M2-7, comme le menu de débogage).
+## --inventory ouvre l'écran d'inventaire (M3-2) ; --inventory=nourriture choisit l'onglet,
+## --row=3 la ligne (1 = la première) ; --inventory=equipe montre l'équipement.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -35,6 +37,8 @@ var ambience: Ambience
 var camera: Camera2D
 var debug_menu: DebugMenu
 var interaction: Interaction
+## Écran d'inventaire (M3-2, Tab ou I).
+var inventory_screen: InventoryScreen
 ## PNJ qui suivent leur emploi du temps sur cette carte (M2-7).
 var town: TownLife
 ## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
@@ -161,6 +165,9 @@ func load_map(m: MapData) -> void:
 	interaction = Interaction.new()
 	interaction.setup(hero, day_night)
 	add_child(interaction)
+	inventory_screen = InventoryScreen.new()
+	inventory_screen.setup(hero, day_night)
+	add_child(inventory_screen)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
@@ -281,6 +288,18 @@ func _handle_capture_args(args: Dictionary) -> void:
 			else:
 				interaction.choose(int(t) - 1)
 		interaction.box.reveal()
+	if args.has("inventory"):
+		await get_tree().process_frame
+		inventory_screen.open()
+		var want: String = args["inventory"]
+		if not want.is_empty():
+			var ti := inventory_screen.tabs.find(want)
+			if ti < 0:
+				push_error("--inventory : onglet inconnu « %s » (%s)" % [want, ", ".join(inventory_screen.tabs)])
+			else:
+				inventory_screen.set_tab(ti)
+		if args.has("row"):
+			inventory_screen.move_selection(int(args["row"]) - 1)
 	var frames := int(args.get("frames", "20"))
 	var img: Image
 	if args.has("overview"):

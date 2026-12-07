@@ -1,0 +1,10 @@
+# Vêtements (M3-2) — un premier vêtement pour l'emplacement de la tête. Nom, poids, valeur et
+# description proposés. Format : LISEZMOI.md
+
+== chaperon
+nom : Chaperon de laine
+poids : 0,4
+valeur : 6 deniers
+types : vetement
+emplacement : tete
+Un chaperon de laine foulée, teint à la garance, avec sa pèlerine sur les épaules. Il garde du vent des cols.

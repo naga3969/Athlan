@@ -1,8 +1,8 @@
 # Monnaie de l'Empire
 
-Version : 0.1.0 — 2026-12-07
+Version : 0.2.0 — 2026-12-07
 
-Source : réponse d'Antoine à Q21 (`docs/QUESTIONS.md`, 2026-12-07). Les graphies et les métaux non précisés sont posés en Q22.
+Source : réponses d'Antoine à Q21 et Q22 (`docs/QUESTIONS.md`, 2026-12-07).
 
 ## Les pièces
 
@@ -10,11 +10,11 @@ Cinq pièces, de la plus petite à la plus grande :
 
 | Pièce | Vaut | Métal | Ordre de grandeur | Ce qu'on en fait |
 |---|---|---|---|---|
-| **piastre** | — (la plus petite) | ? (Q22) | ≈ 40 centimes | menue monnaie |
+| **piastre** | — (la plus petite) | non précisé | ≈ 40 centimes | menue monnaie |
 | **denier** | 16 piastres | bronze | ≈ 6 € | un repas |
 | **liard** | 8 deniers | argent | ≈ 50 € | deux ou trois nuits dans une auberge |
-| **ob** | 16 liards | ? (Q22) | ≈ 800 € | un salaire de paysan |
-| **tournoi** | 8 obs | ? (Q22) | ≈ 6 400 € | un attelage : deux chevaux, une carriole et les sangles |
+| **ob** (pluriel : obs) | 16 liards | or | ≈ 800 € | un salaire de paysan |
+| **tournoi** (pluriel : tournois) | 8 obs | grosse pièce de plusieurs métaux, notamment de l'or | ≈ 6 400 € | un attelage : deux chevaux, une carriole et les sangles |
 
 Soit : 1 tournoi = 8 obs = 128 liards = 1 024 deniers = 16 384 piastres.
 
