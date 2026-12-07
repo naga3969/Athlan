@@ -10,6 +10,8 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+je t'ai mis des exemple d'ingredient et de coposant avec mon livre alchemique
+
 ## Traité
 
 - 2026-12-07 — Caractéristiques : Constitution, Charisme, Perception, Intelligence, Dextérité, de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (exemple du précipice) → MECANIQUES.md § Idées (« Caractéristiques et jets »), ROADMAP.md C-1, QUESTIONS.md Q19 (la Force de l'exemple n'est pas dans la liste ; lecture du jet)
