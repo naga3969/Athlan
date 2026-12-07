@@ -10,17 +10,39 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Ta liste (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité. Mais ton exemple du précipice repose sur « athlète (force) ». Faut-il ajouter la **Force** (six caractéristiques), ou l'athlétisme repose-t-il sur la Constitution ou la Dextérité ? Et je lis le jet comme un **dé de 1 à 100**, chaque point de difficulté valant −10, réussite si le dé est **sous** le total (40 → il faut 39 ou moins) : c'est bien ça ?
 *Bloque : rien tout de suite (la fiche C-1).*
 
+oui c'est bien ca pour le calcul. je me suis tromper pour moi force = constitution
+
 ### Q20 — Inventaire : au poids ou en cases ?
 La fiche « Inventaire et objets » (`MECANIQUES.md`, C-6) propose un sac **au poids** (≈ 30 kg, plus selon la Constitution ; trop chargé, on marche lentement), à la *Kingdom Come*, plutôt qu'une **grille de cases** à la *Diablo* où l'on range les objets selon leur taille. Le poids est plus réaliste et pousse à revenir déposer au camp ou chez soi ; la grille est plus « jeu ». Ça te va ?
 *Bloque : M3-2 (le sac). Sans réponse, j'applique le poids.*
+
+alors c'est une bonne question l'invenaire a cases est tres contraignant mais a poid est trop libre et four tout j'aimerais un inventaire a poid mais avec des spécialité. je m'explique: un sac global a poids puis des sac specialisé que l'on peut gagener et equipé en fonctione de nos besioin un sac a herbe un sac a potion un cassier a poisson. c'est sac son aussi a poid mais reduit le poid si l'objet est du bon type. 
 
 ### Q21 — La monnaie de l'Empire
 Les notes ne nomment pas la monnaie. Pour M3 j'écris « pièces » (la bourse). Veux-tu des noms (une pièce d'or, d'argent, de cuivre, comme l'écu, le sou et le denier) ? Je peux en proposer, marqués *(proposé)*.
 *Bloque : rien (« pièces » en attendant).*
 
+voici les differente monnais de l'empire : 
+16 Piastre = 1 denier
+8 denier (piece de bronze) = 1 liar
+16 liar (piece d’argent) = 1 Ob 
+8 Ob = 1 tournoi
+
+
+1 piastre = 40 centime 
+1 denier = un repas 6 euro
+1 liard  = deux ou trois nuit dans une auberge 50 euro
+1 ob  = un salaire de paysan 800 euro
+1 tournoi = un attelage ( 2 chevaux + carriole et sangle)
+
+apres il y a les monnais etrangaire
+
+
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
+
+oui je rajouterais au fur et a mesure hesite pas remonter si c'est bloquant ou si tu a un manque de vision 
 
 ## Répondues
 
