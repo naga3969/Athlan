@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.26.0 — 2026-12-06
+Version : 0.27.0 — 2026-12-07
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -170,6 +170,19 @@ Relecture des captures de toute la carte de l'auberge (jour, crépuscule, nuit) 
 | L'ombre portée des bâtiments (10 px) se voit à peine à côté de celle des arbres | Bâtiments (ombre portée à droite) | relevé, à reprendre avec les murs de côté (bâtiments de biais) |
 | Les trous du mélèze laissent voir les fleurs du sol au travers du feuillage | Arbres (noyau sombre sous le feuillage) | relevé, mineur |
 | La forêt du sud est d'une densité égale partout, sans clairière | Intentions (paysages variés, petits coins qui récompensent l'exploration) | relevé, à traiter avec les panoramas (M8) ou un sous-bois |
+
+## Passe de DA de M2 (M2-9)
+
+Relecture, le 2026-12-07, de l'interface (invite, boîte de texte et de dialogue, horloge), de l'intérieur de l'auberge et des habitants, en captures aux quatre moments, contre les règles ci-dessus. Corrections à la source (D-029).
+
+| Écart | Règle | Suite |
+|---|---|---|
+| Le cartouche de touche (« E » de l'invite et de la boîte) sortait **blanc pur**, sans bord ni flanc, depuis M2-2 : sa texture, chargée à chaque dessin sans être gardée, était libérée avant le rendu | Interface (cartouche d'enduit `plaster_a`), À éviter (blanc pur) | **corrigé** : texture gardée par `UiStyle` ; test |
+| Un **halo lisse** brun débordait des murs de l'intérieur dans le vide, autour du feu et des fenêtres | À éviter (dégradés lisses, lueur autour des objets), Intérieurs (le reste est du vide sombre) | **corrigé** : le vide est un fond à part que les lumières ne touchent pas ; test |
+| En plein jour, le chaperon du mur de devant, sous les fenêtres, **brûlait au blanc pur** | À éviter (blanc pur), Intérieurs | **corrigé** : les fenêtres du mur de devant éclairent à 55 % de celles du mur du fond, et ce chaperon est un peu plus sourd ; test |
+| La chemise de lin de l'aubergiste touche le blanc pur sur quelques pixels quand il passe entre le feu et une fenêtre | À éviter (blanc pur) | relevé, mineur (à reprendre si les lumières d'intérieur se multiplient) |
+| Un PNJ qui entre par la porte au moment où le héros arrive se pose sur lui : l'invite « E Parler » recouvre alors la tête du héros | Interface (l'invite ne masque pas les visages) | relevé, à traiter avec les PNJ qui s'évitent (reste de M2-7 et M2-8) |
+| Horloge, planche de la boîte, réponses, couleurs des habitants, lumière du feu la nuit | Interface, Personnages, Intérieurs | conformes |
 
 ## Rive du grand lac *(proposé en M2-3b, à valider par la fusion de la PR)*
 - Le grand lac ferme la carte à l'ouest : rive irrégulière (bruit sur deux échelles), falaises qui tombent dans l'eau au nord, roseaux et galets par endroits sur la rive sud, pas d'arbres au ras de l'eau (2 cases au moins).

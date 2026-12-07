@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.30.0 — 2026-12-06
+Version : 0.31.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M2-9 Passe de DA de M2 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche touchée il y a 10 h, PR #31 fusionnée), aucune PR ouverte ni commentée, `main` vert (132 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Relecture de l'interface, de l'intérieur et des habitants aux quatre moments : cinq écarts (`DA.md` § Passe de DA de M2), trois corrigés à la source (cartouche de touche, halo dans le vide, chaperon brûlé) ; 2 tests (134 au total). M2 est terminé à la fusion.
+- Appris / piégeux : une texture chargée par `load()` **dans `_draw`** et gardée seulement dans une variable locale est libérée avant le rendu : Godot dessine alors un rectangle **blanc** de la bonne taille (le cartouche « E » l'était depuis M2-2, sur toutes les captures). Toujours garder la texture (variable statique ou membre), comme la planche et la police. Un `draw_rect` fait dans un nœud éclairé prend la lumière comme le reste : un fond qui doit rester sombre va dans un enfant à `light_mask = 0`, `show_behind_parent`. Pour chasser le blanc pur, compter les pixels `(255,255,255)` d'une capture et les regrouper par case : ça désigne tout de suite le coupable. En mode `-s` (script de SceneTree), toutes les textures chargées sortent blanches : ce n'est pas un bon banc d'essai pour le rendu.
+- Prochaine étape : découper M3 (Systèmes : inventaire, objets, quêtes, sauvegarde) après la fusion ; C-6 (inventaire) prépare M3.
 
 ## 2026-12-06 — M2-8 Habitants (séance planifiée)
 - Fait : aucune séance en cours (`claude/m2-pnj-deplacement`, touchée il y a 40 min, avait sa PR #30 fusionnée), aucune PR ouverte, `main` vert (128 tests) ; INBOX vide, pas de nouvelle note ni de question répondue. Générateur de personnages étendu (coiffes, chapeaux, barbes, robes, blouses, tablier de cuir, bâton, carrures) sans changer un pixel du héros ni de l'aubergiste ; six habitants avec emploi du temps et dialogue *(proposés)* ; 4 tests (132 au total) ; Q18 (noms). D-043.
