@@ -1,10 +1,14 @@
 # Questions ouvertes
 
-Version : 0.18.0 — 2026-12-07
+Version : 0.19.0 — 2026-12-07
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q25 — Au lancement : reprendre la partie ou en commencer une ?
+La sauvegarde est en place (M3-5) : Échap → Sauvegarder / Charger, plus une sauvegarde automatique à chaque porte. Mais le jeu démarre toujours sur une **nouvelle partie** ; pour reprendre, il faut faire Échap → Charger. Trois choix : (a) on garde ainsi pour l'instant (c'est pratique pour tester) ; (b) un petit **écran titre** au lancement : « Continuer » (la sauvegarde la plus récente), « Nouvelle partie », « Quitter » — je le ferais sobre, sur une vue du village au crépuscule ; (c) reprendre directement la dernière sauvegarde, sans écran. Je pencherais pour (b), en tâche à part dans M3 ou en M13 (finitions).
+*Bloque : rien.*
 
 ### Q24 — Les objets posés par terre : assez petits ?
 Un objet au sol est dessiné avec son icône d'inventaire, à sa taille (16 × 16 px, une case) : on le voit bien, mais une pomme ou une miche paraît grosse à côté du héros (captures `docs/captures/claude-m3-prendre-poser/sol/`). Trois choix : (a) on garde ainsi, c'est un jeu, la lisibilité d'abord ; (b) de petits dessins « au sol » à part, à l'échelle du monde (une dizaine de pixels), pour chaque objet ; (c) un sac ou une besace générique par terre pour tout ce qu'on jette, l'objet exact n'apparaissant qu'à l'invite. Je pencherais pour (a) maintenant, (b) plus tard pour les objets qu'on trouve souvent par terre (plantes, champignons).

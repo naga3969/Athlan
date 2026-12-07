@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name WorldItems
 extends RefCounted
 ## Les objets du monde hors du sac du héros (M3-3, MECANIQUES § Prendre, poser, donner) :
@@ -9,7 +9,7 @@ extends RefCounted
 ## Comme les faits et l'inventaire, cet état est gardé ici, hors de la scène : il survit aux
 ## changements de carte. Une carte est « semée » à sa première visite (sections [contenus],
 ## [au_sol] et [proprietaires]) ; ensuite, seul ce qui s'est passé en jeu compte. La sauvegarde
-## (M3-5) écrira `to_dict()`.
+## (M3-5) écrit `to_dict()` et relit `from_dict()`.
 
 ## Contenu des coffres : clé « carte:x,y » → {identifiant: nombre}.
 static var _containers: Dictionary = {}
@@ -149,3 +149,40 @@ static func to_dict() -> Dictionary:
 		g[m] = list
 	return {"containers": _containers.duplicate(true), "owners": _container_owners.duplicate(),
 		"ground": g, "seeded": _seeded.keys()}
+
+
+## Relit l'état écrit par `to_dict()` (sauvegarde, M3-5) : remplace tout l'état courant. Les
+## objets qui n'existent plus dans les fiches sont laissés de côté.
+static func from_dict(d: Dictionary) -> void:
+	clear()
+	var cont = d.get("containers", {})
+	if cont is Dictionary:
+		for k in cont:
+			var items := {}
+			if cont[k] is Dictionary:
+				for id in cont[k]:
+					if ItemDB.has(str(id)) and int(cont[k][id]) > 0:
+						items[str(id)] = int(cont[k][id])
+			_containers[str(k)] = items
+	var own = d.get("owners", {})
+	if own is Dictionary:
+		for k in own:
+			_container_owners[str(k)] = str(own[k])
+	var g = d.get("ground", {})
+	if g is Dictionary:
+		for m in g:
+			var piles := []
+			if g[m] is Array:
+				for p in g[m]:
+					if not p is Dictionary or not ItemDB.has(str(p.get("id", ""))):
+						continue
+					var c = p.get("cell", [])
+					if not c is Array or c.size() != 2 or int(p.get("count", 0)) <= 0:
+						continue
+					piles.append({"cell": Vector2i(int(c[0]), int(c[1])), "id": str(p["id"]),
+						"count": int(p["count"]), "owner": str(p.get("owner", ""))})
+			_ground[str(m)] = piles
+	var seeded = d.get("seeded", [])
+	if seeded is Array:
+		for m in seeded:
+			_seeded[str(m)] = true

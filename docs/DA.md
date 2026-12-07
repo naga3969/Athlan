@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.31.0 — 2026-12-07
+Version : 0.32.0 — 2026-12-07
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -206,6 +206,7 @@ Le jeu n'a encore que le menu de débogage, qui n'est pas une interface de jeu. 
 - **Fenêtre du coffre** (M3-3, D-047) : même planche de 500 × 292 px et même voile que l'écran d'inventaire ; titre (nom du coffre) en accent, « Appartient à : … » en rouge à droite si le coffre est à quelqu'un ; deux colonnes de 237 px séparées d'un filet, « Dans le coffre » et « Sac », l'en-tête de la colonne active en accent souligné d'un pixel ; lignes de 18 px (icône, nom, « × n » en sourdine). En pied : actions sur cartouches de touche (E Prendre ou Déposer, R Tout prendre), puis poids porté ou dernier message, et « Tab Fermer ».
 - **Rouge « danger »** (M3-3, couleur `ui_danger` #d9694f ajoutée à la palette 0.13.0) : seulement pour ce qui appartient à quelqu'un (invite « Voler », actions de vol, propriétaire). Plus clair que les rouges des objets pour se lire sur le bois sombre. *(proposé)*
 - **Objets au sol** (M3-3, D-047) : l'icône de l'objet à sa taille (16 × 16), posée à plat (sous les personnages, comme les planches du ponton), sur une ombre elliptique de 12 × 4 px (`shadow` à 45 %) ; plusieurs piles d'une case s'écartent de quelques pixels. Pleine taille pour rester lisible ; une pomme y paraît grosse à côté du héros. *(proposé : à revoir si besoin avec de petits sprites de sol)*
+- **Menu Échap** (M3-5, D-049) : planche de 236 px de large au centre, même voile que l'inventaire ; titre « Pause » en accent ; lignes de 18 px, la ligne choisie en accent sur un léger fond d'ombre, marquée du triangle des réponses ; à droite, en sourdine, le moment de la partie sauvegardée (« Jour 3 — 14 h 20 », ou « aucune ») ; « Charger » sans sauvegarde en sourdine. En pied : dernier message (en rouge « danger » si c'est un refus ; un message trop long passe sur une petite planche sous le menu) et « Échap Reprendre » sur cartouche. Hors de la lumière du monde. *(proposé)*
 - **Écran d'inventaire** (M3-2, D-046) : une seule planche de 500 × 292 px au centre, sur un voile uni sombre (`shadow` à 55 %) qui laisse deviner le monde ; titre « Sac » en accent, bourse à droite (« Bourse » en sourdine puis les pièces dessinées, M3-3b ; au survol, une bulle écrit le montant en toutes lettres) ; onglets en sourdine, l'onglet courant en accent souligné d'un pixel ; filets d'un pixel en `shadow` pour séparer liste, détail et pied. Lignes de 18 px : icône 16 × 16, nom (accent pour la ligne choisie, marquée du même triangle que les réponses), « × n » et poids en sourdine alignés à droite. Détail : icône agrandie deux fois (32 × 32, pixels nets), nom en accent, catégorie et chiffres en sourdine, description en clair. Actions et « Fermer » sur cartouches de touche ; un mot de plusieurs lettres (« Tab ») allonge le cartouche par le milieu. Hors de la lumière du monde : identique de jour et de nuit.
 
 ## À éviter

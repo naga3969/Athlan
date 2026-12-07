@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.36.0 — 2026-12-07
+Version : 0.37.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-5 Sauvegarde (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #37 fusionnée à 21 h 18), aucune PR ouverte, `main` vert (163 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-5 : `SaveGame` (JSON lisible dans `user://`, format 1, refus propre : abîmé, autre jeu, format plus récent, clé manquante, carte disparue), `to_dict()` / `from_dict()` de `Facts`, `Townsfolk`, `Inventory`, `WorldItems` ; `Main.save_game` / `load_game` ; menu Échap `PauseMenu` ; sauvegarde auto à chaque porte ; options de capture `--save`, `--pause`, `--pause-row`, `--pause-do` ; 3 tests (166 au total) ; D-049, Q25 (écran titre ?).
+- Appris / piégeux : la sauvegarde auto des portes écrivait dans le vrai `user://` pendant les tests (`test_portes`) : `run_tests.gd` détourne maintenant les chemins. Au chargement, l'ancien `TownLife` est encore dans l'arbre jusqu'à la fin de la frame et pourrait réécrire l'état des PNJ par-dessus la sauvegarde : on coupe son `_process` avant de restaurer. Le menu écoute Échap en `_unhandled_input` : il passe le premier (dernier enfant), donc il vérifie lui-même qu'aucune conversation n'est ouverte. Un nombre relu en JSON est un flottant : tout repasse par `int()`.
+- Prochaine étape : C-5a (fiche des quêtes, avant M3-6), après la fusion.
 
 ## 2026-12-07 — M3-3b Pièces dessinées et M3-4 Donner et recevoir en parlant (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #36 fusionnée à 20 h 57), aucune PR ouverte, `main` vert (154 tests). INBOX : une image par pièce (fer, bronze, argent, or, or et obsidienne) → nouvelle tâche M3-3b, faite en tête du lot ; elle complète Q22 (piastre en fer, tournoi d'or et d'obsidienne). M3-3b : `coins.py` (pièces calculées, 8 à 13 px), palette 0.14.0, bourse et valeur en pièces, bulle au survol. M3-4 : `[si a …]`, `~ donne`, `~ prends` (tout ou rien), notification d'échange (aussi au ramassage), soupe à un denier, chandelle contre pain avec la servante ; 9 tests (163 au total) ; D-048.

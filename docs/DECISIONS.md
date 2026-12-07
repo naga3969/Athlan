@@ -1,8 +1,19 @@
 # Journal des décisions
 
-Version : 0.36.0 — 2026-12-07
+Version : 0.37.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-049 — Sauvegarde en JSON lisible, un emplacement et une sauvegarde auto (2026-12-07)
+- **Un fichier JSON lisible** (`user://sauvegarde.json`, indenté) plutôt qu'un binaire ou `var_to_str` : on peut l'ouvrir et le comparer à la main en cas de bug, il ne peut pas recréer d'objets du moteur en se chargeant (pas de code exécuté depuis un fichier), et le même fichier marche sur le web (`user://` y est le stockage du navigateur). Les cases y sont écrites en `[x, y]` et relues en entiers.
+- **Chaque état de partie a son `to_dict()` / `from_dict()`** (`Facts`, `Townsfolk`, `Inventory`, `WorldItems`), comme prévu depuis M2 ; `SaveGame` ne fait qu'assembler, écrire, lire et vérifier. Un nouvel état (quêtes, M3-6) ajoutera sa clé.
+- **Vérifier tout avant de toucher à quoi que ce soit** : nom du jeu, numéro de format (`FORMAT = 1`), clés présentes, types, carte existante et sans erreur. Une sauvegarde refusée laisse la partie en cours intacte. Une sauvegarde d'un format plus récent est refusée (« version plus récente du jeu ») ; d'un format plus ancien, `SaveGame.parse` saura la convertir quand il y en aura un. Un objet qui a disparu des fiches est laissé de côté plutôt que de refuser toute la partie.
+- **Un emplacement plus une sauvegarde automatique à chaque porte franchie** (comme demandé par la ROADMAP) : la porte est un moment calme (fondu au noir) et fréquent. Le menu montre le moment de chacune (« Jour 3 — 14 h 20 ») pour choisir sans se tromper.
+- **Ce qui n'est pas sauvegardé** : les réglages du menu de débogage (vitesse du temps, passe-muraille, vitesse du héros, ambiance) restent ceux du moment, comme au passage d'une porte ; ce sont des outils, pas la partie.
+- **Échap n'ouvre le menu que si rien d'autre ne le prend** : l'inventaire, le coffre et la conversation se ferment d'abord avec Échap ; le menu écoute l'entrée « non traitée ».
+- **« Quitter » demande une seconde pression** si rien n'a été sauvegardé depuis l'ouverture du menu (la sauvegarde auto des portes limite déjà la perte). Il n'existe pas sur le web, où l'on ferme l'onglet.
+- **Les tests n'écrivent jamais les sauvegardes du joueur** : `run_tests.gd` détourne les deux chemins (`essai_sauvegarde*.json`) ; les captures coupent la sauvegarde automatique.
+- **Au lancement, toujours une nouvelle partie** pour l'instant : un écran titre (« Continuer », « Nouvelle partie ») est une question à Antoine (Q25).
 
 ## D-048 — Pièces dessinées et échanges en parlant (2026-12-07)
 - **Une image par pièce, calculée** (`tools/assetgen/coins.py`) plutôt que dessinée à la main : un disque à tranche éclairée et un motif frappé suffisent, et la taille croît avec la valeur (8 à 13 px) pour qu'on reconnaisse une pièce aussi à sa forme, pas seulement à sa couleur. Les pièces vivent à l'échelle 1 à côté du texte (bourse, valeur) : jamais réduites (une icône réduite devient une tache, M3-2). Le nom des pièces reste lisible : bulle au survol de la bourse, et l'écriture en toutes lettres partout ailleurs (`Money.format`).
