@@ -9,6 +9,8 @@ Pour les textes longs sur le monde, utilise plutôt le dossier `notes/` (un fich
 Exemples : « je veux un système de réputation par village », « les ombres sont trop bleues », « le héros va trop vite », « Q2 : oui, dépôt public ».
 
 ## À traiter
+il faudrais quel que chose de plus graphique pour les piece dans l'inventaire avec un image par piece fer bronze argent  or et or et noir obsidienne. 
+
 
 ## Traité
 
