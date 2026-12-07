@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.34.0 — 2026-12-07
+Version : 0.35.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -178,7 +178,7 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format.
   *Fin : test (lecture d'une fiche, ligne fautive refusée, icône présente pour chaque objet) ; planche d'aperçu des icônes.*
   *Fait (PR claude/m3-objets) : 21 objets en sept fichiers (une fiche en bloc par objet, avec un champ `types` pour les sacs spécialisés), `ItemDB` et `Money` (valeurs en piastres), 21 icônes (`tools/assetgen/items.py`), planche `docs/apercu_objets.png` ; 5 tests (139 au total) ; réponses à Q19, Q20, Q21 reportées (`docs/monde/monnaie.md`, fiche inventaire) ; D-045 ; Q22, Q23. Rien ne s'affiche encore en jeu : l'écran d'inventaire est M3-2.*
-- [ ] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
+- [ ] M3-2 **Le sac et l'écran d'inventaire** *(en cours, claude/m3-inventaire)* : inventaire du héros (objets empilés, poids porté, charge, bourse en piastres affichée en pièces), **sacs spécialisés** (Q20 : emplacements, contenance, allègement des objets de leur type ; chiffres de Q23), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
   *Fin : tests (ajouter, empiler, retirer, poids et surcharge, sac spécialisé qui allège son type et refuse les autres, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
 - [ ] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
   *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
