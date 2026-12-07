@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.38.0 — 2026-12-07
+Version : 0.39.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -184,7 +184,9 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
   *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
   *Fait (PR claude/m3-prendre-poser) : `WorldItems` (contenu des coffres et piles au sol, carte semée à sa première visite), `ContainerScreen` (coffre / sac, E Prendre ou Déposer, R Tout prendre), `GroundItem` (Ramasser), jeter pose au sol ; sections `[contenus]` en listes d'objets, `[au_sol]`, `[proprietaires]` ; invite et actions « Voler » en rouge, faits `vole:…` ; coffres du palefrenier et du pêcheur garnis, deux pommes et la faucille du jardinier dans la cour ; 5 tests (154 au total) ; D-047, Q24.*
-- [ ] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
+- [ ] M3-3b **Les pièces dessinées** *(en cours, claude/m3-pieces-echanges)* (INBOX du 2026-12-07) : une image par pièce — piastre en fer, denier en bronze, liard en argent, ob en or, tournoi en or et obsidienne noire — dans la bourse de l'écran d'inventaire et la valeur des objets, à la place du texte seul.
+  *Fin : cinq dessins de pièces générés par `assetgen` (planche d'aperçu), affichés dans la bourse et la valeur ; test (chaque pièce a son image, le décompte affiché est juste) ; captures de l'écran d'inventaire.*
+- [ ] M3-4 **Donner et recevoir en parlant** *(en cours, claude/m3-pieces-echanges)* : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
   *Fin : tests du lecteur (condition sur l'inventaire, don, prise refusée si on n'a pas l'objet) ; capture d'un échange.*
 - [ ] M3-5 **Sauvegarde** : tout l'état de la partie (carte, case, regard, heure, jour, faits, PNJ, inventaire, coffres, objets au sol) dans `user://` (aussi dans la version web) ; menu **Échap** (Reprendre, Sauvegarder, Charger, Quitter) ; un emplacement de sauvegarde plus une sauvegarde automatique au passage des portes ; numéro de version du format, refus propre d'une sauvegarde illisible.
   *Fin : test aller-retour (sauvegarder, changer l'état, recharger : tout est revenu) ; capture du menu.*
