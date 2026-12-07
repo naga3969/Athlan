@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.31.0 — 2026-12-06
+Version : 0.32.0 — 2026-12-07
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-044 — Découpage de M3 : objets en texte, sauvegarde avant les quêtes, une fiche quêtes à part (2026-12-07)
+- **Ordre** : objets (M3-1), sac (M3-2), coffres et sol (M3-3), dialogues qui donnent et prennent (M3-4), **sauvegarde** (M3-5), quêtes (M3-6), mini-carte (M3-7), petite quête de démonstration (M3-8), passe de DA (M3-9). La sauvegarde vient dès que l'inventaire existe et **avant** les quêtes : chaque système ajouté ensuite y branche son état tout de suite, au lieu de tout reprendre à la fin.
+- **Objets en texte** (`game/objets/*.txt`), lus par le jeu, comme les dialogues (D-031) et les emplois du temps (D-042) : Antoine peut en écrire. Seules les **icônes** passent par `assetgen` (règle des assets). Le manifeste ne porte pas les objets : ce ne sont pas des décors.
+- **Quêtes** : une fiche à part, **C-5a**, limitée à ce dont M3 a besoin (format, étapes, déclencheurs, journal, repère), proposée avant M3-6 ; les grandes histoires croisées de C-5 attendront M7.
+- **Sauvegarde** : un emplacement plus une sauvegarde automatique au passage des portes, dans `user://` (la version web le garde dans le navigateur). Plusieurs emplacements si le besoin se fait sentir.
+- **Fiche inventaire proposée** (C-6) : poids plutôt que cases (Q20), liste plutôt que grille, outils de récolte utilisables depuis le sac, vol simplement retenu en attendant la réputation. La fusion de la PR la valide.
+- À revoir : la place de la mini-carte si l'écran se charge trop ; le format des objets quand la qualité et les composants arriveront (C-7, M4).
 
 ## D-043 — Habitants : silhouettes au générateur, six emplois du temps, rôles sans noms propres (2026-12-06)
 - **Silhouettes** : `characters.py` décrit un personnage par ses matières et quelques choix (`hair` court, long ou dégarni ; `hat` coiffe, fichu, bonnet, chapeau de paille ; `face` moustache ou barbe ; `body` cape, tablier, robe longue, longue robe ceinturée, blouse, tablier de cuir ; largeur d'épaules et de taille ; avant-bras nus ; bâton ; tête basse). Le héros et l'aubergiste sortent **au pixel près** comme avant. Sous une jupe longue, le pas de profil est plus court et l'ourlet balance d'un pixel.

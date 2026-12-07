@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.32.0 — 2026-12-07
+Version : 0.33.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -11,8 +11,8 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **Phase I — Un coin de monde vivant** (l'auberge de l'Aberu et Crest-Ogel) | | |
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
-| **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé (à la fusion de M2-9) |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | — |
+| **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | découpé (M3-0), à faire |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -170,23 +170,51 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
 
 ## M3 — Systèmes
 
-- [ ] M3-0 Découpage de M3 et fiche C-6 (inventaire) proposée — **en cours** (claude/m3-decoupage).
+Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée par la fusion de la PR M3-0). Ordre : les objets d'abord (tout le reste les manipule), puis le sac et les coffres, les dialogues qui donnent et prennent, la sauvegarde (dès que l'inventaire existe, pour ne pas la refaire), enfin les quêtes, qui ont besoin de tout cela et d'une fiche à elles (C-5a), et la mini-carte qui les montre. Une petite quête de démonstration *(proposée)* fait jouer l'ensemble.
+
+- [x] M3-0 Découpage de M3 et fiche C-6 (inventaire) proposée.
+  *Fin : tâches M3-1 à M3-9 écrites avec leur critère de fin ; fiche « proposée » dans `MECANIQUES.md` ; questions dans `QUESTIONS.md`.*
+  *Fait (PR claude/m3-decoupage) : neuf tâches ; fiche « Inventaire et objets » (objets en texte, poids plutôt que cases, équipement minimal, écran de liste, coffres à deux colonnes, objets au sol, vol noté, `[si a …]` / `~ donne` / `~ prends` dans les dialogues) ; INBOX triée (caractéristiques, alchimie, ordre de la piste C) ; D-044 ; Q19 à Q21. À relire par Antoine : la fiche (la fusion la valide), Q20 (poids ou cases).*
+- [ ] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format.
+  *Fin : test (lecture d'une fiche, ligne fautive refusée, icône présente pour chaque objet) ; planche d'aperçu des icônes.*
+- [ ] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
+  *Fin : tests (ajouter, empiler, retirer, poids et surcharge, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
+- [ ] M3-3 **Prendre et poser** : `[contenus]` des coffres en listes d'objets ; fenêtre coffre / sac (Prendre, Déposer, Tout prendre) ; objets posés au sol (calque ou section de carte), « Ramasser » ; jeter au sol ; propriétaire et « Voler » (fait retenu, sans conséquence encore).
+  *Fin : tests (prendre puis redéposer, objet jeté retrouvé après rechargement de la carte, vol retenu) ; captures de la fenêtre du coffre et d'un objet au sol.*
+- [ ] M3-4 **Donner et recevoir en parlant** : `[si a objet]`, `[si a N objet]`, `~ donne`, `~ prends` dans les dialogues (`game/dialogues/LISEZMOI.md`) ; petite notification « + Pain de seigle » ; un échange simple avec la servante ou l'aubergiste *(proposé)*.
+  *Fin : tests du lecteur (condition sur l'inventaire, don, prise refusée si on n'a pas l'objet) ; capture d'un échange.*
+- [ ] M3-5 **Sauvegarde** : tout l'état de la partie (carte, case, regard, heure, jour, faits, PNJ, inventaire, coffres, objets au sol) dans `user://` (aussi dans la version web) ; menu **Échap** (Reprendre, Sauvegarder, Charger, Quitter) ; un emplacement de sauvegarde plus une sauvegarde automatique au passage des portes ; numéro de version du format, refus propre d'une sauvegarde illisible.
+  *Fin : test aller-retour (sauvegarder, changer l'état, recharger : tout est revenu) ; capture du menu.*
+- [ ] M3-6 **Quêtes** (après la fiche C-5a) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
+  *Fin : tests (une quête démarre sur un fait, avance d'étape, se termine) ; captures du journal.*
+- [ ] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
+  *Fin : test (le repère pointe la bonne case, même sur une autre carte : vers la porte) ; captures dehors et dedans, jour et nuit.*
+- [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive.
+  *Fin : test qui la joue de bout en bout par le code ; captures des étapes.*
+- [ ] M3-9 **Passe de DA de M3** (D-029) : écrans d'inventaire, de coffre, journal, mini-carte relus contre `DA.md`, corrections.
+  *Fin : liste des écarts relevés et corrigés dans la PR.*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 
 Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à partir des idées d'Antoine (section « Idées »), avec les questions qui restent. Rien n'est codé avant validation.
 
+**Ordre** (INBOX du 2026-12-07) : C-6 et C-7 passent avant C-2 ; C-7 est un très gros morceau, découpé en une fiche par métier (C-7a). C-5a passe avant M3-6, qui en dépend.
+
 - [ ] C-1 **Compétences et caractéristiques** du personnage, sans niveaux (VISION § 7), avec le choix d'origine au départ (VISION § 8) ; base commune au combat, au commerce et à la réputation.
-- [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse).
+  *Précisions d'Antoine (INBOX du 2026-12-07) : Constitution, Charisme, Perception, Intelligence, Dextérité (peut-être d'autres), de −50 à +50, qui renforcent les compétences ; jet sur compétence + caractéristique − difficulté (`MECANIQUES.md` § Idées, « Caractéristiques et jets »). Force : Q19.*
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
-- [ ] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
+- [ ] C-5a **Quêtes, la partie M3** : format des fichiers de quête, étapes, déclencheurs (faits, objets, lieux), journal, ce que montre la mini-carte. Avant M3-6. Le reste de C-5 (grandes histoires croisées, conséquences) viendra avant M7.
+- [x] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
+  *Fait (PR claude/m3-decoupage) : fiche « Inventaire et objets » proposée dans `MECANIQUES.md` ; Q20, Q21.*
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
-  *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (texte d'Antoine à venir), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
+  *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (premier texte d'Antoine reçu le 2026-12-07), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
+  *Alchimie (INBOX du 2026-12-07) : ingrédients (plantes du botaniste, parties d'animaux du chasseur) à un ou plusieurs composants, dont les effets dépendent de la concentration ; extraire, concentrer, combiner (`MECANIQUES.md` § Idées). La fiche alchimiste suit la fiche botaniste.*
   *Pêche (INBOX du 2026-12-05) : la mécanique d'Antoine (lancer chargé, flotteur ou leurre, ferrer, fatiguer le poisson en tirant à l'opposé) est notée dans `MECANIQUES.md` § Idées ; la fiche pêcheur proposera les espèces et leur rareté (technique, eau, heure, temps, région).*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
+- [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse). *Après C-6 et C-7 (demande d'Antoine, INBOX du 2026-12-07).*
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
 
 ## W — Monde (structuration de `notes/`)
