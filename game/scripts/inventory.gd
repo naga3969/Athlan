@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -259,7 +259,8 @@ func can_drop(id: String) -> bool:
 	return ItemDB.item(id).get("category", "") != "quete" and count(id) > 0
 
 
-## Jette un exemplaire (M3-2 : il disparaît ; M3-3 le posera au sol). Rend vrai si c'est fait.
+## Retire un exemplaire du sac pour le jeter ; c'est l'écran d'inventaire qui le pose au sol
+## (signal `dropped`, M3-3). Rend vrai si c'est fait.
 func drop(id: String) -> bool:
 	if not can_drop(id):
 		return false

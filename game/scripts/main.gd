@@ -1,4 +1,4 @@
-# version 0.16.0
+# version 0.17.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -16,6 +16,8 @@ extends Node2D
 ## --paths dessine le chemin des PNJ (M2-7, comme le menu de débogage).
 ## --inventory ouvre l'écran d'inventaire (M3-2) ; --inventory=nourriture choisit l'onglet,
 ## --row=3 la ligne (1 = la première) ; --inventory=equipe montre l'équipement.
+## --drop=pomme,pain_seigle jette ces objets aux pieds du héros, puis --step=x,y le déplace de x,y px
+## (M3-3 : photographier un objet au sol) ; avec --interact, un coffre ouvre sa fenêtre.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -39,6 +41,8 @@ var debug_menu: DebugMenu
 var interaction: Interaction
 ## Écran d'inventaire (M3-2, Tab ou I).
 var inventory_screen: InventoryScreen
+## Fenêtre du coffre (M3-3).
+var container_screen: ContainerScreen
 ## PNJ qui suivent leur emploi du temps sur cette carte (M2-7).
 var town: TownLife
 ## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
@@ -84,6 +88,7 @@ func load_map(m: MapData) -> void:
 		if fader == null or c != fader.get_parent():
 			c.queue_free()
 	map = m
+	WorldItems.seed(m)  # M3-3 : contenus des coffres et objets au sol, à la première visite
 	ground = null
 	water = null
 	cliffs = null
@@ -114,7 +119,7 @@ func load_map(m: MapData) -> void:
 		if o["kind"] == "prop":
 			var p := Prop.new()
 			p.setup(o["name"])
-			p.place(m.id, o["cell"], str(m.contents.get(o["cell"], "")))
+			p.place(m.id, o["cell"])
 			node = p
 		elif o["kind"] == "building":
 			var b := Building.new()
@@ -136,6 +141,12 @@ func load_map(m: MapData) -> void:
 		jp.setup(t["name"])
 		jp.position = m.cell_to_feet(t["cell"])
 		world.add_child(jp)
+	# Objets au sol (M3-3) : ceux de la carte et ceux qu'on a jetés, tels que la partie les a laissés.
+	var per_cell := {}
+	for pile: Dictionary in WorldItems.ground(m.id):
+		var k: int = per_cell.get(pile["cell"], 0)
+		per_cell[pile["cell"]] = k + 1
+		_spawn_ground_item(pile, k)
 	doors.clear()
 	for c: Vector2i in m.doors:
 		var door := Door.new()
@@ -168,9 +179,44 @@ func load_map(m: MapData) -> void:
 	inventory_screen = InventoryScreen.new()
 	inventory_screen.setup(hero, day_night)
 	add_child(inventory_screen)
+	inventory_screen.dropped.connect(drop_at_hero)
+	container_screen = ContainerScreen.new()
+	container_screen.setup(hero, day_night)
+	add_child(container_screen)
+	interaction.container_requested.connect(container_screen.open_for)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
+
+
+## Pose une pile au sol (nœud GroundItem) ; `index` = rang de la pile sur sa case.
+func _spawn_ground_item(pile: Dictionary, index := 0) -> GroundItem:
+	var gi := GroundItem.new()
+	gi.position = map.cell_to_feet(pile["cell"]) - Vector2(0, 4)
+	gi.setup(map.id, pile, index)
+	world.add_child(gi)
+	return gi
+
+
+## Case où se tient le héros.
+func hero_cell() -> Vector2i:
+	return Vector2i(floori(hero.position.x / map.cell), floori(hero.position.y / map.cell))
+
+
+## Jeter (M3-3) : un exemplaire de `id` est posé aux pieds du héros. Il grossit la pile du même
+## objet déjà jetée là, sinon une nouvelle pile apparaît.
+func drop_at_hero(id: String) -> void:
+	var c := hero_cell()
+	var pile := WorldItems.drop(map.id, c, id, 1)
+	for n in world.get_children():
+		if n is GroundItem and is_same(n.pile, pile):
+			n._refresh(ItemDB.item(id))
+			return
+	var k := 0
+	for p: Dictionary in WorldItems.ground(map.id):
+		if p["cell"] == c and not is_same(p, pile):
+			k += 1
+	_spawn_ground_item(pile, k)
 
 
 ## Limites de la caméra : les bords de la carte ; une carte plus petite que l'écran (une pièce)
@@ -275,6 +321,15 @@ func _handle_capture_args(args: Dictionary) -> void:
 			push_error("--door : pas de porte en " + args["door"])
 		else:
 			await go_through(d)
+	if args.has("drop"):
+		for id in str(args["drop"]).split(",", false):
+			if Inventory.hero().drop(id):
+				drop_at_hero(id)
+			else:
+				push_error("--drop : pas de « %s » à jeter" % id)
+	if args.has("step"):
+		var sxy: PackedStringArray = args["step"].split(",")
+		hero.position += Vector2(float(sxy[0]), float(sxy[1]))
 	if args.has("face"):
 		hero.sprite.direction = args["face"]
 	if args.has("interact"):

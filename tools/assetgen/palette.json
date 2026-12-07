@@ -1,5 +1,5 @@
 {
-  "_version": "0.12.0",
+  "_version": "0.13.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -173,6 +173,7 @@
     "item_parchment_light": "#ebddb9",
     "item_parchment_shade": "#ad9c75",
     "item_wax_red_light": "#b84c3d",
+    "ui_danger": "#d9694f",
     "item_wax_red": "#792926",
     "item_flame": "#f6d985",
     "item_flame_core": "#fff3c6",

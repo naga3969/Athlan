@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.34.0 — 2026-12-07
+Version : 0.35.0 — 2026-12-07
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-07 — M3-3 Prendre et poser (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #35 fusionnée à 20 h 07), aucune PR ouverte, `main` vert (149 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-3 : `WorldItems` (coffres et sol, carte semée une fois), fenêtre du coffre `ContainerScreen` (E Prendre / Déposer, R Tout prendre), objets au sol `GroundItem` (Ramasser), jeter pose au sol ; `[contenus]` en listes d'objets, sections `[au_sol]` et `[proprietaires]` ; « Voler » en rouge (`ui_danger`, palette 0.13.0) et faits `vole:…` ; contenus des cartes ; 5 tests (154 au total) ; D-047, Q24.
+- Appris / piégeux : `owner` est déjà une propriété de `Node` : un `var owner` dans un nœud ne compile pas, d'où `owner_name`. En GDScript 4, `==` et `Array.erase` comparent les dictionnaires **par valeur** : pour retrouver une pile précise, `is_same()`. Un nœud ramassé (`queue_free`) peut rester la cible de l'interaction jusqu'à la frame suivante : vérifier `is_queued_for_deletion()`. Le rouge des objets (#b84c3d) se lit mal sur le bois sombre : il a fallu un rouge d'interface plus clair.
+- Prochaine étape : M3-4 (donner et recevoir en parlant), après la fusion.
 
 ## 2026-12-07 — M3-2 Le sac et l'écran d'inventaire (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (dernière branche touchée il y a 2 h, PR #34 fusionnée), aucune PR ouverte, `main` vert (139 tests). INBOX triée : Tab pour l'inventaire (appliqué) ; `notes/alchemie` (livre des ingrédients) → nouvelle tâche W-6, C-7a. Q22 (ob en or, « obs », tournoi de plusieurs métaux) et Q23 (« ça me va ») reportées. M3-2 : `Inventory` (sac principal, deux sacs spécialisés, équipement, bourse) et `InventoryScreen` (Tab / I) ; champs de sac et d'emplacement dans les fiches ; sac à herbes et chaperon ; la lanterne n'éclaire que tenue ; glyphe « × » ; 10 tests (149 au total) ; D-046.

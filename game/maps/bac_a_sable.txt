@@ -1,5 +1,5 @@
-# bac_a_sable — version 0.10.0
-# Carte de test (M0, eau ajoutée en M1-1, arbres à l'échelle en M1-2, falaises en M1-3, auberge et maison en M1-4, maison de bois et écurie en M1-5b, grange en M1-5c, props de la cour en M1-6, coffre en M2-4, auberge agrandie en M2-4b). Légende : voir game/maps/LEGENDE.md
+# bac_a_sable — version 0.11.0
+# Carte de test (M0, eau ajoutée en M1-1, arbres à l'échelle en M1-2, falaises en M1-3, auberge et maison en M1-4, maison de bois et écurie en M1-5b, grange en M1-5c, props de la cour en M1-6, coffre en M2-4 (contenu en M3-3), auberge agrandie en M2-4b). Légende : voir game/maps/LEGENDE.md
 [terrain]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:vv:%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:vv:%%%%%
@@ -61,3 +61,7 @@
 ........................................
 ...p....a...f...n...e.....c..mmmmm.R..x.
 ....T.....M..............P.....T........
+
+[contenus]
+# Ce que contient chaque coffre au début de la partie (M3-3) : « x,y : objet n, objet n ».
+38,27 : couverture, chandelle 3, pain_seigle 2
