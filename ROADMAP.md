@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.33.0 — 2026-12-07
+Version : 0.33.1 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -175,7 +175,7 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-0 Découpage de M3 et fiche C-6 (inventaire) proposée.
   *Fin : tâches M3-1 à M3-9 écrites avec leur critère de fin ; fiche « proposée » dans `MECANIQUES.md` ; questions dans `QUESTIONS.md`.*
   *Fait (PR claude/m3-decoupage) : neuf tâches ; fiche « Inventaire et objets » (objets en texte, poids plutôt que cases, équipement minimal, écran de liste, coffres à deux colonnes, objets au sol, vol noté, `[si a …]` / `~ donne` / `~ prends` dans les dialogues) ; INBOX triée (caractéristiques, alchimie, ordre de la piste C) ; D-044 ; Q19 à Q21. À relire par Antoine : la fiche (la fusion la valide), Q20 (poids ou cases).*
-- [ ] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format.
+- [ ] M3-1 **Objets** : fiches d'objets en texte (`game/objets/*.txt` : identifiant, nom, catégorie, poids, valeur, description), lecture et erreurs signalées à la ligne (comme les dialogues), icônes 16 × 16 générées par `assetgen` pour une vingtaine d'objets de départ (pain, fromage, chandelle, couverture, corde, faucille, hache, couteau, canne à pêche, lanterne, clé, lettre, quelques plantes et matières) *(liste proposée)* ; `LISEZMOI.md` du format. — **en cours** (claude/m3-objets, avec le report des réponses à Q19, Q20, Q21).
   *Fin : test (lecture d'une fiche, ligne fautive refusée, icône présente pour chaque objet) ; planche d'aperçu des icônes.*
 - [ ] M3-2 **Le sac et l'écran d'inventaire** : inventaire du héros (objets empilés, poids porté, charge, bourse), écran **I** (onglets par catégorie, liste, détail, actions Utiliser / Équiper / Jeter / Examiner), temps arrêté ; marche ralentie si trop chargé ; équipement minimal (main, autre main, tête, corps, pieds).
   *Fin : tests (ajouter, empiler, retirer, poids et surcharge, équiper / ôter) ; captures de l'écran, jour et nuit (l'écran ne doit pas prendre la lumière du monde).*
