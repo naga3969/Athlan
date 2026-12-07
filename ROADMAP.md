@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.31.0 — 2026-12-06
+Version : 0.32.0 — 2026-12-07
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -11,7 +11,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **Phase I — Un coin de monde vivant** (l'auberge de l'Aberu et Crest-Ogel) | | |
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
-| **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | en cours |
+| **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé (à la fusion de M2-9) |
 | **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | — |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
@@ -163,8 +163,10 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fin : planche d'aperçu des personnages ; captures du village habité à trois heures de la journée.*
   *Fait (PR claude/m2-habitants) : six habitants au générateur, avec de nouvelles silhouettes (cheveux longs ou dégarnis, coiffe, fichu, bonnet, chapeau de paille, barbe, robe longue, blouse, tablier de cuir, bâton, épaules larges) : servante, palefrenier, lavandière, jardinier, doyen, forgeron ; 14 couleurs de laine et de cheveux dans la palette ; emplois du temps (`game/pnj/`) et dialogues (`game/dialogues/`) *(proposés)* ; 4 tests (132 au total). D-043, `DA.md` § Personnages. À vérifier par Antoine : menu B, temps ×30, regarder Crest-Ogel de 6 h à 21 h ; parler à chacun.*
   *Reste pour plus tard : noms propres (Q18) ; PNJ qui s'évitent entre eux ; actions animées (laver, biner, battre le fer).*
-- [ ] M2-9 **Passe de DA de M2** (D-029) : relecture de l'interface et de l'intérieur contre `DA.md`, corrections.
+- [x] M2-9 **Passe de DA de M2** (D-029) : relecture de l'interface et de l'intérieur contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
+  *Fait (PR claude/m2-passe-da) : cinq écarts relevés (`DA.md` § Passe de DA de M2), trois corrigés à la source : cartouche de touche blanc pur (texture libérée avant le rendu, gardée désormais), halo lisse du feu et des fenêtres dans le vide autour des intérieurs (fond insensible aux lumières), chaperon du mur de devant brûlé au blanc en plein jour (fenêtres du mur de devant plus douces) ; 2 tests (134 au total). À vérifier par Antoine : la touche « E » de l'invite et de la boîte (enduit, plus blanche), la salle de l'auberge de jour et de nuit.*
+  *Reste pour plus tard : PNJ qui se posent sur le héros à la porte (avec les PNJ qui s'évitent) ; chemise de l'aubergiste qui touche le blanc près du feu (mineur).*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 

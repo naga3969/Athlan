@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name UiStyle
 extends RefCounted
 ## Matières de l'interface (DA § Interface), toutes lues dans le manifeste (`ui`) :
@@ -7,6 +7,9 @@ extends RefCounted
 
 static var _font: Font
 static var _panel: StyleBoxTexture
+## Gardée ici : chargée à chaque `_draw` sans référence durable, la texture était libérée avant
+## le rendu et le cartouche sortait tout blanc (passe de DA M2-9).
+static var _key: Texture2D
 
 
 static func data() -> Dictionary:
@@ -55,7 +58,9 @@ static func panel() -> StyleBoxTexture:
 
 
 static func key_texture() -> Texture2D:
-	return load(data().get("key", {}).get("texture", ""))
+	if _key == null:
+		_key = load(data().get("key", {}).get("texture", ""))
+	return _key
 
 
 static func text_width(text: String) -> float:

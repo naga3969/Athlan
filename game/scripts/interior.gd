@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 class_name Interior
 extends Node2D
 ## Dessin d'une carte d'intérieur (M2-5), à la place du shader du sol : plancher (`_`), mur du
@@ -13,6 +13,9 @@ extends Node2D
 ## liseré de verre. Chaque fenêtre pose une lumière du groupe « windows » tournée vers la pièce :
 ## DayNight règle son énergie selon l'heure (le jour entre, la nuit rien).
 ## Textures et couleurs : section « interior » du manifeste (tools/assetgen/interior.py).
+##
+## M2-9 : le vide autour de la pièce est un enfant à part, insensible aux lumières (`light_mask`
+## à 0) : sinon le feu et les fenêtres y peignaient un halo lisse, hors des murs (DA § À éviter).
 
 ## Marge de vide dessinée autour de la carte (px).
 const MARGIN := 2048.0
@@ -20,9 +23,15 @@ const MARGIN := 2048.0
 const WALL_CELLS := 2
 ## Épaisseur du chaperon des murs vus d'en haut (px).
 const WALL_CAP := 4
+## Le chaperon du mur de devant, sous les fenêtres, brûlait au blanc pur en plein jour (M2-9) :
+## il est un peu plus sourd que l'enduit clair.
+const CAP_FRONT_SHADE := 0.15
 ## Lumière d'une fenêtre en plein jour : énergie et portée (px).
 const WINDOW_ENERGY := 1.3
 const WINDOW_RANGE := 128.0
+## Une fenêtre du mur de devant donne au sud, sous le chaperon qu'elle éclaire à bout portant :
+## moins forte, sinon le chaperon brûle au blanc pur en plein jour (M2-9).
+const FRONT_WINDOW_FACTOR := 0.55
 
 var map: MapData
 var body: StaticBody2D
@@ -37,6 +46,8 @@ var window_lights: Array[PointLight2D] = []
 var _floor_size := 64
 var _void := Color("#120e0d")
 var _rim := Color("#5a3f2c")
+## Fond de vide, dessiné sous la pièce et jamais éclairé.
+var void_fill: ColorRect
 
 
 func setup(m: MapData) -> void:
@@ -56,6 +67,15 @@ func setup(m: MapData) -> void:
 		_rim = Color(d["colors"]["rim"])
 		_cap = Color(d["colors"].get("cap", _cap.to_html()))
 		_glass = Color(d["colors"].get("glass", _glass.to_html()))
+	void_fill = ColorRect.new()
+	void_fill.name = "Void"
+	void_fill.color = _void
+	void_fill.light_mask = 0
+	void_fill.show_behind_parent = true
+	void_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	void_fill.position = -Vector2.ONE * MARGIN
+	void_fill.size = m.size_px() + Vector2.ONE * MARGIN * 2.0
+	add_child(void_fill)
 	body = StaticBody2D.new()
 	body.name = "Walls"
 	add_child(body)
@@ -75,18 +95,20 @@ func _add_window_lights() -> void:
 				continue
 			var part := wall_part(c)
 			var pos := Vector2((x + 0.5) * cs, 0.0)
+			var energy := WINDOW_ENERGY
 			if part["kind"] == "face":
 				pos.y = (y + WALL_CELLS - int(part["row"])) * cs + cs * 0.5   # premier rang du plancher
 			else:
 				pos.y = y * cs - cs * 0.5                                      # rang du plancher au-dessus
+				energy *= FRONT_WINDOW_FACTOR
 			var l := PointLight2D.new()
 			l.name = "Window_%d_%d" % [x, y]
 			l.texture = AssetsDB.light_texture()
 			l.texture_scale = WINDOW_RANGE / 128.0
 			l.position = pos
 			l.height = 16.0
-			l.energy = WINDOW_ENERGY
-			l.set_meta("base_energy", WINDOW_ENERGY)
+			l.energy = energy
+			l.set_meta("base_energy", energy)
 			l.add_to_group("windows")
 			add_child(l)
 			window_lights.append(l)
@@ -110,8 +132,6 @@ func _draw() -> void:
 	if map == null:
 		return
 	var cs := float(map.cell)
-	var size := map.size_px()
-	draw_rect(Rect2(-Vector2.ONE * MARGIN, size + Vector2.ONE * MARGIN * 2.0), _void)
 	for y in map.height:
 		for x in map.width:
 			var c := Vector2i(x, y)
@@ -166,7 +186,7 @@ func _draw_rims(c: Vector2i, r: Rect2) -> void:
 		draw_rect(Rect2(r.position.x, r.position.y, t, r.size.y), _cap.darkened(0.45))
 		draw_rect(Rect2(r.position.x + t - 1, r.position.y, 1, r.size.y), _rim.darkened(0.5))
 	if _touches_floor(c + Vector2i.UP):
-		draw_rect(Rect2(r.position.x, r.position.y, r.size.x, t), _cap)
+		draw_rect(Rect2(r.position.x, r.position.y, r.size.x, t), _cap.darkened(CAP_FRONT_SHADE))
 		draw_rect(Rect2(r.position.x, r.position.y + t - 1, r.size.x, 1), _rim.lightened(0.1))
 		if map.is_window(c):
 			draw_rect(Rect2(r.position.x + 3, r.position.y + 1, r.size.x - 6, 2), _glass)
