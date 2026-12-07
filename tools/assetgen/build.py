@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.15.0
+"""assetgen.build — version 0.16.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -9,6 +9,7 @@ Sorties :
 - game/assets/manifest.json (lu par le jeu)
 - docs/apercu_assets.png (planche de relecture)
 - docs/apercu_objets.png (icônes d'objets et leurs noms, M3-1)
+- docs/apercu_pieces.png (les cinq pièces de l'Empire, M3-3b)
 """
 import json
 import os
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ambient  # noqa: E402
 import buildings  # noqa: E402
 import characters  # noqa: E402
+import coins  # noqa: E402
 import courtyard  # noqa: E402,F401  (enregistre les props de la cour dans props.PROPS)
 import village  # noqa: E402,F401  (enregistre les props de Crest-Ogel dans props.PROPS)
 import interior  # noqa: E402
@@ -35,7 +37,7 @@ import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 import ui  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.15.0"
+VERSION = "0.16.0"
 
 
 def contact_sheet(manifest):
@@ -95,6 +97,7 @@ def main():
         "ui": ui.build(),
         "interior": interior.build(),
         "items": items.build(),
+        "coins": coins.build(),
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)

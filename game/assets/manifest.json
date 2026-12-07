@@ -1,6 +1,6 @@
 {
-  "version": "0.15.0",
-  "palette_version": "0.13.0",
+  "version": "0.16.0",
+  "palette_version": "0.14.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -2446,5 +2446,12 @@
     "cuir": "res://assets/items/cuir.png",
     "laine": "res://assets/items/laine.png",
     "minerai_fer": "res://assets/items/minerai_fer.png"
+  },
+  "coins": {
+    "piastre": "res://assets/coins/piastre.png",
+    "denier": "res://assets/coins/denier.png",
+    "liard": "res://assets/coins/liard.png",
+    "ob": "res://assets/coins/ob.png",
+    "tournoi": "res://assets/coins/tournoi.png"
   }
 }

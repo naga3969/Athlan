@@ -1,5 +1,5 @@
 {
-  "_version": "0.13.0",
+  "_version": "0.14.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -188,6 +188,17 @@
     "item_rust_light": "#bb6c3b",
     "item_wool_red_light": "#9d634b",
     "item_wool_red_dark": "#552a20",
-    "item_brass_light": "#d6b97a"
+    "item_brass_light": "#d6b97a",
+    "item_bronze_light": "#c58d55",
+    "item_bronze": "#946032",
+    "item_bronze_dark": "#5b3a20",
+    "item_silver_light": "#e6e5dc",
+    "item_silver": "#b1b2aa",
+    "item_silver_dark": "#6f716b",
+    "item_gold_light": "#f2d67e",
+    "item_gold": "#cfa03c",
+    "item_gold_dark": "#866021",
+    "item_obsidian": "#1b1920",
+    "item_obsidian_light": "#4d4a5c"
   }
 }

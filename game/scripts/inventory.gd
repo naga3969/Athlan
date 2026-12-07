@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -252,6 +252,34 @@ func use(id: String) -> String:
 		return ""
 	remove(id, 1)
 	return "Tu manges : %s." % String(ItemDB.item(id)["name"]).to_lower()
+
+
+# --- Donner et payer (M3-4) ----------------------------------------------------------------------
+
+## Donne `n` exemplaires à quelqu'un (« ~ prends » d'un dialogue) : tout ou rien. Les sacs
+## d'abord, puis ce qu'on porte (ôté pour l'occasion). Rend faux, sans rien retirer, si le héros
+## n'en a pas assez.
+func give_away(id: String, n := 1) -> bool:
+	if n <= 0 or not has(id, n):
+		return false
+	var done := remove(id, n)
+	for s in EQUIP_SLOTS:
+		if done < n and equipped[s] == id:
+			unequip(s)
+			done += remove(id, 1)
+	for s in BAG_SLOTS:
+		if done < n and bags[s]["id"] == id:
+			unequip(s)
+			done += remove(id, 1)
+	return done == n
+
+
+## Paie `piastres` : tout ou rien. Rend faux, sans rien retirer, si la bourse n'y suffit pas.
+func pay(piastres: int) -> bool:
+	if piastres < 0 or purse < piastres:
+		return false
+	purse -= piastres
+	return true
 
 
 ## Un objet de quête ne se jette pas.

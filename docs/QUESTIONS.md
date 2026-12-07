@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.17.0 — 2026-12-07
+Version : 0.18.0 — 2026-12-07
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -25,6 +25,7 @@ Réponse (dans QUESTIONS.md, 2026-12-07) : « ça me va » : deux sacs spéciali
 ### Q22 — La monnaie : graphies et métaux
 Réponse (dans QUESTIONS.md, 2026-12-07) : « ob en or, des obs, et tournois une grosse pièce avec plusieurs métaux, notamment de l'or ». Graphie « liard » retenue (pas d'objection).
 → `docs/monde/monnaie.md`, `docs/monde/glossaire.md`. Le métal de la piastre n'est pas précisé : je le laisse en blanc, rien n'en dépend avant qu'on dessine les pièces.
+Complément (INBOX du 2026-12-07) : piastre en **fer**, tournoi en **or et obsidienne noire** → pièces dessinées en M3-3b.
 
 ### Q21 — La monnaie de l'Empire
 Réponse (dans QUESTIONS.md, 2026-12-07) : 16 piastres = 1 denier (pièce de bronze) ; 8 deniers = 1 liard (pièce d'argent) ; 16 liards = 1 ob ; 8 obs = 1 tournoi. Ordres de grandeur : 1 piastre ≈ 40 centimes, 1 denier ≈ un repas (6 €), 1 liard ≈ deux ou trois nuits à l'auberge (50 €), 1 ob ≈ un salaire de paysan (800 €), 1 tournoi ≈ un attelage (deux chevaux, carriole et sangles). Il y a aussi des monnaies étrangères.

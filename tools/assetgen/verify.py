@@ -1,4 +1,4 @@
-"""assetgen.verify — version 0.3.0
+"""assetgen.verify — version 0.4.0
 
 Vérifie que les assets versionnés correspondent exactement au générateur
 (comparaison pixel à pixel, insensible à la compression PNG ; les polices .fnt sont comparées
@@ -33,11 +33,13 @@ def pngs(root, ext=".png"):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, ASSETGEN_OUT=tmp, ASSETGEN_SHEET=os.path.join(tmp, "apercu.png"),
-                   ASSETGEN_ITEMS_SHEET=os.path.join(tmp, "apercu_objets.png"))
+                   ASSETGEN_ITEMS_SHEET=os.path.join(tmp, "apercu_objets.png"),
+                   ASSETGEN_COINS_SHEET=os.path.join(tmp, "apercu_pieces.png"))
         subprocess.run([sys.executable, os.path.join(HERE, "build.py")], env=env, check=True, stdout=subprocess.DEVNULL)
         fresh, kept = pngs(tmp), pngs(ASSETS)
         fresh.pop("apercu.png", None)
         fresh.pop("apercu_objets.png", None)
+        fresh.pop("apercu_pieces.png", None)
         problems = [f"absent du dépôt : {k}" for k in sorted(set(fresh) - set(kept))]
         problems += [f"en trop dans le dépôt : {k}" for k in sorted(set(kept) - set(fresh))]
         for k in sorted(set(fresh) & set(kept)):

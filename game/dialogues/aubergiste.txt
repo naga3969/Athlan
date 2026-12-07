@@ -1,8 +1,10 @@
-# version 0.1.0
+# version 0.2.0
 # L'aubergiste de l'Aberu (M2-3).
 # Répliques *(proposées)* par Claude en attendant les réponses d'Antoine (Q14) : à réécrire librement.
 # Format : voir LISEZMOI.md dans ce dossier. Seul fait de canon utilisé : « Aberu » est un ancien
 # mot savoyard pour l'abreuvoir (Q7) ; le reste (muletiers, loups) est proposé.
+# M3-4 : la soupe se paie un denier (le prix d'un repas, docs/monde/monnaie.md) ; la deuxième
+# assiette est offerte.
 
 == debut
 [si a_parle_aubergiste] -> retour
@@ -16,16 +18,24 @@ Aubergiste : Bienvenue à l'Aberu, voyageur ! Entre te réchauffer, la soupe est
 -> menu
 
 == menu
-* Une soupe, volontiers. [si non a_mange_soupe] -> soupe
+* Une soupe, volontiers. [si non a_mange_soupe] [si a 1 denier] -> soupe
+* Une soupe, volontiers. [si non a_mange_soupe] [si non a 1 denier] -> pas_de_sous
 * Encore un peu de soupe ? [si a_mange_soupe] -> resoupe
 * Que veut dire « Aberu » ? [si non sait_nom_aberu] -> nom
 * Quelles nouvelles des montagnes ? -> nouvelles
 * Rien, merci. Bonne journée. -> au_revoir
 
 == soupe
+Aubergiste : Un denier, l'assiette. Orge, poireaux et un bout de lard.
+~ prends 1 denier
 ~ retiens a_mange_soupe
-Aubergiste : Orge, poireaux et un bout de lard. Assieds-toi où tu veux, je te l'apporte.
+Aubergiste : Assieds-toi où tu veux, je te l'apporte.
 (Elle est brûlante, et meilleure qu'on ne l'aurait cru.)
+-> menu
+
+== pas_de_sous
+Aubergiste : Un denier, l'assiette… Ta bourse sonne creux, on dirait.
+Aubergiste : Reviens quand tu auras de quoi. Ou va voir si le palefrenier a besoin de bras.
 -> menu
 
 == resoupe
