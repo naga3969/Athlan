@@ -168,6 +168,10 @@ Fiches proposées : `MECANIQUES.md` § « Vie du coin de monde » et `DA.md` § 
   *Fait (PR claude/m2-passe-da) : cinq écarts relevés (`DA.md` § Passe de DA de M2), trois corrigés à la source : cartouche de touche blanc pur (texture libérée avant le rendu, gardée désormais), halo lisse du feu et des fenêtres dans le vide autour des intérieurs (fond insensible aux lumières), chaperon du mur de devant brûlé au blanc en plein jour (fenêtres du mur de devant plus douces) ; 2 tests (134 au total). À vérifier par Antoine : la touche « E » de l'invite et de la boîte (enduit, plus blanche), la salle de l'auberge de jour et de nuit.*
   *Reste pour plus tard : PNJ qui se posent sur le héros à la porte (avec les PNJ qui s'évitent) ; chemise de l'aubergiste qui touche le blanc près du feu (mineur).*
 
+## M3 — Systèmes
+
+- [ ] M3-0 Découpage de M3 et fiche C-6 (inventaire) proposée — **en cours** (claude/m3-decoupage).
+
 ## C — Conception (docs, proposées à Antoine avant tout code)
 
 Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à partir des idées d'Antoine (section « Idées »), avec les questions qui restent. Rien n'est codé avant validation.
