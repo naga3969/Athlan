@@ -10,9 +10,13 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Ta réponse à Q21 écrit une fois « liar » et une fois « liard » : je retiens **liard** (le nom de l'ancienne pièce française), sauf avis contraire. Tu donnes le métal du denier (bronze) et du liard (argent) : l'**ob** et le **tournoi** sont-ils en or ? Et la **piastre**, en cuivre ? Enfin, au pluriel : « des obs » ou « des ob » ?
 *Bloque : rien (j'écris « liard », « des obs », et je dessinerai l'ob en or s'il le faut).*
 
+ob en or des obs et tournois un grosse piece avec plusieur metaux notamant de l'or
+
 ### Q23 — Les sacs spécialisés : combien à la fois, et combien ils allègent ?
 J'ai écrit ta réponse à Q20 dans la fiche inventaire (`MECANIQUES.md` § « Ce qu'on porte »), avec des chiffres **proposés** : on porte **deux** sacs spécialisés au départ (ceinture et bandoulière), un sac ordinaire compte **la moitié** du poids des objets de son type, un meilleur sac moins encore ; un objet d'un autre type n'y entre pas (il va dans le sac principal). Ça te va, ou veux-tu qu'on puisse y mettre n'importe quoi au poids plein ?
 *Bloque : rien tout de suite ; M3-2 suivra la fiche si la PR est fusionnée.*
+
+ca me va. 
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
