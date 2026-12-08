@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.42.0 — 2026-12-08
+Version : 0.43.0 — 2026-12-08
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -12,7 +12,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
 | **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | découpé (M3-0), à faire |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | en cours (reste M3-8, M3-9) |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -24,7 +24,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **Phase III — L'Empire** | | |
 | **M11 — Voyager** | Un deuxième duché aux mœurs différentes (W-2), le voyage entre les deux, routes commerciales et leurs dangers | — |
 | **M12 — S'élever** | Ascension sociale : chevalier au service d'un seigneur, conseiller d'un duc en campagne, seigneur d'une région | — |
-| **M13 — Démo publique** | Son et musique libres (Q9), menus et options, souris et manette, finitions ; une version qu'on peut faire essayer | — |
+| **M13 — Démo publique** | Son et musique libres (Q9), menus et options, écran titre (Continuer, Nouvelle partie, Quitter : Q25), souris et manette, finitions ; une version qu'on peut faire essayer | — |
 | **Au-delà** | Les autres duchés, la chaîne d'établissements (mine, fonderie, forge), les grandes histoires de l'Empire, la magie | — |
 
 Deux pistes de documentation avancent en parallèle (tâches indépendantes, utiles quand 2 PR attendent déjà une relecture) : **C — Conception** (rédaction des mécaniques) et **W — Monde** (structuration des notes d'Antoine).
@@ -194,12 +194,13 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
   *Fin : test aller-retour (sauvegarder, changer l'état, recharger : tout est revenu) ; capture du menu.*
   *Fait (PR claude/m3-sauvegarde) : `SaveGame` (JSON lisible dans `user://`, format 1, vérification complète avant chargement), `to_dict()` / `from_dict()` pour les faits, les PNJ, l'inventaire et les objets du monde ; menu Échap `PauseMenu` (Reprendre, Sauvegarder, Charger, Charger l'auto, Quitter avec confirmation ; moment sauvegardé à droite) ; sauvegarde auto à chaque porte ; 3 tests (166 au total) ; D-049, Q25.*
 
-- [ ] M3-6 *(en cours, claude/m3-quetes)* **Quêtes** (après la fusion de la fiche C-5a, `MECANIQUES.md` § Quêtes) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
+- [x] M3-6 **Quêtes** (après la fusion de la fiche C-5a, `MECANIQUES.md` § Quêtes) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
   *Fin : tests (une quête démarre sur un fait, avance d'étape, se termine) ; captures du journal.*
+  *Fait (PR claude/m3-quetes) : `Quest` (lecture, erreurs à la ligne), `Quests` (état de partie, faits `quete:…`, suivre, masquer, repère, sauvegarde), `QuestJournal` (journal J, et le carnet en jeu : quatre regards par seconde, annonces) ; conditions partagées avec les dialogues, plus `[si lieu carte x,y r]` et `~ quete` ; fait `ramasse:<carte>:x,y` ; annonces de quête dans la pile des notifications ; repère en zone sur la mini-carte (Q27) ; Q26 appliquée (première personne, rangé par lieu et importance, « Masquées », pas d'abandon) ; quête de démonstration « Les pommes du jardinier » *(proposée)* et réplique du jardinier ; `game/quetes/LISEZMOI.md` ; 6 tests (175 au total) ; D-052.*
 - [x] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
   *Fin : test (le repère pointe la bonne case, même sur une autre carte : vers la porte) ; captures dehors et dedans, jour et nuit.*
   *Fait (PR claude/m3-quetes-minicarte) : `MiniMap` (image de la carte faite depuis la carte texte, un pixel par case dehors et trois dedans ; flèche du héros, losange du repère, pointe au bord ; grande carte à M avec les noms des repères) et `Waypoint` (repère suivi ; sur une autre carte, la porte qui s'en rapproche, plus court chemin en portes) ; couleurs `ui.minimap` du manifeste ; option de capture `--waypoint`, `--bigmap` ; 3 tests (169 au total) ; D-050. Le repère sera posé par la quête suivie (M3-6) : en attendant, seuls les tests et les captures en posent un.*
-- [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive.
+- [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive. *M3-6 a déjà la petite démonstration des pommes (au sol, rendues contre un denier) : celle-ci passera par un dialogue qui la donne (`~ quete`), un coffre et un repère qui suit un PNJ.*
   *Fin : test qui la joue de bout en bout par le code ; captures des étapes.*
 - [ ] M3-9 **Passe de DA de M3** (D-029) : écrans d'inventaire, de coffre, journal, mini-carte relus contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 # Le jardinier de Crest-Ogel (M2-8).
 # Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
 # Format : voir LISEZMOI.md dans ce dossier.
@@ -14,6 +14,7 @@ Jardinier : Ah, c'est toi. Regarde où tu marches, cette fois.
 -> menu
 
 == menu
+* [si quete:pommes:rapporter] [si non pommes_rendues] [si a 2 pomme] J'ai trouvé deux pommes dans la cour de l'auberge. -> pommes
 * Qu'est-ce qui pousse, si haut ? -> potager
 * Tu fournis l'auberge ? -> auberge
 * Pardon, je m'en vais. -> au_revoir
@@ -25,6 +26,15 @@ Jardinier : Et les herbes, sur les toits. Les toits, c'est le meilleur jardin de
 
 == auberge
 Jardinier : Les légumes de la soupe, oui. L'aubergiste les paie en eau-de-vie. Je n'ai pas à me plaindre.
+-> menu
+
+== pommes
+# Quête « Les pommes du jardinier » (M3-6) *(proposé)*.
+Jardinier : Mes pommes ! Elles ont dû sauter du panier ce matin, en livrant les raves.
+~ prends 2 pomme
+~ retiens pommes_rendues
+Jardinier : Tiens, pour ta peine. Et ne dis pas à l'aubergiste que je les compte.
+~ donne 1 denier
 -> menu
 
 == au_revoir
