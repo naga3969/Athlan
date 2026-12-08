@@ -1,4 +1,4 @@
-# version 0.21.0
+# version 0.21.1
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -25,6 +25,8 @@ extends Node2D
 ## --fact=a;b retient ces faits (séparés par « ; » : un fait peut contenir une virgule) ; --quest=pommes commence cette quête (M3-6) ; --hide-quest=x la
 ## masque ; --journal ouvre le journal (J), --journal=masquees choisit l'onglet ; --notice laisse
 ## les notifications des quêtes à l'écran (sinon elles sont effacées avant la capture).
+## --give=fer_a_cheval,pomme met ces objets dans le sac (M3-8). Faits, quêtes et objets sont posés avant
+## --interact : un dialogue capturé peut en dépendre.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -406,6 +408,28 @@ func _handle_capture_args(args: Dictionary) -> void:
 		hero.position += Vector2(float(sxy[0]), float(sxy[1]))
 	if args.has("face"):
 		hero.sprite.direction = args["face"]
+	# Faits et quêtes d'abord (M3-8) : un dialogue capturé (--interact) peut en dépendre.
+	if interaction.notice != null:
+		interaction.notice.lines.clear()  # annonces d'avant la mise en place de la capture
+	if args.has("quest"):
+		Quests.clear()  # la quête a pu commencer d'elle-même à l'apparition du héros : on la rejoue
+	if args.has("give"):  # M3-8 : objets mis dans le sac avant la capture (« fer_a_cheval,pomme »)
+		for id in str(args["give"]).split(",", false):
+			if Inventory.hero().add(id, 1) != 1:
+				push_error("--give : « %s » refusé" % id)
+	if args.has("fact"):
+		for f in str(args["fact"]).split(";", false):
+			Facts.remember(f)
+	if args.has("quest"):
+		for q in str(args["quest"]).split(",", false):
+			if Quests.def(q) == null:
+				push_error("--quest : quête « %s » inconnue" % q)
+			Quests.start(q)
+	if args.has("fact") or args.has("quest"):
+		journal.tend()
+	if args.has("hide-quest"):
+		Quests.set_hidden(args["hide-quest"], true)
+		journal.tend()
 	if args.has("interact"):
 		for i in 3:
 			await get_tree().physics_frame
@@ -433,25 +457,9 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
-	if interaction.notice != null:
-		interaction.notice.lines.clear()  # annonces d'avant la mise en place de la capture
-	if args.has("quest"):
-		Quests.clear()  # la quête a pu commencer d'elle-même à l'apparition du héros : on la rejoue
-	if args.has("fact"):
-		for f in str(args["fact"]).split(";", false):
-			Facts.remember(f)
-	if args.has("quest"):
-		for q in str(args["quest"]).split(",", false):
-			if Quests.def(q) == null:
-				push_error("--quest : quête « %s » inconnue" % q)
-			Quests.start(q)
-	if args.has("fact") or args.has("quest"):
-		journal.tend()
-	if args.has("hide-quest"):
-		Quests.set_hidden(args["hide-quest"], true)
-		journal.tend()
 	if not args.has("notice") and interaction.notice != null:
 		interaction.notice.lines.clear()
+		interaction.notice.canvas.queue_redraw()  # déjà dessinées si des images ont passé (--interact)
 	if args.has("waypoint") and not Waypoint.parse_arg(args["waypoint"]):
 		push_error("--waypoint : écrire carte:x,y ou carte:x,y:r (%s)" % args["waypoint"])
 	if args.has("journal"):

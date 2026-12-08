@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 # Le palefrenier de l'Aberu (M2-8).
 # Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
 # Format : voir LISEZMOI.md dans ce dossier.
@@ -14,6 +14,9 @@ Palefrenier : Toujours à pied ? Courageux.
 -> menu
 
 == menu
+# Quête « Le fer de la jument » (M3-8) *(proposé)*.
+* [si quete:fer_jument] [si quete:fer_jument:rapporter] [si non fer_rapporte] [si a fer_a_cheval] Voilà un fer pour la jument. -> fer_rendu
+* [si non quete:fer_jument] Et la jument du patron ? -> jument
 * Qui loge à l'écurie, en ce moment ? -> chevaux
 * Tu dors vraiment dans le foin ? -> foin
 * À plus tard. -> au_revoir
@@ -27,6 +30,28 @@ Palefrenier : Elle mord, la jument. Pas méchamment. Juste un peu.
 Palefrenier : Et comment ! C'est plus chaud que le dortoir, et personne n'y ronfle. Sauf les mules.
 -> menu
 
+== jument
+Palefrenier : Elle a encore perdu un fer, la carne. L'antérieur gauche, dans le pré, ce matin.
+Palefrenier : Et moi je peux pas laisser les mules du roulier toutes seules, il repart à l'aube.
+Palefrenier : Tu voudrais pas aller voir le forgeron ? Sa forge est au bord de la route, à l'ouest.
+* J'y vais. -> jument_oui
+* Pas maintenant. -> menu
+
+== jument_oui
+~ quete fer_jument
+Palefrenier : T'es un bon, toi ! S'il est pas à sa forge, il est à l'auberge : cherche une grande barbe noire.
+-> menu
+
+== fer_rendu
+Palefrenier : Un fer neuf ! Le patron va être content, il croyait la jument boiteuse pour la semaine.
+~ prends fer_a_cheval
+~ retiens fer_rapporte
+Palefrenier : Le forgeron le posera ce soir, c'est lui que le patron paiera. Mais ta course, elle vaut bien ça.
+~ donne 1 denier
+-> menu
+
 == au_revoir
-Palefrenier : À plus ! Si tu vois le forgeron, dis-lui que la jument a perdu un fer.
+[si non quete:fer_jument] Palefrenier : À plus ! Si tu vois le forgeron, dis-lui que la jument a perdu un fer.
+[si quete:fer_jument] [si non fer_rapporte] Palefrenier : À plus ! Et pense au fer, hein.
+[si fer_rapporte] Palefrenier : À plus ! La jument te dit merci. Enfin, elle essaiera pas de te mordre.
 -> fin

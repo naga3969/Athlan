@@ -26,3 +26,11 @@ poids : 3
 valeur : 6 piastres
 types : minerai
 Un bloc de roche veiné de rouille. Il faudra un bon feu pour en tirer quelque chose.
+
+== fer_a_cheval
+nom : Fer à cheval
+poids : 0,5
+valeur : 2 deniers
+types : fer
+Un fer neuf, encore noir de la forge, percé de six trous pour les clous.
+Le forgeron de Crest-Ogel en garde toujours quelques-uns d'avance.

@@ -1,4 +1,4 @@
-# version 0.9.0
+# version 0.10.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -156,12 +156,22 @@ func place(p_map: String, p_cell: Vector2i) -> void:
 	cell = p_cell
 	_open_fact = "ouvert:%s:%d,%d" % [map_id, cell.x, cell.y]
 	container_key = WorldItems.key(map_id, cell)
-	owner_name = WorldItems.container_owner(container_key)
 	interact["container"] = true
-	if not owner_name.is_empty():
-		interact["danger"] = true
+	refresh_owner()
 	if Facts.has(_open_fact):
 		open()
+
+
+## Relit le propriétaire du coffre : une permission (M3-8, `~ permets`) peut arriver en cours de
+## partie ; l'invite repasse alors de « Voler » en rouge à l'ordinaire. Appelé par Interaction.
+func refresh_owner() -> void:
+	if container_key.is_empty():
+		return
+	owner_name = WorldItems.container_owner(container_key)
+	if owner_name.is_empty():
+		interact.erase("danger")
+	else:
+		interact["danger"] = true
 
 
 ## Ouvre l'objet : image ouverte, verbe « ouvert », fait retenu. Sans effet s'il l'est déjà.
@@ -178,6 +188,7 @@ func open() -> void:
 
 ## Appelé par Interaction juste avant d'afficher le texte (E ou clic).
 func on_activate() -> void:
+	refresh_owner()
 	open()
 
 

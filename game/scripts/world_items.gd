@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name WorldItems
 extends RefCounted
 ## Les objets du monde hors du sac du héros (M3-3, MECANIQUES § Prendre, poser, donner) :
@@ -10,6 +10,9 @@ extends RefCounted
 ## changements de carte. Une carte est « semée » à sa première visite (sections [contenus],
 ## [au_sol] et [proprietaires]) ; ensuite, seul ce qui s'est passé en jeu compte. La sauvegarde
 ## (M3-5) écrit `to_dict()` et relit `from_dict()`.
+##
+## Un propriétaire peut **permettre** au héros de se servir dans un coffre (M3-8, `~ permets` des
+## dialogues) : le fait « permis:<carte>:x,y » est retenu, et le coffre se prend sans voler.
 
 ## Contenu des coffres : clé « carte:x,y » → {identifiant: nombre}.
 static var _containers: Dictionary = {}
@@ -62,8 +65,27 @@ static func container(k: String) -> Dictionary:
 	return _containers[k]
 
 
+## Propriétaire d'un coffre, ou "" s'il est à personne ou si son propriétaire a permis au héros
+## de s'y servir (M3-8).
 static func container_owner(k: String) -> String:
+	if permitted(k):
+		return ""
 	return str(_container_owners.get(k, ""))
+
+
+## Propriétaire écrit sur la carte, permission ou non.
+static func container_owner_raw(k: String) -> String:
+	return str(_container_owners.get(k, ""))
+
+
+## Vrai si le propriétaire du coffre « carte:x,y » a permis au héros de s'y servir (M3-8).
+static func permitted(k: String) -> bool:
+	return Facts.has("permis:" + k)
+
+
+## Le propriétaire permet au héros de se servir dans le coffre « carte:x,y » (fait retenu).
+static func permit(k: String) -> void:
+	Facts.remember("permis:" + k)
 
 
 ## Lignes d'un coffre, dans l'ordre des fiches : [{id, count}].
