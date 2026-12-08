@@ -1,8 +1,20 @@
 # Journal des décisions
 
-Version : 0.37.0 — 2026-12-07
+Version : 0.38.0 — 2026-12-08
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-051 — Les quêtes observent les faits (fiche C-5a, 2026-12-08)
+- **Une quête est un fichier texte qui observe** les faits, le sac et le lieu, et avance quand une condition devient vraie ; elle ne pilote ni les dialogues ni la carte. Pourquoi : les faits existent déjà partout (dialogues, coffres, vols, portes) ; une quête qui regarde marche quel que soit l'ordre où le joueur fait les choses, accepte plusieurs entrées (VISION § 10) et des étapes déjà remplies, et le même vocabulaire de conditions sert aux dialogues et aux quêtes. Ce qui la remettrait en cause : des quêtes qui doivent *déclencher* des scènes (un PNJ qui vient au héros) ; on ajoutera alors des actions à l'entrée d'une étape (`~ …`, déjà prévu).
+- **Vérifiées par sondage** (quatre fois par seconde, et après chaque conversation, coffre, porte) plutôt que par des signaux branchés dans chaque système : moins de couplage, coût négligeable pour quelques dizaines de quêtes. À revoir s'il y en a des centaines.
+- Proposée seulement : rien n'est codé avant la fusion (M3-6 suit).
+
+## D-050 — Mini-carte dessinée depuis la carte texte ; repère qui suit les portes (M3-7, 2026-12-08)
+- **L'image vient de la carte texte**, un pixel par case, faite une fois au chargement (`MiniMap.build_image`), plutôt qu'une photo réduite du rendu : lisible à 1 px par case (une photo réduite serait une bouillie), toujours à jour quand une carte change, et même rendu jour et nuit. Couleurs prises dans la palette par `assetgen` (manifeste `ui.minimap`), comme tout asset.
+- **1 px par case dehors, 3 dedans** : la carte de l'auberge (140 × 51) tient presque dans le cadre (88 × 56 px de dessin), qui montre ainsi bien plus que l'écran ; une salle de 13 × 15 cases serait une miette à 1 px.
+- **La vue s'arrête aux bords** de la carte, comme la caméra : pas de vide perdu ; le héros n'est donc au centre que loin des bords.
+- **Le repère est un état à part** (`Waypoint` : carte, case, texte), que la quête suivie posera (M3-6). Sur une autre carte, il montre **la porte** par laquelle on s'en rapproche : plus court chemin en portes d'après les sections `[portes]` (lues une fois), à égalité la porte la plus proche du héros. Il n'est pas sauvegardé : il se déduira de la quête suivie, qui le sera.
+- **M ouvre la grande carte** *(proposé)* ; la touche M n'est pas à la même place en AZERTY et en QWERTY : les deux touches physiques l'ouvrent (D-022 : les touches sont physiques).
 
 ## D-049 — Sauvegarde en JSON lisible, un emplacement et une sauvegarde auto (2026-12-07)
 - **Un fichier JSON lisible** (`user://sauvegarde.json`, indenté) plutôt qu'un binaire ou `var_to_str` : on peut l'ouvrir et le comparer à la main en cas de bug, il ne peut pas recréer d'objets du moteur en se chargeant (pas de code exécuté depuis un fichier), et le même fichier marche sur le web (`user://` y est le stockage du navigateur). Les cases y sont écrites en `[x, y]` et relues en entiers.

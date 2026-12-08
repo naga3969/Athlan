@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.37.0 — 2026-12-07
+Version : 0.38.0 — 2026-12-08
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-08 — C-5a Fiche des quêtes et M3-7 Mini-carte (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte, `main` vert (166 tests) ; INBOX vide ; réponse d'Antoine à Q24 trouvée sous la question (objets posés : on garde l'icône ; ressources à récolter : un dessin) → reportée (`DA.md`, C-7a). Lot : C-5a (fiche « Quêtes » proposée, D-051, Q26, Q27) puis M3-7, qui n'attend pas les quêtes : `MiniMap` (carte dessinée depuis la carte texte, grande carte à M), `Waypoint` (repère, porte vers une autre carte) ; couleurs dans `ui.py` ; `draw_key_label` élargit le cartouche d'une lettre large ; 3 tests (169 au total) ; D-050.
+- Appris / piégeux : une **erreur de syntaxe dans un fichier de test fige `run_tests.gd`** (le script ne se charge pas, `new()` échoue et le lanceur attend) : `check.sh` tourne alors sans fin ; pour isoler, lancer un seul fichier de test avec un lanceur temporaire. La touche M n'est pas au même endroit en AZERTY et en QWERTY (les actions sont en touches physiques) : deux touches. Sur la mini-carte, pavés et toits gris se confondaient : les bâtiments sont passés en tache claire, leurs portes en pixel sombre.
+- Prochaine étape : M3-6 (quêtes) après la fusion de la fiche ; puis M3-8 (petite quête), qui posera le premier vrai repère.
 
 ## 2026-12-07 — M3-5 Sauvegarde (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #37 fusionnée à 21 h 18), aucune PR ouverte, `main` vert (163 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-5 : `SaveGame` (JSON lisible dans `user://`, format 1, refus propre : abîmé, autre jeu, format plus récent, clé manquante, carte disparue), `to_dict()` / `from_dict()` de `Facts`, `Townsfolk`, `Inventory`, `WorldItems` ; `Main.save_game` / `load_game` ; menu Échap `PauseMenu` ; sauvegarde auto à chaque porte ; options de capture `--save`, `--pause`, `--pause-row`, `--pause-do` ; 3 tests (166 au total) ; D-049, Q25 (écran titre ?).

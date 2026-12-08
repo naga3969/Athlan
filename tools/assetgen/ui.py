@@ -1,4 +1,4 @@
-"""assetgen.ui — version 0.3.0
+"""assetgen.ui — version 0.4.0
 
 Interface (M2-2, DA § Interface) : police pixel, planche de fond et touche.
 
@@ -9,6 +9,8 @@ Interface (M2-2, DA § Interface) : police pixel, planche de fond et touche.
 - Planche : fond de bois sombre en neuf morceaux (NinePatchRect), bord d'un pixel plus clair,
   coins coupés, pour l'invite et la boîte de texte.
 - Touche : petit cartouche clair pour la lettre de la touche (« E »).
+- Mini-carte (M3-7) : les couleurs d'encre de la carte dessinée (terrains, bâtiments, arbres,
+  portes, héros, repère), prises dans la palette, sourdes pour se lire sur la planche sombre.
 
 Hauteur d'une ligne : 2 rangs pour les accents des majuscules + 7 de majuscule + 2 de jambage
 = 11 px, plus 1 px d'interligne ; la ligne de base est à 9 px du haut.
@@ -295,4 +297,34 @@ def build():
             "dim": _hex("plaster_b"),
             "danger": _hex("ui_danger"),
         },
+        "minimap": build_minimap_colors(),
+    }
+
+
+def build_minimap_colors():
+    """Couleurs de la mini-carte (M3-7, DA § Interface « Mini-carte ») : une case de carte = un
+    pixel (dehors) ; des teintes de la palette, sourdes, pour que la carte reste un dessin discret
+    sur la planche sombre, de jour comme de nuit. Le héros et le repère sont les seules taches
+    claires."""
+    return {
+        "void": _hex("void"),            # hors de la carte, vide des intérieurs
+        "grass": _hex("grass_clump"),    # l'herbe : le fond de la carte
+        "dirt": _hex("dirt_a"),          # chemins de terre
+        "cobble": _hex("stone_a"),       # pavés
+        "water": _hex("water_mid"),      # eau
+        "shore": _hex("water_light"),    # eau qui touche la terre (la rive se lit)
+        "pier": _hex("wood_light"),      # ponton
+        "cliff": _hex("cliff_1"),        # falaise et plateau
+        "cliff_edge": _hex("cliff_3"),   # pied de la falaise (face de roche)
+        "tree": _hex("spruce_1"),        # arbres en taches
+        "tree_core": _hex("spruce_0"),
+        "building": _hex("plaster_b"),   # emprise des bâtiments : la tache la plus claire
+        "door": _hex("timber_0"),        # portes : un trou sombre dans le bâtiment
+        "door_in": _hex("plaster_a"),    # portes d'un intérieur : le jour dans le mur
+        "floor": _hex("timber_3"),       # plancher des intérieurs
+        "wall": _hex("timber_1"),        # murs des intérieurs
+        "furniture": _hex("timber_2"),   # meubles
+        "hero": _hex("linen"),           # le héros (flèche)
+        "target": _hex("lantern_glass"), # le repère de la quête suivie
+        "outline": _hex("timber_0"),     # contour du héros et du repère
     }

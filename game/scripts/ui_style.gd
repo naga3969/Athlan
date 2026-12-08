@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.3.1
 class_name UiStyle
 extends RefCounted
 ## Matières de l'interface (DA § Interface), toutes lues dans le manifeste (`ui`) :
@@ -85,9 +85,9 @@ static func draw_key(ci: CanvasItem, pos: Vector2, letter: String) -> void:
 
 
 ## Cartouche élargi pour un mot (« Tab », « Échap », M3-2) : bords de 3 px de la texture,
-## milieu étiré. Rend la largeur dessinée.
+## milieu étiré. Une lettre large (« M », M3-7) l'élargit aussi. Rend la largeur dessinée.
 static func draw_key_label(ci: CanvasItem, pos: Vector2, label: String) -> float:
-	if label.length() <= 1:
+	if label.length() <= 1 and text_width(label) - 1.0 <= key_texture().get_width() - 4:
 		draw_key(ci, pos, label)
 		return float(key_texture().get_width())
 	var tex := key_texture()

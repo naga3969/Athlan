@@ -1,20 +1,22 @@
 # Questions ouvertes
 
-Version : 0.19.0 — 2026-12-07
+Version : 0.20.0 — 2026-12-08
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
+### Q27 — Les repères de quête : précis, ou une zone ?
+La fiche des quêtes (C-5a, `MECANIQUES.md` § Quêtes) met un **losange sur la case exacte** de l'étape en cours (« Ramasser les pommes » : le losange est sur les pommes). C'est pratique, mais ça peut tuer l'exploration (pilier « libre de qui tu es », VISION : on explore le plus souvent). Trois choix : (a) toujours précis ; (b) **précis pour les petites quêtes, une zone** (un cercle pâle de quelques cases) pour les secondaires et les grandes, et parfois rien du tout (« cherche du côté du lac ») ; (c) une option du joueur (repères précis / zones / aucun). Je pencherais pour (b), écrit dans chaque fichier de quête (`repere : zone auberge 90,28 6`).
+*Bloque : rien pour M3-6 (le précis est déjà là) ; la zone serait un petit ajout.*
+
+### Q26 — Le journal des quêtes : quelle voix, et peut-on abandonner ?
+(1) Les étapes du journal sont-elles écrites **à l'infinitif, neutres** (« Rapporter les pommes au jardinier ») — c'est ce que propose la fiche — ou **à la première personne**, comme le carnet du héros (« J'ai promis au jardinier de lui rapporter ses pommes ») ? La seconde a plus d'ambiance mais demande plus d'écriture par étape. (2) Peut-on **abandonner** une quête depuis le journal ? Je proposerais non : une quête qu'on ne fait pas reste « en cours » sans gêner, et c'est le monde (un fait, une autre quête) qui peut la clore en « ratée ».
+*Bloque : l'écriture des textes de M3-6 et M3-8 (je pars de l'infinitif en attendant).*
+
 ### Q25 — Au lancement : reprendre la partie ou en commencer une ?
 La sauvegarde est en place (M3-5) : Échap → Sauvegarder / Charger, plus une sauvegarde automatique à chaque porte. Mais le jeu démarre toujours sur une **nouvelle partie** ; pour reprendre, il faut faire Échap → Charger. Trois choix : (a) on garde ainsi pour l'instant (c'est pratique pour tester) ; (b) un petit **écran titre** au lancement : « Continuer » (la sauvegarde la plus récente), « Nouvelle partie », « Quitter » — je le ferais sobre, sur une vue du village au crépuscule ; (c) reprendre directement la dernière sauvegarde, sans écran. Je pencherais pour (b), en tâche à part dans M3 ou en M13 (finitions).
 *Bloque : rien.*
-
-### Q24 — Les objets posés par terre : assez petits ?
-Un objet au sol est dessiné avec son icône d'inventaire, à sa taille (16 × 16 px, une case) : on le voit bien, mais une pomme ou une miche paraît grosse à côté du héros (captures `docs/captures/claude-m3-prendre-poser/sol/`). Trois choix : (a) on garde ainsi, c'est un jeu, la lisibilité d'abord ; (b) de petits dessins « au sol » à part, à l'échelle du monde (une dizaine de pixels), pour chaque objet ; (c) un sac ou une besace générique par terre pour tout ce qu'on jette, l'objet exact n'apparaissant qu'à l'invite. Je pencherais pour (a) maintenant, (b) plus tard pour les objets qu'on trouve souvent par terre (plantes, champignons).
-*Bloque : rien (je garde (a) en attendant).*
-
-effectivment A pour tout objet posser par terre ou jeter. en revanche lorsque ce sera un element a rammasser type plante ou carcasse a depsser il faudrais un dessin.
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
@@ -23,6 +25,10 @@ effectivment A pour tout objet posser par terre ou jeter. en revanche lorsque ce
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q24 — Les objets posés par terre : assez petits ?
+Réponse (dans QUESTIONS.md, 2026-12-07) : « effectivement A pour tout objet posé par terre ou jeté ; en revanche, lorsque ce sera un élément à ramasser type plante ou carcasse à dépecer, il faudrait un dessin ».
+→ Les objets posés ou jetés gardent leur icône à pleine taille (`DA.md` § Interface « Objets au sol », plus marqué *proposé*). Les ressources à récolter (plantes, champignons, carcasses à dépecer) auront leur propre dessin dans le monde : noté dans `DA.md` et dans `ROADMAP.md` M4 (récolte), avec les fiches de métier (C-7a).
 
 ### Q23 — Les sacs spécialisés : combien à la fois, et combien ils allègent ?
 Réponse (dans QUESTIONS.md, 2026-12-07) : « ça me va » : deux sacs spécialisés (ceinture, bandoulière), un sac ordinaire compte la moitié du poids de son contenu, un beau sac un tiers ; un objet d'un autre type n'y entre pas.
