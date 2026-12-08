@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.41.0 — 2026-12-07
+Version : 0.42.0 — 2026-12-08
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -196,7 +196,7 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 
 - [ ] M3-6 **Quêtes** (après la fiche C-5a) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
   *Fin : tests (une quête démarre sur un fait, avance d'étape, se termine) ; captures du journal.*
-- [ ] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
+- [ ] M3-7 **Mini-carte** *(en cours, claude/m3-quetes-minicarte)* : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
   *Fin : test (le repère pointe la bonne case, même sur une autre carte : vers la porte) ; captures dehors et dedans, jour et nuit.*
 - [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive.
   *Fin : test qui la joue de bout en bout par le code ; captures des étapes.*
@@ -214,7 +214,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] C-3 **Commerce** : prix selon l'objet, la réputation et les caractéristiques.
 - [ ] C-4 **Combat** par type d'arme (épée, hache, arc, magie) ; **au tour par tour** (Q4) ; la magie attend la description annoncée par Antoine.
 - [ ] C-5 **Histoires et quêtes** : grandes histoires à plusieurs points de départ, secondaires et petites, qui se croisent, choix à conséquences (VISION § 10) ; réception, affichage, repère sur la mini-carte, étapes, réussite.
-- [ ] C-5a **Quêtes, la partie M3** : format des fichiers de quête, étapes, déclencheurs (faits, objets, lieux), journal, ce que montre la mini-carte. Avant M3-6. Le reste de C-5 (grandes histoires croisées, conséquences) viendra avant M7.
+- [ ] C-5a **Quêtes, la partie M3** *(en cours, claude/m3-quetes-minicarte)* : format des fichiers de quête, étapes, déclencheurs (faits, objets, lieux), journal, ce que montre la mini-carte. Avant M3-6. Le reste de C-5 (grandes histoires croisées, conséquences) viendra avant M7.
 - [x] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
   *Fait (PR claude/m3-decoupage) : fiche « Inventaire et objets » proposée dans `MECANIQUES.md` ; Q20, Q21.*
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**) : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
