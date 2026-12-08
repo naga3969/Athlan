@@ -10,13 +10,20 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 La fiche des quêtes (C-5a, `MECANIQUES.md` § Quêtes) met un **losange sur la case exacte** de l'étape en cours (« Ramasser les pommes » : le losange est sur les pommes). C'est pratique, mais ça peut tuer l'exploration (pilier « libre de qui tu es », VISION : on explore le plus souvent). Trois choix : (a) toujours précis ; (b) **précis pour les petites quêtes, une zone** (un cercle pâle de quelques cases) pour les secondaires et les grandes, et parfois rien du tout (« cherche du côté du lac ») ; (c) une option du joueur (repères précis / zones / aucun). Je pencherais pour (b), écrit dans chaque fichier de quête (`repere : zone auberge 90,28 6`).
 *Bloque : rien pour M3-6 (le précis est déjà là) ; la zone serait un petit ajout.*
 
+je pense qu'il faut prevoir le systeme de repere et de zone mais ne pas l'utilisé sytematiquement si le description est retrouvable dans les quete alors le joueur pourrais ce retrouver sans repere.
+
 ### Q26 — Le journal des quêtes : quelle voix, et peut-on abandonner ?
 (1) Les étapes du journal sont-elles écrites **à l'infinitif, neutres** (« Rapporter les pommes au jardinier ») — c'est ce que propose la fiche — ou **à la première personne**, comme le carnet du héros (« J'ai promis au jardinier de lui rapporter ses pommes ») ? La seconde a plus d'ambiance mais demande plus d'écriture par étape. (2) Peut-on **abandonner** une quête depuis le journal ? Je proposerais non : une quête qu'on ne fait pas reste « en cours » sans gêner, et c'est le monde (un fait, une autre quête) qui peut la clore en « ratée ».
 *Bloque : l'écriture des textes de M3-6 et M3-8 (je pars de l'infinitif en attendant).*
 
+pour moi rien ne sert d'abandonnée un qeute en revanche il faut les trié par lieu et importance pour pouvoir cahcer celle que on ne veux pas voir pour le moment. je veux bien a la premiere personne comme si le heros notais dans un journal intime 
+
 ### Q25 — Au lancement : reprendre la partie ou en commencer une ?
 La sauvegarde est en place (M3-5) : Échap → Sauvegarder / Charger, plus une sauvegarde automatique à chaque porte. Mais le jeu démarre toujours sur une **nouvelle partie** ; pour reprendre, il faut faire Échap → Charger. Trois choix : (a) on garde ainsi pour l'instant (c'est pratique pour tester) ; (b) un petit **écran titre** au lancement : « Continuer » (la sauvegarde la plus récente), « Nouvelle partie », « Quitter » — je le ferais sobre, sur une vue du village au crépuscule ; (c) reprendre directement la dernière sauvegarde, sans écran. Je pencherais pour (b), en tâche à part dans M3 ou en M13 (finitions).
 *Bloque : rien.*
+
+B plus tard
+
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
