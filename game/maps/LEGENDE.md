@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.20.0
+# Légende des cartes — version 0.21.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -77,7 +77,7 @@ Un objet est posé au milieu du bas de sa case : c'est son point de contact au s
 
 ## [reperes] (facultatif)
 
-Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (B). La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
+Une ligne par point d'intérêt, `Nom : x,y` (colonne, ligne de la case, à partir de 0). Ces repères s'ajoutent au départ et à l'entrée de chaque bâtiment dans la liste « Aller à » du menu de débogage (B), et leurs noms s'écrivent sur la grande carte (M, M3-7) : ce sont des noms que le joueur lit. La carte est refusée si un repère est mal écrit, hors de la carte ou sur une case infranchissable (eau, falaise, bâtiment).
 
 ## [contenus] (facultatif)
 

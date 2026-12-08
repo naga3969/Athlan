@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 # Déclare les actions clavier en code (plus lisible en diff que project.godot).
 # Touches physiques (position sur le clavier) : WASD en QWERTY = ZQSD en AZERTY.
 # Flèches également. T = changer le moment de la journée.
@@ -6,6 +6,8 @@
 # E = interagir (M2-2 ; même place sur AZERTY et QWERTY). Le clic gauche est lu par Interaction.
 # Tab ou I = inventaire (M3-2, Tab demandé par Antoine le 2026-12-07) ; X = jeter l'objet choisi.
 # R = tout prendre dans un coffre (M3-3).
+# M = grande carte (M3-7, proposé). M n'est pas à la même place en AZERTY (à droite du L) qu'en
+# QWERTY (à droite du N) : les deux touches physiques ouvrent la carte.
 extends Node
 
 const BINDINGS := {
@@ -19,6 +21,7 @@ const BINDINGS := {
 	"inventory": [KEY_TAB, KEY_I],
 	"drop_item": [KEY_X],
 	"take_all": [KEY_R],
+	"map": [KEY_M, KEY_SEMICOLON],
 }
 
 

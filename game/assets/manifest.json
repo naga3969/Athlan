@@ -2380,6 +2380,28 @@
       "key_text": "#241913",
       "dim": "#a3926f",
       "danger": "#d9694f"
+    },
+    "minimap": {
+      "void": "#120e0d",
+      "grass": "#3c4a27",
+      "dirt": "#6f5a3e",
+      "cobble": "#7a7266",
+      "water": "#30505a",
+      "shore": "#46685f",
+      "pier": "#8a6a46",
+      "cliff": "#403d3d",
+      "cliff_edge": "#767064",
+      "tree": "#1b2826",
+      "tree_core": "#151c22",
+      "building": "#a3926f",
+      "door": "#241913",
+      "door_in": "#b8a888",
+      "floor": "#6f5a3e",
+      "wall": "#3a2a1d",
+      "furniture": "#54402b",
+      "hero": "#d6cbb0",
+      "target": "#ffd27a",
+      "outline": "#241913"
     }
   },
   "interior": {

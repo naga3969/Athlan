@@ -1,4 +1,4 @@
-# version 0.19.0
+# version 0.20.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -21,6 +21,7 @@ extends Node2D
 ## (M3-3 : photographier un objet au sol) ; avec --interact, un coffre ouvre sa fenêtre.
 ## --pause ouvre le menu Échap (M3-5) ; --pause-row=2 y choisit la ligne (1 = la première) et
 ## --pause-do la choisit (E) ; --save sauvegarde la partie avant (emplacement du joueur).
+## --waypoint=auberge:93,29 pose un repère (M3-7) ; --bigmap ouvre la grande carte (M).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -53,6 +54,8 @@ var interior: Interior
 var doors: Array[Door] = []
 ## Menu Échap (M3-5) : reprendre, sauvegarder, charger, quitter.
 var pause_menu: PauseMenu
+## Mini-carte et grande carte (M3-7).
+var mini_map: MiniMap
 ## Sauvegarde automatique au passage des portes (M3-5) ; coupée pendant une capture.
 var autosave := true
 ## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
@@ -197,6 +200,11 @@ func load_map(m: MapData) -> void:
 	pause_menu = PauseMenu.new()
 	pause_menu.setup(self)
 	add_child(pause_menu)
+	# Dernier enfant : il lit les touches avant les autres écrans, et vérifie lui-même qu'aucun
+	# n'est ouvert avant d'ouvrir la grande carte.
+	mini_map = MiniMap.new()
+	mini_map.setup(m, hero, day_night)
+	add_child(mini_map)
 
 
 ## Pose une pile au sol (nœud GroundItem) ; `index` = rang de la pile sur sa case.
@@ -417,6 +425,11 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
+	if args.has("waypoint") and not Waypoint.parse_arg(args["waypoint"]):
+		push_error("--waypoint : écrire carte:x,y (%s)" % args["waypoint"])
+	if args.has("bigmap"):
+		await get_tree().process_frame
+		mini_map.open()
 	if args.has("save"):
 		var err := save_game()
 		if not err.is_empty():
@@ -451,6 +464,7 @@ func _overview(frames: int) -> Image:
 	hero.set_physics_process(false)
 	clock.visible = false
 	interaction.visible = false
+	mini_map.visible = false
 	var view := get_viewport().get_visible_rect().size
 	var full := Vector2i(map.size_px())
 	var out: Image = null

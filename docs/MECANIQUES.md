@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.22.0 — 2026-12-07
+Version : 0.23.0 — 2026-12-08
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -22,6 +22,7 @@ Version : 0.22.0 — 2026-12-07
 | Portes et intérieurs | E sur une porte (« Entrer », « Sortir ») ou pousser vers elle depuis son seuil : fondu au noir, carte d'intérieur à part (Q12), arrivée sur le seuil de la porte d'arrivée, tourné à l'opposé ; l'heure et le jour sont gardés ; liens dans la section `[portes]` des cartes, dans les deux sens (D-040). Premier intérieur : la salle de l'auberge, une pièce vide de 11 × 6 cases (M2-5) | `scripts/door.gd`, `scripts/interior.gd`, `scripts/main.gd`, `scripts/map_data.gd` | `test_portes.gd` |
 | Inventaire | sac principal au poids (charge de 30 kg ; au-delà, marche ralentie de 0,8 à 0,45 ; au-delà de 45 kg, plus rien à ramasser), objets empilés ; deux sacs spécialisés (ceinture, bandoulière) qui prennent un type, ont une contenance et ne comptent qu'une part de leur contenu (Q20, Q23) ; équipement (main, autre main, tête, corps, pieds) ; bourse en piastres, **dessinée en pièces** (piastre de fer, denier de bronze, liard d'argent, ob d'or, tournoi d'or et d'obsidienne ; nom des pièces au survol de la souris), comme la valeur des objets (M3-3b) ; la lanterne n'éclaire que tenue dans l'autre main ; paquetage de départ *(proposé)* ; écran **Tab** ou **I** (onglets par catégorie et « Équipé », liste, détail, E Manger / Équiper / Ôter, X Jeter), temps arrêté (D-046). Jeter pose l'objet au sol, aux pieds du héros (M3-3) | `scripts/inventory.gd`, `scripts/inventory_screen.gd`, `scripts/item_db.gd` | `test_inventaire.gd` |
 | Sauvegarde | menu **Échap** (Reprendre, Sauvegarder, Charger, Charger l'auto, Quitter ; pas de « Quitter » sur le web) ; temps arrêté ; un emplacement du joueur et une **sauvegarde automatique à chaque porte franchie** ; le moment sauvegardé (« Jour 3 — 14 h 20 ») à droite de chaque ligne ; tout l'état de partie (carte, case et regard du héros, jour et heure, faits, PNJ, inventaire, coffres, objets au sol) dans un fichier JSON lisible de `user://` (stockage du navigateur sur le web) ; numéro de format ; une sauvegarde illisible, d'un format plus récent ou dont la carte n'existe plus est refusée avec un message, sans rien changer ; un objet disparu des fiches est laissé de côté ; « Quitter » sans avoir sauvegardé demande de confirmer. Les réglages du menu de débogage ne sont pas sauvegardés. Au lancement, toujours une nouvelle partie (Q25) (D-049) | `scripts/save_game.gd`, `scripts/pause_menu.gd`, `scripts/main.gd` | `test_sauvegarde.gd` |
+| Mini-carte | en haut à droite sous l'horloge, sur la planche de l'interface : la carte dessinée depuis la carte texte (un pixel par case dehors, trois dedans ; herbe, chemins, pavés, eau et rive, ponton, falaises, bâtiments, portes, arbres en taches ; plancher, murs, meubles) ; héros au milieu en flèche selon son regard (la vue s'arrête aux bords de la carte, comme la caméra) ; **repère suivi** en losange, pointe au bord s'il est hors du cadre, et sur une autre carte la porte qui s'en rapproche (plus court chemin en portes) ; **grande carte** à la touche **M** *(proposé)* (carte entière, noms des repères de la carte, repère suivi en pied ; temps arrêté ; M ou Échap ferme). Le repère sera posé par la quête suivie (M3-6) (D-050) | `scripts/mini_map.gd`, `scripts/waypoint.gd` | `test_mini_carte.gd` |
 | Menu de débogage | B (provisoire, demande d'Antoine) : heure et vitesse du temps, passe-muraille, vitesse du héros, téléportation, collisions (outil de test, pas une mécanique de jeu) | `scripts/debug_menu.gd` | `test_debogage.gd` |
 | PNJ | se tourne vers le héros à moins de 56 px | `scripts/npc.gd` | `test_interaction.gd` |
 | Les PNJ se déplacent | emploi du temps par PNJ (`game/pnj/*.txt` : heure → carte et case → regard → action, `~ cache` pour disparaître) ; chemin A* sur la grille (bâtiments, eau, falaises, murs, meubles solides ; pas de coin coupé) ; marche à 40 px/s ; passage des portes dans les deux sens ; saut direct hors de vue ; le héros barre la route → attente 0,8 s puis détour, abandon au bout de 3 s s'il est planté sur l'arrivée ; arrêt pendant un dialogue ; menu de débogage : chemins et état des PNJ. Premier emploi du temps : l'aubergiste *(proposé, Q14)* (D-042) | `scripts/schedule.gd`, `scripts/walk_grid.gd`, `scripts/townsfolk.gd`, `scripts/town_life.gd`, `scripts/npc.gd` | `test_pnj.gd` |
@@ -123,6 +124,66 @@ Ce qu'Antoine a demandé : « avoir un inventaire » (INBOX du 2026-12-05) ; un 
 #### Hors champ pour M3
 - Acheter et vendre (C-3, M5) ; qualité, composants, fraîcheur, usure (C-7, M4) ; cheval et chariot comme contenants (plus tard) ; poids des pièces.
 
+### Quêtes (C-5a, prépare M3-6) *(proposé le 2026-12-08, à valider par la fusion de la PR)*
+
+Ce qu'Antoine a demandé : « on reçoit des quêtes ; affichage, repère sur la mini-carte, description, étapes, réussite » (INBOX du 2026-12-05) ; et, pour plus tard, « plusieurs grandes histoires qu'on peut commencer à des endroits différents, des histoires secondaires et des petites, qui s'entrecroisent, avec des choix qui ont des conséquences » (VISION § 10). Cette fiche ne couvre que la partie M3 ; le reste de C-5 (histoires croisées, conséquences, réputation) viendra avant M7, mais le format lui laisse la place.
+
+#### L'idée : une quête **regarde** le monde, elle ne le mène pas
+- Tout ce qui arrive en jeu laisse déjà des **faits** (`a_parle_aubergiste`, `vole:palefrenier`, `ouvert:auberge:104,25`) et des objets dans le sac. Les dialogues en posent (`~ retiens`), en lisent (`[si …]`), donnent et prennent des objets (M3-4).
+- Une quête est un **fichier texte qui observe** ces faits, le sac et l'endroit où l'on se tient. Elle ne fait rien parler, ne pose rien sur la carte : quand une condition devient vraie, elle **avance**. C'est le dialogue (ou le coffre, ou le lieu) qui raconte ; la quête tient le carnet.
+- Conséquences : (1) on peut **commencer une quête de plusieurs façons** (plusieurs lignes `debut`, VISION § 10 : « commencer à des endroits différents ») ; (2) on peut **sauter une étape** si sa condition de fin est déjà vraie (on avait déjà la pomme : l'étape « trouver une pomme » passe d'elle-même) ; (3) la même quête marche quel que soit l'ordre où l'on fait les choses ; (4) les quêtes **posent à leur tour des faits** (`quete:pommes`, `quete:pommes:rapporter`, `quete:pommes:reussie`), que les dialogues lisent : « Merci pour mes pommes ! ».
+
+#### Le fichier : `game/quetes/<identifiant>.txt`
+Comme les dialogues et les objets : du texte, lisible en diff, qu'Antoine peut écrire sans toucher au code ; une faute de format fait échouer `tools/check.sh` avec le numéro de la ligne. Un fichier par quête (le nom du fichier est son identifiant).
+
+```
+titre : Les pommes du jardinier
+genre : petite
+resume : Le jardinier de l'Aberu a laissé tomber deux pommes dans la cour.
+debut : [si jardinier_pommes]
+debut : [si a 2 pomme] [si lieu auberge 90,28 4]
+
+== chercher
+texte : Ramasser les deux pommes tombées dans la cour.
+repere : auberge 93,29
+fin : [si a 2 pomme] -> rapporter
+
+== rapporter
+texte : Rapporter les pommes au jardinier.
+repere : pnj jardinier
+fin : [si pommes_rendues] -> reussie
+fin : [si non a 2 pomme] -> chercher
+```
+
+| Ligne | Effet |
+|---|---|
+| `titre : …` | Le nom de la quête dans le journal et les notifications. |
+| `genre : grande`, `secondaire`, `petite` | Range la quête dans le journal (VISION § 10). Une *grande* histoire est faite de plusieurs quêtes qui se suivent par leurs faits (`debut : [si quete:x:reussie]`). |
+| `resume : …` | Une ou deux phrases sous le titre, dans le journal. |
+| `debut : [si …]` | La quête commence quand toutes les conditions de la ligne tiennent. Plusieurs lignes `debut` : **n'importe laquelle** suffit (plusieurs portes d'entrée). Sans ligne `debut`, la quête ne commence que par un dialogue (`~ quete pommes`). |
+| `== chercher` | Une étape. La première du fichier est celle où l'on commence. |
+| `texte : …` | Ce que le journal dit de l'étape (et la notification « Étape suivante »). |
+| `repere : auberge 93,29` | Le repère sur la mini-carte : une case d'une carte. `repere : pnj jardinier` : là où se trouve ce PNJ à ce moment (il bouge avec son emploi du temps). Sans ligne `repere`, pas de repère (une étape « à chercher » sans aide). |
+| `fin : [si …] -> etape` | Quand les conditions tiennent, on passe à l'étape nommée. Plusieurs lignes `fin` : **des issues différentes** (la première vraie l'emporte), ou un retour en arrière (on a mangé une pomme en chemin : il faut en retrouver une). `-> reussie` et `-> ratee` terminent la quête. |
+| `~ retiens fait`, `~ donne …` | Sous `== etape` : ce qui se passe en y **entrant** (rare ; les récompenses viennent d'ordinaire du dialogue de celui qui les donne). |
+
+**Conditions** : exactement celles des dialogues (`[si fait]`, `[si non fait]`, `[si a 2 pomme]`, `[si a 1 denier]`), plus une nouvelle, **`[si lieu carte x,y r]`** : le héros est sur cette carte, à moins de `r` cases de la case. Le dialogue pourra s'en servir aussi.
+
+**Faits posés par une quête** : `quete:<id>` (commencée), `quete:<id>:<etape>` (l'étape atteinte, gardés tous), `quete:<id>:reussie` ou `quete:<id>:ratee`. Dans un dialogue : `~ quete pommes` la commence (même sans `debut`), `[si quete:pommes:rapporter]` la lit.
+
+**Quand c'est vérifié** : quatre fois par seconde de jeu et à chaque fin de conversation, de coffre, de passage de porte (pas de signal à brancher dans chaque système : la quête regarde, elle n'écoute pas). Le temps arrêté (écrans, dialogues) arrête aussi les quêtes.
+
+#### Ce que voit le joueur
+- **Notification** en haut à gauche, comme les échanges (M3-4) mais plus longue (5 s) : « Nouvelle quête — Les pommes du jardinier », « Étape suivante — Rapporter les pommes au jardinier », « Quête réussie » (en accent) ou « Quête ratée » (en sourdine).
+- **Journal** à la touche **J** (même place en AZERTY et en QWERTY) : la grande planche des écrans (500 × 292, comme l'inventaire), temps arrêté. Onglets **En cours** / **Terminées** ; à gauche la liste (titre, genre en sourdine, losange devant la quête suivie) ; à droite le titre, le résumé, puis les étapes franchies en sourdine et l'étape en cours en clair. E **Suivre** (une seule quête suivie à la fois ; la dernière commencée est suivie d'office si aucune ne l'est).
+- **Mini-carte** (M3-7, en place) : le repère de l'étape en cours de la quête suivie, en losange d'accent ; une pointe au bord du cadre s'il est hors de vue ; sur une autre carte, la **porte** par laquelle on s'en rapproche. La grande carte (M) le montre aussi, avec le texte de l'étape en pied.
+- **Sauvegarde** : l'état de chaque quête (étape, commencée, terminée) et la quête suivie ; les faits suivent déjà.
+
+#### Hors champ pour M3
+- Les conséquences au-delà des faits (réputation C-2, prix C-3) ; les quêtes à **délai** (avant le jour 5), qui attendront le calendrier lunaire ; les quêtes données par un **panneau d'affichage** ; les récompenses chiffrées (pas d'expérience ni de niveaux : VISION § 7, ce sont les compétences qui progressent, C-1) ; abandonner une quête à la main (*à discuter*, Q26).
+
+Questions : Q26 (voix du journal, abandon), Q27 (repères précis ou zones).
+
 ## Idées
 
 Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée » (tâches C-1 à C-8 de `ROADMAP.md`).
@@ -136,7 +197,7 @@ Reformulées depuis l'INBOX d'Antoine. Chacune deviendra une fiche « proposée 
 | Combat | Plusieurs styles selon l'arme : épée, hache, arc, magie (une description détaillée de la magie va arriver) ; au tour par tour (Q4) | 2026-12-05 | C-4 (attend la note sur la magie) |
 | Commerce | Classique : le prix dépend de l'objet, de la réputation et des caractéristiques | 2026-12-05 | C-3 |
 | Réputation | Différente selon le lieu et selon la classe sociale : artisans, commerçants, bandits, soldats, clergé, noblesse | 2026-12-05 | C-2 |
-| Quêtes | On reçoit des quêtes ; affichage, repère sur la mini-carte, description, étapes, réussite | 2026-12-05 | C-5, puis M3 |
+| Quêtes | On reçoit des quêtes ; affichage, repère sur la mini-carte, description, étapes, réussite | 2026-12-05 | C-5a (fiche ci-dessus, « Quêtes »), puis M3-6 ; le reste en C-5 |
 | Artisanat | Pouvoir devenir artisan plutôt que combattant, avec des mécaniques à la *La Guilde 2* (métier, atelier, production, vente) | 2026-12-05 | C-7a, C-7b, puis M4 et M10 |
 | Compétences | Nombreuses (forgeron, botanique, combat à une main, éloquence, vol, discrétion…) ; elles décident de ce qu'on peut faire et de la qualité de ce qu'on fait. Avec la réputation et les possessions, elles forment la progression | 2026-12-05 (VISION § 7) | C-1 |
 | Origines | Au départ, un choix limité de passés qui donnent les premières compétences | 2026-12-05 (VISION § 8) | C-1 |
