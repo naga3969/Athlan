@@ -194,7 +194,7 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
   *Fin : test aller-retour (sauvegarder, changer l'état, recharger : tout est revenu) ; capture du menu.*
   *Fait (PR claude/m3-sauvegarde) : `SaveGame` (JSON lisible dans `user://`, format 1, vérification complète avant chargement), `to_dict()` / `from_dict()` pour les faits, les PNJ, l'inventaire et les objets du monde ; menu Échap `PauseMenu` (Reprendre, Sauvegarder, Charger, Charger l'auto, Quitter avec confirmation ; moment sauvegardé à droite) ; sauvegarde auto à chaque porte ; 3 tests (166 au total) ; D-049, Q25.*
 
-- [ ] M3-6 **Quêtes** (après la fusion de la fiche C-5a, `MECANIQUES.md` § Quêtes) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
+- [ ] M3-6 *(en cours, claude/m3-quetes)* **Quêtes** (après la fusion de la fiche C-5a, `MECANIQUES.md` § Quêtes) : fichiers `game/quetes/*.txt` (titre, description, étapes déclenchées par des faits ou des objets, réussite), journal des quêtes (touche **J**), notification « Nouvelle quête » / « Étape suivante » ; sauvegardées.
   *Fin : tests (une quête démarre sur un fait, avance d'étape, se termine) ; captures du journal.*
 - [x] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
   *Fin : test (le repère pointe la bonne case, même sur une autre carte : vers la porte) ; captures dehors et dedans, jour et nuit.*
