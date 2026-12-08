@@ -1,12 +1,20 @@
-# version 0.1.0
+# version 0.2.0
 class_name ExchangeNotice
 extends CanvasLayer
 ## Petite notification des échanges (M3-4) : « + Pain de seigle », « – 1 ◎ », en haut à gauche,
 ## sur une planche de l'interface, quelques secondes. Les plus récentes en bas de la pile.
 ## Calque à part, au-dessus de la boîte de dialogue : la nuit ne l'assombrit pas.
+## M3-6 : aussi les annonces des quêtes (« Nouvelle quête — Les pommes du jardinier »), plus
+## longues (QUEST_TIME), avec le texte de l'étape en dessous (`push_quest`).
 
 ## Durée d'affichage d'une ligne, en secondes.
 const SHOW_TIME := 3.0
+## Durée d'une annonce de quête (M3-6).
+const QUEST_TIME := 5.0
+## Largeur du texte d'une annonce de quête, au plus (le texte de l'étape passe à la ligne).
+const QUEST_W := 300.0
+## Lignes de texte d'étape montrées sous une annonce, au plus.
+const QUEST_LINES := 2
 const MAX_LINES := 4
 const MARGIN := 6
 const LINE_H := 20
@@ -41,10 +49,26 @@ static func announce(change: Dictionary) -> void:
 		current.push(change)
 
 
+## Annonce de quête (M3-6) : `head` en accent ou en sourdine (« Nouvelle quête », « Quête
+## réussie »), suivi du titre ; `body` (le texte de l'étape) en dessous, coupé à QUEST_LINES lignes.
+func push_quest(head: String, title: String, body := "", tone := "accent") -> void:
+	var wrapped := UiStyle.wrap(body, QUEST_W) if not body.is_empty() else PackedStringArray()
+	if wrapped.size() > QUEST_LINES:
+		wrapped = wrapped.slice(0, QUEST_LINES)
+		wrapped[QUEST_LINES - 1] = wrapped[QUEST_LINES - 1].trim_suffix(".") + "…"
+	lines.append({"change": {"quest": true, "head": head, "title": title, "body": wrapped, "tone": tone},
+		"left": QUEST_TIME})
+	while lines.size() > MAX_LINES:
+		lines.pop_front()
+	canvas.queue_redraw()
+
+
 ## Ajoute une ligne ; deux échanges du même objet dans le même sens se cumulent.
 func push(change: Dictionary) -> void:
 	for l in lines:
 		var c: Dictionary = l["change"]
+		if c.has("quest"):
+			continue
 		if c["gain"] == change["gain"] and c["id"] == change["id"]:
 			c["n"] = int(c["n"]) + int(change["n"])
 			c["piastres"] = int(c["piastres"]) + int(change["piastres"])
@@ -85,6 +109,9 @@ func _draw_lines() -> void:
 	var y := float(MARGIN)
 	for l in lines:
 		var c: Dictionary = l["change"]
+		if c.has("quest"):
+			y += _draw_quest(c, y) + 2
+			continue
 		var t := label(c)
 		var tex: Texture2D = ItemDB.icon(c["id"]) if not str(c["id"]).is_empty() else null
 		var w := UiStyle.text_width(t) + 10.0
@@ -108,3 +135,26 @@ func _draw_lines() -> void:
 		else:
 			UiStyle.draw_text(canvas, Vector2(x, base), t.substr(2), col)
 		y += LINE_H
+
+
+## Une annonce de quête à la hauteur `y` ; rend sa hauteur.
+func _draw_quest(c: Dictionary, y: float) -> float:
+	var asc := UiStyle.ascent()
+	var lh := UiStyle.line_height()
+	var head := str(c["head"]) + " — "
+	var body: PackedStringArray = c["body"]
+	var w := UiStyle.text_width(head) + UiStyle.text_width(c["title"])
+	for b in body:
+		w = maxf(w, UiStyle.text_width(b))
+	var h := LINE_H - 2 + body.size() * lh
+	var r := Rect2(MARGIN, y, w + 10.0, h)
+	canvas.draw_style_box(UiStyle.panel(), r)
+	var x := r.position.x + 5
+	var base := r.position.y + 3 + asc
+	var tone := UiStyle.color(str(c["tone"]))
+	UiStyle.draw_text(canvas, Vector2(x, base), head, tone)
+	UiStyle.draw_text(canvas, Vector2(x + UiStyle.text_width(head), base), c["title"], UiStyle.color("text"))
+	for b in body:
+		base += lh
+		UiStyle.draw_text(canvas, Vector2(x, base), b, UiStyle.color("dim"))
+	return h

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name MiniMap
 extends CanvasLayer
 ## Mini-carte et grande carte (M3-7, DA § Interface « Mini-carte »).
@@ -303,7 +303,7 @@ func _may_open() -> bool:
 	var inter = main.get("interaction")
 	if inter != null and is_instance_valid(inter) and inter.showing != null:
 		return false
-	for k in ["inventory_screen", "container_screen", "pause_menu"]:
+	for k in ["inventory_screen", "container_screen", "pause_menu", "journal"]:
 		var s = main.get(k)
 		if s != null and is_instance_valid(s) and s.is_open:
 			return false
@@ -329,7 +329,12 @@ func _draw_small() -> void:
 	var t := target_cell()
 	if t != Waypoint.NONE:
 		var tp := small_point(t)
-		if tp["clamped"]:
+		var zone := zone_px(s)
+		if zone > 0.0 and not inner.grow(zone).has_point(tp["raw"]):
+			_draw_pointer(ci, tp["pos"], (tp["raw"] - tp["pos"]).normalized())
+		elif zone > 0.0:
+			_draw_zone(ci, tp["raw"], zone, inner)
+		elif tp["clamped"]:
 			_draw_pointer(ci, tp["pos"], (tp["raw"] - tp["pos"]).normalized())
 		else:
 			_draw_diamond(ci, tp["pos"])
@@ -390,7 +395,11 @@ func _draw_big() -> void:
 			break
 	var t := target_cell()
 	if t != Waypoint.NONE:
-		_draw_diamond(ci, (org + Vector2(t) * s + half).floor())
+		var zp := (org + Vector2(t) * s + half).floor()
+		if zone_px(s) > 0.0:
+			_draw_zone(ci, zp, zone_px(s), Rect2(org, Vector2(map.width, map.height) * s))
+		else:
+			_draw_diamond(ci, zp)
 	_draw_hero(ci, (org + Vector2(hero_cell()) * s + half).floor(), hero.sprite.direction if hero.sprite else "down")
 	# Pied : repère suivi, et la touche pour fermer.
 	var fy := o.y + PANEL.size.y - FOOTER_H
@@ -424,6 +433,32 @@ func _draw_hero(ci: CanvasItem, p: Vector2, dir: String) -> void:
 			_:
 				shape.append(q)
 	_draw_pixels(ci, p, shape, col("hero"))
+
+
+## Rayon à l'écran de la zone du repère (Q27), à `s` px par case ; 0 si le repère est précis ou
+## si l'on montre une porte (le repère est sur une autre carte).
+func zone_px(s: float) -> float:
+	if Waypoint.radius <= 0 or map == null or Waypoint.map_id != map.id:
+		return 0.0
+	return maxf(Waypoint.radius * s, 3.0)
+
+
+## Zone du repère (Q27) : un disque pâle cerclé de la couleur du repère, coupé au cadre `clip`.
+## Pas de centre marqué : la zone dit « par ici », pas « là ».
+func _draw_zone(ci: CanvasItem, center: Vector2, rad: float, clip: Rect2) -> void:
+	var c := col("target")
+	var fill := Color(c, 0.22)
+	var ring := Color(c, 0.85)
+	var n := ceili(rad) + 1
+	for y in range(-n, n + 1):
+		for x in range(-n, n + 1):
+			var p := center.floor() + Vector2(x, y)
+			if not clip.has_point(p):
+				continue
+			var d := Vector2(x, y).length()
+			if d > rad:
+				continue
+			ci.draw_rect(Rect2(p, Vector2.ONE), ring if d > rad - 1.0 else fill)
 
 
 ## Losange du repère (5 × 5), contour sombre.

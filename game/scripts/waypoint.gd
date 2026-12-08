@@ -1,9 +1,10 @@
-# version 0.1.0
+# version 0.2.0
 class_name Waypoint
 extends RefCounted
 ## Repère suivi (M3-7) : une case d'une carte, que la mini-carte et la grande carte montrent.
-## C'est la quête suivie qui le posera (M3-6, fiche C-5a) ; en M3-7, seuls les tests et les
-## captures (`--waypoint=carte:x,y`) en posent un.
+## C'est la quête suivie qui le pose (M3-6, `Quests.sync_waypoint`) ; les captures aussi
+## (`--waypoint=carte:x,y` ou `carte:x,y:r`). Un rayon `radius` > 0 en fait une **zone** (Q27) :
+## la mini-carte dessine un cercle pâle au lieu du losange.
 ##
 ## Sur une autre carte que celle du repère, la mini-carte montre la **porte** par laquelle on s'en
 ## rapproche : le chemin le plus court en portes franchies, d'après les sections `[portes]` des
@@ -17,29 +18,38 @@ static var map_id := ""
 static var cell := NONE
 ## Ce que dit le repère (l'étape de quête), écrit sous la grande carte.
 static var label := ""
+## Rayon de la zone, en cases (0 = repère précis).
+static var radius := 0
 ## Portes de chaque carte déjà lue : id → {case: {map, door}}.
 static var _doors := {}
 
 
-static func set_target(p_map: String, p_cell: Vector2i, p_label := "") -> void:
+static func set_target(p_map: String, p_cell: Vector2i, p_label := "", p_radius := 0) -> void:
 	map_id = p_map
 	cell = p_cell
 	label = p_label
+	radius = maxi(p_radius, 0)
 
 
 static func clear() -> void:
 	map_id = ""
 	cell = NONE
 	label = ""
+	radius = 0
 
 
 static func active() -> bool:
 	return not map_id.is_empty()
 
 
-## Lit `--waypoint=carte:x,y` (captures). Rend false si le texte est mal écrit.
+## Lit `--waypoint=carte:x,y` ou `carte:x,y:r` (zone) (captures). Rend false si le texte est mal écrit.
 static func parse_arg(text: String) -> bool:
 	var parts := text.split(":")
+	if parts.size() == 3 and parts[2].strip_edges().is_valid_int():
+		if not parse_arg(parts[0] + ":" + parts[1]):
+			return false
+		radius = maxi(int(parts[2]), 0)
+		return true
 	if parts.size() != 2:
 		return false
 	var xy := parts[1].split(",")

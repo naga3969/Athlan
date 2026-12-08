@@ -1,4 +1,4 @@
-# version 0.7.0
+# version 0.8.0
 # Déclare les actions clavier en code (plus lisible en diff que project.godot).
 # Touches physiques (position sur le clavier) : WASD en QWERTY = ZQSD en AZERTY.
 # Flèches également. T = changer le moment de la journée.
@@ -8,6 +8,8 @@
 # R = tout prendre dans un coffre (M3-3).
 # M = grande carte (M3-7, proposé). M n'est pas à la même place en AZERTY (à droite du L) qu'en
 # QWERTY (à droite du N) : les deux touches physiques ouvrent la carte.
+# J = journal des quêtes (M3-6) ; H = masquer ou montrer la quête choisie dans le journal (Q26).
+# J et H sont à la même place en AZERTY et en QWERTY.
 extends Node
 
 const BINDINGS := {
@@ -22,6 +24,8 @@ const BINDINGS := {
 	"drop_item": [KEY_X],
 	"take_all": [KEY_R],
 	"map": [KEY_M, KEY_SEMICOLON],
+	"journal": [KEY_J],
+	"hide_quest": [KEY_H],
 }
 
 

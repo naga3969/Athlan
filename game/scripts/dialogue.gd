@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Dialogue
 extends RefCounted
 ## Dialogues (M2-3, D-031, D-034) : lecture d'un fichier `game/dialogues/<pnj>.txt` et
@@ -13,6 +13,9 @@ extends RefCounted
 ##   [si a pomme] [si a 3 pomme] [si a 2 deniers] [si non a …]   condition sur le sac ou la bourse (M3-4)
 ##   ~ donne [N] objet            le personnage donne au héros (objet ou pièces, M3-4)
 ##   ~ prends [N] objet           le héros donne au personnage : tout ou rien
+##   [si lieu carte x,y r]        le héros est sur cette carte, à r cases au plus de x,y (M3-6)
+##   [si quete:pommes:rapporter]  les faits peuvent contenir « : » et « , » (faits posés par le jeu)
+##   ~ quete pommes               commence la quête `game/quetes/pommes.txt` (M3-6)
 ##   # …                          commentaire
 ##
 ## Utilisation : `var d := Dialogue.load_file(path)`, puis `d.start()`, et `d.step()` rend
@@ -52,8 +55,10 @@ static var _fact_re: RegEx
 
 static func _regexes() -> void:
 	if _cond_re == null:
+		# Groupes : 1 non ; 2-5 lieu (carte, x, y, rayon) ; 6-7 objet (nombre, id) ; 8 fait.
 		_cond_re = RegEx.create_from_string(
-			"\\[\\s*si\\s+(non\\s+)?(?:a\\s+(?:(\\d+)\\s+)?([A-Za-z0-9_]+)|([A-Za-z0-9_]+))\\s*\\]")
+			"\\[\\s*si\\s+(non\\s+)?(?:lieu\\s+([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)(?:\\s+(\\d+))?"
+			+ "|a\\s+(?:(\\d+)\\s+)?([A-Za-z0-9_]+)|([A-Za-z0-9_:,]+))\\s*\\]")
 		_fact_re = RegEx.create_from_string("^[A-Za-z0-9_]+$")
 
 
@@ -92,22 +97,11 @@ static func parse(text: String) -> Dialogue:
 		if current.is_empty():
 			d.errors.append("ligne %d : texte avant le premier « == nœud »" % n)
 			continue
-		var conds: Array = []
-		for m in _cond_re.search_all(line):
-			var neg := not m.get_string(1).is_empty()
-			if m.get_string(4).is_empty():
-				# [si a N objet] : condition sur le sac ou la bourse ; « fact » sert de clé unique.
-				var words := [m.get_string(2), m.get_string(3)] if not m.get_string(2).is_empty() else [m.get_string(3)]
-				var g := goods(words)
-				if g.has("error"):
-					d.errors.append("ligne %d : %s" % [n, g["error"]])
-					continue
-				g["neg"] = neg
-				g["fact"] = "a %d %s" % [int(g.get("n", 0)) + int(g.get("piastres", 0)), g.get("id", "pieces")]
-				conds.append(g)
-			else:
-				conds.append({"fact": m.get_string(4), "neg": neg})
-		line = _cond_re.sub(line, "", true).strip_edges()
+		var pc := parse_conds(line)
+		for err: String in pc["errors"]:
+			d.errors.append("ligne %d : %s" % [n, err])
+		var conds: Array = pc["conds"]
+		line = pc["rest"]
 		var e := {"conds": conds, "line": n}
 		if line.begins_with("*"):
 			var parts := line.substr(1).split("->", true, 1)
@@ -129,6 +123,16 @@ static func parse(text: String) -> Dialogue:
 				continue
 			e.merge(g)
 			e["kind"] = "give" if words[0] == "donne" else "take"
+		elif line.begins_with("~ quete") or line.begins_with("~quete"):
+			var qw := line.substr(1).strip_edges().split(" ", false)
+			if qw.size() != 2 or not _fact_re.search(qw[1]):
+				d.errors.append("ligne %d : « ~ quete identifiant » attendu" % n)
+				continue
+			if not Quests.exists(qw[1]):
+				d.errors.append("ligne %d : quête inconnue « %s » (voir game/quetes/)" % [n, qw[1]])
+				continue
+			e["kind"] = "quest"
+			e["quest"] = qw[1]
 		elif line.begins_with("~"):
 			var words := line.substr(1).strip_edges().split(" ", false)
 			if words.size() != 2 or not words[0] in ["retiens", "oublie"] or not _fact_re.search(words[1]):
@@ -157,6 +161,55 @@ static func parse(text: String) -> Dialogue:
 			if e.has("target") and not e["target"].is_empty() and e["target"] != END and not d.nodes.has(e["target"]):
 				d.errors.append("ligne %d : nœud « %s » inconnu" % [e["line"], e["target"]])
 	return d
+
+
+## Conditions `[si …]` d'une ligne : {conds, rest (la ligne sans elles), errors}. Partagé avec
+## les quêtes (M3-6). Chaque condition : {fact, neg} ; {id, n} ou {piastres} pour le sac et la
+## bourse ; {lieu, cell, r} pour l'endroit où se tient le héros. « fact » sert aussi de clé unique.
+static func parse_conds(line: String) -> Dictionary:
+	_regexes()
+	var conds: Array = []
+	var errors: PackedStringArray = []
+	for m in _cond_re.search_all(line):
+		var neg := not m.get_string(1).is_empty()
+		if not m.get_string(2).is_empty():
+			var c := Vector2i(int(m.get_string(3)), int(m.get_string(4)))
+			var r := int(m.get_string(5)) if not m.get_string(5).is_empty() else 0
+			conds.append({"lieu": m.get_string(2), "cell": c, "r": r, "neg": neg,
+				"fact": "lieu %s %d,%d %d" % [m.get_string(2), c.x, c.y, r]})
+		elif m.get_string(8).is_empty():
+			# [si a N objet] : condition sur le sac ou la bourse.
+			var words := [m.get_string(6), m.get_string(7)] if not m.get_string(6).is_empty() else [m.get_string(7)]
+			var g := goods(words)
+			if g.has("error"):
+				errors.append(g["error"])
+				continue
+			g["neg"] = neg
+			g["fact"] = "a %d %s" % [int(g.get("n", 0)) + int(g.get("piastres", 0)), g.get("id", "pieces")]
+			conds.append(g)
+		else:
+			conds.append({"fact": m.get_string(8), "neg": neg})
+	var rest := _cond_re.sub(line, "", true).strip_edges()
+	if rest.contains("[si") or rest.contains("[ si"):
+		errors.append("condition « [si …] » mal écrite")
+	return {"conds": conds, "rest": rest, "errors": errors}
+
+
+## Vrai si toutes les conditions tiennent (sac et bourse de `inv`, faits, lieu du héros).
+static func holds(conds: Array, inv: Inventory) -> bool:
+	for c: Dictionary in conds:
+		var on: bool
+		if c.has("lieu"):
+			on = Quests.here_map == c["lieu"] and Vector2(Quests.here_cell - c["cell"]).length() <= float(c["r"]) + 0.01
+		elif c.has("piastres"):
+			on = inv.purse >= int(c["piastres"])
+		elif c.has("id"):
+			on = inv.has(c["id"], int(c["n"]))
+		else:
+			on = Facts.has(c["fact"])
+		if on == c["neg"]:
+			return false
+	return true
 
 
 ## « [N] objet » d'une condition ou d'un échange → {id, n} pour un objet, {piastres} pour des
@@ -245,17 +298,7 @@ func _inv() -> Inventory:
 
 
 func _holds(conds: Array) -> bool:
-	for c: Dictionary in conds:
-		var on: bool
-		if c.has("piastres"):
-			on = _inv().purse >= int(c["piastres"])
-		elif c.has("id"):
-			on = _inv().has(c["id"], int(c["n"]))
-		else:
-			on = Facts.has(c["fact"])
-		if on == c["neg"]:
-			return false
-	return true
+	return holds(conds, _inv())
 
 
 ## « ~ donne » (gain) ou « ~ prends » : objet ou pièces. Une prise que le héros ne peut pas
@@ -322,6 +365,8 @@ func step() -> Dictionary:
 				_exchange(e, true)
 			"take":
 				_exchange(e, false)
+			"quest":
+				Quests.start(e["quest"])
 	return {"kind": "end"}
 
 

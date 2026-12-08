@@ -1,0 +1,21 @@
+# version 0.1.0
+# Petite quête de démonstration (M3-6) *(proposée)* par Claude : à réécrire librement.
+# Format : voir LISEZMOI.md dans ce dossier.
+
+titre : Les pommes du jardinier
+genre : petite
+lieu : L'Aberu
+resume : Deux pommes tombées dans la cour de l'auberge, et personne pour les ramasser.
+# Deux portes d'entrée : passer près des pommes, ou les avoir déjà ramassées.
+debut : [si lieu auberge 93,29 3]
+debut : [si ramasse:auberge:93,29]
+reussite : Le jardinier m'a donné un denier pour la peine. Un denier pour deux pommes : il les aime, ses pommes.
+
+== trouvees
+texte : Deux pommes traînent sur les pavés de la cour, près du puits. Il n'y a pas de pommier ici : quelqu'un a dû les perdre en passant.
+fin : [si ramasse:auberge:93,29] -> rapporter
+
+== rapporter
+texte : J'ai ramassé les pommes. Le jardinier de Crest-Ogel fournit l'auberge en légumes ; elles sont peut-être à lui. Il travaille d'ordinaire au potager du bas, à l'entrée du village.
+repere : zone auberge 132,40 5
+fin : [si pommes_rendues] -> reussie

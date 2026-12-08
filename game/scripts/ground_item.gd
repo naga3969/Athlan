@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name GroundItem
 extends Node2D
 ## Une pile d'objets posée par terre (M3-3, MECANIQUES § Prendre, poser, donner) : l'icône de
@@ -64,6 +64,7 @@ func on_activate() -> void:
 		taken += 1
 	if taken > 0:
 		WorldItems.note_theft(map_id, pile["cell"], str(pile.get("owner", "")))
+		Facts.remember("ramasse:" + WorldItems.key(map_id, pile["cell"]))  # M3-6 : les quêtes le lisent
 		ExchangeNotice.announce({"gain": true, "id": pile["id"], "n": taken, "piastres": 0})  # M3-4
 	if int(pile["count"]) <= 0:
 		remove_from_group("interactable")

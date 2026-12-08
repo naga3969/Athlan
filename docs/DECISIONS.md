@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.38.0 — 2026-12-08
+Version : 0.39.0 — 2026-12-08
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-052 — Quêtes : un carnet à la première personne, rangé par lieu, qu'on masque sans abandonner (M3-6, 2026-12-08)
+- **Codé comme la fiche C-5a** (D-051) : `Quest` lit un fichier, `Quests` tient l'état de partie (comme `Facts`, `Townsfolk`), `QuestJournal` fait regarder le monde aux quêtes quatre fois par seconde de jeu (rien quand le temps est arrêté) et annonce ce qui arrive. Les **conditions sont celles des dialogues**, partagées (`Dialogue.parse_conds` / `holds`) : une seule grammaire à apprendre et à tester. Le lieu du héros (`[si lieu …]`) est noté par le journal à chaque image, les dialogues le lisent aussi.
+- **Réponses d'Antoine appliquées** : Q26, le journal est **le carnet du héros à la première personne**, chaque étape garde sa page (les pages passées restent, en sourdine) ; **pas d'abandon**, mais un tri **par lieu puis par importance** (grande, secondaire, petite) et un onglet « Masquées » (H) pour ranger ce qu'on ne veut pas voir pour l'instant ; une quête masquée n'est plus suivie. Q27, trois repères — **précis** (`repere : carte x,y`), **zone** (`repere : zone carte x,y r`), **PNJ** (`repere : pnj nom`, qui suit son emploi du temps) — et **aucun** quand le texte suffit : c'est l'auteur de la quête qui choisit, étape par étape.
+- **Nouveau champ `lieu`** dans l'en-tête (pour le tri de Q26) et lignes `reussite` / `echec` (la dernière page du carnet). Nouveau fait posé par le jeu : `ramasse:<carte>:x,y` quand on ramasse quelque chose au sol (comme `vole:…`), pour qu'une quête sache qu'on a trouvé un objet ; les faits peuvent donc contenir `:` et `,` dans les conditions.
+- **Une annonce par quête et par regard** : si une quête commence et franchit une étape dans la même vérification, on n'annonce que « Nouvelle quête » avec la page où elle en est (pas trois planches d'un coup).
+- **Sauvegarde** : clé `quests` ajoutée sans changer le numéro de format : une sauvegarde d'avant se charge, sans quête. Une quête disparue des fichiers est oubliée, une étape disparue ramène à la première.
+- **Quête de démonstration** `pommes` *(proposée)* : les deux pommes de la cour (M3-3), rendues au jardinier contre un denier. Elle fait jouer les deux entrées, l'étape sautée, la zone et le dialogue qui clôt. La « première petite quête » de M3-8 (avec un coffre) reste à faire.
 
 ## D-051 — Les quêtes observent les faits (fiche C-5a, 2026-12-08)
 - **Une quête est un fichier texte qui observe** les faits, le sac et le lieu, et avance quand une condition devient vraie ; elle ne pilote ni les dialogues ni la carte. Pourquoi : les faits existent déjà partout (dialogues, coffres, vols, portes) ; une quête qui regarde marche quel que soit l'ordre où le joueur fait les choses, accepte plusieurs entrées (VISION § 10) et des étapes déjà remplies, et le même vocabulaire de conditions sert aux dialogues et aux quêtes. Ce qui la remettrait en cause : des quêtes qui doivent *déclencher* des scènes (un PNJ qui vient au héros) ; on ajoutera alors des actions à l'entrée d'une étape (`~ …`, déjà prévu).

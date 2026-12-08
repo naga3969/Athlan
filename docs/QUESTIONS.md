@@ -1,29 +1,10 @@
 # Questions ouvertes
 
-Version : 0.20.0 — 2026-12-08
+Version : 0.21.0 — 2026-12-08
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
-
-### Q27 — Les repères de quête : précis, ou une zone ?
-La fiche des quêtes (C-5a, `MECANIQUES.md` § Quêtes) met un **losange sur la case exacte** de l'étape en cours (« Ramasser les pommes » : le losange est sur les pommes). C'est pratique, mais ça peut tuer l'exploration (pilier « libre de qui tu es », VISION : on explore le plus souvent). Trois choix : (a) toujours précis ; (b) **précis pour les petites quêtes, une zone** (un cercle pâle de quelques cases) pour les secondaires et les grandes, et parfois rien du tout (« cherche du côté du lac ») ; (c) une option du joueur (repères précis / zones / aucun). Je pencherais pour (b), écrit dans chaque fichier de quête (`repere : zone auberge 90,28 6`).
-*Bloque : rien pour M3-6 (le précis est déjà là) ; la zone serait un petit ajout.*
-
-je pense qu'il faut prevoir le systeme de repere et de zone mais ne pas l'utilisé sytematiquement si le description est retrouvable dans les quete alors le joueur pourrais ce retrouver sans repere.
-
-### Q26 — Le journal des quêtes : quelle voix, et peut-on abandonner ?
-(1) Les étapes du journal sont-elles écrites **à l'infinitif, neutres** (« Rapporter les pommes au jardinier ») — c'est ce que propose la fiche — ou **à la première personne**, comme le carnet du héros (« J'ai promis au jardinier de lui rapporter ses pommes ») ? La seconde a plus d'ambiance mais demande plus d'écriture par étape. (2) Peut-on **abandonner** une quête depuis le journal ? Je proposerais non : une quête qu'on ne fait pas reste « en cours » sans gêner, et c'est le monde (un fait, une autre quête) qui peut la clore en « ratée ».
-*Bloque : l'écriture des textes de M3-6 et M3-8 (je pars de l'infinitif en attendant).*
-
-pour moi rien ne sert d'abandonnée un qeute en revanche il faut les trié par lieu et importance pour pouvoir cahcer celle que on ne veux pas voir pour le moment. je veux bien a la premiere personne comme si le heros notais dans un journal intime 
-
-### Q25 — Au lancement : reprendre la partie ou en commencer une ?
-La sauvegarde est en place (M3-5) : Échap → Sauvegarder / Charger, plus une sauvegarde automatique à chaque porte. Mais le jeu démarre toujours sur une **nouvelle partie** ; pour reprendre, il faut faire Échap → Charger. Trois choix : (a) on garde ainsi pour l'instant (c'est pratique pour tester) ; (b) un petit **écran titre** au lancement : « Continuer » (la sauvegarde la plus récente), « Nouvelle partie », « Quitter » — je le ferais sobre, sur une vue du village au crépuscule ; (c) reprendre directement la dernière sauvegarde, sans écran. Je pencherais pour (b), en tâche à part dans M3 ou en M13 (finitions).
-*Bloque : rien.*
-
-B plus tard
-
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
@@ -32,6 +13,18 @@ B plus tard
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q27 — Les repères de quête : précis, ou une zone ?
+Réponse (dans QUESTIONS.md, 2026-12-08) : « je pense qu'il faut prévoir le système de repère et de zone mais ne pas l'utiliser systématiquement : si la description est retrouvable dans la quête, alors le joueur pourra se retrouver sans repère ».
+→ M3-6 : trois repères au choix de l'auteur, étape par étape — précis (`repere : auberge 93,29`), **zone** (`repere : zone auberge 132,40 5`, disque pâle sur la mini-carte), PNJ (`repere : pnj jardinier`) — ou aucun. La quête des pommes n'en met pas à la première étape (les pommes sont sous les yeux), une zone à la seconde (`game/quetes/LISEZMOI.md`, `DA.md` « Repère en zone », D-052).
+
+### Q26 — Le journal des quêtes : quelle voix, et peut-on abandonner ?
+Réponse (dans QUESTIONS.md, 2026-12-08) : « rien ne sert d'abandonner une quête ; en revanche il faut les trier par lieu et importance pour pouvoir cacher celles qu'on ne veut pas voir pour le moment. Je veux bien à la première personne, comme si le héros notait dans un journal intime ».
+→ M3-6 : textes d'étape à la première personne (chaque étape garde sa page dans le journal) ; pas d'abandon ; ligne `lieu : …` dans chaque quête, journal rangé par lieu puis par importance, onglet « Masquées » (touche H pour masquer ou remontrer) ; une quête masquée n'est plus suivie (D-052).
+
+### Q25 — Au lancement : reprendre la partie ou en commencer une ?
+Réponse (dans QUESTIONS.md, 2026-12-08) : « B, plus tard ».
+→ Un écran titre sobre (« Continuer », « Nouvelle partie », « Quitter ») : tâche ajoutée à M13 (finitions) dans `ROADMAP.md`. D'ici là, le jeu démarre sur une nouvelle partie.
 
 ### Q24 — Les objets posés par terre : assez petits ?
 Réponse (dans QUESTIONS.md, 2026-12-07) : « effectivement A pour tout objet posé par terre ou jeté ; en revanche, lorsque ce sera un élément à ramasser type plante ou carcasse à dépecer, il faudrait un dessin ».

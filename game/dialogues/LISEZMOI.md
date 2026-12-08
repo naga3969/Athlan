@@ -1,6 +1,6 @@
 # Écrire un dialogue
 
-Version : 0.2.0 — 2026-12-07
+Version : 0.3.0 — 2026-12-08
 
 Un fichier `.txt` par personnage, dans ce dossier (ex. `aubergiste.txt`). Le personnage le joue quand on lui parle si son entrée dans `tools/assetgen/interactions.py` porte `"dialogue": "aubergiste"` (nom du fichier sans `.txt`). Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le numéro de la ligne.
 
@@ -21,6 +21,9 @@ Un fichier `.txt` par personnage, dans ce dossier (ex. `aubergiste.txt`). Le per
 | `[si a 2 deniers]` | Le héros a au moins 2 deniers dans sa bourse, toutes pièces comptées (piastre, denier, liard, ob, tournoi ; au singulier ou au pluriel). |
 | `~ donne pain_seigle`, `~ donne 3 piastres` | Le personnage donne au héros un objet (ou plusieurs : `~ donne 2 pomme`) ou des pièces. Une petite notification « + Pain de seigle » s'affiche en haut à gauche. |
 | `~ prends 1 denier`, `~ prends chandelle` | Le héros donne au personnage. Tout ou rien : s'il n'en a pas assez, rien ne bouge. Mets donc une condition `[si a …]` sur la réponse qui y mène. |
+| `[si lieu auberge 93,29 3]` | Le héros est sur la carte `auberge`, à 3 cases au plus de la case 93,29 (M3-6). |
+| `[si quete:pommes:rapporter]` | Faits posés par le jeu : quêtes (`quete:<id>`, `quete:<id>:<etape>`, `quete:<id>:reussie`), vols (`vole:jardinier`), objets ramassés au sol (`ramasse:auberge:93,29`). Voir `game/quetes/LISEZMOI.md`. |
+| `~ quete pommes` | Commence la quête `game/quetes/pommes.txt` (sans effet si elle a déjà commencé). |
 | `# …` | Commentaire (ignoré). |
 
 Un passage qui arrive à sa fin sans `->` termine la conversation.

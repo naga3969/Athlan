@@ -1,4 +1,4 @@
-# version 0.20.0
+# version 0.21.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -21,7 +21,10 @@ extends Node2D
 ## (M3-3 : photographier un objet au sol) ; avec --interact, un coffre ouvre sa fenêtre.
 ## --pause ouvre le menu Échap (M3-5) ; --pause-row=2 y choisit la ligne (1 = la première) et
 ## --pause-do la choisit (E) ; --save sauvegarde la partie avant (emplacement du joueur).
-## --waypoint=auberge:93,29 pose un repère (M3-7) ; --bigmap ouvre la grande carte (M).
+## --waypoint=auberge:93,29 pose un repère (M3-7), auberge:131,40:5 une zone ; --bigmap ouvre la grande carte (M).
+## --fact=a;b retient ces faits (séparés par « ; » : un fait peut contenir une virgule) ; --quest=pommes commence cette quête (M3-6) ; --hide-quest=x la
+## masque ; --journal ouvre le journal (J), --journal=masquees choisit l'onglet ; --notice laisse
+## les notifications des quêtes à l'écran (sinon elles sont effacées avant la capture).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -56,6 +59,8 @@ var doors: Array[Door] = []
 var pause_menu: PauseMenu
 ## Mini-carte et grande carte (M3-7).
 var mini_map: MiniMap
+## Journal des quêtes (M3-6, J) ; il fait aussi avancer les quêtes en jeu.
+var journal: QuestJournal
 ## Sauvegarde automatique au passage des portes (M3-5) ; coupée pendant une capture.
 var autosave := true
 ## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
@@ -200,6 +205,9 @@ func load_map(m: MapData) -> void:
 	pause_menu = PauseMenu.new()
 	pause_menu.setup(self)
 	add_child(pause_menu)
+	journal = QuestJournal.new()
+	journal.setup(hero, day_night, m)
+	add_child(journal)
 	# Dernier enfant : il lit les touches avant les autres écrans, et vérifie lui-même qu'aucun
 	# n'est ouvert avant d'ouvrir la grande carte.
 	mini_map = MiniMap.new()
@@ -425,8 +433,33 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
+	if interaction.notice != null:
+		interaction.notice.lines.clear()  # annonces d'avant la mise en place de la capture
+	if args.has("quest"):
+		Quests.clear()  # la quête a pu commencer d'elle-même à l'apparition du héros : on la rejoue
+	if args.has("fact"):
+		for f in str(args["fact"]).split(";", false):
+			Facts.remember(f)
+	if args.has("quest"):
+		for q in str(args["quest"]).split(",", false):
+			if Quests.def(q) == null:
+				push_error("--quest : quête « %s » inconnue" % q)
+			Quests.start(q)
+	if args.has("fact") or args.has("quest"):
+		journal.tend()
+	if args.has("hide-quest"):
+		Quests.set_hidden(args["hide-quest"], true)
+		journal.tend()
+	if not args.has("notice") and interaction.notice != null:
+		interaction.notice.lines.clear()
 	if args.has("waypoint") and not Waypoint.parse_arg(args["waypoint"]):
-		push_error("--waypoint : écrire carte:x,y (%s)" % args["waypoint"])
+		push_error("--waypoint : écrire carte:x,y ou carte:x,y:r (%s)" % args["waypoint"])
+	if args.has("journal"):
+		await get_tree().process_frame
+		journal.open()
+		var jt := QuestJournal.TABS.find(str(args["journal"]))
+		if jt >= 0:
+			journal.set_tab(jt)
 	if args.has("bigmap"):
 		await get_tree().process_frame
 		mini_map.open()

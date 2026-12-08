@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.38.0 — 2026-12-08
+Version : 0.39.0 — 2026-12-08
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-08 — M3-6 Quêtes (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #39 fusionnée, aucune PR ouverte), `main` vert (169 tests). INBOX vide ; réponses d'Antoine à Q25, Q26, Q27 sous les questions → reportées (Q25 : écran titre en M13 ; Q26 et Q27 appliquées dans M3-6). M3-6 : `Quest`, `Quests`, `QuestJournal` (journal J, onglets En cours / Masquées / Terminées, rangé par lieu et importance, carnet à la première personne, E Suivre, H Masquer) ; annonces de quête dans la pile des notifications ; conditions des dialogues partagées, plus `[si lieu …]`, `~ quete`, faits à `:` et `,` ; fait `ramasse:<carte>:x,y` ; zone sur la mini-carte ; sauvegarde (clé `quests`) ; quête des pommes *(proposée)* ; options de capture `--quest`, `--fact`, `--hide-quest`, `--journal`, `--notice` ; 6 tests (175) ; D-052.
+- Appris / piégeux : `tools/check.sh` s'est **figé dix minutes** sur une seule erreur d'analyse dans le test (« type déduit d'un Variant », avertissement traité en erreur, sur `JSON.parse_string`) : vérifier d'abord chaque nouveau script avec `$GODOT --headless --path game --check-only -s res://…`, puis lancer un seul fichier de test avec un lanceur temporaire. `"\u0000"` dans une chaîne GDScript fait crier l'analyseur (caractère NUL). Le héros apparaît près de la cour : la quête des pommes commence dès la première image ; les tests et les captures la remettent à zéro (`Quests.clear()`). Le paquetage de départ contient déjà 3 pommes : « avoir 2 pommes » ne dit pas qu'on a trouvé celles de la cour, d'où le fait `ramasse:…`.
+- Prochaine étape : M3-8 (une première vraie petite quête, avec un coffre et un PNJ qui la donne), puis M3-9 (passe de DA).
 
 ## 2026-12-08 — C-5a Fiche des quêtes et M3-7 Mini-carte (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte, `main` vert (166 tests) ; INBOX vide ; réponse d'Antoine à Q24 trouvée sous la question (objets posés : on garde l'icône ; ressources à récolter : un dessin) → reportée (`DA.md`, C-7a). Lot : C-5a (fiche « Quêtes » proposée, D-051, Q26, Q27) puis M3-7, qui n'attend pas les quêtes : `MiniMap` (carte dessinée depuis la carte texte, grande carte à M), `Waypoint` (repère, porte vers une autre carte) ; couleurs dans `ui.py` ; `draw_key_label` élargit le cartouche d'une lettre large ; 3 tests (169 au total) ; D-050.
