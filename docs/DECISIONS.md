@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.39.0 — 2026-12-08
+Version : 0.40.0 — 2026-12-08
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-053 — Première petite quête : « Le fer de la jument », et la permission d'un propriétaire (M3-8, 2026-12-08)
+- **L'histoire** *(proposée, à réécrire par Antoine)* part de ce qui existait déjà : le palefrenier disait en partant « si tu vois le forgeron, dis-lui que la jument a perdu un fer ». Il donne maintenant la quête (`~ quete fer_jument`, avec « Pas maintenant » possible) ; le repère **suit le forgeron** (`repere : pnj forgeron`), à sa forge ou à l'auberge quand il mange ; le forgeron permet de prendre un fer dans son coffre ; le palefrenier le reprend et paie la course (1 denier, comme les pommes). Elle fait jouer tout M3 : dialogue, quête, repère PNJ, coffre, objet, pièces.
+- **La permission** (`~ permets carte x,y` dans un dialogue, fait `permis:<carte>:x,y`) : sans elle, prendre un fer dans le coffre du forgeron serait un vol, ce qui contredit l'histoire. Petit ajout à la mécanique « ce qui appartient à quelqu'un » (M3-3), marqué *proposé* dans `MECANIQUES.md` : un fait de plus, aucun nouvel état à sauvegarder. Choix le plus simple : **tout le coffre, toute la partie** (Q28 demande s'il faut faire plus fin). L'invite se relit à chaque image (`Prop.refresh_owner`), la permission peut tomber pendant qu'on est devant.
+- **Une étape sans repère** (le coffre, « à côté de la forge, au bord de la route ») : application de Q27. Deux issues de plus : un fer déjà dans le sac fait sauter la forge ; un fer perdu en route ramène au coffre.
+- **Le coffre** est posé contre la forge (75,30), avec trois fers et un minerai ; nouvel objet `fer_a_cheval` (matières, 0,5 kg, 2 deniers) et son icône.
+- **Captures** : faits, quêtes et objets (`--give`, nouveau) sont posés **avant** `--interact`, pour photographier un dialogue qui en dépend ; les notifications effacées sont redessinées.
 
 ## D-052 — Quêtes : un carnet à la première personne, rangé par lieu, qu'on masque sans abandonner (M3-6, 2026-12-08)
 - **Codé comme la fiche C-5a** (D-051) : `Quest` lit un fichier, `Quests` tient l'état de partie (comme `Facts`, `Townsfolk`), `QuestJournal` fait regarder le monde aux quêtes quatre fois par seconde de jeu (rien quand le temps est arrêté) et annonce ce qui arrive. Les **conditions sont celles des dialogues**, partagées (`Dialogue.parse_conds` / `holds`) : une seule grammaire à apprendre et à tester. Le lieu du héros (`[si lieu …]`) est noté par le journal à chaque image, les dialogues le lisent aussi.

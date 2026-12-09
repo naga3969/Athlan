@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.43.0 — 2026-12-08
+Version : 0.44.0 — 2026-12-08
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -12,7 +12,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
 | **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | en cours (reste M3-8, M3-9) |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | en cours (reste M3-9) |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -200,8 +200,9 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-7 **Mini-carte** : coin de l'écran, dessinée depuis la carte texte (eau, chemins, bâtiments, arbres en taches), héros au centre, repère de l'étape de quête suivie ; une carte plus grande à la touche **M** *(proposé)*.
   *Fin : test (le repère pointe la bonne case, même sur une autre carte : vers la porte) ; captures dehors et dedans, jour et nuit.*
   *Fait (PR claude/m3-quetes-minicarte) : `MiniMap` (image de la carte faite depuis la carte texte, un pixel par case dehors et trois dedans ; flèche du héros, losange du repère, pointe au bord ; grande carte à M avec les noms des repères) et `Waypoint` (repère suivi ; sur une autre carte, la porte qui s'en rapproche, plus court chemin en portes) ; couleurs `ui.minimap` du manifeste ; option de capture `--waypoint`, `--bigmap` ; 3 tests (169 au total) ; D-050. Le repère sera posé par la quête suivie (M3-6) : en attendant, seuls les tests et les captures en posent un.*
-- [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive. *M3-6 a déjà la petite démonstration des pommes (au sol, rendues contre un denier) : celle-ci passera par un dialogue qui la donne (`~ quete`), un coffre et un repère qui suit un PNJ.*
+- [x] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive. *M3-6 a déjà la petite démonstration des pommes (au sol, rendues contre un denier) : celle-ci passera par un dialogue qui la donne (`~ quete`), un coffre et un repère qui suit un PNJ.*
   *Fin : test qui la joue de bout en bout par le code ; captures des étapes.*
+  *Fait (PR claude/m3-petite-quete) : « Le fer de la jument » *(proposée)* : le palefrenier la donne (`~ quete`), le repère suit le forgeron (forge ou auberge), le forgeron permet de se servir dans son coffre contre la forge (`~ permets`, nouveau, *proposé*), le fer rapporté rapporte un denier ; étape sans repère (Q27), raccourci et retour en arrière ; objet `fer_a_cheval` et son icône ; option de capture `--give` ; 3 tests (178 au total) ; D-053, Q28.*
 - [ ] M3-9 **Passe de DA de M3** (D-029) : écrans d'inventaire, de coffre, journal, mini-carte relus contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
 

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 # Le forgeron (maréchal-ferrant) de Crest-Ogel (M2-8).
 # Répliques *(proposées)* par Claude (Q14 et Q17 : « le forgeron pas trop loin pour les fers ») : à
 # réécrire librement. Format : voir LISEZMOI.md dans ce dossier. Le reste est proposé.
@@ -14,13 +14,17 @@ Forgeron : Encore toi. Parle, le fer refroidit.
 -> menu
 
 == menu
-* La jument de l'Aberu a perdu un fer. [si a_parle_palefrenier] [si non a_signale_fer] -> fer
+* La jument de l'Aberu a perdu un fer. [si quete:fer_jument] [si non fer_permis] -> fer
 * Vous forgez des armes ? -> armes
 * Rien, je regardais. -> au_revoir
 
 == fer
-~ retiens a_signale_fer
-Forgeron : Encore elle ? Elle les jette exprès, cette bête. Dis au petit que je passe avant la nuit.
+# Quête « Le fer de la jument » (M3-8) *(proposé)*.
+Forgeron : Encore elle ? Elle les jette exprès, cette bête.
+Forgeron : J'en ai d'avance dans le coffre, à côté de la forge. Prends-en un et porte-le au petit, qu'il le garde au sec.
+Forgeron : Je passerai le poser ce soir, après ma chope.
+~ permets auberge 75,30
+~ retiens fer_permis
 -> menu
 
 == armes

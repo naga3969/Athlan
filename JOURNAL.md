@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.39.0 — 2026-12-08
+Version : 0.40.0 — 2026-12-08
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-08 — M3-8 Première petite quête (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (PR #40 fusionnée à 20 h 33, aucune PR ouverte), `main` vert (175 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses de Q25 à Q27 étaient déjà reportées. M3-8 : quête `fer_jument` « Le fer de la jument » *(proposée)* (palefrenier → forgeron suivi par le repère → coffre contre la forge → palefrenier, 1 denier) ; `~ permets carte x,y` dans les dialogues (fait `permis:…`, le coffre se prend sans voler, invite relue à chaque image) ; objet `fer_a_cheval` et icône ; coffre du forgeron (75,30) ; option de capture `--give`, faits et quêtes posés avant `--interact` ; 3 tests (178) ; D-053, Q28.
+- Appris / piégeux : le coffre posé à 78,30 tombait au bord de la cour, loin de la forge (la forge `g` couvre 70 à 74) ; à 76-77 il aurait bouché le chemin de terre vers la cour : 75,30, contre le pilier. Une notification effacée après `--interact` restait à l'écran (déjà dessinée) : il faut redessiner. Une ligne lue d'avance par la boîte (la réplique suivie d'une question) exécute les `~` qui la suivent : le « − Fer à cheval » s'affiche dès la première réplique du palefrenier, c'est normal.
+- Prochaine étape : M3-9 (passe de DA de M3), qui clôt le jalon.
 
 ## 2026-12-08 — M3-6 Quêtes (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #39 fusionnée, aucune PR ouverte), `main` vert (169 tests). INBOX vide ; réponses d'Antoine à Q25, Q26, Q27 sous les questions → reportées (Q25 : écran titre en M13 ; Q26 et Q27 appliquées dans M3-6). M3-6 : `Quest`, `Quests`, `QuestJournal` (journal J, onglets En cours / Masquées / Terminées, rangé par lieu et importance, carnet à la première personne, E Suivre, H Masquer) ; annonces de quête dans la pile des notifications ; conditions des dialogues partagées, plus `[si lieu …]`, `~ quete`, faits à `:` et `,` ; fait `ramasse:<carte>:x,y` ; zone sur la mini-carte ; sauvegarde (clé `quests`) ; quête des pommes *(proposée)* ; options de capture `--quest`, `--fact`, `--hide-quest`, `--journal`, `--notice` ; 6 tests (175) ; D-052.

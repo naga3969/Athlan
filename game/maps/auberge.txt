@@ -1,6 +1,6 @@
-# auberge — version 0.15.0
+# auberge — version 0.16.0
 # Grande carte de l'auberge de l'Aberu (M1-7) : plateau et falaises au nord, grand lac alimenté par un torrent qui ferme la carte à l'ouest (cabane du pêcheur, ponton, barque, séchoir à filets, M2-3b ; un coffre devant, M2-4),
-# auberge en complexe (corps principal de 11 × 6 cases, aile du dortoir et de la remise en retrait, M2-4b ; aile de la cuisine en L qui avance vers la route, auvents, écurie vue par son pignon, M2-4c ; forge du maréchal-ferrant à l'ouest, côté route, M2-4d) et sa cour pavée (puits, banc, enseigne, abreuvoir), écurie (un coffre devant, M2-4) et grange en madriers, route ouest-est, entrée du village de Crest-Ogel à l'est (six maisons de hauteurs et de retraits différents, M1-8b ; lavoir couvert, potagers clos, M1-8), muret de pierre sèche et forêt au sud. M3-3 : coffres garnis (palefrenier, pêcheur), deux pommes tombées et la faucille du jardinier dans la cour. Légende : voir game/maps/LEGENDE.md
+# auberge en complexe (corps principal de 11 × 6 cases, aile du dortoir et de la remise en retrait, M2-4b ; aile de la cuisine en L qui avance vers la route, auvents, écurie vue par son pignon, M2-4c ; forge du maréchal-ferrant à l'ouest, côté route, M2-4d) et sa cour pavée (puits, banc, enseigne, abreuvoir), écurie (un coffre devant, M2-4) et grange en madriers, route ouest-est, entrée du village de Crest-Ogel à l'est (six maisons de hauteurs et de retraits différents, M1-8b ; lavoir couvert, potagers clos, M1-8), muret de pierre sèche et forêt au sud. M3-3 : coffres garnis (palefrenier, pêcheur), deux pommes tombées et la faucille du jardinier dans la cour. M3-8 : coffre du forgeron à côté de la forge (fers à cheval). Légende : voir game/maps/LEGENDE.md
 # L'aubergiste n'est plus posé par une lettre N : son emploi du temps le place (M2-7, game/pnj/aubergiste.txt).
 [terrain]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:vv:%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -85,7 +85,7 @@
 ...........................................M....................M.................................a.........................................
 ...............M...................s...................................................J...@...p.................c....V..........K.....kkkkk
 .....................f..Y..BC............b.....b.....b......................................................................................
-......................x.....................b....R......................g..........e.L...........L...............R....................L.....
+......................x.....................b....R......................g..x.......e.L...........L...............R....................L.....
 ............................................................................................................................................
 ............................................................................................................................................
 ............................................................................................................................................
@@ -123,6 +123,7 @@ Rive ouest du grand lac : 6,27
 # Ce que contient chaque coffre au début de la partie (M3-3) : « x,y : objet n, objet n » ; sans ligne, il est vide.
 104,25 : corde, cuir 2, chandelle
 22,30 : truite 3, corde, couteau
+75,30 : fer_a_cheval 3, minerai_fer
 
 [au_sol]
 # Objets posés par terre au début de la partie (M3-3) : « x,y : objet n, … ».
@@ -133,6 +134,7 @@ Rive ouest du grand lac : 6,27
 # À qui appartient un coffre ou ce qui est posé au sol (M3-3) : « x,y : qui ». Y prendre, c'est voler.
 104,25 : palefrenier
 22,30 : pêcheur
+75,30 : forgeron
 89,29 : jardinier
 
 [portes]

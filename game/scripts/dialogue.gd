@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Dialogue
 extends RefCounted
 ## Dialogues (M2-3, D-031, D-034) : lecture d'un fichier `game/dialogues/<pnj>.txt` et
@@ -16,6 +16,7 @@ extends RefCounted
 ##   [si lieu carte x,y r]        le héros est sur cette carte, à r cases au plus de x,y (M3-6)
 ##   [si quete:pommes:rapporter]  les faits peuvent contenir « : » et « , » (faits posés par le jeu)
 ##   ~ quete pommes               commence la quête `game/quetes/pommes.txt` (M3-6)
+##   ~ permets auberge 75,30      le personnage permet au héros de se servir dans ce coffre (M3-8)
 ##   # …                          commentaire
 ##
 ## Utilisation : `var d := Dialogue.load_file(path)`, puis `d.start()`, et `d.step()` rend
@@ -51,6 +52,7 @@ var _ended := true
 
 static var _cond_re: RegEx
 static var _fact_re: RegEx
+static var _permit_re: RegEx
 
 
 static func _regexes() -> void:
@@ -60,6 +62,7 @@ static func _regexes() -> void:
 			"\\[\\s*si\\s+(non\\s+)?(?:lieu\\s+([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)(?:\\s+(\\d+))?"
 			+ "|a\\s+(?:(\\d+)\\s+)?([A-Za-z0-9_]+)|([A-Za-z0-9_:,]+))\\s*\\]")
 		_fact_re = RegEx.create_from_string("^[A-Za-z0-9_]+$")
+		_permit_re = RegEx.create_from_string("^([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)$")
 
 
 static func load_file(p_path: String) -> Dialogue:
@@ -133,6 +136,14 @@ static func parse(text: String) -> Dialogue:
 				continue
 			e["kind"] = "quest"
 			e["quest"] = qw[1]
+		elif line.begins_with("~ permets") or line.begins_with("~permets"):
+			var pw := line.substr(1).strip_edges().trim_prefix("permets").strip_edges()
+			var pm := _permit_re.search(pw)
+			if pm == null:
+				d.errors.append("ligne %d : « ~ permets carte x,y » attendu" % n)
+				continue
+			e["kind"] = "permit"
+			e["key"] = WorldItems.key(pm.get_string(1), Vector2i(int(pm.get_string(2)), int(pm.get_string(3))))
 		elif line.begins_with("~"):
 			var words := line.substr(1).strip_edges().split(" ", false)
 			if words.size() != 2 or not words[0] in ["retiens", "oublie"] or not _fact_re.search(words[1]):
@@ -367,6 +378,8 @@ func step() -> Dictionary:
 				_exchange(e, false)
 			"quest":
 				Quests.start(e["quest"])
+			"permit":
+				WorldItems.permit(e["key"])
 	return {"kind": "end"}
 
 
