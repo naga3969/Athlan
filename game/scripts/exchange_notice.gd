@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name ExchangeNotice
 extends CanvasLayer
 ## Petite notification des échanges (M3-4) : « + Pain de seigle », « – 1 ◎ », en haut à gauche,
@@ -6,6 +6,8 @@ extends CanvasLayer
 ## Calque à part, au-dessus de la boîte de dialogue : la nuit ne l'assombrit pas.
 ## M3-6 : aussi les annonces des quêtes (« Nouvelle quête — Les pommes du jardinier »), plus
 ## longues (QUEST_TIME), avec le texte de l'étape en dessous (`push_quest`).
+## Passe de DA de M3 : tant qu'un écran plein (sac, coffre, journal, grande carte, pause) est
+## ouvert, la pile se cache et ses minuteries s'arrêtent ; elle reprend à la fermeture.
 
 ## Durée d'affichage d'une ligne, en secondes.
 const SHOW_TIME := 3.0
@@ -18,6 +20,8 @@ const QUEST_LINES := 2
 const MAX_LINES := 4
 const MARGIN := 6
 const LINE_H := 20
+## Écrans pleins de `Main` qui retiennent la pile (passe de DA de M3).
+const SCREENS := ["inventory_screen", "container_screen", "journal", "mini_map", "pause_menu"]
 
 ## Notification en jeu (celle d'`Interaction`), pour `announce` ; null hors du jeu.
 static var current: ExchangeNotice
@@ -81,6 +85,21 @@ func push(change: Dictionary) -> void:
 	canvas.queue_redraw()
 
 
+## Vrai si un écran plein est ouvert (passe de DA de M3) : une annonce glissée sous sa planche
+## se lisait à moitié à travers le voile, et finissait de s'écouler sans être vue.
+func screen_open() -> bool:
+	var main := get_parent()  # le jeu (`Main`) : le premier parent qui tient les écrans
+	while main != null and not ("pause_menu" in main):
+		main = main.get_parent()
+	if main == null:
+		return false
+	for k in SCREENS:
+		var s = main.get(k)
+		if s is Object and is_instance_valid(s) and s.get("is_open") == true:
+			return true
+	return false
+
+
 ## Texte d'une ligne sans les pièces : « + Pain de seigle ×2 », « – » (suivi des pièces).
 static func label(change: Dictionary) -> String:
 	var sign := "+ " if change["gain"] else "– "
@@ -94,7 +113,9 @@ static func label(change: Dictionary) -> String:
 
 
 func _process(delta: float) -> void:
-	if lines.is_empty():
+	var held := screen_open()
+	canvas.visible = not held
+	if lines.is_empty() or held:
 		return
 	for l in lines:
 		l["left"] = float(l["left"]) - delta

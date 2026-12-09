@@ -1,8 +1,13 @@
 # Journal des décisions
 
-Version : 0.40.0 — 2026-12-08
+Version : 0.41.0 — 2026-12-09
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-054 — Passe de DA de M3 : étiquettes sur la grande carte, annonces retenues par les écrans (M3-9, 2026-12-09)
+- **Étiquette plutôt que contour** pour les noms de la grande carte : un contour d'un pixel autour de lettres de 5 px les épaissit et les colle ; une étiquette d'ombre translucide (72 %) garde la lettre nette et la carte devinable. Elle sert aussi de surface de collision entre noms (un nom qui en chevaucherait un autre n'est toujours pas écrit).
+- **Annonces retenues** : la pile (`ExchangeNotice`) cherche le jeu parmi ses parents et se cache tant qu'un de ses écrans pleins est ouvert ; ses minuteries s'arrêtent. Plutôt que de passer la pile au-dessus du voile : une annonce par-dessus le sac ou le journal brouillerait l'écran, et elle serait de toute façon lue trop tard. Les quêtes attendaient déjà le temps arrêté (D-052) : rien de neuf n'arrive pendant un écran, seules les annonces déjà affichées sont concernées.
+- **Remis en cause si** les écrans deviennent non bloquants (le temps qui continue pendant l'inventaire), ou si l'on veut voir les échanges dans la fenêtre du coffre.
 
 ## D-053 — Première petite quête : « Le fer de la jument », et la permission d'un propriétaire (M3-8, 2026-12-08)
 - **L'histoire** *(proposée, à réécrire par Antoine)* part de ce qui existait déjà : le palefrenier disait en partant « si tu vois le forgeron, dis-lui que la jument a perdu un fer ». Il donne maintenant la quête (`~ quete fer_jument`, avec « Pas maintenant » possible) ; le repère **suit le forgeron** (`repere : pnj forgeron`), à sa forge ou à l'auberge quand il mange ; le forgeron permet de prendre un fer dans son coffre ; le palefrenier le reprend et paie la course (1 denier, comme les pommes). Elle fait jouer tout M3 : dialogue, quête, repère PNJ, coffre, objet, pièces.

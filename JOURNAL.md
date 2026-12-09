@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.40.0 — 2026-12-08
+Version : 0.41.0 — 2026-12-09
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-09 — M3-9 Passe de DA de M3 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée à 20 h 45 la veille, avec sa PR #41), une PR en attente (#41, M3-8, sans commentaire) ; `main` vert (175 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-9 choisie (indépendante de #41 : aucun fichier d'écran commun). Captures avant / après de sept écrans ; deux écarts corrigés : étiquettes d'ombre sous les noms de la grande carte (`MiniMap.LABEL_H`, `label_rects`), pile des annonces retenue tant qu'un écran plein est ouvert (`ExchangeNotice.screen_open`) ; un relevé mineur (titre du coffre) ; 2 tests (180 avec M3-8) ; D-054.
+- Appris / piégeux : la quête des pommes est `pommes` (pas `pommes_jardinier`) et l'onglet d'inventaire se passe en identifiant sans accent (`--inventory=equipe`) ; un `--door` prend la case de la porte (91,24 pour la salle). Dans les tests, le jeu n'est pas `current_scene` : pour trouver `Main` depuis un nœud, remonter les parents. Une annonce ne s'efface pas d'elle-même pendant un écran : les captures avec `--notice` et un écran ne la montrent donc plus.
+- Prochaine étape : après la fusion de #41 et de celle-ci, M3 est fini ; suite de la piste C (C-7a, métiers et ressources) ou W-6 (grand livre des ingrédients), qui préparent M4.
 
 ## 2026-12-08 — M3-8 Première petite quête (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #40 fusionnée à 20 h 33, aucune PR ouverte), `main` vert (175 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses de Q25 à Q27 étaient déjà reportées. M3-8 : quête `fer_jument` « Le fer de la jument » *(proposée)* (palefrenier → forgeron suivi par le repère → coffre contre la forge → palefrenier, 1 denier) ; `~ permets carte x,y` dans les dialogues (fait `permis:…`, le coffre se prend sans voler, invite relue à chaque image) ; objet `fer_a_cheval` et icône ; coffre du forgeron (75,30) ; option de capture `--give`, faits et quêtes posés avant `--interact` ; 3 tests (178) ; D-053, Q28.
