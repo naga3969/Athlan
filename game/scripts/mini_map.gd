@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name MiniMap
 extends CanvasLayer
 ## Mini-carte et grande carte (M3-7, DA § Interface « Mini-carte »).
@@ -35,6 +35,9 @@ const TITLE_H := 20
 const SCALE_OUT := 1
 const SCALE_IN := 3
 const BIG_SCALE_MAX := 12
+## Étiquette sous les noms de repères de la grande carte (passe de DA de M3) : hauteur et opacité.
+const LABEL_H := 12
+const LABEL_PLATE_ALPHA := 0.72
 const TREES := ["oak", "pine", "larch"]
 ## Meubles (intérieurs) : largeur en cases ; 3 = centré sur sa case, 2 = sa case et celle de droite.
 const FURNITURE := {"hearth": 3, "kitchen_hearth": 3, "counter": 3, "table": 2, "kitchen_table": 2,
@@ -53,6 +56,8 @@ var big: Control
 var _veil: ColorRect
 ## Noms des repères placés à la dernière image de la grande carte (tests).
 var placed_labels: PackedStringArray = []
+## Étiquettes des noms écrits sur la grande carte, en coordonnées d'écran (passe de DA de M3).
+var label_rects: Array[Rect2] = []
 
 
 func setup(m: MapData, p_hero: Hero, dn: DayNight) -> void:
@@ -370,14 +375,17 @@ func _draw_big() -> void:
 	# Noms des repères : à droite du point, sinon à gauche ; un nom qui en chevaucherait un autre
 	# ou sortirait de la planche n'est pas écrit.
 	placed_labels.clear()
-	var taken: Array[Rect2] = []
+	label_rects.clear()
+	var taken := label_rects
 	var inside := PANEL.grow(-PAD)
 	for lm: Dictionary in map.landmarks:
 		var p := (org + Vector2(lm["cell"]) * s + half).floor()
 		var w := UiStyle.text_width(lm["name"]) - 1.0
 		for side in [1, -1]:
 			var x: float = p.x + 4.0 if side == 1 else p.x - 4.0 - w
-			var r := Rect2(x - 1, p.y - asc + 2, w + 2, UiStyle.line_height())
+			# Étiquette sombre sous le nom (passe de DA de M3) : sans elle, un nom en sourdine
+			# posé sur les pavés, un toit ou le ponton ne se lisait plus.
+			var r := Rect2(x - 2, p.y - 4, w + 4, LABEL_H)
 			if not inside.encloses(r):
 				continue
 			var free := true
@@ -388,6 +396,9 @@ func _draw_big() -> void:
 			if not free:
 				continue
 			taken.append(r)
+			var plate := UiStyle.color("shadow")
+			plate.a = LABEL_PLATE_ALPHA
+			ci.draw_rect(r, plate)
 			ci.draw_rect(Rect2(p - Vector2.ONE, Vector2(3, 3)), UiStyle.color("shadow"))
 			ci.draw_rect(Rect2(p, Vector2.ONE), UiStyle.color("text"))
 			UiStyle.draw_text(ci, Vector2(x, p.y + 4), lm["name"], UiStyle.color("dim"))

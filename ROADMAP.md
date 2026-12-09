@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.43.0 — 2026-12-08
+Version : 0.44.0 — 2026-12-09
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -12,7 +12,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
 | **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | en cours (reste M3-8, M3-9) |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | en cours (reste M3-8, en relecture) |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -202,8 +202,10 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
   *Fait (PR claude/m3-quetes-minicarte) : `MiniMap` (image de la carte faite depuis la carte texte, un pixel par case dehors et trois dedans ; flèche du héros, losange du repère, pointe au bord ; grande carte à M avec les noms des repères) et `Waypoint` (repère suivi ; sur une autre carte, la porte qui s'en rapproche, plus court chemin en portes) ; couleurs `ui.minimap` du manifeste ; option de capture `--waypoint`, `--bigmap` ; 3 tests (169 au total) ; D-050. Le repère sera posé par la quête suivie (M3-6) : en attendant, seuls les tests et les captures en posent un.*
 - [ ] M3-8 **Une première petite quête** *(proposée)* : une histoire courte à l'Aberu ou à Crest-Ogel qui fait jouer l'ensemble (parler, chercher un objet dans un coffre ou au sol, le rapporter, recevoir des pièces), écrite en texte pour qu'Antoine la réécrive. *M3-6 a déjà la petite démonstration des pommes (au sol, rendues contre un denier) : celle-ci passera par un dialogue qui la donne (`~ quete`), un coffre et un repère qui suit un PNJ.*
   *Fin : test qui la joue de bout en bout par le code ; captures des étapes.*
-- [ ] M3-9 *(en cours)* **Passe de DA de M3** (D-029) : écrans d'inventaire, de coffre, journal, mini-carte relus contre `DA.md`, corrections.
+- [x] M3-9 **Passe de DA de M3** (D-029) : écrans d'inventaire, de coffre, journal, mini-carte relus contre `DA.md`, corrections.
   *Fin : liste des écarts relevés et corrigés dans la PR.*
+  *Fait (PR claude/m3-passe-da) : sept écrans relus de jour, au crépuscule et de nuit (`DA.md` § Passe de DA de M3) ; deux écarts corrigés à la source : noms de la grande carte illisibles sur les pavés, les toits et le ponton (étiquette d'ombre à 72 %), annonce restée sous la planche d'un écran et perdue (la pile attend, cachée, la fermeture de l'écran) ; un relevé mineur (titre « Coffre » au lieu du nom du coffre) ; 2 tests (177 au total) ; D-054. À vérifier par Antoine : la grande carte (M), ouvrir le sac (Tab) juste après une annonce de quête.*
+  *Reste pour plus tard : un nom propre pour chaque coffre (« Coffre du palefrenier »), affiché en titre de la fenêtre.*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 

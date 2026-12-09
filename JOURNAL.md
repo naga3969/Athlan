@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.39.0 — 2026-12-08
+Version : 0.40.0 — 2026-12-09
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-09 — M3-9 Passe de DA de M3 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée à 20 h 45 la veille, avec sa PR #41), une PR en attente (#41, M3-8, sans commentaire) ; `main` vert (175 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-9 choisie (indépendante de #41 : aucun fichier d'écran commun). Captures avant / après de sept écrans ; deux écarts corrigés : étiquettes d'ombre sous les noms de la grande carte (`MiniMap.LABEL_H`, `label_rects`), pile des annonces retenue tant qu'un écran plein est ouvert (`ExchangeNotice.screen_open`) ; un relevé mineur (titre du coffre) ; 2 tests (177) ; D-054.
+- Appris / piégeux : la quête des pommes est `pommes` (pas `pommes_jardinier`) et l'onglet d'inventaire se passe en identifiant sans accent (`--inventory=equipe`) ; un `--door` prend la case de la porte (91,24 pour la salle). Dans les tests, le jeu n'est pas `current_scene` : pour trouver `Main` depuis un nœud, remonter les parents. Une annonce ne s'efface pas d'elle-même pendant un écran : les captures avec `--notice` et un écran ne la montrent donc plus.
+- Prochaine étape : après la fusion de #41 et de celle-ci, M3 est fini ; suite de la piste C (C-7a, métiers et ressources) ou W-6 (grand livre des ingrédients), qui préparent M4.
 
 ## 2026-12-08 — M3-6 Quêtes (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (PR #39 fusionnée, aucune PR ouverte), `main` vert (169 tests). INBOX vide ; réponses d'Antoine à Q25, Q26, Q27 sous les questions → reportées (Q25 : écran titre en M13 ; Q26 et Q27 appliquées dans M3-6). M3-6 : `Quest`, `Quests`, `QuestJournal` (journal J, onglets En cours / Masquées / Terminées, rangé par lieu et importance, carnet à la première personne, E Suivre, H Masquer) ; annonces de quête dans la pile des notifications ; conditions des dialogues partagées, plus `[si lieu …]`, `~ quete`, faits à `:` et `,` ; fait `ramasse:<carte>:x,y` ; zone sur la mini-carte ; sauvegarde (clé `quests`) ; quête des pommes *(proposée)* ; options de capture `--quest`, `--fact`, `--hide-quest`, `--journal`, `--notice` ; 6 tests (175) ; D-052.

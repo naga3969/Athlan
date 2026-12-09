@@ -1,8 +1,13 @@
 # Journal des décisions
 
-Version : 0.39.0 — 2026-12-08
+Version : 0.40.0 — 2026-12-09
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-054 — Passe de DA de M3 : étiquettes sur la grande carte, annonces retenues par les écrans (M3-9, 2026-12-09)
+- **Étiquette plutôt que contour** pour les noms de la grande carte : un contour d'un pixel autour de lettres de 5 px les épaissit et les colle ; une étiquette d'ombre translucide (72 %) garde la lettre nette et la carte devinable. Elle sert aussi de surface de collision entre noms (un nom qui en chevaucherait un autre n'est toujours pas écrit).
+- **Annonces retenues** : la pile (`ExchangeNotice`) cherche le jeu parmi ses parents et se cache tant qu'un de ses écrans pleins est ouvert ; ses minuteries s'arrêtent. Plutôt que de passer la pile au-dessus du voile : une annonce par-dessus le sac ou le journal brouillerait l'écran, et elle serait de toute façon lue trop tard. Les quêtes attendaient déjà le temps arrêté (D-052) : rien de neuf n'arrive pendant un écran, seules les annonces déjà affichées sont concernées.
+- **Remis en cause si** les écrans deviennent non bloquants (le temps qui continue pendant l'inventaire), ou si l'on veut voir les échanges dans la fenêtre du coffre.
 
 ## D-052 — Quêtes : un carnet à la première personne, rangé par lieu, qu'on masque sans abandonner (M3-6, 2026-12-08)
 - **Codé comme la fiche C-5a** (D-051) : `Quest` lit un fichier, `Quests` tient l'état de partie (comme `Facts`, `Townsfolk`), `QuestJournal` fait regarder le monde aux quêtes quatre fois par seconde de jeu (rien quand le temps est arrêté) et annonce ce qui arrive. Les **conditions sont celles des dialogues**, partagées (`Dialogue.parse_conds` / `holds`) : une seule grammaire à apprendre et à tester. Le lieu du héros (`[si lieu …]`) est noté par le journal à chaque image, les dialogues le lisent aussi.
