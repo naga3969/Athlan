@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -110,6 +110,8 @@ func _physics_process(_delta: float) -> void:
 	if hero == null:
 		return
 	target = null if showing else pick(hero.reach_center(), hero.facing(), candidates())
+	if target != null and target.has_method("refresh_owner"):
+		target.refresh_owner()  # M3-8 : une permission a pu tomber depuis
 	_refresh_prompt()
 
 

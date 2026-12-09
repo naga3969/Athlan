@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.2.0
+"""assetgen.items — version 0.3.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -269,6 +269,19 @@ ICONS = {
         "..mmLLLLLmm.l",
         "....mmmmm..lL",
         "............lm",
+    ],
+    "fer_a_cheval": [
+        "",
+        "....sssssS",
+        "..sSSiiiiSSI",
+        ".sSSi....iiII",
+        ".ski......ikI",
+        ".sSi......iiI",
+        ".SSi......iII",
+        ".Ski......ikI",
+        ".SSi......iII",
+        ".Sii......III",
+        ".ii........II",
     ],
     "cle_fer": [
         "", "", "", "",

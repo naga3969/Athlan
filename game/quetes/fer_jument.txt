@@ -1,0 +1,31 @@
+# version 0.1.0
+# Première petite quête (M3-8) *(proposée)* par Claude : à réécrire librement.
+# Elle fait jouer l'ensemble : un dialogue qui la donne (palefrenier, `~ quete`), un repère qui suit
+# un PNJ (le forgeron, même quand il mange à l'auberge), un coffre où le forgeron permet de se
+# servir (`~ permets`), un objet à rapporter et des pièces en échange.
+# Format : voir LISEZMOI.md dans ce dossier.
+
+titre : Le fer de la jument
+genre : petite
+lieu : L'Aberu
+resume : La vieille jument du patron de l'Aberu a encore perdu un fer, et le palefrenier ne peut pas quitter l'écurie.
+# Pas de ligne « debut » : c'est le palefrenier qui la donne (game/dialogues/palefrenier.txt).
+reussite : J'ai porté le fer au palefrenier. Le forgeron passera le poser ce soir ; moi, j'ai gagné un denier, et la reconnaissance d'une jument qui mord.
+
+== forgeron
+texte : Le palefrenier m'a demandé d'aller voir le forgeron : la jument du patron a perdu un fer, et lui ne peut pas laisser les mules seules. Le forgeron, paraît-il, ne se manque pas : une grande barbe noire et une odeur de charbon.
+repere : pnj forgeron
+# Si j'ai déjà un fer (pris sans demander…), inutile de passer par la forge.
+fin : [si a fer_a_cheval] -> rapporter
+fin : [si fer_permis] -> coffre
+
+== coffre
+texte : Le forgeron garde des fers d'avance dans son coffre, à côté de la forge, au bord de la route. Il m'a dit d'en prendre un.
+# Pas de repère : le texte suffit à trouver le coffre (Q27).
+fin : [si a fer_a_cheval] -> rapporter
+
+== rapporter
+texte : J'ai un fer neuf dans mon sac. Reste à le porter au palefrenier, à l'écurie de l'Aberu.
+repere : pnj palefrenier
+fin : [si fer_rapporte] -> reussie
+fin : [si non a fer_a_cheval] -> coffre
