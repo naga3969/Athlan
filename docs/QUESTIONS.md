@@ -10,6 +10,8 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Dans « Le fer de la jument » (M3-8), le forgeron dit « prends un fer dans mon coffre ». J'ai fait le plus simple : il **permet tout le coffre, pour toute la partie** (on pourrait prendre aussi son minerai sans que ce soit un vol). Trois choix : (a) on garde ainsi ; (b) la permission ne vaut **que pour l'objet nommé** et le nombre dit (`~ permets auberge 75,30 fer_a_cheval 1`), le reste se vole ; (c) comme (b), et la permission tombe aussi quand la quête est finie. Je pencherais pour (b), à faire avec la réputation (C-2), quand voler aura des conséquences.
 *Bloque : rien (la quête marche avec (a)).*
 
+on met sur B les coffre son accessible sauf si feremer a clé (on feras un mini jeu de crochetage plus tard)
+
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
 *Bloque : rien.*
