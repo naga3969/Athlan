@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.45.0 — 2026-12-09
+Version : 0.46.0 — 2026-12-10
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -12,7 +12,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **M0 — Fondations** | Projet Godot, générateur d'assets, tests, CI, version web | terminé |
 | **M1 — L'auberge et l'entrée du village** | L'auberge et ses abords agrandis, l'entrée d'un village à l'est, plus réalistes, au pied des montagnes de Geberg | terminé |
 | **M2 — Vie** | Le temps qui passe tout seul, interactions avec les objets et les PNJ (porte, puits, coffre), dialogues, intérieur de l'auberge, PNJ qui vivent (allées et venues, horaires) | terminé |
-| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | terminé (M3-9 en relecture) |
+| **M3 — Systèmes** | Inventaire, objets, quêtes (affichage, mini-carte, étapes), sauvegarde | terminé (M3-10 en cours : réponse à Q28) |
 | **M4 — Métiers et récolte** | Première boucle d'artisanat : récolter (cueillette, bois, pierre, pêche), transformer (alchimie simple, cuisine), vendre ; outils et premières compétences (C-7) | — |
 | **M5 — Le cœur social** | Compétences et origine au départ (C-1), réputation par lieu et par classe sociale (C-2), commerce (C-3) | — |
 | **M6 — Combat et routes** | Combat au tour par tour par type d'arme (C-4) ; rencontres sur la route (se battre, payer, convaincre, recruter) | — |
@@ -207,6 +207,8 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
   *Fin : liste des écarts relevés et corrigés dans la PR.*
   *Fait (PR claude/m3-passe-da) : sept écrans relus de jour, au crépuscule et de nuit (`DA.md` § Passe de DA de M3) ; deux écarts corrigés à la source : noms de la grande carte illisibles sur les pavés, les toits et le ponton (étiquette d'ombre à 72 %), annonce restée sous la planche d'un écran et perdue (la pile attend, cachée, la fermeture de l'écran) ; un relevé mineur (titre « Coffre » au lieu du nom du coffre) ; 2 tests (180 au total avec M3-8) ; D-054. À vérifier par Antoine : la grande carte (M), ouvrir le sac (Tab) juste après une annonce de quête.*
   *Reste pour plus tard : un nom propre pour chaque coffre (« Coffre du palefrenier »), affiché en titre de la fenêtre.*
+- [ ] M3-10 **Permission limitée à ce qui est dit** (réponse d'Antoine à Q28 : option b) — *en cours (claude/m3-permission-objet)* : `~ permets carte x,y objet [N]` ne permet que cet objet et ce nombre ; le reste du coffre se vole toujours (invite, verbe et message par objet) ; la permission se consomme et se sauvegarde.
+  *Fin : tests (permission lue avec objet et nombre, erreurs signalées ; prendre l'objet permis n'est pas un vol, en prendre un de plus ou un autre objet l'est ; aller-retour de sauvegarde) ; quête « Le fer de la jument » rejouée ; captures de la fenêtre du coffre (objet permis, objet volé).*
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 
