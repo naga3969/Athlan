@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name WorldItems
 extends RefCounted
 ## Les objets du monde hors du sac du héros (M3-3, MECANIQUES § Prendre, poser, donner) :
@@ -11,13 +11,17 @@ extends RefCounted
 ## [au_sol] et [proprietaires]) ; ensuite, seul ce qui s'est passé en jeu compte. La sauvegarde
 ## (M3-5) écrit `to_dict()` et relit `from_dict()`.
 ##
-## Un propriétaire peut **permettre** au héros de se servir dans un coffre (M3-8, `~ permets` des
-## dialogues) : le fait « permis:<carte>:x,y » est retenu, et le coffre se prend sans voler.
+## Un propriétaire peut **permettre** au héros de prendre un objet dans son coffre (M3-8, `~ permets`
+## des dialogues) : **seulement cet objet, et le nombre dit** (Q28, option b, M3-10). La permission
+## se consomme à chaque prise ; le reste du coffre se vole toujours. Le fait
+## « permis:<carte>:x,y:<objet> » est retenu pour les dialogues et les quêtes.
 
 ## Contenu des coffres : clé « carte:x,y » → {identifiant: nombre}.
 static var _containers: Dictionary = {}
 ## Propriétaire des coffres : clé « carte:x,y » → qui.
 static var _container_owners: Dictionary = {}
+## Permissions : clé « carte:x,y » → {identifiant: nombre encore permis} (M3-10).
+static var _allowances: Dictionary = {}
 ## Objets au sol : carte → Array de {cell: Vector2i, id, count, owner}.
 static var _ground: Dictionary = {}
 ## Cartes déjà semées.
@@ -27,6 +31,7 @@ static var _seeded: Dictionary = {}
 static func clear() -> void:
 	_containers.clear()
 	_container_owners.clear()
+	_allowances.clear()
 	_ground.clear()
 	_seeded.clear()
 
@@ -65,27 +70,54 @@ static func container(k: String) -> Dictionary:
 	return _containers[k]
 
 
-## Propriétaire d'un coffre, ou "" s'il est à personne ou si son propriétaire a permis au héros
-## de s'y servir (M3-8).
+## Propriétaire d'un coffre, ou "" s'il est à personne. Une permission ne change pas le
+## propriétaire : elle ne vaut que pour un objet (M3-10, voir `allowance`).
 static func container_owner(k: String) -> String:
-	if permitted(k):
-		return ""
 	return str(_container_owners.get(k, ""))
 
 
-## Propriétaire écrit sur la carte, permission ou non.
-static func container_owner_raw(k: String) -> String:
-	return str(_container_owners.get(k, ""))
+## Nombre d'exemplaires de `id` que le héros peut encore prendre dans le coffre sans voler.
+static func allowance(k: String, id: String) -> int:
+	return int((_allowances.get(k, {}) as Dictionary).get(id, 0))
 
 
-## Vrai si le propriétaire du coffre « carte:x,y » a permis au héros de s'y servir (M3-8).
+## Vrai s'il reste au moins un objet permis dans ce coffre (l'invite n'est alors pas rouge).
 static func permitted(k: String) -> bool:
-	return Facts.has("permis:" + k)
+	for id: String in _allowances.get(k, {}):
+		if allowance(k, id) > 0:
+			return true
+	return false
 
 
-## Le propriétaire permet au héros de se servir dans le coffre « carte:x,y » (fait retenu).
-static func permit(k: String) -> void:
-	Facts.remember("permis:" + k)
+## Vrai si prendre un exemplaire de `id` dans ce coffre serait un vol.
+static func is_theft(k: String, id: String) -> bool:
+	return not container_owner(k).is_empty() and allowance(k, id) <= 0
+
+
+## Le propriétaire permet au héros de prendre `n` exemplaires de `id` dans le coffre « carte:x,y »
+## (M3-10). Une nouvelle permission pour le même objet s'ajoute à ce qui reste.
+static func permit(k: String, id: String, n := 1) -> void:
+	if n <= 0:
+		return
+	if not _allowances.has(k):
+		_allowances[k] = {}
+	_allowances[k][id] = allowance(k, id) + n
+	Facts.remember("permis:%s:%s" % [k, id])
+
+
+## Consomme jusqu'à `n` exemplaires permis de `id` ; rend le nombre consommé (le reste est volé).
+static func use_allowance(k: String, id: String, n := 1) -> int:
+	var t := mini(allowance(k, id), n)
+	if t <= 0:
+		return 0
+	var left := allowance(k, id) - t
+	if left > 0:
+		_allowances[k][id] = left
+	else:
+		_allowances[k].erase(id)
+		if (_allowances[k] as Dictionary).is_empty():
+			_allowances.erase(k)
+	return t
 
 
 ## Lignes d'un coffre, dans l'ordre des fiches : [{id, count}].
@@ -170,7 +202,7 @@ static func to_dict() -> Dictionary:
 			list.append({"cell": [p["cell"].x, p["cell"].y], "id": p["id"], "count": p["count"], "owner": p["owner"]})
 		g[m] = list
 	return {"containers": _containers.duplicate(true), "owners": _container_owners.duplicate(),
-		"ground": g, "seeded": _seeded.keys()}
+		"allowances": _allowances.duplicate(true), "ground": g, "seeded": _seeded.keys()}
 
 
 ## Relit l'état écrit par `to_dict()` (sauvegarde, M3-5) : remplace tout l'état courant. Les
@@ -190,6 +222,15 @@ static func from_dict(d: Dictionary) -> void:
 	if own is Dictionary:
 		for k in own:
 			_container_owners[str(k)] = str(own[k])
+	var allow = d.get("allowances", {})
+	if allow is Dictionary:
+		for k in allow:
+			if allow[k] is Dictionary:
+				for id in allow[k]:
+					if ItemDB.has(str(id)) and int(allow[k][id]) > 0:
+						if not _allowances.has(str(k)):
+							_allowances[str(k)] = {}
+						_allowances[str(k)][str(id)] = int(allow[k][id])
 	var g = d.get("ground", {})
 	if g is Dictionary:
 		for m in g:

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name ContainerScreen
 extends CanvasLayer
 ## Fenêtre du coffre (M3-3, MECANIQUES § Prendre, poser, donner, DA § Interface) : deux colonnes,
@@ -16,7 +16,9 @@ extends CanvasLayer
 ## Déposer (colonne du sac), un exemplaire à la fois ; R : Tout prendre ; Tab, I ou Échap : fermer.
 ## Souris : clic sur une ligne pour la choisir, sur une action pour la faire ; molette.
 ## Dans le coffre de quelqu'un, « Prendre » devient « Voler » (en rouge) et chaque prise retient
-## les faits « vole:… » (WorldItems.note_theft) ; rien d'autre en M3.
+## les faits « vole:… » (WorldItems.note_theft) ; rien d'autre en M3. Un objet que le propriétaire
+## a permis (M3-10, `~ permets … objet N`) se prend sans voler, dans la limite du nombre permis :
+## sa ligne porte « permis » (avec le nombre), et le verbe suit la ligne choisie.
 
 signal opened
 signal closed
@@ -170,7 +172,7 @@ func primary_verb() -> String:
 	if id.is_empty():
 		return ""
 	if column == CHEST:
-		return "Voler" if not owner_name.is_empty() else "Prendre"
+		return "Voler" if WorldItems.is_theft(key, id) else "Prendre"
 	return "Déposer" if inventory.can_drop(id) else ""
 
 
@@ -183,15 +185,21 @@ func do_primary() -> void:
 
 
 ## Prend `n` exemplaires du coffre (s'arrête si le héros porte bien trop). Rend le nombre pris.
+## Ce qui dépasse la permission est volé (M3-10).
 func take(id: String, n := 1) -> int:
 	var got := 0
+	var stolen := 0
 	while got < n and inventory.can_pick_up() and WorldItems.take_from_container(key, id, 1) == 1:
-		inventory.add(id, 1)
+		stolen += _take_one(id)
 		got += 1
 	if got > 0:
-		_note_theft()
-		var verb := "voles" if not owner_name.is_empty() else "prends"
-		_say("Tu %s : %s%s." % [verb, String(ItemDB.item(id)["name"]).to_lower(), " × %d" % got if got > 1 else ""])
+		var item_name := String(ItemDB.item(id)["name"]).to_lower()
+		if stolen == 0:
+			_say("Tu prends : %s%s." % [item_name, " × %d" % got if got > 1 else ""])
+		elif stolen == got:
+			_say("Tu voles : %s%s." % [item_name, " × %d" % got if got > 1 else ""])
+		else:
+			_say("Tu prends : %s × %d, et en voles %d." % [item_name, got - stolen, stolen])
 	elif not inventory.can_pick_up():
 		_say("Tu portes déjà bien trop lourd.")
 	_after_change()
@@ -213,6 +221,7 @@ func deposit(id: String, n := 1) -> int:
 ## Tout prendre : chaque pile du coffre, tant que le héros peut porter. Rend le nombre pris.
 func take_all() -> int:
 	var got := 0
+	var stolen := 0
 	var any_left := false
 	for row: Dictionary in WorldItems.container_entries(key):
 		var id: String = row["id"]
@@ -222,16 +231,34 @@ func take_all() -> int:
 				any_left = true
 				break
 			WorldItems.take_from_container(key, id, 1)
-			inventory.add(id, 1)
+			stolen += _take_one(id)
 			got += 1
-	if got > 0:
-		_note_theft()
 	if any_left:
 		_say("Tu portes déjà bien trop lourd : le reste attendra.")
 	elif got > 0:
-		_say("Tu %s tout." % ("voles" if not owner_name.is_empty() else "prends"))
+		_say("Tu %s tout." % ("voles" if stolen > 0 else "prends"))
 	_after_change()
 	return got
+
+
+## Un exemplaire déjà sorti du coffre passe dans le sac : permis s'il en reste, volé sinon (faits
+## « vole:… »). Rend 1 s'il est volé, 0 sinon.
+func _take_one(id: String) -> int:
+	inventory.add(id, 1)
+	if owner_name.is_empty() or WorldItems.use_allowance(key, id, 1) == 1:
+		return 0
+	_note_theft()
+	return 1
+
+
+## Vrai si « Tout prendre » volerait au moins un objet.
+func take_all_steals() -> bool:
+	if owner_name.is_empty():
+		return false
+	for row: Dictionary in rows[CHEST]:
+		if WorldItems.allowance(key, str(row["id"])) < int(row["count"]):
+			return true
+	return false
 
 
 func _note_theft() -> void:
@@ -386,12 +413,26 @@ func _draw_column(ci: CanvasItem, c: int) -> void:
 		var base := y + 4 + asc - 1
 		var col := UiStyle.color("accent") if on else UiStyle.color("text")
 		UiStyle.draw_text(ci, Vector2(r.position.x + 26, base), ItemDB.item(id)["name"], col)
+		var cx := r.end.x - 2
 		if int(row["count"]) > 1:
 			var ctxt := "×%d" % int(row["count"])
-			UiStyle.draw_text(ci, Vector2(r.end.x - 2 - UiStyle.text_width(ctxt) + 1, base), ctxt, UiStyle.color("dim"))
+			cx -= UiStyle.text_width(ctxt) - 1
+			UiStyle.draw_text(ci, Vector2(cx, base), ctxt, UiStyle.color("dim"))
+			cx -= 6
+		if c == CHEST and not owner_name.is_empty():
+			var allowed := WorldItems.allowance(key, id)
+			if allowed > 0:
+				var ptxt := permit_label(allowed, int(row["count"]))
+				cx -= UiStyle.text_width(ptxt) - 1
+				UiStyle.draw_text(ci, Vector2(cx, base), ptxt, UiStyle.color("text"))
 	if list.size() > visible_rows():
 		var more := "%d / %d" % [selected[c] + 1, list.size()]
 		UiStyle.draw_text(ci, Vector2(r.end.x - UiStyle.text_width(more), PANEL.end.y - FOOTER_H - 2), more, UiStyle.color("dim"))
+
+
+## Mention d'une ligne permise : « permis » si tout ce qui est là l'est, sinon « 1 permis ».
+static func permit_label(allowed: int, count: int) -> String:
+	return "permis" if allowed >= count else "%d permis" % allowed
 
 
 func _draw_footer(ci: CanvasItem) -> void:
@@ -407,9 +448,10 @@ func _draw_footer(ci: CanvasItem) -> void:
 		_action_rects["primary"] = Rect2(x - 2, y - 2, rw + 4, 15)
 		x += rw + 12
 	if not rows[CHEST].is_empty():
-		var label := "Tout voler" if not owner_name.is_empty() else "Tout prendre"
+		var steals := take_all_steals()
+		var label := "Tout voler" if steals else "Tout prendre"
 		var kw2 := UiStyle.draw_key_label(ci, Vector2(x, y), "R")
-		UiStyle.draw_text(ci, Vector2(x + kw2 + 3, y + 9), label, UiStyle.color("danger") if not owner_name.is_empty() else UiStyle.color("text"))
+		UiStyle.draw_text(ci, Vector2(x + kw2 + 3, y + 9), label, UiStyle.color("danger") if steals else UiStyle.color("text"))
 		var rw2 := kw2 + 3 + UiStyle.text_width(label)
 		_action_rects["all"] = Rect2(x - 2, y - 2, rw2 + 4, 15)
 		x += rw2 + 12

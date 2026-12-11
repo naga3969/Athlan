@@ -1,6 +1,6 @@
 # Écrire une quête
 
-Version : 0.2.0 — 2026-12-08
+Version : 0.2.1 — 2026-12-10
 
 Un fichier `.txt` par quête, dans ce dossier (ex. `pommes.txt`) ; le nom du fichier est l'identifiant de la quête. Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le numéro de la ligne. Fiche complète : `docs/MECANIQUES.md` § Quêtes.
 
@@ -49,4 +49,4 @@ Les dialogues lisent ces faits pour parler de la quête : `* [si quete:pommes:ra
 ## Exemples
 
 - `pommes.txt` : deux façons de commencer, une étape franchie d'elle-même si l'on a déjà ramassé les pommes, un repère en zone, et la fin posée par le dialogue du jardinier (`~ retiens pommes_rendues`).
-- `fer_jument.txt` (M3-8) : pas de ligne `debut`, c'est le palefrenier qui la donne (`~ quete fer_jument`) ; un repère qui suit le forgeron (`repere : pnj forgeron`), même quand il mange à l'auberge ; son dialogue permet de se servir dans son coffre (`~ permets auberge 75,30`) ; une étape sans repère (le texte suffit) ; un raccourci si l'on a déjà un fer, un retour au coffre si on le perd en route ; le palefrenier paie la course.
+- `fer_jument.txt` (M3-8) : pas de ligne `debut`, c'est le palefrenier qui la donne (`~ quete fer_jument`) ; un repère qui suit le forgeron (`repere : pnj forgeron`), même quand il mange à l'auberge ; son dialogue permet d'y prendre un fer, un seul (`~ permets auberge 75,30 fer_a_cheval 1`) ; une étape sans repère (le texte suffit) ; un raccourci si l'on a déjà un fer, un retour au coffre si on le perd en route ; le palefrenier paie la course.

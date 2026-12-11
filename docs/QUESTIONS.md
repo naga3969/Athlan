@@ -40,6 +40,11 @@ Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hé
 
 ## Répondues
 
+### Q28 — Quand un propriétaire permet de se servir : tout le coffre, ou seulement ce qu'il a dit ?
+Dans « Le fer de la jument » (M3-8), le forgeron dit « prends un fer dans mon coffre ». Je l'avais fait au plus simple (tout le coffre, toute la partie) et proposé (a) garder, (b) seulement l'objet nommé et le nombre dit, (c) comme (b) et la permission tombe à la fin de la quête.
+Réponse (dans QUESTIONS.md, 2026-12-09) : « on met sur B les coffres sont accessibles sauf si fermés à clé (on fera un mini jeu de crochetage plus tard) ».
+→ Lu comme : **option (b)** ; un coffre s'ouvre toujours (prendre ce qui n'est pas permis reste un vol), sauf s'il est **fermé à clé**. Appliqué en M3-10 (PR claude/m3-permission-objet) : `~ permets carte x,y objet [N]`, la permission se consomme, le reste se vole ; D-055. Les coffres fermés à clé et le crochetage sont notés dans `MECANIQUES.md` § Idées (« Serrures et crochetage ») et dans `ROADMAP.md` § Plus tard.
+
 ### Q27 — Les repères de quête : précis, ou une zone ?
 Réponse (dans QUESTIONS.md, 2026-12-08) : « je pense qu'il faut prévoir le système de repère et de zone mais ne pas l'utiliser systématiquement : si la description est retrouvable dans la quête, alors le joueur pourra se retrouver sans repère ».
 → M3-6 : trois repères au choix de l'auteur, étape par étape — précis (`repere : auberge 93,29`), **zone** (`repere : zone auberge 132,40 5`, disque pâle sur la mini-carte), PNJ (`repere : pnj jardinier`) — ou aucun. La quête des pommes n'en met pas à la première étape (les pommes sont sous les yeux), une zone à la seconde (`game/quetes/LISEZMOI.md`, `DA.md` « Repère en zone », D-052).

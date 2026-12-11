@@ -10,6 +10,16 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **`docs/monde/alchimie.md`** reprend la note telle quelle (parties, composants, Ȼ, milieux, saisons, usages) ; les **effets des composants que j'en déduis** (Meloune cicatrisante, commune à la bruyère et au miel ; Epharimine, seul composant du pied de veuf) sont dans une colonne à part, marquée *proposé*. Graphies hésitantes : une provisoire au glossaire, et Q29.
 - **Choix de la fiche botaniste** (proposés) : plantes posées à la main pour M4, stations par milieu plus tard ; toujours la fin du printemps en attendant les saisons ; un objet par **partie** de plante (les composants diffèrent d'une partie à l'autre) ; la **qualité multiplie les Ȼ**, ce qui relie la compétence du botaniste à la force des potions sans qu'il sache l'alchimie ; le botaniste connaît les usages, l'alchimiste les composants. Q30 et Q31 pour ce qui change le jeu.
 - **Remis en cause si** Antoine veut des plantes toujours nommées (Q31 a), ou si le Ȼ est autre chose qu'une quantité par partie (Q30).
+Version : 0.42.0 — 2026-12-10
+
+Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-055 — La permission ne vaut que pour l'objet et le nombre dits (M3-10, Q28, 2026-12-10)
+- **Lecture de la réponse** : « on met sur B les coffres sont accessibles sauf si fermés à clé » est lu comme *option (b)*, plus une règle pour plus tard (serrures). Rien n'est fermé à clé aujourd'hui : un coffre s'ouvre toujours, et c'est la prise qui est permise ou volée.
+- **La permission est un compte**, pas un fait : `WorldItems` garde, par coffre, le nombre d'exemplaires encore permis de chaque objet ; chaque prise en use un, le reste est un vol (`vole:…`). Deux permissions du même objet s'ajoutent. Le compte est sauvegardé (`allowances`, même format 1 : une sauvegarde plus ancienne se relit sans permission). Le fait `permis:<carte>:x,y:<objet>` reste posé pour les dialogues et les quêtes.
+- **Le coffre reste au propriétaire** : `container_owner` ne s'efface plus. L'invite n'est pas rouge tant qu'il reste quelque chose de permis (on va chercher ce qu'on nous a dit de prendre) ; la fenêtre décide ligne par ligne (verbe, mention « permis », « Tout voler »). Redéposer un objet volé n'efface pas le vol, comme avant.
+- **Pas de fin de permission avec la quête** (option c écartée par Antoine) : le compte suffit, puisqu'un fer pris l'use.
+- **Remis en cause si** la réputation (C-2) veut des permissions plus larges (« sers-toi dans ma cuisine ») : on ajouterait un mot `tout` (`~ permets carte x,y tout`).
 
 ## D-054 — Passe de DA de M3 : étiquettes sur la grande carte, annonces retenues par les écrans (M3-9, 2026-12-09)
 - **Étiquette plutôt que contour** pour les noms de la grande carte : un contour d'un pixel autour de lettres de 5 px les épaissit et les colle ; une étiquette d'ombre translucide (72 %) garde la lettre nette et la carte devinable. Elle sert aussi de surface de collision entre noms (un nom qui en chevaucherait un autre n'est toujours pas écrit).

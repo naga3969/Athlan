@@ -1,4 +1,4 @@
-# version 0.21.1
+# version 0.22.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -25,6 +25,8 @@ extends Node2D
 ## --fact=a;b retient ces faits (séparés par « ; » : un fait peut contenir une virgule) ; --quest=pommes commence cette quête (M3-6) ; --hide-quest=x la
 ## masque ; --journal ouvre le journal (J), --journal=masquees choisit l'onglet ; --notice laisse
 ## les notifications des quêtes à l'écran (sinon elles sont effacées avant la capture).
+## --permit=auberge:75,30:fer_a_cheval:1 : le propriétaire de ce coffre permet d'y prendre cet objet (M3-10) ;
+## --chest-row=2 choisit la ligne du coffre (1 = la première) dans la fenêtre ouverte par --interact.
 ## --give=fer_a_cheval,pomme met ces objets dans le sac (M3-8). Faits, quêtes et objets sont posés avant
 ## --interact : un dialogue capturé peut en dépendre.
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -425,6 +427,14 @@ func _handle_capture_args(args: Dictionary) -> void:
 			if Quests.def(q) == null:
 				push_error("--quest : quête « %s » inconnue" % q)
 			Quests.start(q)
+	if args.has("permit"):
+		var pw := str(args["permit"]).split(":")
+		if pw.size() < 3 or not ItemDB.has(pw[2]):
+			push_error("--permit : écrire carte:x,y:objet[:nombre] (%s)" % args["permit"])
+		else:
+			var pxy := pw[1].split(",")
+			WorldItems.permit(WorldItems.key(pw[0], Vector2i(int(pxy[0]), int(pxy[1]))), pw[2],
+				int(pw[3]) if pw.size() > 3 else 1)
 	if args.has("fact") or args.has("quest"):
 		journal.tend()
 	if args.has("hide-quest"):
@@ -441,6 +451,8 @@ func _handle_capture_args(args: Dictionary) -> void:
 			else:
 				interaction.choose(int(t) - 1)
 		interaction.box.reveal()
+		if container_screen.is_open and args.has("chest-row"):
+			container_screen.move_selection(int(args["chest-row"]) - 1)
 	if args.has("inventory"):
 		await get_tree().process_frame
 		inventory_screen.open()

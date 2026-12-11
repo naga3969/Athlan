@@ -1,6 +1,6 @@
 # Écrire un dialogue
 
-Version : 0.4.0 — 2026-12-08
+Version : 0.5.0 — 2026-12-10
 
 Un fichier `.txt` par personnage, dans ce dossier (ex. `aubergiste.txt`). Le personnage le joue quand on lui parle si son entrée dans `tools/assetgen/interactions.py` porte `"dialogue": "aubergiste"` (nom du fichier sans `.txt`). Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le numéro de la ligne.
 
@@ -24,7 +24,7 @@ Un fichier `.txt` par personnage, dans ce dossier (ex. `aubergiste.txt`). Le per
 | `[si lieu auberge 93,29 3]` | Le héros est sur la carte `auberge`, à 3 cases au plus de la case 93,29 (M3-6). |
 | `[si quete:pommes:rapporter]` | Faits posés par le jeu : quêtes (`quete:<id>`, `quete:<id>:<etape>`, `quete:<id>:reussie`), vols (`vole:jardinier`), objets ramassés au sol (`ramasse:auberge:93,29`). Voir `game/quetes/LISEZMOI.md`. |
 | `~ quete pommes` | Commence la quête `game/quetes/pommes.txt` (sans effet si elle a déjà commencé). |
-| `~ permets auberge 75,30` | Le personnage permet au héros de se servir dans le coffre de cette case (M3-8) : l'invite dit « Prendre » au lieu de « Voler », et rien n'est retenu comme vol. Fait retenu : `permis:auberge:75,30`. Pour tout le coffre, pour toute la partie. |
+| `~ permets auberge 75,30 fer_a_cheval 1` | Le personnage permet au héros de prendre **cet objet, ce nombre** (1 si on ne le dit pas) dans le coffre de cette case (M3-8, M3-10, Q28) : pour cet objet, la fenêtre dit « Prendre » au lieu de « Voler », et rien n'est retenu comme vol. Chaque prise use la permission ; un exemplaire de plus, ou un autre objet du coffre, se vole. Deux permissions du même objet s'ajoutent. Fait retenu : `permis:auberge:75,30:fer_a_cheval`. |
 | `# …` | Commentaire (ignoré). |
 
 Un passage qui arrive à sa fin sans `->` termine la conversation.
