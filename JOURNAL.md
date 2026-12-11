@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.41.0 — 2026-12-09
+Version : 0.42.0 — 2026-12-11
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-11 — W-6 Grand livre des ingrédients et C-7a fiche botaniste (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 10 à 1 h 24, avec sa PR #43) ; une PR en attente (#43, M3-10, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Q28 déjà traitée par #43. M3 fini, M4 attend les fiches de métier : lot de documentation, sans code. `docs/monde/alchimie.md` (12 ingrédients, 13 composants, effets déduits marqués *proposé*), glossaire (25 noms) ; fiche `docs/mecaniques/botanique.md` *proposée* ; D-056 ; Q29 à Q31.
+- Appris / piégeux : #43 touche aussi `ROADMAP.md`, `QUESTIONS.md`, `DECISIONS.md`, `JOURNAL.md`, `MECANIQUES.md` : les lignes de version et les têtes de fichier entreront en conflit ; fusionner `main` dans la branche après la fusion de #43 (D-055 est pris par #43, d'où D-056 ici). « Aubépine » est féminin. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : fiche alchimiste (C-7a), qui attend Q30 ; ou, si la fiche botaniste est fusionnée, découper M4 (M4-0) en commençant par la cueillette.
 
 ## 2026-12-09 — M3-9 Passe de DA de M3 (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée à 20 h 45 la veille, avec sa PR #41), une PR en attente (#41, M3-8, sans commentaire) ; `main` vert (175 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M3-9 choisie (indépendante de #41 : aucun fichier d'écran commun). Captures avant / après de sept écrans ; deux écarts corrigés : étiquettes d'ombre sous les noms de la grande carte (`MiniMap.LABEL_H`, `label_rects`), pile des annonces retenue tant qu'un écran plein est ouvert (`ExchangeNotice.screen_open`) ; un relevé mineur (titre du coffre) ; 2 tests (180 avec M3-8) ; D-054.

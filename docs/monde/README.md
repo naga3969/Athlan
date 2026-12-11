@@ -1,6 +1,6 @@
 # Bible du monde
 
-Version : 0.2.0 — 2026-12-07
+Version : 0.3.0 — 2026-12-11
 
 Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`).
 
@@ -19,6 +19,7 @@ Version structurée de l'univers d'Athlan, construite à partir des notes d'Anto
 | `villes/` | Un fichier par lieu important |
 | `histoire.md` | Chronologie et grands événements |
 | `monnaie.md` | Les pièces de l'Empire et leur valeur |
+| `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants |
 | `glossaire.md` | Noms propres, orthographe de référence |
 
 ## Carte d'ensemble
