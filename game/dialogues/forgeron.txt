@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 # Le forgeron (maréchal-ferrant) de Crest-Ogel (M2-8).
 # Répliques *(proposées)* par Claude (Q14 et Q17 : « le forgeron pas trop loin pour les fers ») : à
 # réécrire librement. Format : voir LISEZMOI.md dans ce dossier. Le reste est proposé.
@@ -23,7 +23,7 @@ Forgeron : Encore toi. Parle, le fer refroidit.
 Forgeron : Encore elle ? Elle les jette exprès, cette bête.
 Forgeron : J'en ai d'avance dans le coffre, à côté de la forge. Prends-en un et porte-le au petit, qu'il le garde au sec.
 Forgeron : Je passerai le poser ce soir, après ma chope.
-~ permets auberge 75,30
+~ permets auberge 75,30 fer_a_cheval 1
 ~ retiens fer_permis
 -> menu
 
