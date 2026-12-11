@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.42.0 — 2026-12-10
+Version : 0.43.0 — 2026-12-11
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-056 — Le grand livre structuré ; la fiche botaniste dans `docs/mecaniques/` (W-6, C-7a, 2026-12-11)
+- **Lot de documentation** : M3 étant fini, une PR en attente (#43, sans retour), et M4 attendant les fiches de métier (C-7a), je fais W-6 puis la fiche botaniste, qui en dépend (ses plantes sont celles du grand livre). M4 n'est pas découpé avant la fusion de la fiche : on découperait sur une mécanique non validée.
+- **Une fiche par métier, dans `docs/mecaniques/`** : `MECANIQUES.md` fait déjà 38 Ko ; il garde un tableau des fiches de métier et leur état. La règle « proposé / validé par la fusion » est la même.
+- **`docs/monde/alchimie.md`** reprend la note telle quelle (parties, composants, Ȼ, milieux, saisons, usages) ; les **effets des composants que j'en déduis** (Meloune cicatrisante, commune à la bruyère et au miel ; Epharimine, seul composant du pied de veuf) sont dans une colonne à part, marquée *proposé*. Graphies hésitantes : une provisoire au glossaire, et Q29.
+- **Choix de la fiche botaniste** (proposés) : plantes posées à la main pour M4, stations par milieu plus tard ; toujours la fin du printemps en attendant les saisons ; un objet par **partie** de plante (les composants diffèrent d'une partie à l'autre) ; la **qualité multiplie les Ȼ**, ce qui relie la compétence du botaniste à la force des potions sans qu'il sache l'alchimie ; le botaniste connaît les usages, l'alchimiste les composants. Q30 et Q31 pour ce qui change le jeu.
+- **Remis en cause si** Antoine veut des plantes toujours nommées (Q31 a), ou si le Ȼ est autre chose qu'une quantité par partie (Q30).
 
 ## D-055 — La permission ne vaut que pour l'objet et le nombre dits (M3-10, Q28, 2026-12-10)
 - **Lecture de la réponse** : « on met sur B les coffres sont accessibles sauf si fermés à clé » est lu comme *option (b)*, plus une règle pour plus tard (serrures). Rien n'est fermé à clé aujourd'hui : un coffre s'ouvre toujours, et c'est la prise qui est permise ou volée.

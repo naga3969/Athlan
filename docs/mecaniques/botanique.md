@@ -1,0 +1,89 @@
+# Botanique et cueillette *(proposé, C-7a, à valider par la fusion de la PR)*
+
+Version : 0.1.0 — 2026-12-11
+
+Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Rien n'est codé avant la fusion ; la fusion valide la fiche, sauf les points laissés en question.
+
+**Ce qu'Antoine a demandé** :
+- un métier = une ou plusieurs compétences avec une mécanique propre ; **botaniste** : « toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques » (INBOX du 2026-12-05) ;
+- l'alchimie a besoin d'ingrédients, plantes du botaniste et parties d'animaux du chasseur, chacun fait de composants (INBOX du 2026-12-07) ; les plantes et leurs composants sont dans le grand livre (`notes/alchemie`, structuré dans `docs/monde/alchimie.md`) ;
+- une ressource à récolter a **son propre dessin dans le monde**, pas l'icône d'inventaire (Q24) ;
+- le sac à herbes allège les plantes (Q20, Q23 ; déjà en jeu).
+
+## L'idée en une phrase
+
+Le botaniste **apprend à voir** : la même lisière n'offre au débutant que « des fleurs bleues », et au botaniste confirmé de la bruyère de Fernouille, de belle qualité, à cueillir au bon moment et avec le bon outil. On progresse en explorant (on trouve des plantes nouvelles, en de nouveaux milieux) et en connaissant (l'herbier se remplit).
+
+## 1. Les plantes dans le monde
+
+- Chaque espèce a un **dessin au sol** à l'échelle du décor (Q24), qui montre ce qu'on peut cueillir : en fleur, en fruit, ou seulement en feuilles. Une plante cueillie change de dessin (tiges coupées) puis repousse.
+- **Où elles poussent** : chaque fiche d'ingrédient a un **milieu** (forêt, clairière, lisière humide, pré, bois de conifères dégagé, bord de lac…). Deux façons de les poser *(proposé)* :
+  1. **à la main**, sur la carte (une section `[plantes]` comme `[au_sol]`) : les plantes **rares** et celles qui font un lieu (une aubépine seule au bord d'une gorge est une récompense d'exploration, Q5) ;
+  2. **par station** : une zone de la carte déclarée d'un milieu (`zone x,y r : lisiere_humide`), où le jeu sème lui-même les plantes **communes** de ce milieu, en nombre et en place tirés d'une graine fixe (la même partie donne le même pré).
+  Pour M4, la pose à la main suffit ; les stations viendront avec les grandes cartes (M8), où l'on ne posera pas chaque fleur.
+- **Repousse** (en jours de jeu, une journée = 24 min réelles) *(chiffres proposés)* : fleurs et feuilles en 3 jours ; fruits en 5 ; sève : on peut saigner la même plante une fois par lune ; **une racine arrachée tue la plante** (elle ne revient pas ; une station en fera pousser une autre ailleurs). La repousse est sauvegardée (comme les objets au sol).
+- **Saisons** : chaque fiche dit quand fleurir et fructifier (aubépine : fleurs à la fin du printemps, fruits l'été). Le jeu n'a pas encore de saisons (calendrier lunaire à venir, Q13) : **en attendant, c'est toujours la fin du printemps** *(proposé)*, assez tard pour que fleurs et premiers fruits cohabitent. Les fiches gardent déjà leurs saisons pour le jour où l'année tournera.
+
+## 2. Cueillir
+
+- Devant une plante : **E Cueillir**. Si plusieurs parties sont mûres, un petit choix : « Fleurs · Feuilles · Fruits · Racine » (comme les réponses d'un dialogue). Le temps passe pendant la cueillette (quelques minutes de jeu) et le héros s'accroupit.
+- **L'outil compte** *(proposé)* ; il sert depuis le sac, comme prévu par la fiche inventaire :
+  | Partie | Sans outil | Avec l'outil |
+  |---|---|---|
+  | fleur, feuille | à la main, qualité −20 | **faucille** ou **couteau** |
+  | fruit | à la main | à la main |
+  | tige (bruyère) | impossible | **faucille** |
+  | sève | impossible | **couteau** et une **fiole** vide (la sève est un liquide) |
+  | racine | impossible | **houlette** (petite bêche de botaniste, objet nouveau) |
+  | champignon (tout) | à la main | **couteau** (coupé au pied plutôt qu'arraché : il repousse) |
+- **Plantes dangereuses** : le pied de veuf est « mortel s'il entre en contact avec une coupure » (canon). Le cueillir sans **gants** est un risque ; tant qu'il n'y a ni blessures ni santé (C-4), l'invite prévient seulement en rouge (« Cueillir sans gants »). La belladone se cueille sans danger, c'est son fruit qu'on ne mange pas.
+- Ce qu'on récolte est un **objet** ordinaire (fiche dans `game/objets/ingredients.txt`, étiquette `plante` ou `champignon`) : « Fleur d'aubépine », « Racine de belladone ». Un objet par **partie**, parce que les composants diffèrent d'une partie à l'autre (`docs/monde/alchimie.md`). Il va tout seul dans le sac à herbes s'il y a de la place.
+
+## 3. Reconnaître : l'herbier
+
+- Une plante **jamais identifiée** se montre sous une description : l'invite dit « E Cueillir — fleur bleu sombre », l'objet récolté s'appelle « Fleur inconnue (bleu sombre) » et ne vaut presque rien chez un marchand *(proposé, Q31 a)*.
+- On l'**identifie** de quatre façons : un **jet de Botanique** en la cueillant (compétence + Intelligence − difficulté de la plante, règle de C-1) ; un **livre** (herbier imprimé, flore de Geberg) ; un **PNJ** qui l'enseigne (l'herboriste de Hauss, une vieille de Crest-Ogel) ; ou à force d'en cueillir (la difficulté baisse d'un point toutes les cinq cueillettes).
+- Ce qu'on sait s'écrit dans **l'herbier**, un onglet du carnet (à côté du journal des quêtes, touche J) : dessin, nom, milieu, saison, parties utiles, usages connus. Comme le carnet des quêtes, il est **à la première personne** (Q26) : « Trouvée au bord du lac, sous les aulnes. Le fruit est un poison : vingt suffisent à tuer un homme, m'a dit la servante. »
+- L'herbier note les **usages** (cicatrisant, poison), pas les **composants** : connaître la Meloune et la mesurer en Ȼ, c'est le travail de l'alchimiste (fiche suivante de C-7a). Le botaniste sait *où* et *comment* ; l'alchimiste sait *ce qu'il y a dedans*.
+- C'est la récompense de l'exploration (pilier 2) : une page nouvelle pour chaque plante trouvée, un compte « 9 plantes sur 14 de Geberg » *(proposé)*.
+
+## 4. La compétence Botanique
+
+Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous compétence + caractéristique − 10 × difficulté). Proposé :
+- **identifier** : Botanique + **Intelligence** ; difficulté de 0 (muguet) à 5 (pied de veuf) ;
+- **repérer** les plantes rares : Botanique + **Perception** ; une plante rare n'a pas d'invite tant qu'on ne l'a pas repérée (on peut passer devant une aubépine sans la voir) ;
+- **la qualité** de ce qu'on cueille (1 à 100, prévue par la fiche inventaire) : Botanique + **Dextérité**, plus l'outil, moins si la plante est flétrie. La qualité **multiplie les Ȼ** des composants de ×0,5 (qualité 1) à ×1,5 (qualité 100) : un bon botaniste donne de meilleures potions à l'alchimiste, même s'il ne sait rien de l'alchimie.
+- On progresse en pratiquant (cueillir, identifier) et en apprenant (livres, maîtres), sans niveaux (VISION § 7) ; le détail vient avec C-1.
+- Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0.
+
+## 5. Fraîcheur et séchage
+
+- Une plante fraîche **flétrit** en quelques jours de jeu (fleurs 2, feuilles 3, fruits 4, racines 10) *(proposé)* ; flétrie, sa qualité tombe de moitié. Le sac à herbes double ce temps.
+- On peut la **faire sécher** (séchoir à herbes, à l'Aberu ou chez soi, une nuit) : elle ne bouge plus, perd un peu (qualité −10) mais se garde indéfiniment. Les champignons se sèchent aussi ; la sève ne se sèche pas, elle reste en fiole.
+- Deux objets de qualité ou de fraîcheur différentes ne s'empilent pas (fiche inventaire) : pour garder la liste lisible, on arrondit la qualité aux **cinq paliers** (médiocre, ordinaire, bonne, belle, parfaite).
+
+## 6. Les plantes de départ, autour de l'Aberu
+
+Ce que le grand livre permet de poser près de l'auberge (Geberg, climat tempéré et montagnard, lac, forêt de conifères) ; tout l'emplacement est *(proposé)* :
+| Plante | Où, sur la carte actuelle | Rareté |
+|---|---|---|
+| Muguet | sous-bois et clairières de la forêt du sud | commune |
+| Forelle à tête bleue | prés autour de l'auberge, lisières | commune |
+| Bruyère de Fernouille | dessus du plateau, entre les épicéas clairsemés (« bois de conifères très dégagés ») | commune, en grandes plaques |
+| Belladone | lisière humide, rive du lac près de la cabane du pêcheur | peu commune |
+| Pied de veuf | un seul, dans la forêt du sud, là où une histoire dira que le sang a coulé | très rare |
+| Aubépine | un seul arbre, au-dessus de la gorge du torrent | très rare (« très fragile ») |
+
+Pas autour de l'Aberu : le **miel rouge** et la **plume d'alcyon** viennent de loin (le continent du Kalifa, les côtes) : on les **achète** ; le **lupin flamboyant**, les **papouilles**, l'**hellebord** attendent leur milieu (Q29) ; le **grès d'Épard** est une roche, pour le mineur.
+Les trois plantes du paquetage de départ (arnica, gentiane, millepertuis, M3-1) sont des propositions sans composants : Q31 c.
+
+## 7. Hors champ pour cette fiche
+
+- Ce qu'il y a dans les plantes et ce qu'on en fait : fiche **alchimiste** (suivante de C-7a), puis **cuisinier**.
+- Cultiver (un potager, des semis) : avec posséder (C-7b, M10).
+- Les parties d'animaux : fiche **chasseur**. Les roches : fiche **mineur**.
+- Vendre ses plantes : commerce (C-3).
+
+## Ce que M4 en tirerait (pour le découpage, M4-0)
+
+Dans l'ordre : dessins au sol des six plantes de l'Aberu (fleurie, cueillie, en fruit) ; fiches d'objets par partie (14 objets environ) et icônes ; section `[plantes]`, E Cueillir, choix de la partie, outil, repousse sauvegardée ; plante inconnue et herbier dans le carnet ; qualité et fraîcheur ; séchoir. Chaque étape a son test.

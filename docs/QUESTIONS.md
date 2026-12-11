@@ -1,10 +1,30 @@
 # Questions ouvertes
 
-Version : 0.23.0 — 2026-12-10
+Version : 0.24.0 — 2026-12-11
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q29 — Le grand livre : quelques graphies
+En structurant `notes/alchemie` (`docs/monde/alchimie.md`), j'ai retenu des graphies provisoires ; corrige celles qui ne vont pas :
+- **Philipenne** : écrit aussi « Phillipenne » (belladone) et « Phillienne » (racine de belladone). Un seul composant, ou deux (ou trois) ?
+- **lupin flamboyant** : la note dit « lupine flamboyant » puis « le lupin flamboyante ».
+- **Hellebord** (l'hellébore ?), **Papouilles**, **grès d'Épard** : des noms sans fiche ; « Épard » est-il un lieu (majuscule) ?
+- **forelle à tête bleue** : rangée dans les champignons (« fongique »), c'est bien ça ?
+- **bruyère de Fernouille** : Fernouille, un lieu (majuscule) ?
+*Bloque : rien (les noms provisoires servent ; on corrigera les objets s'il le faut).*
+
+### Q30 — Le Ȼ : que mesure-t-il ?
+« Soladune Ȼ 1 » : est-ce une **concentration** (comme un degré), une **dose** contenue dans une partie cueillie, ou autre chose ? Je propose : la quantité de composant dans **une** partie cueillie de qualité moyenne ; la qualité de la cueillette la multiplie (×0,5 à ×1,5, `docs/mecaniques/botanique.md` § 4), et l'alchimiste la concentre. Et le Lumel de la plume d'alcyon, ramène-t-il aussi au pied d'une aubépine (ou au nid de l'oiseau) ?
+*Bloque : la fiche alchimiste (suivante de C-7a), pas la botanique.*
+
+### Q31 — Botanique : trois choix de la fiche
+Dans `docs/mecaniques/botanique.md` (proposée) :
+- (a) une plante **jamais identifiée** s'appelle « Fleur inconnue (bleu sombre) » jusqu'à ce qu'on la reconnaisse (jet, livre, PNJ, ou à force d'en cueillir) ; sinon, plus simple : toutes les plantes portent leur nom dès le début, et l'identification ne sert qu'à connaître leurs usages. Je penche pour la première : c'est le métier de botaniste, et l'exploration y gagne.
+- (b) **une racine arrachée tue la plante** (elle ne repousse pas) : choisir entre la fleur maintenant et la racine pour toujours.
+- (c) les trois plantes du paquetage de départ (**arnica, gentiane, millepertuis**, inventées en M3-1, sans composants) : je les garde comme plantes « communes » de Geberg, et tu leur donnes des composants quand tu veux ; ou je les remplace par des plantes du grand livre (muguet, forelle, bruyère).
+*Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « on garde » pour (c).*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.

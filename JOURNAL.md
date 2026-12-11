@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.42.0 — 2026-12-10
+Version : 0.43.0 — 2026-12-11
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-11 — W-6 Grand livre des ingrédients et C-7a fiche botaniste (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 10 à 1 h 24, avec sa PR #43) ; une PR en attente (#43, M3-10, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Q28 déjà traitée par #43. M3 fini, M4 attend les fiches de métier : lot de documentation, sans code. `docs/monde/alchimie.md` (12 ingrédients, 13 composants, effets déduits marqués *proposé*), glossaire (25 noms) ; fiche `docs/mecaniques/botanique.md` *proposée* ; D-056 ; Q29 à Q31.
+- Appris / piégeux : #43 touche aussi `ROADMAP.md`, `QUESTIONS.md`, `DECISIONS.md`, `JOURNAL.md`, `MECANIQUES.md` : les lignes de version et les têtes de fichier entreront en conflit ; fusionner `main` dans la branche après la fusion de #43 (D-055 est pris par #43, d'où D-056 ici). « Aubépine » est féminin. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : fiche alchimiste (C-7a), qui attend Q30 ; ou, si la fiche botaniste est fusionnée, découper M4 (M4-0) en commençant par la cueillette.
 
 ## 2026-12-10 — M3-10 Permission limitée à l'objet dit (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte (#41 et #42 fusionnées) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/`. Antoine a répondu à Q28 dans `QUESTIONS.md` (option b, coffres accessibles sauf fermés à clé, crochetage plus tard) : réponse appliquée d'abord, en M3-10 (nouvelle tâche de M3). Permission en compte par coffre et par objet, consommée à chaque prise ; fenêtre du coffre ligne par ligne (« Prendre » / « Voler », « 1 permis », « Tout voler ») ; `~ permets carte x,y objet [N]` ; forgeron : un fer ; options de capture `--permit` et `--chest-row` ; tests de M3-8 étendus ; D-055 ; serrures et crochetage → Idées et Plus tard.
