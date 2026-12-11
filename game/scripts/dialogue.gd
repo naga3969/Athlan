@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name Dialogue
 extends RefCounted
 ## Dialogues (M2-3, D-031, D-034) : lecture d'un fichier `game/dialogues/<pnj>.txt` et
@@ -16,7 +16,7 @@ extends RefCounted
 ##   [si lieu carte x,y r]        le héros est sur cette carte, à r cases au plus de x,y (M3-6)
 ##   [si quete:pommes:rapporter]  les faits peuvent contenir « : » et « , » (faits posés par le jeu)
 ##   ~ quete pommes               commence la quête `game/quetes/pommes.txt` (M3-6)
-##   ~ permets auberge 75,30      le personnage permet au héros de se servir dans ce coffre (M3-8)
+##   ~ permets auberge 75,30 fer_a_cheval 1   le personnage permet d'y prendre cet objet, ce nombre (M3-8, M3-10)
 ##   # …                          commentaire
 ##
 ## Utilisation : `var d := Dialogue.load_file(path)`, puis `d.start()`, et `d.step()` rend
@@ -62,7 +62,8 @@ static func _regexes() -> void:
 			"\\[\\s*si\\s+(non\\s+)?(?:lieu\\s+([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)(?:\\s+(\\d+))?"
 			+ "|a\\s+(?:(\\d+)\\s+)?([A-Za-z0-9_]+)|([A-Za-z0-9_:,]+))\\s*\\]")
 		_fact_re = RegEx.create_from_string("^[A-Za-z0-9_]+$")
-		_permit_re = RegEx.create_from_string("^([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)$")
+		_permit_re = RegEx.create_from_string(
+			"^([A-Za-z0-9_]+)\\s+(\\d+)\\s*,\\s*(\\d+)\\s+([A-Za-z0-9_]+)(?:\\s+(\\d+))?$")
 
 
 static func load_file(p_path: String) -> Dialogue:
@@ -140,10 +141,19 @@ static func parse(text: String) -> Dialogue:
 			var pw := line.substr(1).strip_edges().trim_prefix("permets").strip_edges()
 			var pm := _permit_re.search(pw)
 			if pm == null:
-				d.errors.append("ligne %d : « ~ permets carte x,y » attendu" % n)
+				d.errors.append("ligne %d : « ~ permets carte x,y objet [nombre] » attendu" % n)
+				continue
+			if not ItemDB.has(pm.get_string(4)):
+				d.errors.append("ligne %d : objet inconnu « %s » (voir game/objets/)" % [n, pm.get_string(4)])
+				continue
+			var pn := 1 if pm.get_string(5).is_empty() else int(pm.get_string(5))
+			if pn <= 0:
+				d.errors.append("ligne %d : « ~ permets » : nombre au moins 1" % n)
 				continue
 			e["kind"] = "permit"
 			e["key"] = WorldItems.key(pm.get_string(1), Vector2i(int(pm.get_string(2)), int(pm.get_string(3))))
+			e["id"] = pm.get_string(4)
+			e["n"] = pn
 		elif line.begins_with("~"):
 			var words := line.substr(1).strip_edges().split(" ", false)
 			if words.size() != 2 or not words[0] in ["retiens", "oublie"] or not _fact_re.search(words[1]):
@@ -379,7 +389,7 @@ func step() -> Dictionary:
 			"quest":
 				Quests.start(e["quest"])
 			"permit":
-				WorldItems.permit(e["key"])
+				WorldItems.permit(e["key"], e["id"], e["n"])
 	return {"kind": "end"}
 
 

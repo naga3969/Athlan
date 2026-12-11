@@ -1,4 +1,4 @@
-# version 0.10.0
+# version 0.10.1
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -163,12 +163,13 @@ func place(p_map: String, p_cell: Vector2i) -> void:
 
 
 ## Relit le propriétaire du coffre : une permission (M3-8, `~ permets`) peut arriver en cours de
-## partie ; l'invite repasse alors de « Voler » en rouge à l'ordinaire. Appelé par Interaction.
+## partie ; tant qu'il reste un objet permis, l'invite n'est pas rouge (M3-10 : le reste du coffre
+## se vole toujours, la fenêtre le dit objet par objet). Appelé par Interaction.
 func refresh_owner() -> void:
 	if container_key.is_empty():
 		return
 	owner_name = WorldItems.container_owner(container_key)
-	if owner_name.is_empty():
+	if owner_name.is_empty() or WorldItems.permitted(container_key):
 		interact.erase("danger")
 	else:
 		interact["danger"] = true
