@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-12
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-12 — W-1 Empire, vue d'ensemble et W-3 Croyances (séance planifiée, 13 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 10 h, avec sa PR #46) ; deux PR en attente (#45, #46, sans commentaire) : limite atteinte, donc tâche indépendante (piste W, D-028). `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses d'Antoine à Q29–Q31 sur `main` sont déjà appliquées dans #45. `regions.md` § L'Empire catharin, `villes/cathare.md`, `croyances.md`, 41 noms au glossaire ; D-059 ; Q35 à Q37.
+- Appris / piégeux : le passage « Le palais impérial » de `notes/Empire` contredit la chronologie (quinze siècles, empereurs inconnus, duché de Morneval) : ne rien en tirer de daté. Les îles de Cathare portent le nom des trois sœurs (Ombline, Falaine, Astaire), mais leurs bâtiments diffèrent entre deux passages. Comme #45 et #46, cette PR touche `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md` et le glossaire (#45) : après la fusion des autres, fusionner `main` et garder toutes les entrées. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : M4-2 (reconnaître et herbier) quand #46 est fusionnée ; sinon, si deux PR attendent encore, W-2 (les 13 autres duchés) ou W-4 (histoire).
 
 ## 2026-12-11 — W-6 Grand livre des ingrédients et C-7a fiche botaniste (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 10 à 1 h 24, avec sa PR #43) ; une PR en attente (#43, M3-10, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Q28 déjà traitée par #43. M3 fini, M4 attend les fiches de métier : lot de documentation, sans code. `docs/monde/alchimie.md` (12 ingrédients, 13 composants, effets déduits marqués *proposé*), glossaire (25 noms) ; fiche `docs/mecaniques/botanique.md` *proposée* ; D-056 ; Q29 à Q31.

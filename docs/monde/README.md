@@ -1,6 +1,6 @@
 # Bible du monde
 
-Version : 0.3.0 — 2026-12-11
+Version : 0.4.0 — 2026-12-12
 
 Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`).
 
@@ -14,9 +14,10 @@ Version structurée de l'univers d'Athlan, construite à partir des notes d'Anto
 
 | Fichier | Contenu |
 |---|---|
-| `regions.md` | Géographie, climat, ambiance visuelle de chaque région |
+| `regions.md` | L'Empire (territoire, duchés, organisation, rangs de noblesse) ; géographie, climat, ambiance visuelle de chaque région |
 | `peuples.md` | Cultures, apparence, langues, rapports entre peuples |
-| `villes/` | Un fichier par lieu important |
+| `villes/` | Un fichier par lieu important (`cathare.md` : la capitale et le palais) |
+| `croyances.md` | Les cinq régions de croyance, l'Ancien, le Protecteur |
 | `histoire.md` | Chronologie et grands événements |
 | `monnaie.md` | Les pièces de l'Empire et leur valeur |
 | `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants |

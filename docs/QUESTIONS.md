@@ -1,10 +1,28 @@
 # Questions ouvertes
 
-Version : 0.24.0 — 2026-12-11
+Version : 0.25.0 — 2026-12-12
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q35 — L'Empire : frontières, hiérarchie et graphies
+En structurant la vue d'ensemble de l'Empire (`docs/monde/regions.md`, W-1) :
+- **Frontières** : la note dit « de l'océan Sempitique à l'ouest à la mer Esquissienne à l'est et au sud est au nord elle est bordée par les monts de Talem et la Trève (un bras de mer) au nord l'imposante chaîne des Moyard ». J'ai compris : **au sud** (et sud-est), les monts de Talem et la Trève ; **au nord**, les Moyard. C'est bien ça ?
+- **Hiérarchie** : l'en-tête dit « empereur → duc → seigneur → comte », le tableau détaillé met le comte (haute noblesse, sous le duc) **au-dessus** du seigneur (basse noblesse). J'ai retenu le tableau détaillé. Et le banneret : sous les ordres de qui ?
+- **Graphies retenues** (provisoires, au glossaire) : océan **Sempitique** (« sepitique » une fois), mer **Esquissienne** (« esquissiene »), la **Trève** (« trêve » une fois), **Tyrole** (« tyrol », « tyrl »), **Barabanthe** (« barabante », « barbante »), **Molen** (« molan »), **Hensten** (« hensen »).
+*Bloque : rien (les graphies provisoires servent).*
+
+### Q36 — Cathare : les îles et le texte du palais
+En faisant la fiche de la capitale (`docs/monde/villes/cathare.md`) :
+- **Les îles** : le paragraphe « La capitale » met la forteresse sur la plus grande, **les ambassades sur l'île du milieu** et l'école des Muses sur la plus petite ; celui de la fondation fait bâtir à Ombline, sur la plus petite, **l'académie des Muses et le quartier des ambassades**, et à Falaine, sur l'île centrale, le quartier d'or, la guilde marchande et le grand marché « sur la rive côté Cathare ». Lequel garder ? Le quartier d'or est-il sur l'île centrale ou sur la rive ouest ?
+- **Le texte du palais** semble venir d'ailleurs : « quinze siècles d'histoire », une verrière de quatre siècles, l'impératrice Eleonor II (il y a deux siècles), les empereurs Théodoric le Conciliateur et Maximilien Ier, la pierre du « duché de Morneval » (pas parmi les quatorze), le palais « sur les hauteurs nord-est ». Or l'Empire a un peu plus de cent ans et cinq empereurs. Je propose de garder la description des lieux (enceintes, salles, fêtes, Griffe pourpre, griffon bicéphale) et de **retirer ou réécrire les dates et les noms** ; ou bien le palais est-il plus ancien que l'Empire (bâti par les ducs de Corante, puis agrandi) ?
+- « la griffe Pourpres » : **la Griffe pourpre** (retenu) ou « les Griffes pourpres » ?
+*Bloque : rien tant qu'on ne dessine pas Cathare ; les points douteux sont marqués « à ne pas prendre pour base » dans la fiche.*
+
+### Q37 — Croyances : les dieux
+En faisant `docs/monde/croyances.md` (W-3) : la note nomme le **dieu protecteur** de Barabanthe (« l'ordre de protecteur ») et **l'Ancien**. Le premier s'appelle-t-il « le Protecteur », ou a-t-il un nom ? Que veut dire, pour l'Ancien, « ses prêtres ont perdu le contact avec son domaine » : il ne répond plus, ou son domaine (un lieu) est perdu ? Et qui prie-t-on à Crest-Ogel (la chapelle viendra en M7) : l'Ancien, ou une croyance moyard, ou les deux ?
+*Bloque : rien maintenant ; la chapelle de Crest-Ogel (M7) en dépend.*
 
 ### Q29 — Le grand livre : quelques graphies
 En structurant `notes/alchemie` (`docs/monde/alchimie.md`), j'ai retenu des graphies provisoires ; corrige celles qui ne vont pas :

@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-12
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-059 — L'Empire et ses croyances structurés ; une fiche `croyances.md` (W-1, W-3, 2026-12-12)
+- **Lot de documentation** : deux PR attendent une relecture (#45 fiche alchimiste, #46 cueillette, sans commentaire) ; la règle (CLAUDE.md § 3, D-028) laisse la piste W. W-1 puis W-3, même source (`notes/Empire`), aucun fichier commun avec #45 et #46 sauf le glossaire et les fichiers de suivi.
+- **Où va quoi** : la vue d'ensemble (territoire, duchés, organisation, noblesse) dans `regions.md`, comme prévu ; la capitale et le palais dans `villes/cathare.md` ; les croyances dans une **fiche à part**, `croyances.md`, plutôt que dans `peuples.md` : elles se rangent par régions et non par peuples, et la chapelle de Crest-Ogel (M7) la consultera seule.
+- **Le texte du palais** contredit la chronologie (quinze siècles, empereurs et duché inconnus) : les lieux sont repris, les dates et les noms sont signalés « à ne pas prendre pour base » et posés en Q36, sans rien trancher. Même chose pour les îles de Cathare, décrites de deux façons.
+- **Hiérarchie** : le tableau détaillé de la note est retenu contre son en-tête résumé (Q35) ; « compte » est lu « comte » / « comté ».
+- Les numéros Q32 à Q34 et D-057, D-058 sont pris par #45 et #46 : d'où Q35 à Q37 et D-059.
+- **Remis en cause si** Antoine répond autrement à Q35 à Q37.
 
 ## D-056 — Le grand livre structuré ; la fiche botaniste dans `docs/mecaniques/` (W-6, C-7a, 2026-12-11)
 - **Lot de documentation** : M3 étant fini, une PR en attente (#43, sans retour), et M4 attendant les fiches de métier (C-7a), je fais W-6 puis la fiche botaniste, qui en dépend (ses plantes sont celles du grand livre). M4 n'est pas découpé avant la fusion de la fiche : on découperait sur une mécanique non validée.
