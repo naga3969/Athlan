@@ -1,4 +1,4 @@
-# version 0.22.0
+# version 0.23.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -160,6 +160,12 @@ func load_map(m: MapData) -> void:
 		jp.setup(t["name"])
 		jp.position = m.cell_to_feet(t["cell"])
 		world.add_child(jp)
+	# Plantes à cueillir (M4-1), section [plantes] : sur pied ou cueillies selon la partie.
+	for c: Vector2i in m.plants:
+		var pl := Plant.new()
+		pl.setup_plant(m.plants[c], m.id, c)
+		pl.position = m.cell_to_feet(c)
+		world.add_child(pl)
 	# Objets au sol (M3-3) : ceux de la carte et ceux qu'on a jetés, tels que la partie les a laissés.
 	var per_cell := {}
 	for pile: Dictionary in WorldItems.ground(m.id):
@@ -180,6 +186,7 @@ func load_map(m: MapData) -> void:
 	day_night = DayNight.new()
 	day_night.indoor = m.interior  # M2-6 : ni soleil ni ciel sous un toit, le jour entre par les fenêtres
 	add_child(day_night)
+	Plants.clock = day_night  # M4-1 : la repousse se compte en heures de jeu
 	clock = ClockHud.new()
 	clock.setup(day_night)
 	add_child(clock)

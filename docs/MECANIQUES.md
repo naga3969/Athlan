@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.27.0 — 2026-12-11
+Version : 0.28.0 — 2026-12-12
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -50,7 +50,7 @@ Les fiches de métier sont longues : chacune a son fichier (D-056).
 
 | Métier | Fiche | État |
 |---|---|---|
-| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | *proposée* (2026-12-11, PR claude/c7a-botanique) ; Q31 |
+| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1, PR claude/m4-cueillette) ; à venir : reconnaître et herbier (M4-2), qualité et fraîcheur (M4-3), plantes rares (M4-4) |
 | Alchimiste | — | à rédiger après la botanique ; ingrédients : `docs/monde/alchimie.md` |
 | Pêcheur, cuisinier, chasseur, forgeron, mineur… | — | à rédiger (C-7a) |
 

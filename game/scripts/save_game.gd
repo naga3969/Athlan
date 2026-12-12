@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name SaveGame
 extends RefCounted
 ## Sauvegarde de la partie (M3-5, MECANIQUES § Sauvegarde) : tout l'état de jeu dans un fichier
@@ -46,6 +46,7 @@ static func capture(main: Node) -> Dictionary:
 		"inventory": Inventory.hero().to_dict(),
 		"world": WorldItems.to_dict(),
 		"quests": Quests.to_dict(),  # M3-6 ; absent d'une sauvegarde plus ancienne : aucune quête
+		"plants": Plants.to_dict(),  # M4-1 ; absent d'une sauvegarde plus ancienne : tout est sur pied
 	}
 
 
@@ -123,6 +124,7 @@ static func restore_state(d: Dictionary) -> PackedStringArray:
 	WorldItems.from_dict(d["world"])
 	var quests = d.get("quests", {})
 	Quests.from_dict(quests if quests is Dictionary else {})
+	Plants.from_dict(d.get("plants", {}))
 	return dropped
 
 

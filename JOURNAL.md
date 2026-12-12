@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-12
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-12 — M4-0 Découpage de M4 et M4-1 Plantes au sol et cueillette (séance planifiée, 9 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 1 h 24, avec sa PR #45) ; une PR en attente (#45, fiche alchimiste, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses d'Antoine à Q29–Q31 sont déjà appliquées dans #45. M4 découpé (dix tâches) ; M4-1 codée : espèces en texte, dessins sur pied et cueillis, `[plantes]`, E Cueillir avec choix de la partie, outil, repousse sauvegardée, houlette ; 5 tests (185) ; D-058, Q34 (Q32 et Q33 sont pris par #45).
+- Appris / piégeux : #45 touche `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md`, `MECANIQUES.md` : les lignes de version et la ligne « Botaniste » du tableau des métiers entreront en conflit ; après la fusion de l'une, fusionner `main` dans l'autre (garder les deux entrées). Une plante est un `Prop` à deux états (`opened`), sans `place()` (sinon elle deviendrait un coffre). Interaction lit `interact` **après** `on_activate()` : le modifier sur place, ne pas le remplacer. `GODOT` ne survit pas d'un appel shell à l'autre : le réexporter. Capture d'une cueillette : `tools/capture.sh … 1496,686 --face=up --interact --talk=1 --notice` (muguet de la forêt du sud).
+- Prochaine étape : M4-2 (reconnaître et herbier), puis M4-3 (qualité et fraîcheur, qui demande des objets à état dans l'inventaire) ; M4-5 dès que la fiche alchimiste est fusionnée.
 
 ## 2026-12-11 — W-6 Grand livre des ingrédients et C-7a fiche botaniste (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 10 à 1 h 24, avec sa PR #43) ; une PR en attente (#43, M3-10, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Q28 déjà traitée par #43. M3 fini, M4 attend les fiches de métier : lot de documentation, sans code. `docs/monde/alchimie.md` (12 ingrédients, 13 composants, effets déduits marqués *proposé*), glossaire (25 noms) ; fiche `docs/mecaniques/botanique.md` *proposée* ; D-056 ; Q29 à Q31.

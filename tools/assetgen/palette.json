@@ -1,5 +1,5 @@
 {
-  "_version": "0.14.0",
+  "_version": "0.15.0",
   "_doc": "Charte DA appliquée par le générateur. Toute couleur d'asset doit venir d'ici. Voir docs/DA.md.",
   "pixel": {
     "cell": 16,
@@ -199,6 +199,24 @@
     "item_gold": "#cfa03c",
     "item_gold_dark": "#866021",
     "item_obsidian": "#1b1920",
-    "item_obsidian_light": "#4d4a5c"
+    "item_obsidian_light": "#4d4a5c",
+    "plant_stem": "#4f5f2c",
+    "plant_stem_cut": "#8a8452",
+    "plant_white": "#d8d2bc",
+    "plant_heather": "#353e7a",
+    "plant_heather_light": "#5664a6",
+    "plant_bell_purple": "#5e3a56",
+    "plant_bell_purple_light": "#87597a",
+    "plant_berry": "#1c1822",
+    "plant_berry_shine": "#6e6a86",
+    "plant_orange": "#c47a32",
+    "mushroom_stem": "#c9bea2",
+    "mushroom_gill": "#8e826a",
+    "mushroom_blue": "#4a5f9c",
+    "mushroom_blue_light": "#7c90c4",
+    "mushroom_widow": "#4c3d3a",
+    "mushroom_widow_light": "#7a6660",
+    "item_root": "#8c6c48",
+    "item_root_light": "#b8956a"
   }
 }

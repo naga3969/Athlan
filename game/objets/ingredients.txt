@@ -1,5 +1,8 @@
-# Ingrédients — plantes de départ (M3-1). Noms, poids, valeurs et descriptions proposés ;
-# leurs composants viendront avec la botanique et l'alchimie (C-7).
+# Ingrédients — plantes de départ (M3-1) et parties cueillies (M4-1). Noms, poids, valeurs et
+# descriptions proposés ; un objet par partie de plante (docs/mecaniques/botanique.md § 2) ;
+# leurs composants : docs/monde/alchimie.md (ils viendront dans les fiches avec l'alchimie, M4-5).
+# Les trois premières sont aussi la fleur cueillie de leur plante (game/plantes/geberg.txt).
+# Les champignons portent `plante` (le sac à herbes les prend) et `champignon`.
 # Format : LISEZMOI.md
 
 == arnica
@@ -22,3 +25,59 @@ poids : 0,05
 valeur : 2 piastres
 types : plante
 Des grappes de fleurs jaunes aux feuilles piquées de points clairs quand on les tient au jour.
+
+== muguet_fleur
+nom : Fleurs de muguet
+poids : 0,02
+valeur : 3 piastres
+types : plante
+Une hampe de clochettes blanches au parfum entêtant. On dit qu'elles portent chance à qui les cueille.
+
+== muguet_feuille
+nom : Feuilles de muguet
+poids : 0,03
+valeur : 1 piastre
+types : plante
+Deux grandes feuilles lisses, en fer de lance, d'un vert profond.
+
+== forelle
+nom : Forelle à tête bleue
+poids : 0,05
+valeur : 2 piastres
+types : plante, champignon
+Un petit champignon au chapeau bleu, qui pousse par trois ou quatre dans l'herbe des prés et des lisières.
+
+== bruyere
+nom : Brins de bruyère
+poids : 0,05
+valeur : 2 piastres
+types : plante
+Des tiges de bruyère de Fernouille, aux fleurs d'un bleu presque noir. Mises en pâte, elles referment les plaies.
+
+== belladone_fleur
+nom : Fleurs de belladone
+poids : 0,02
+valeur : 2 piastres
+types : plante
+Des clochettes pourpres et ternes, veinées de sombre.
+
+== belladone_fruit
+nom : Baies de belladone
+poids : 0,03
+valeur : 4 piastres
+types : plante
+Des baies noires et luisantes, douceâtres. Vingt suffisent à tuer un homme : surtout, ne pas y goûter.
+
+== belladone_racine
+nom : Racine de belladone
+poids : 0,1
+valeur : 5 piastres
+types : plante
+Une racine épaisse et brune, qui sent la terre humide.
+
+== pied_de_veuf
+nom : Pied de veuf
+poids : 0,05
+valeur : 2 deniers
+types : plante, champignon
+Un champignon au chapeau brun-noir sur un pied blafard. Son poison tue s'il touche une coupure : le tenir avec soin.

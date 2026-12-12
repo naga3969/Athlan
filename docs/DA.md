@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.35.0 — 2026-12-09
+Version : 0.36.0 — 2026-12-12
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -61,6 +61,14 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Un **noyau sombre** sous le feuillage : les trous laissent voir l'ombre intérieure et des **branches**. Les étages d'un conifère recouvrent le haut de l'étage du dessous.
 - **Ombre portée** en forme de la couronne, projetée vers la droite, posée au pied de l'arbre, bords tramés.
 - Les arbres ne se balancent pas (le balancement par sommets déformerait aussi le tronc) ; l'animation du feuillage viendra avec l'ambiance vivante (M1-9).
+
+### Plantes à cueillir *(proposé en M4-1, à valider par la fusion de la PR)*
+
+- Une plante qu'on cueille a **son dessin au sol** (Q24), distinct des fleurs semées par le shader de l'herbe : une touffe d'environ **une case** (22 × 24 px), sauf la belladone, haute de 1,5 à 2 m (≈ 2 cases et demie). On passe à travers ; les tiges se balancent un peu au vent.
+- Ce qu'on peut cueillir **se voit** : clochettes blanches du muguet, chapeaux bleus de la forelle, fleurs bleu-noir de la bruyère, clochettes pourpres et baies noires de la belladone, capitules jaune-orangé de l'arnica, trompettes bleues de la gentiane, bouquets jaunes du millepertuis, chapeau brun-noir du pied de veuf. La couleur de la fleur est la **tache vive** (la palette réserve les couleurs vives aux points d'intérêt).
+- **Cueillie** : même toile, tiges coupées net (un pixel clair `plant_stem_cut` au bout), quelques feuilles basses ; le pied seul pour un champignon. Elle garde ce dessin jusqu'à ce que **tout** ait repoussé.
+- Lumière du haut à gauche sur chaque feuille, fleur ou baie ; contour d'ombre léger (25 %), pour ne pas noyer les fleurs d'un pixel. Couleurs `plant_*`, `mushroom_*`, `item_root*` ajoutées à la palette (0.15.0).
+- Relu en jeu : les fleurs se lisent dans le pré ; le muguet se perd un peu dans le sous-bois chargé de la forêt (c'est presque voulu : on le cherche) ; à revoir à la passe de DA de M4.
 
 ## Sols *(proposé en M1-2b, à valider par la fusion de la PR)*
 

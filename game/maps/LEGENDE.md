@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.22.0
+# Légende des cartes — version 0.23.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -92,6 +92,10 @@ Une ligne par case, `x,y : objet n, objet n` : des objets posés par terre au d�
 Une ligne par case, `x,y : qui` : le coffre ou les objets au sol de cette case appartiennent à quelqu'un (un mot libre, le rôle du PNJ : `palefrenier`). L'invite passe alors en rouge et dit « Voler » ; chaque prise est retenue (faits `vole:<qui>` et `vole:<carte>:x,y`). La carte est refusée si la case n'a ni coffre ni objet au sol. Un propriétaire peut ensuite **permettre** au héros de se servir dans son coffre, par un dialogue (`~ permets carte x,y`, M3-8) : on y prend alors sans voler.
 
 Les coffres et les objets au sol d'une carte ne sont lus qu'à sa **première visite** dans la partie : ensuite, c'est ce que le joueur en a fait qui compte (D-047).
+
+## [plantes] (facultatif, M4-1)
+
+Une ligne par plante qu'on cueille, `x,y : espèce` (identifiant d'une fiche de `game/plantes/`, voir son `LISEZMOI.md`). La case doit être franchissable, sans objet du calque `[objets]`, sans autre plante, et pas celle du départ. La plante est dessinée sur pied, puis cueillie (tiges coupées) jusqu'à ce que tout ait repoussé ; on passe à travers. E Cueillir. La carte est refusée si une ligne est mal écrite, nomme une espèce inconnue ou tombe sur une case prise. Ce qui a été cueilli, et quand, est gardé par la partie (et la sauvegarde), pas par la carte.
 
 ## [portes] (facultatif, M2-5)
 
