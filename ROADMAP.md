@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.47.0 — 2026-12-11
+Version : 0.48.0 — 2026-12-12
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -210,6 +210,30 @@ Fiche proposée : `MECANIQUES.md` § « Inventaire et objets » (C-6, validée p
 - [x] M3-10 **Permission limitée à ce qui est dit** (réponse d'Antoine à Q28 : option b) : `~ permets carte x,y objet [N]` ne permet que cet objet et ce nombre ; le reste du coffre se vole toujours (invite, verbe et message par objet) ; la permission se consomme et se sauvegarde.
   *Fin : tests (permission lue avec objet et nombre, erreurs signalées ; prendre l'objet permis n'est pas un vol, en prendre un de plus ou un autre objet l'est ; aller-retour de sauvegarde) ; quête « Le fer de la jument » rejouée ; captures de la fenêtre du coffre (objet permis, objet volé).*
   *Fait (PR claude/m3-permission-objet) : `WorldItems.permit(clé, objet, n)`, `allowance`, `use_allowance`, `is_theft`, permissions sauvegardées (`allowances`) ; `~ permets carte x,y objet [N]` (objet inconnu, nombre nul : signalés) ; fenêtre du coffre : verbe par ligne, mention « permis » / « 1 permis », « Tout voler » s'il reste du non-permis, message « Tu prends … et en voles N » ; invite rouge de nouveau quand tout le permis est pris ; forgeron : un fer ; options de capture `--permit`, `--chest-row` ; tests de M3-8 étendus (180 au total) ; D-055.*
+
+## M4 — Métiers et récolte
+
+Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres fiches de métier de C-7a à mesure qu'elles sont fusionnées (alchimiste : PR #45, *proposée*). Ordre : la **cueillette** d'abord (seule fiche validée, et toutes les autres en dépendent : l'alchimie et la cuisine transforment ce qu'on cueille), par étapes qui ont chacune leur test ; puis l'alchimie simple dès que sa fiche est fusionnée ; la pêche, le bois et la pierre, la cuisine attendent leur fiche ; vendre ferme la boucle. Le découpage des tâches après M4-4 se précisera avec les fiches (D-058).
+
+- [x] M4-0 **Découpage de M4**.
+  *Fin : tâches M4-1 à M4-10 écrites avec leur critère de fin ; dépendances aux fiches de C-7a notées.*
+  *Fait (PR claude/m4-cueillette) : dix tâches, la cueillette en quatre étapes d'abord, les autres métiers après leur fiche ; D-058.*
+- [x] M4-1 **Plantes au sol et cueillette** : fiches d'espèces en texte (`game/plantes/*.txt` : nom, dessin, parties et objet de chaque partie, danger) avec leur `LISEZMOI.md` ; dessins au sol des plantes qu'on peut poser autour de l'Aberu, **sur pied** et **cueillie** (muguet, forelle à tête bleue, bruyère de Fernouille, belladone, pied de veuf, arnica, gentiane, millepertuis) ; section `[plantes]` des cartes (`x,y : espèce`) ; **E Cueillir**, choix de la partie quand plusieurs sont mûres ; l'**outil** selon la partie (fiche § 2 : tige à la faucille, racine à la houlette, objet nouveau) ; un objet par partie, avec son icône ; **repousse** en jours de jeu (fleur, feuille, tige 3 ; fruit 5 ; racine 10, Q31 b), sauvegardée ; quelques plantes posées sur la carte de l'Aberu *(proposé)*.
+  *Fin : tests (lecture d'une fiche d'espèce, ligne fautive refusée ; plante de carte inconnue refusée ; cueillir donne l'objet, l'outil manquant refuse, la plante repousse au bout de ses jours ; aller-retour de sauvegarde) ; captures d'une plante sur pied et cueillie, jour, crépuscule, nuit.*
+  *Fait (PR claude/m4-cueillette) : `PlantDB` (fiches `game/plantes/geberg.txt`, huit espèces, `LISEZMOI.md`), `Plants` (repousse par partie en heures de jeu, sauvegardée sous `plants`), `Plant` (dessin sur pied ou cueilli, E Cueillir, choix de la partie, outil, un quart d'heure de jeu, fait `cueilli:<espèce>`, invite rouge « Cueillir sans gants » pour le pied de veuf) ; choix sans dialogue dans `Interaction` (`choices`, `on_choose`) ; section `[plantes]` (18 plantes autour de l'Aberu *(proposé)*) ; 16 dessins (`tools/assetgen/plants.py`, palette 0.15.0) ; 8 objets de parties et la houlette, avec icônes ; une houlette oubliée près des belladones ; 5 tests (185 au total) ; D-058, Q34.*
+  *Reste pour plus tard : la qualité selon l'outil (M4-3) ; le héros qui s'accroupit ; la sève (fiole) ; les gants (M4-4).*
+- [ ] M4-2 **Reconnaître et l'herbier** (fiche § 3, Q31 a) : plante jamais identifiée affichée par sa description (« fleur bleu sombre ») et cueillie en « Fleur inconnue (bleu sombre) » ; identification **une fois pour toutes**, qui renomme aussi ce qu'on porte ; Examiner un exemplaire cueilli **l'use** (jet de Botanique à 30 en attendant C-1) ; à force d'en cueillir ; onglet **Herbier** du carnet (J), à la première personne.
+  *Fin : tests (inconnue puis connue partout ; l'examen use l'exemplaire, réussi ou non ; la connaissance se sauvegarde) ; captures de l'herbier.*
+- [ ] M4-3 **Qualité et fraîcheur** (fiche § 4 et § 5) : qualité de 1 à 100 à la cueillette (compétence 30, outil, à la main −20), arrondie aux cinq paliers dans le sac ; une plante fraîche flétrit (fleurs 2 jours…), le sac à herbes double ce temps ; le **séchoir** à l'Aberu (une nuit, qualité −10, se garde). Demande des objets à état dans l'inventaire (piles par palier et fraîcheur).
+  *Fin : tests (palier selon l'outil ; flétrir au bout du temps ; sécher) ; captures du sac avec des paliers.*
+- [ ] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
+  *Fin : tests (plante rare invisible à l'invite puis repérée) ; captures de l'aubépine.*
+- [ ] M4-5 **Alchimie simple** (après la fusion de la fiche alchimiste, PR #45) : trousse, premiers gestes et préparations, grimoire ; découpage précis à la fusion.
+- [ ] M4-6 **Pêche** (après la fiche pêcheur de C-7a) : lancer chargé, ferrer, ramener (`MECANIQUES.md` § Idées « Pêche »), espèces du lac.
+- [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
+- [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
+- [ ] M4-9 **Vendre** : un acheteur pour les plantes et les préparations (l'aubergiste, un herboriste de passage *(proposé)*), à prix simples en attendant le commerce (C-3).
+- [ ] M4-10 **Passe de DA de M4** (D-029) : plantes, invites, herbier relus contre `DA.md`.
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
 

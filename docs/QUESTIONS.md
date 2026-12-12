@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.24.0 — 2026-12-11
+Version : 0.25.0 — 2026-12-12
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -28,6 +28,11 @@ Dans `docs/mecaniques/botanique.md` (proposée) :
 - (b) **une racine arrachée tue la plante** (elle ne repousse pas) : choisir entre la fleur maintenant et la racine pour toujours. non 
 - (c) les trois plantes du paquetage de départ (**arnica, gentiane, millepertuis**, inventées en M3-1, sans composants) : je les garde comme plantes « communes » de Geberg, et tu leur donnes des composants quand tu veux ; ou je les remplace par des plantes du grand livre (muguet, forelle, bruyère). alors il reste encore beaucoup de chose a inventer donc ce sont des exemples on peu rajouter des composant et inventer d'autre ingredient a volonté avec leur composant et leur effet. 
 *Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « on garde » pour (c).*
+
+### Q34 — Cueillette : deux choix faits en M4-1
+- (a) Le **plateau** au nord est une falaise **infranchissable** : la bruyère, l'arnica et la gentiane, que la fiche met « sur le plateau », poussent pour l'instant dans le **pré dégagé au débouché de la gorge**, juste en dessous. Veux-tu un **sentier qui monte sur le plateau** (un jour, M8) pour qu'on aille les y chercher ?
+- (b) Les **champignons** (forelle, pied de veuf) vont dans le **sac à herbes**, comme les plantes (je leur ai donné les deux étiquettes). Ou faut-il un sac, ou un panier, à part ?
+*Bloque : rien ; si tu ne dis rien, la fusion garde les deux choix.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.

@@ -1,8 +1,17 @@
 # Journal des décisions
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-12
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-058 — M4 découpé : la cueillette d'abord, par étapes ; les plantes en fiches de texte (M4-0, M4-1, 2026-12-12)
+- **Pourquoi M4 maintenant** : M3 est fini, une seule PR attend (#45, fiche alchimiste, sans retour) et la fiche botaniste est **validée** (fusion de #44, réponses à Q31 dans #45). Seule la cueillette a une fiche validée : M4 commence par elle, découpée en quatre étapes testables (plantes et cueillette, reconnaître et herbier, qualité et fraîcheur, plantes rares) ; l'alchimie, la pêche, le bois et la pierre, la cuisine sont des tâches qui attendent leur fiche ; vendre ferme la boucle.
+- **Les espèces en texte** (`game/plantes/*.txt`, comme les objets, les dialogues et les quêtes) : Antoine peut ajouter une plante sans code ; les règles communes (outil par partie, jours de repousse) sont dans `PlantDB`, une seule fois.
+- **Un dessin au sol à deux états** (sur pied, cueillie) par le mécanisme des objets qui s'ouvrent (`opened` dans `assetgen`) : même toile, même pivot ; la plante est « cueillie » dès qu'on a pris une partie, jusqu'à ce que tout ait repoussé (plus simple qu'un dessin par combinaison de parties).
+- **La repousse se compte en heures de jeu depuis le début** ((jour − 1) × 24 + heure), notée par partie au moment de la cueillette (`Plants`) ; rien ne tourne en tâche de fond, on compare à l'heure actuelle. La sauvegarde l'écrit sous `plants` ; une sauvegarde plus ancienne, sans cette clé, relit tout sur pied (pas de changement de format).
+- **Choix sans dialogue** : la boîte de texte savait montrer des réponses dans un dialogue ; une cible peut maintenant donner `choices` et `on_choose(i)` (Interaction), ce qui servira aussi au séchoir, à la trousse d'alchimie, etc.
+- **Laissé pour plus tard**, et dit dans la ROADMAP : la qualité (« à la main −20 ») attend M4-3, parce qu'elle demande des objets à état dans l'inventaire ; le héros ne s'accroupit pas encore ; la sève (couteau et fiole) attend une plante à sève ; les gants, le pied de veuf restant seulement signalé en rouge. Une **houlette** est posée par terre près des belladones, au bord du lac, pour qu'on puisse lever une racine dès M4-1.
+- **Remis en cause si** Antoine veut des plantes qui changent de dessin partie par partie, ou un autre rythme de repousse.
 
 ## D-056 — Le grand livre structuré ; la fiche botaniste dans `docs/mecaniques/` (W-6, C-7a, 2026-12-11)
 - **Lot de documentation** : M3 étant fini, une PR en attente (#43, sans retour), et M4 attendant les fiches de métier (C-7a), je fais W-6 puis la fiche botaniste, qui en dépend (ses plantes sont celles du grand livre). M4 n'est pas découpé avant la fusion de la fiche : on découperait sur une mécanique non validée.
