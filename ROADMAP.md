@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.47.0 — 2026-12-11
+Version : 0.48.0 — 2026-12-12
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -227,6 +227,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [x] C-6 **Inventaire** (préparation de M3) ; la partie « interactions » est rédigée dans `MECANIQUES.md` § « Vie du coin de monde » (M2-0).
   *Fait (PR claude/m3-decoupage) : fiche « Inventaire et objets » proposée dans `MECANIQUES.md` ; Q20, Q21.*
 - [ ] C-7a **Métiers et ressources à récolter** (demande d'Antoine, INBOX du 2026-12-05, **prochaine tâche de la piste C**)
+  *En cours (branche claude/c7a-alchimiste) : réponses à Q29 à Q31 appliquées au grand livre et à la fiche botaniste ; fiche alchimiste.*
   *Fait (PR claude/c7a-botanique) : fiche **botaniste** proposée, `docs/mecaniques/botanique.md` (plantes dessinées au sol, posées à la main puis par station, repousse, toujours la fin du printemps en attendant les saisons ; E Cueillir, choix de la partie, outil ; plante inconnue et herbier dans le carnet ; compétence Botanique : identifier, repérer, qualité qui multiplie les Ȼ ; fraîcheur et séchage ; six plantes du grand livre autour de l'Aberu) ; D-056 ; Q31. Suivante : fiche alchimiste.* : liste des métiers (herboriste, alchimiste, bûcheron, mineur, forgeron, chasseur, pêcheur, cuisinier…), les ressources de chaque milieu de Geberg (où, quand, avec quel outil, rareté), ce qu'on en fabrique, et le rôle des compétences dans la qualité. Prépare M4.
   *Fin : fiche « proposée » dans `MECANIQUES.md` (ou `docs/mecaniques/metiers.md` si elle est longue), questions ouvertes dans `QUESTIONS.md`.*
   *Précisions d'Antoine (INBOX du 2026-12-05) : un métier = une ou plusieurs compétences avec une mécanique propre ; botaniste, pêcheur, cuisinier, alchimiste (premier texte d'Antoine reçu le 2026-12-07), forgeron (à la *Kingdom Come: Deliverance II*), mineur, tailleur, bijoutier, chasseur (traque, qualité des animaux), et d'autres à proposer (`MECANIQUES.md` § Idées). Volumineux : sans doute une fiche par métier dans `docs/mecaniques/`, sur plusieurs séances (C-7a botanique et cueillette d'abord, puisque l'alchimie en dépend).*
