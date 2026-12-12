@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-12
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-12 — C-7a Réponses à Q29-Q31 et fiche alchimiste (séance planifiée)
+- Fait : aucune séance en cours, aucune PR ouverte (#43 et #44 fusionnées) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md`. Réponses appliquées (grand livre, fiche botaniste désormais validée, glossaire trié) ; fiche `docs/mecaniques/alchimiste.md` *proposée* ; trois composants inventés (Q31 c) ; D-057 ; Q32, Q33.
+- Appris / piégeux : la réponse « lupin et c'est un champi » contredit la note (arbuste) : sans doute un décalage d'une ligne avec la forelle, mais la règle du canon impose de demander (Q32). Le Ȼ étant une concentration, la quantité vient des **doses** : c'est la charge toxique (concentration × doses) qui rend vrais les « vingt fruits » de belladone. Séance de documentation : pas de capture.
+- Prochaine étape : si les fiches sont fusionnées, M4-0 (découpage de M4 : cueillette, puis trousse d'alchimie) ; sinon une autre fiche de C-7a (pêcheur, dont Antoine a déjà décrit la mécanique).
 
 ## 2026-12-11 — W-6 Grand livre des ingrédients et C-7a fiche botaniste (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 10 à 1 h 24, avec sa PR #43) ; une PR en attente (#43, M3-10, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Q28 déjà traitée par #43. M3 fini, M4 attend les fiches de métier : lot de documentation, sans code. `docs/monde/alchimie.md` (12 ingrédients, 13 composants, effets déduits marqués *proposé*), glossaire (25 noms) ; fiche `docs/mecaniques/botanique.md` *proposée* ; D-056 ; Q29 à Q31.

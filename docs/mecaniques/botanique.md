@@ -1,8 +1,8 @@
-# Botanique et cueillette *(proposé, C-7a, à valider par la fusion de la PR)*
+# Botanique et cueillette *(validée, C-7a)*
 
-Version : 0.1.0 — 2026-12-11
+Version : 0.2.0 — 2026-12-12
 
-Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Rien n'est codé avant la fusion ; la fusion valide la fiche, sauf les points laissés en question.
+Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Validée par la fusion de la PR #44 (2026-12-11) ; les réponses d'Antoine à Q31 y sont appliquées (2026-12-12). Les chiffres restent des réglages de départ.
 
 **Ce qu'Antoine a demandé** :
 - un métier = une ou plusieurs compétences avec une mécanique propre ; **botaniste** : « toutes les plantes, où on les trouve (lieu, climat), la récolte, l'identification de leurs caractéristiques » (INBOX du 2026-12-05) ;
@@ -21,7 +21,7 @@ Le botaniste **apprend à voir** : la même lisière n'offre au débutant que «
   1. **à la main**, sur la carte (une section `[plantes]` comme `[au_sol]`) : les plantes **rares** et celles qui font un lieu (une aubépine seule au bord d'une gorge est une récompense d'exploration, Q5) ;
   2. **par station** : une zone de la carte déclarée d'un milieu (`zone x,y r : lisiere_humide`), où le jeu sème lui-même les plantes **communes** de ce milieu, en nombre et en place tirés d'une graine fixe (la même partie donne le même pré).
   Pour M4, la pose à la main suffit ; les stations viendront avec les grandes cartes (M8), où l'on ne posera pas chaque fleur.
-- **Repousse** (en jours de jeu, une journée = 24 min réelles) *(chiffres proposés)* : fleurs et feuilles en 3 jours ; fruits en 5 ; sève : on peut saigner la même plante une fois par lune ; **une racine arrachée tue la plante** (elle ne revient pas ; une station en fera pousser une autre ailleurs). La repousse est sauvegardée (comme les objets au sol).
+- **Repousse** (en jours de jeu, une journée = 24 min réelles) *(chiffres proposés)* : fleurs et feuilles en 3 jours ; fruits en 5 ; sève : on peut saigner la même plante une fois par lune ; racine : la plante **repousse aussi**, plus lentement (10 jours) : arracher la racine ne la tue pas (Q31 b : « non »). La repousse est sauvegardée (comme les objets au sol).
 - **Saisons** : chaque fiche dit quand fleurir et fructifier (aubépine : fleurs à la fin du printemps, fruits l'été). Le jeu n'a pas encore de saisons (calendrier lunaire à venir, Q13) : **en attendant, c'est toujours la fin du printemps** *(proposé)*, assez tard pour que fleurs et premiers fruits cohabitent. Les fiches gardent déjà leurs saisons pour le jour où l'année tournera.
 
 ## 2. Cueillir
@@ -41,8 +41,10 @@ Le botaniste **apprend à voir** : la même lisière n'offre au débutant que «
 
 ## 3. Reconnaître : l'herbier
 
-- Une plante **jamais identifiée** se montre sous une description : l'invite dit « E Cueillir — fleur bleu sombre », l'objet récolté s'appelle « Fleur inconnue (bleu sombre) » et ne vaut presque rien chez un marchand *(proposé, Q31 a)*.
-- On l'**identifie** de quatre façons : un **jet de Botanique** en la cueillant (compétence + Intelligence − difficulté de la plante, règle de C-1) ; un **livre** (herbier imprimé, flore de Geberg) ; un **PNJ** qui l'enseigne (l'herboriste de Hauss, une vieille de Crest-Ogel) ; ou à force d'en cueillir (la difficulté baisse d'un point toutes les cinq cueillettes).
+- Une plante **jamais identifiée** se montre sous une description : l'invite dit « E Cueillir — fleur bleu sombre », l'objet récolté s'appelle « Fleur inconnue (bleu sombre) » et ne vaut presque rien chez un marchand (Q31 a : « oui pour la première »).
+- **On connaît une espèce une fois pour toutes** (Q31 a : « au global ») : reconnue une fois, elle porte son nom partout, sur toutes les cartes, et tous les exemplaires « inconnus » déjà dans le sac prennent leur nom. La connaissance vient **par paliers** : d'abord on **reconnaît** la plante (botaniste), **ensuite** on connaît ses **composants** (alchimiste, `docs/mecaniques/alchimiste.md` § 4).
+- **Reconnaître consomme l'ingrédient** (Q31 a) : on examine un exemplaire cueilli (on le froisse, le coupe, le goûte) ; réussie ou non, la tentative l'use. On ne peut donc pas identifier sur pied, ni sans l'avoir cueillie.
+- On l'**identifie** de quatre façons : un **jet de Botanique** sur un exemplaire cueilli, qu'il use (compétence + Intelligence − difficulté de la plante, règle de C-1 ; « Examiner » dans le sac) ; un **livre** (herbier imprimé, flore de Geberg) ; un **PNJ** qui l'enseigne (l'herboriste de Hauss, une vieille de Crest-Ogel) ; ou à force d'en cueillir (la difficulté baisse d'un point toutes les cinq cueillettes).
 - Ce qu'on sait s'écrit dans **l'herbier**, un onglet du carnet (à côté du journal des quêtes, touche J) : dessin, nom, milieu, saison, parties utiles, usages connus. Comme le carnet des quêtes, il est **à la première personne** (Q26) : « Trouvée au bord du lac, sous les aulnes. Le fruit est un poison : vingt suffisent à tuer un homme, m'a dit la servante. »
 - L'herbier note les **usages** (cicatrisant, poison), pas les **composants** : connaître la Meloune et la mesurer en Ȼ, c'est le travail de l'alchimiste (fiche suivante de C-7a). Le botaniste sait *où* et *comment* ; l'alchimiste sait *ce qu'il y a dedans*.
 - C'est la récompense de l'exploration (pilier 2) : une page nouvelle pour chaque plante trouvée, un compte « 9 plantes sur 14 de Geberg » *(proposé)*.
@@ -52,7 +54,7 @@ Le botaniste **apprend à voir** : la même lisière n'offre au débutant que «
 Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous compétence + caractéristique − 10 × difficulté). Proposé :
 - **identifier** : Botanique + **Intelligence** ; difficulté de 0 (muguet) à 5 (pied de veuf) ;
 - **repérer** les plantes rares : Botanique + **Perception** ; une plante rare n'a pas d'invite tant qu'on ne l'a pas repérée (on peut passer devant une aubépine sans la voir) ;
-- **la qualité** de ce qu'on cueille (1 à 100, prévue par la fiche inventaire) : Botanique + **Dextérité**, plus l'outil, moins si la plante est flétrie. La qualité **multiplie les Ȼ** des composants de ×0,5 (qualité 1) à ×1,5 (qualité 100) : un bon botaniste donne de meilleures potions à l'alchimiste, même s'il ne sait rien de l'alchimie.
+- **la qualité** de ce qu'on cueille (1 à 100, prévue par la fiche inventaire) : Botanique + **Dextérité**, plus l'outil, moins si la plante est flétrie. La qualité **multiplie la concentration** (Ȼ, Q30) des composants de ×0,5 (qualité 1) à ×1,5 (qualité 100) : un bon botaniste donne de meilleures potions à l'alchimiste, même s'il ne sait rien de l'alchimie.
 - On progresse en pratiquant (cueillir, identifier) et en apprenant (livres, maîtres), sans niveaux (VISION § 7) ; le détail vient avec C-1.
 - Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0.
 
@@ -75,7 +77,7 @@ Ce que le grand livre permet de poser près de l'auberge (Geberg, climat tempér
 | Aubépine | un seul arbre, au-dessus de la gorge du torrent | très rare (« très fragile ») |
 
 Pas autour de l'Aberu : le **miel rouge** et la **plume d'alcyon** viennent de loin (le continent du Kalifa, les côtes) : on les **achète** ; le **lupin flamboyant**, les **papouilles**, l'**hellebord** attendent leur milieu (Q29) ; le **grès d'Épard** est une roche, pour le mineur.
-Les trois plantes du paquetage de départ (arnica, gentiane, millepertuis, M3-1) sont des propositions sans composants : Q31 c.
+Les trois plantes du paquetage de départ (arnica, gentiane, millepertuis, M3-1) restent des plantes communes de Geberg (Q31 c) ; leurs composants sont proposés dans `docs/monde/alchimie.md` § Ingrédients proposés. On en posera aussi autour de l'Aberu : arnica et gentiane sur le plateau, millepertuis au bord de la route *(proposé)*.
 
 ## 7. Hors champ pour cette fiche
 
