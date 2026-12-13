@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.44.0 — 2026-12-13
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-060 — Un lanceur de tests qui ne fige plus ; des images, pas des pas de physique (O-1, O-2, 2026-12-13)
+- **Pourquoi maintenant** : trois PR attendent une relecture (#45, #46, #47) ; CLAUDE.md § 3 n'autorise alors qu'une tâche indépendante. J'ouvre une piste « O — Outillage et dette » dans `ROADMAP.md` pour ces tâches-là, avec deux pièges notés au JOURNAL (07/12 et 08/12).
+- **Fichier de test illisible** : le lanceur vérifie `can_instantiate()` avant `new()` ; le fichier compte comme un échec et la suite continue (avant : erreur dans le lanceur, `quit()` jamais appelé, `check.sh` figé). **Délai** : un chien de garde dans `_process` du lanceur (appelé même pendant un `await`) arrête tout au bout de 120 s sur un seul test, en le nommant ; `check.sh` ajoute un délai global (`CHECK_TIMEOUT`, 900 s) pour ce qui se fige ailleurs (import, chargement).
+- **Filtres** : `tools/check.sh inventaire` ou `inventaire::test_poids` (passés au lanceur après `--`) ; un filtre qui ne trouve rien est un échec, pour qu'une faute de frappe ne passe pas pour un succès. Sans filtre, rien ne change pour la CI.
+- **Le feu instable** : `frames(n)` attend des pas de **physique** ; après une image lente (machine chargée), jusqu'à 8 pas s'enchaînent sans aucun `_process` (mesuré : 6 pas, 0 image, 0,2 ms). Le feu, qui vacille dans `_process`, n'avait donc pas bougé. Nouveau `idle_frames(n)` (images) dans `TestCase`, employé par ce test ; `frames` reste pour ce qui vit en physique (déplacements). Je n'ai pas repris les autres tests : aucun autre n'est vu échouer.
+- **Remis en cause si** un test légitime dure plus de 120 s (monter `TEST_TIMEOUT_S`), ou si d'autres tests instables relèvent de la même cause (passer à `idle_frames`).
 
 ## D-056 — Le grand livre structuré ; la fiche botaniste dans `docs/mecaniques/` (W-6, C-7a, 2026-12-11)
 - **Lot de documentation** : M3 étant fini, une PR en attente (#43, sans retour), et M4 attendant les fiches de métier (C-7a), je fais W-6 puis la fiche botaniste, qui en dépend (ses plantes sont celles du grand livre). M4 n'est pas découpé avant la fusion de la fiche : on découperait sur une mécanique non validée.

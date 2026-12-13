@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Intérieur de l'auberge (M2-6) : mobilier, cuisine de l'aile en L, lumière des fenêtres et du feu.
 
@@ -131,7 +131,8 @@ func test_lumiere_des_fenetres_et_du_feu() -> void:
 		dn.set_hour(0.0)
 		check(hearth.light.enabled, "et à minuit")
 		var e0 := hearth.light.energy
-		await frames(6)
+		# Des images, pas des pas de physique : le feu vacille dans `_process` (O-2).
+		await idle_frames(6)
 		check(not is_equal_approx(e0, hearth.light.energy), "le feu vacille")
 	main.queue_free()
 

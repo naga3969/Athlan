@@ -253,10 +253,12 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 Petites tâches sans lien avec les PR en attente : on les prend quand plus de deux PR attendent une relecture (CLAUDE.md § 3).
 
-- [ ] O-1 **Lanceur de tests plus sûr** *(en cours, PR claude/o1-outils-tests)* : un fichier de test qui ne se charge pas (erreur de syntaxe) compte comme un échec au lieu de figer `tools/check.sh` ; on peut lancer un seul fichier ou un seul test (`tools/check.sh test_inventaire` ou `test_inventaire::test_poids`) ; `check.sh` s'arrête avec un message clair au bout d'un délai.
+- [x] O-1 **Lanceur de tests plus sûr** : un fichier de test qui ne se charge pas (erreur de syntaxe) compte comme un échec au lieu de figer `tools/check.sh` ; on peut lancer un seul fichier ou un seul test (`tools/check.sh test_inventaire` ou `test_inventaire::test_poids`) ; `check.sh` s'arrête avec un message clair au bout d'un délai.
   *Fin : un test volontairement cassé est signalé en échec sans blocage ; un filtre ne lance que le fichier ou le test demandé ; `check.sh` complet toujours vert.*
-- [ ] O-2 **Test instable du feu** *(en cours)* : `test_interieur_auberge :: test_lumiere_des_fenetres_et_du_feu` échoue parfois (« le feu vacille », JOURNAL du 2026-12-07) ; le rendre sûr.
+  *Fait (PR claude/o1-outils-tests) : `run_tests.gd` 0.3.0 (fichier illisible ou sans `TestCase` → échec et la suite continue ; filtres `fichier` et `fichier::test` après `--`, un filtre sans résultat est un échec ; chien de garde de 120 s par test, qui le nomme) ; `check.sh` 0.3.0 (filtres transmis, délai global `CHECK_TIMEOUT`) ; `test_lanceur.gd` (2 tests, 182 au total) ; essayé avec un fichier à l'erreur de syntaxe et un test qui ne finit pas (fichiers d'essai retirés) ; D-060.*
+- [x] O-2 **Test instable du feu** : `test_interieur_auberge :: test_lumiere_des_fenetres_et_du_feu` échoue parfois (« le feu vacille », JOURNAL du 2026-12-07) ; le rendre sûr.
   *Fin : le test passe vingt fois de suite.*
+  *Fait (PR claude/o1-outils-tests) : cause trouvée — `frames(n)` attend des pas de physique, et après une image lente plusieurs s'enchaînent sans `_process`, où le feu vacille ; `TestCase.idle_frames(n)` (images) employé par ce test ; vingt passages de suite, deux à la fois pour charger la machine ; D-060.*
 
 ## Plus tard (non planifié)
 
