@@ -1,6 +1,6 @@
 {
-  "version": "0.16.0",
-  "palette_version": "0.14.0",
+  "version": "0.17.0",
+  "palette_version": "0.15.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -1376,6 +1376,222 @@
       "flat": false,
       "shelter": false,
       "top": 7
+    },
+    "plant_muguet": {
+      "texture": "res://assets/props/plant_muguet.png",
+      "normal": "res://assets/props/plant_muguet_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.6,
+      "flat": false,
+      "shelter": false,
+      "top": 9,
+      "open_texture": "res://assets/props/plant_muguet_open.png",
+      "open_normal": "res://assets/props/plant_muguet_open_n.png",
+      "open_top": 16
+    },
+    "plant_forelle": {
+      "texture": "res://assets/props/plant_forelle.png",
+      "normal": "res://assets/props/plant_forelle_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 12,
+      "open_texture": "res://assets/props/plant_forelle_open.png",
+      "open_normal": "res://assets/props/plant_forelle_open_n.png",
+      "open_top": 14
+    },
+    "plant_bruyere": {
+      "texture": "res://assets/props/plant_bruyere.png",
+      "normal": "res://assets/props/plant_bruyere_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.4,
+      "flat": false,
+      "shelter": false,
+      "top": 11,
+      "open_texture": "res://assets/props/plant_bruyere_open.png",
+      "open_normal": "res://assets/props/plant_bruyere_open_n.png",
+      "open_top": 17
+    },
+    "plant_belladone": {
+      "texture": "res://assets/props/plant_belladone.png",
+      "normal": "res://assets/props/plant_belladone_n.png",
+      "size": [
+        26,
+        40
+      ],
+      "pivot": [
+        13,
+        37
+      ],
+      "footprint": [
+        -7,
+        -3,
+        14,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 1.0,
+      "flat": false,
+      "shelter": false,
+      "top": 5,
+      "open_texture": "res://assets/props/plant_belladone_open.png",
+      "open_normal": "res://assets/props/plant_belladone_open_n.png",
+      "open_top": 18
+    },
+    "plant_pied_de_veuf": {
+      "texture": "res://assets/props/plant_pied_de_veuf.png",
+      "normal": "res://assets/props/plant_pied_de_veuf_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 6,
+      "open_texture": "res://assets/props/plant_pied_de_veuf_open.png",
+      "open_normal": "res://assets/props/plant_pied_de_veuf_open_n.png",
+      "open_top": 17
+    },
+    "plant_arnica": {
+      "texture": "res://assets/props/plant_arnica.png",
+      "normal": "res://assets/props/plant_arnica_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.6,
+      "flat": false,
+      "shelter": false,
+      "top": 7,
+      "open_texture": "res://assets/props/plant_arnica_open.png",
+      "open_normal": "res://assets/props/plant_arnica_open_n.png",
+      "open_top": 16
+    },
+    "plant_gentiane": {
+      "texture": "res://assets/props/plant_gentiane.png",
+      "normal": "res://assets/props/plant_gentiane_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.5,
+      "flat": false,
+      "shelter": false,
+      "top": 11,
+      "open_texture": "res://assets/props/plant_gentiane_open.png",
+      "open_normal": "res://assets/props/plant_gentiane_open_n.png",
+      "open_top": 16
+    },
+    "plant_millepertuis": {
+      "texture": "res://assets/props/plant_millepertuis.png",
+      "normal": "res://assets/props/plant_millepertuis_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.6,
+      "flat": false,
+      "shelter": false,
+      "top": 6,
+      "open_texture": "res://assets/props/plant_millepertuis_open.png",
+      "open_normal": "res://assets/props/plant_millepertuis_open_n.png",
+      "open_top": 16
     }
   },
   "characters": {
@@ -2465,6 +2681,15 @@
     "arnica": "res://assets/items/arnica.png",
     "gentiane": "res://assets/items/gentiane.png",
     "millepertuis": "res://assets/items/millepertuis.png",
+    "muguet_fleur": "res://assets/items/muguet_fleur.png",
+    "muguet_feuille": "res://assets/items/muguet_feuille.png",
+    "forelle": "res://assets/items/forelle.png",
+    "bruyere": "res://assets/items/bruyere.png",
+    "belladone_fleur": "res://assets/items/belladone_fleur.png",
+    "belladone_fruit": "res://assets/items/belladone_fruit.png",
+    "belladone_racine": "res://assets/items/belladone_racine.png",
+    "pied_de_veuf": "res://assets/items/pied_de_veuf.png",
+    "houlette": "res://assets/items/houlette.png",
     "buche": "res://assets/items/buche.png",
     "cuir": "res://assets/items/cuir.png",
     "laine": "res://assets/items/laine.png",

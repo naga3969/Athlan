@@ -1,4 +1,4 @@
-"""assetgen.build — version 0.16.0
+"""assetgen.build — version 0.17.0
 
 Point d'entrée : régénère tous les assets du jeu, le manifeste et la planche d'aperçu.
 
@@ -31,13 +31,14 @@ import items  # noqa: E402
 import forge  # noqa: E402,F401  (enregistre la forge du maréchal-ferrant dans props.PROPS)
 import furniture  # noqa: E402,F401  (enregistre le mobilier des intérieurs dans props.PROPS, M2-6)
 import lake  # noqa: E402,F401  (enregistre le ponton, la barque et le séchoir dans props.PROPS)
+import plants  # noqa: E402,F401  (enregistre les plantes à cueillir dans props.PROPS, M4-1)
 import props  # noqa: E402
 import terrain  # noqa: E402
 import trees  # noqa: E402,F401  (enregistre les arbres dans props.PROPS)
 import ui  # noqa: E402
 from core import OUT, PAL, REPO  # noqa: E402
 
-VERSION = "0.16.0"
+VERSION = "0.17.0"
 
 
 def contact_sheet(manifest):

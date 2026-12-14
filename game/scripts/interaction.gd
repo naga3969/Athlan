@@ -1,4 +1,4 @@
-# version 0.7.0
+# version 0.8.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -25,6 +25,10 @@ extends CanvasLayer
 ## de boîte mais émet `container_requested` : la scène principale ouvre la fenêtre du coffre.
 ## `danger` (ce qui appartient à quelqu'un) met le verbe de l'invite en rouge. Tant que le héros
 ## est figé (inventaire, coffre), l'invite est cachée.
+##
+## Choix sans dialogue (M4-1, cueillir une plante) : une entrée `interact` qui porte `choices`
+## (liste de libellés) les montre sous son texte ; la réponse retenue est passée à la cible
+## (`on_choose(i)`), qui rend le texte à montrer ensuite, ou "" pour fermer la boîte.
 
 signal opened(target: Node2D)
 signal closed
@@ -168,7 +172,7 @@ func activate(node: Node2D = null) -> void:
 		_pending = {}
 		_show(dialogue.step())
 	else:
-		box.show_text(str(d.get("name", "")), str(d.get("text", "")))
+		box.show_text(str(d.get("name", "")), str(d.get("text", "")), d.get("choices", []))
 	if showing != null:
 		opened.emit(t)
 
@@ -180,7 +184,10 @@ func advance() -> void:
 	if box.typing:
 		box.reveal()
 	elif dialogue == null:
-		close()
+		if box.has_choices():
+			choose(box.selected)
+		else:
+			close()
 	elif box.has_choices():
 		choose(box.selected)
 	elif not _pending.is_empty():
@@ -193,7 +200,16 @@ func advance() -> void:
 
 ## Valide la réponse `i` (0 = la première affichée).
 func choose(i: int) -> void:
-	if dialogue == null or not box.has_choices() or box.typing:
+	if not box.has_choices() or box.typing:
+		return
+	if dialogue == null:
+		var after := ""
+		if showing != null and showing.has_method("on_choose"):
+			after = showing.on_choose(i)
+		if after.is_empty():
+			close()
+		else:
+			box.show_text(str(showing.interact.get("name", "")), after)
 		return
 	_show(dialogue.choose(i))
 
