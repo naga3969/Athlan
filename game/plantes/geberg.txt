@@ -1,0 +1,47 @@
+# Plantes de Geberg qu'on cueille (M4-1). Espèces du grand livre (docs/monde/alchimie.md) et
+# trois plantes du paquetage de départ ; parties et objets : docs/mecaniques/botanique.md.
+# Format : LISEZMOI.md
+
+== muguet
+nom : Muguet
+dessin : plant_muguet
+fleur : muguet_fleur
+feuille : muguet_feuille
+
+== forelle
+nom : Forelle à tête bleue
+dessin : plant_forelle
+tout : forelle
+
+== bruyere
+nom : Bruyère de Fernouille
+dessin : plant_bruyere
+tige : bruyere
+
+== belladone
+nom : Belladone
+dessin : plant_belladone
+fruit : belladone_fruit
+fleur : belladone_fleur
+racine : belladone_racine
+
+== pied_de_veuf
+nom : Pied de veuf
+dessin : plant_pied_de_veuf
+tout : pied_de_veuf
+danger : son poison tue s'il touche une coupure
+
+== arnica
+nom : Arnica
+dessin : plant_arnica
+fleur : arnica
+
+== gentiane
+nom : Gentiane
+dessin : plant_gentiane
+fleur : gentiane
+
+== millepertuis
+nom : Millepertuis
+dessin : plant_millepertuis
+fleur : millepertuis

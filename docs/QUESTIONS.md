@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.25.0 — 2026-12-12
+Version : 0.26.0 — 2026-12-14
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -18,6 +18,11 @@ Dans `docs/mecaniques/alchimiste.md` (proposée) :
 - (b) **les poisons s'accumulent** : chaque prise ajoute concentration × doses à une charge qui baisse avec le temps ; au-delà d'un seuil, la mort. C'est ce qui rend vrais tes « vingt fruits » et « quelques gouttes » de belladone.
 - (c) **on découvre l'effet d'un composant en l'essayant sur soi** (risqué), ou par un livre ou un maître ; ou alors l'analyse donne tout d'un coup (composant et effets).
 *Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « en l'essayant » pour (c).*
+
+### Q34 — Cueillette : deux choix faits en M4-1
+- (a) Le **plateau** au nord est une falaise **infranchissable** : la bruyère, l'arnica et la gentiane, que la fiche met « sur le plateau », poussent pour l'instant dans le **pré dégagé au débouché de la gorge**, juste en dessous. Veux-tu un **sentier qui monte sur le plateau** (un jour, M8) pour qu'on aille les y chercher ?
+- (b) Les **champignons** (forelle, pied de veuf) vont dans le **sac à herbes**, comme les plantes (je leur ai donné les deux étiquettes). Ou faut-il un sac, ou un panier, à part ?
+*Bloque : rien ; si tu ne dis rien, la fusion garde les deux choix.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.

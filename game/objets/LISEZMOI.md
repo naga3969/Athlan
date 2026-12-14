@@ -1,6 +1,6 @@
 # Écrire une fiche d'objet
 
-Version : 0.2.0 — 2026-12-07
+Version : 0.3.0 — 2026-12-12
 
 Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et dans chaque fichier une petite fiche par objet. Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -47,7 +47,7 @@ Elle tient au corps toute une journée de marche.
 
 Les champs viennent avant la description. La première ligne de description ne doit pas commencer par « un mot : » (elle serait prise pour un champ inconnu).
 
-Types en usage : `plante`, `poisson`, `minerai`, `bois`, `outil`, `lumiere`, `sac`, `vetement`. On peut en inventer : un type ne fait rien tant qu'aucun sac ou métier ne le regarde.
+Types en usage : `plante`, `champignon` (M4-1 : un champignon porte aussi `plante`, pour aller dans le sac à herbes), `poisson`, `minerai`, `bois`, `outil`, `lumiere`, `sac`, `vetement`. On peut en inventer : un type ne fait rien tant qu'aucun sac ou métier ne le regarde.
 
 ## La monnaie
 
