@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.43.0 — 2026-12-11
+Version : 0.45.0 — 2026-12-14
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-060 — Un lanceur de tests qui ne fige plus ; des images, pas des pas de physique (O-1, O-2, 2026-12-13)
+- **Pourquoi maintenant** : trois PR attendent une relecture (#45, #46, #47) ; CLAUDE.md § 3 n'autorise alors qu'une tâche indépendante. J'ouvre une piste « O — Outillage et dette » dans `ROADMAP.md` pour ces tâches-là, avec deux pièges notés au JOURNAL (07/12 et 08/12).
+- **Fichier de test illisible** : le lanceur vérifie `can_instantiate()` avant `new()` ; le fichier compte comme un échec et la suite continue (avant : erreur dans le lanceur, `quit()` jamais appelé, `check.sh` figé). **Délai** : un chien de garde dans `_process` du lanceur (appelé même pendant un `await`) arrête tout au bout de 120 s sur un seul test, en le nommant ; `check.sh` ajoute un délai global (`CHECK_TIMEOUT`, 900 s) pour ce qui se fige ailleurs (import, chargement).
+- **Filtres** : `tools/check.sh inventaire` ou `inventaire::test_poids` (passés au lanceur après `--`) ; un filtre qui ne trouve rien est un échec, pour qu'une faute de frappe ne passe pas pour un succès. Sans filtre, rien ne change pour la CI.
+- **Le feu instable** : `frames(n)` attend des pas de **physique** ; après une image lente (machine chargée), jusqu'à 8 pas s'enchaînent sans aucun `_process` (mesuré : 6 pas, 0 image, 0,2 ms). Le feu, qui vacille dans `_process`, n'avait donc pas bougé. Nouveau `idle_frames(n)` (images) dans `TestCase`, employé par ce test ; `frames` reste pour ce qui vit en physique (déplacements). Je n'ai pas repris les autres tests : aucun autre n'est vu échouer.
+- **Remis en cause si** un test légitime dure plus de 120 s (monter `TEST_TIMEOUT_S`), ou si d'autres tests instables relèvent de la même cause (passer à `idle_frames`).
 
 ## D-057 — Réponses à Q29 à Q31 ; la fiche alchimiste (C-7a, 2026-12-12)
 - **Lot** : aucune PR ouverte, `main` vert ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md` : réponses appliquées d'abord (grand livre, fiche botaniste, glossaire), puis la fiche alchimiste, que Q30 débloquait. Lot de documentation, sans code ni capture (aucun rendu ne change).

@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.44.0 — 2026-12-12
+Version : 0.45.0 — 2026-12-14
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-13 — O-1 Lanceur de tests plus sûr et O-2 Test instable du feu (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 12 à 13 h 49, avec sa PR #47) ; **trois PR en attente** (#45 alchimiste, #46 cueillette, #47 Empire), sans commentaire ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses à Q29-Q31 sont déjà appliquées par #45. Plus de deux PR en attente : tâche indépendante seulement (CLAUDE.md § 3) → nouvelle piste « O — Outillage et dette ». O-1 : le lanceur ne fige plus sur un fichier illisible, filtres `tools/check.sh inventaire::test_poids`, chien de garde de 120 s par test, délai global. O-2 : cause du feu instable trouvée et corrigée (`idle_frames`). 2 tests (182) ; D-060.
+- Appris / piégeux : `frames(n)` attend des **pas de physique** : après une image lente, ils s'enchaînent sans aucun `_process` (6 pas, 0 image) ; pour ce qui vit dans `_process`, `idle_frames(n)`. Le `_process(delta) -> bool` d'un script `extends SceneTree` est appelé à chaque image même pendant un `await` : bon endroit pour un chien de garde. Un fichier de test d'essai laisse un `.uid` à l'import : le retirer aussi. Pas de capture à joindre : aucun rendu ne change (capture faite et relue pour vérifier l'outil).
+- Prochaine étape : selon les fusions, M4-2 (suite de la cueillette, après #46) ou la fiche suivante de C-7a ; avec encore plus de deux PR en attente, une autre tâche de la piste O (ex. passer en `idle_frames` les tests qui regardent une animation).
 
 ## 2026-12-12 — C-7a Réponses à Q29-Q31 et fiche alchimiste (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte (#43 et #44 fusionnées) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md`. Réponses appliquées (grand livre, fiche botaniste désormais validée, glossaire trié) ; fiche `docs/mecaniques/alchimiste.md` *proposée* ; trois composants inventés (Q31 c) ; D-057 ; Q32, Q33.
