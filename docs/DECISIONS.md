@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.44.0 — 2026-12-12
+Version : 0.45.0 — 2026-12-14
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -12,6 +12,12 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Choix sans dialogue** : la boîte de texte savait montrer des réponses dans un dialogue ; une cible peut maintenant donner `choices` et `on_choose(i)` (Interaction), ce qui servira aussi au séchoir, à la trousse d'alchimie, etc.
 - **Laissé pour plus tard**, et dit dans la ROADMAP : la qualité (« à la main −20 ») attend M4-3, parce qu'elle demande des objets à état dans l'inventaire ; le héros ne s'accroupit pas encore ; la sève (couteau et fiole) attend une plante à sève ; les gants, le pied de veuf restant seulement signalé en rouge. Une **houlette** est posée par terre près des belladones, au bord du lac, pour qu'on puisse lever une racine dès M4-1.
 - **Remis en cause si** Antoine veut des plantes qui changent de dessin partie par partie, ou un autre rythme de repousse.
+## D-057 — Réponses à Q29 à Q31 ; la fiche alchimiste (C-7a, 2026-12-12)
+- **Lot** : aucune PR ouverte, `main` vert ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md` : réponses appliquées d'abord (grand livre, fiche botaniste, glossaire), puis la fiche alchimiste, que Q30 débloquait. Lot de documentation, sans code ni capture (aucun rendu ne change).
+- **Lecture des réponses** : « Phillipenne » seul nom du composant (la racine « Phillienne » aussi) ; « lupin, et c'est un champi » contredit la note (arbuste à fleurs et à sève) : règle du canon, je ne tranche pas, Q32 ; « non, le Lumel est le composant présent dans la plume » : la plume ne ramène nulle part, son effet fort reste à dire (Q32). Q31 a : connaissance **globale** par espèce, par paliers, et chaque tentative use un exemplaire ; b : la racine ne tue pas (repousse en 10 jours, chiffre proposé) ; c : arnica, gentiane, millepertuis gardés, avec trois composants inventés (Arnide, Amérine, Pertuisine), marqués *proposé*.
+- **Le modèle de l'alchimie** (proposé) : une préparation est un objet qui porte ses composants à leur concentration et un nombre de doses ; six gestes (piler, macérer, mélanger, diluer à la trousse ; réduire, distiller à l'atelier), chacun une règle de calcul simple ; **tous les composants agissent**, par palier (trace, faible, moyen, fort) et par voie (bouche, peau, sang) ; les poisons s'accumulent en charge (seuil de la belladone : 20, le canon). Ce modèle tient le canon de la belladone (vision par la paupière, mort par la bouche ; vingt fruits ou quelques gouttes) sans règle spéciale.
+- **Effets proposés pour tous les composants**, ancrés sur ce que dit la note (Meloune cicatrisante, Belara antidote, Varbulle vision et poison, Epharimine poison par le sang, Maillilis la chance du muguet) ; M4 ne jouera que ceux qui ont déjà un sens en jeu (nuit, fatigue, charge affichée, chance affichée).
+- **Remis en cause si** Antoine préfère qu'un seul composant agisse (Q33 a), ou que l'analyse révèle tout d'un coup (Q33 c).
 
 ## D-056 — Le grand livre structuré ; la fiche botaniste dans `docs/mecaniques/` (W-6, C-7a, 2026-12-11)
 - **Lot de documentation** : M3 étant fini, une PR en attente (#43, sans retour), et M4 attendant les fiches de métier (C-7a), je fais W-6 puis la fiche botaniste, qui en dépend (ses plantes sont celles du grand livre). M4 n'est pas découpé avant la fusion de la fiche : on découperait sur une mécanique non validée.
