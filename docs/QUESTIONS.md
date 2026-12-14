@@ -1,33 +1,23 @@
 # Questions ouvertes
 
-Version : 0.24.0 — 2026-12-11
+Version : 0.25.0 — 2026-12-12
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q29 — Le grand livre : quelques graphies
-En structurant `notes/alchemie` (`docs/monde/alchimie.md`), j'ai retenu des graphies provisoires ; corrige celles qui ne vont pas :
-- **Philipenne** : écrit aussi « Phillipenne » (belladone) et « Phillienne » (racine de belladone). Un seul composant, ou deux (ou trois) ? c'est un seul composant le bon nom est phillipenne 
-- **lupin flamboyant** : la note dit « lupine flamboyant » puis « le lupin flamboyante ». lupin et c'est un champi
-- **Hellebord** (l'hellébore ?), **Papouilles**, **grès d'Épard** : des noms sans fiche ; « Épard » est-il un lieu (majuscule) ? oui c'est un lieu
-- **forelle à tête bleue** : rangée dans les champignons (« fongique »), c'est bien ça ? ou champi
-- **bruyère de Fernouille** : Fernouille, un lieu (majuscule) ? nom propre 
-*Bloque : rien (les noms provisoires servent ; on corrigera les objets s'il le faut).*
+### Q32 — Le grand livre : trois restes de Q29 et Q30
+- **Le lupin flamboyant** : ta réponse à Q29 dit « lupin, et c'est un champi », mais la note le décrit comme un **arbuste de 2 m**, à **fleurs** et à **sève**. Est-ce (a) un arbuste (le « champi » parlait de la forelle, la ligne d'en dessous), ou (b) un champignon, et alors je réécris sa fiche (un champignon géant ? des « fleurs » qui sont des lamelles ?) ?
+- **Le Lumel** : celui de l'aubépine, concentré, ramène au pied de l'arbre ; celui de la plume d'alcyon, d'après Q30, ne ramène ni à l'aubépine ni au nid. Que fait-il, alors, à forte concentration ? Je propose qu'à faible dose il fasse **luire** ce qu'on en enduit (`docs/mecaniques/alchimiste.md` § 5) ; pour le fort, je te laisse dire (ou : il ne ramène que si le Lumel vient d'une aubépine, et la plume sert à autre chose).
+- **Hellebord** : l'hellébore (la rose de Noël, une plante toxique), ou un nom à toi ?
+*Bloque : rien (le lupin et l'hellebord ne sont pas autour de l'Aberu ; le Lumel n'entre pas en M4).*
 
-### Q30 — Le Ȼ : que mesure-t-il ?
-« Soladune Ȼ 1 » : est-ce une **concentration** (comme un degré), une **dose** contenue dans une partie cueillie, ou autre chose ? Je propose : la quantité de composant dans **une** partie cueillie de qualité moyenne ; la qualité de la cueillette la multiplie (×0,5 à ×1,5, `docs/mecaniques/botanique.md` § 4), et l'alchimiste la concentre. Et le Lumel de la plume d'alcyon, ramène-t-il aussi au pied d'une aubépine (ou au nid de l'oiseau) ?
-*Bloque : la fiche alchimiste (suivante de C-7a), pas la botanique.*
-
-c'est la concentration les composant peuvent avoir des effet different en fonction de la concentration.
-non le lumel es tle composant present dans la plume d'lacyon (l'oiseau)
-
-### Q31 — Botanique : trois choix de la fiche
-Dans `docs/mecaniques/botanique.md` (proposée) :
-- (a) une plante **jamais identifiée** s'appelle « Fleur inconnue (bleu sombre) » jusqu'à ce qu'on la reconnaisse (jet, livre, PNJ, ou à force d'en cueillir) ; sinon, plus simple : toutes les plantes portent leur nom dès le début, et l'identification ne sert qu'à connaître leurs usages. Je penche pour la première : c'est le métier de botaniste, et l'exploration y gagne. oui pour la première. mais en revanche c'est au global un fois que l'on connais la plante on la reconnais puis après on connais ses composant etc. le coup de la reconnaissance consome l'ingredient
-- (b) **une racine arrachée tue la plante** (elle ne repousse pas) : choisir entre la fleur maintenant et la racine pour toujours. non 
-- (c) les trois plantes du paquetage de départ (**arnica, gentiane, millepertuis**, inventées en M3-1, sans composants) : je les garde comme plantes « communes » de Geberg, et tu leur donnes des composants quand tu veux ; ou je les remplace par des plantes du grand livre (muguet, forelle, bruyère). alors il reste encore beaucoup de chose a inventer donc ce sont des exemples on peu rajouter des composant et inventer d'autre ingredient a volonté avec leur composant et leur effet. 
-*Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « on garde » pour (c).*
+### Q33 — Alchimie : trois choix de la fiche
+Dans `docs/mecaniques/alchimiste.md` (proposée) :
+- (a) **tous les composants d'une préparation agissent**, chacun selon sa concentration : un mélange brut fait plusieurs choses à la fois, et purifier (distiller) devient le cœur du métier. Sinon, plus simple : seul le composant le plus concentré agit. Je penche pour le premier.
+- (b) **les poisons s'accumulent** : chaque prise ajoute concentration × doses à une charge qui baisse avec le temps ; au-delà d'un seuil, la mort. C'est ce qui rend vrais tes « vingt fruits » et « quelques gouttes » de belladone.
+- (c) **on découvre l'effet d'un composant en l'essayant sur soi** (risqué), ou par un livre ou un maître ; ou alors l'analyse donne tout d'un coup (composant et effets).
+*Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « en l'essayant » pour (c).*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
@@ -36,6 +26,19 @@ Dans `docs/mecaniques/botanique.md` (proposée) :
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q31 — Botanique : trois choix de la fiche
+(a) plante jamais identifiée sous une description, ou toutes nommées dès le début ; (b) une racine arrachée tue la plante ; (c) garder l'arnica, la gentiane et le millepertuis (sans composants) ou les remplacer.
+Réponse (dans QUESTIONS.md, 2026-12-11) : « (a) oui pour la première, mais en revanche c'est au global : une fois que l'on connaît la plante, on la reconnaît, puis après on connaît ses composants, etc. Le coup de la reconnaissance consomme l'ingrédient. (b) non. (c) Il reste encore beaucoup de choses à inventer, donc ce sont des exemples : on peut rajouter des composants et inventer d'autres ingrédients à volonté, avec leurs composants et leurs effets. »
+→ (a) une espèce reconnue l'est partout et pour toujours ; la connaissance vient par paliers (la plante, puis ses composants, puis leurs effets) ; chaque tentative d'identification ou d'analyse use un exemplaire cueilli (`botanique.md` § 3, `alchimiste.md` § 4). (b) une racine arrachée repousse en 10 jours (`botanique.md` § 1). (c) les trois plantes restent, avec des composants proposés (Arnide, Amérine, Pertuisine : `docs/monde/alchimie.md` § Ingrédients proposés). D-057.
+
+### Q30 — Le Ȼ : que mesure-t-il ?
+Réponse (dans QUESTIONS.md, 2026-12-11) : « c'est la concentration ; les composants peuvent avoir des effets différents en fonction de la concentration. Non, le Lumel est le composant présent dans la plume d'alcyon (l'oiseau). »
+→ Le Ȼ est la **concentration** d'un composant dans une partie ; la qualité de la cueillette la multiplie (×0,5 à ×1,5) ; une préparation garde ses composants à leur concentration, que les gestes de l'alchimiste font monter ou descendre ; chaque composant a des effets par palier (faible, moyen, fort) : `docs/mecaniques/alchimiste.md`. Le Lumel de la plume ne ramène ni à une aubépine ni au nid ; ce qu'il fait, alors : Q32.
+
+### Q29 — Le grand livre : quelques graphies
+Réponse (dans QUESTIONS.md, 2026-12-11) : Phillipenne : « c'est un seul composant, le bon nom est Phillipenne » ; lupin flamboyant : « lupin, et c'est un champi » ; grès d'Épard : « oui, c'est un lieu » ; forelle à tête bleue : « champi » ; bruyère de Fernouille : « nom propre ».
+→ Appliqué dans `docs/monde/alchimie.md` et le glossaire. Restent l'hellebord (pas de réponse) et le lupin, dont la note fait un arbuste : Q32.
 
 ### Q28 — Quand un propriétaire permet de se servir : tout le coffre, ou seulement ce qu'il a dit ?
 Dans « Le fer de la jument » (M3-8), le forgeron dit « prends un fer dans mon coffre ». Je l'avais fait au plus simple (tout le coffre, toute la partie) et proposé (a) garder, (b) seulement l'objet nommé et le nombre dit, (c) comme (b) et la permission tombe à la fin de la quête.
