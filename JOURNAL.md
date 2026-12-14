@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.46.0 — 2026-12-14
+Version : 0.47.0 — 2026-12-14
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -9,10 +9,16 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Appris / piégeux : `frames(n)` attend des **pas de physique** : après une image lente, ils s'enchaînent sans aucun `_process` (6 pas, 0 image) ; pour ce qui vit dans `_process`, `idle_frames(n)`. Le `_process(delta) -> bool` d'un script `extends SceneTree` est appelé à chaque image même pendant un `await` : bon endroit pour un chien de garde. Un fichier de test d'essai laisse un `.uid` à l'import : le retirer aussi. Pas de capture à joindre : aucun rendu ne change (capture faite et relue pour vérifier l'outil).
 - Prochaine étape : selon les fusions, M4-2 (suite de la cueillette, après #46) ou la fiche suivante de C-7a ; avec encore plus de deux PR en attente, une autre tâche de la piste O (ex. passer en `idle_frames` les tests qui regardent une animation).
 
+## 2026-12-12 — W-1 Empire, vue d'ensemble et W-3 Croyances (séance planifiée, 13 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 10 h, avec sa PR #46) ; deux PR en attente (#45, #46, sans commentaire) : limite atteinte, donc tâche indépendante (piste W, D-028). `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses d'Antoine à Q29–Q31 sur `main` sont déjà appliquées dans #45. `regions.md` § L'Empire catharin, `villes/cathare.md`, `croyances.md`, 42 noms au glossaire ; D-059 ; Q35 à Q37.
+- Appris / piégeux : le passage « Le palais impérial » de `notes/Empire` contredit la chronologie (quinze siècles, empereurs inconnus, duché de Morneval) : ne rien en tirer de daté. Les îles de Cathare portent le nom des trois sœurs (Ombline, Falaine, Astaire), mais leurs bâtiments diffèrent entre deux passages. Comme #45 et #46, cette PR touche `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md` et le glossaire (#45) : après la fusion des autres, fusionner `main` et garder toutes les entrées. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : M4-2 (reconnaître et herbier) quand #46 est fusionnée ; sinon, si deux PR attendent encore, W-2 (les 13 autres duchés) ou W-4 (histoire).
+
 ## 2026-12-12 — M4-0 Découpage de M4 et M4-1 Plantes au sol et cueillette (séance planifiée, 9 h 43)
 - Fait : aucune séance en cours (dernière branche poussée à 1 h 24, avec sa PR #45) ; une PR en attente (#45, fiche alchimiste, sans commentaire) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses d'Antoine à Q29–Q31 sont déjà appliquées dans #45. M4 découpé (dix tâches) ; M4-1 codée : espèces en texte, dessins sur pied et cueillis, `[plantes]`, E Cueillir avec choix de la partie, outil, repousse sauvegardée, houlette ; 5 tests (185) ; D-058, Q34 (Q32 et Q33 sont pris par #45).
 - Appris / piégeux : #45 touche `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md`, `MECANIQUES.md` : les lignes de version et la ligne « Botaniste » du tableau des métiers entreront en conflit ; après la fusion de l'une, fusionner `main` dans l'autre (garder les deux entrées). Une plante est un `Prop` à deux états (`opened`), sans `place()` (sinon elle deviendrait un coffre). Interaction lit `interact` **après** `on_activate()` : le modifier sur place, ne pas le remplacer. `GODOT` ne survit pas d'un appel shell à l'autre : le réexporter. Capture d'une cueillette : `tools/capture.sh … 1496,686 --face=up --interact --talk=1 --notice` (muguet de la forêt du sud).
 - Prochaine étape : M4-2 (reconnaître et herbier), puis M4-3 (qualité et fraîcheur, qui demande des objets à état dans l'inventaire) ; M4-5 dès que la fiche alchimiste est fusionnée.
+
 ## 2026-12-12 — C-7a Réponses à Q29-Q31 et fiche alchimiste (séance planifiée)
 - Fait : aucune séance en cours, aucune PR ouverte (#43 et #44 fusionnées) ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md`. Réponses appliquées (grand livre, fiche botaniste désormais validée, glossaire trié) ; fiche `docs/mecaniques/alchimiste.md` *proposée* ; trois composants inventés (Q31 c) ; D-057 ; Q32, Q33.
 - Appris / piégeux : la réponse « lupin et c'est un champi » contredit la note (arbuste) : sans doute un décalage d'une ligne avec la forelle, mais la règle du canon impose de demander (Q32). Le Ȼ étant une concentration, la quantité vient des **doses** : c'est la charge toxique (concentration × doses) qui rend vrais les « vingt fruits » de belladone. Séance de documentation : pas de capture.

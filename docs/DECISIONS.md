@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.46.0 — 2026-12-14
+Version : 0.47.0 — 2026-12-14
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -11,6 +11,14 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Le feu instable** : `frames(n)` attend des pas de **physique** ; après une image lente (machine chargée), jusqu'à 8 pas s'enchaînent sans aucun `_process` (mesuré : 6 pas, 0 image, 0,2 ms). Le feu, qui vacille dans `_process`, n'avait donc pas bougé. Nouveau `idle_frames(n)` (images) dans `TestCase`, employé par ce test ; `frames` reste pour ce qui vit en physique (déplacements). Je n'ai pas repris les autres tests : aucun autre n'est vu échouer.
 - **Remis en cause si** un test légitime dure plus de 120 s (monter `TEST_TIMEOUT_S`), ou si d'autres tests instables relèvent de la même cause (passer à `idle_frames`).
 
+## D-059 — L'Empire et ses croyances structurés ; une fiche `croyances.md` (W-1, W-3, 2026-12-12)
+- **Lot de documentation** : deux PR attendent une relecture (#45 fiche alchimiste, #46 cueillette, sans commentaire) ; la règle (CLAUDE.md § 3, D-028) laisse la piste W. W-1 puis W-3, même source (`notes/Empire`), aucun fichier commun avec #45 et #46 sauf le glossaire et les fichiers de suivi.
+- **Où va quoi** : la vue d'ensemble (territoire, duchés, organisation, noblesse) dans `regions.md`, comme prévu ; la capitale et le palais dans `villes/cathare.md` ; les croyances dans une **fiche à part**, `croyances.md`, plutôt que dans `peuples.md` : elles se rangent par régions et non par peuples, et la chapelle de Crest-Ogel (M7) la consultera seule.
+- **Le texte du palais** contredit la chronologie (quinze siècles, empereurs et duché inconnus) : les lieux sont repris, les dates et les noms sont signalés « à ne pas prendre pour base » et posés en Q36, sans rien trancher. Même chose pour les îles de Cathare, décrites de deux façons.
+- **Hiérarchie** : le tableau détaillé de la note est retenu contre son en-tête résumé (Q35) ; « compte » est lu « comte » / « comté ».
+- Les numéros Q32 à Q34 et D-057, D-058 sont pris par #45 et #46 : d'où Q35 à Q37 et D-059.
+- **Remis en cause si** Antoine répond autrement à Q35 à Q37.
+
 ## D-058 — M4 découpé : la cueillette d'abord, par étapes ; les plantes en fiches de texte (M4-0, M4-1, 2026-12-12)
 - **Pourquoi M4 maintenant** : M3 est fini, une seule PR attend (#45, fiche alchimiste, sans retour) et la fiche botaniste est **validée** (fusion de #44, réponses à Q31 dans #45). Seule la cueillette a une fiche validée : M4 commence par elle, découpée en quatre étapes testables (plantes et cueillette, reconnaître et herbier, qualité et fraîcheur, plantes rares) ; l'alchimie, la pêche, le bois et la pierre, la cuisine sont des tâches qui attendent leur fiche ; vendre ferme la boucle.
 - **Les espèces en texte** (`game/plantes/*.txt`, comme les objets, les dialogues et les quêtes) : Antoine peut ajouter une plante sans code ; les règles communes (outil par partie, jours de repousse) sont dans `PlantDB`, une seule fois.
@@ -19,6 +27,7 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Choix sans dialogue** : la boîte de texte savait montrer des réponses dans un dialogue ; une cible peut maintenant donner `choices` et `on_choose(i)` (Interaction), ce qui servira aussi au séchoir, à la trousse d'alchimie, etc.
 - **Laissé pour plus tard**, et dit dans la ROADMAP : la qualité (« à la main −20 ») attend M4-3, parce qu'elle demande des objets à état dans l'inventaire ; le héros ne s'accroupit pas encore ; la sève (couteau et fiole) attend une plante à sève ; les gants, le pied de veuf restant seulement signalé en rouge. Une **houlette** est posée par terre près des belladones, au bord du lac, pour qu'on puisse lever une racine dès M4-1.
 - **Remis en cause si** Antoine veut des plantes qui changent de dessin partie par partie, ou un autre rythme de repousse.
+
 ## D-057 — Réponses à Q29 à Q31 ; la fiche alchimiste (C-7a, 2026-12-12)
 - **Lot** : aucune PR ouverte, `main` vert ; Antoine a répondu à Q29, Q30, Q31 dans `QUESTIONS.md` : réponses appliquées d'abord (grand livre, fiche botaniste, glossaire), puis la fiche alchimiste, que Q30 débloquait. Lot de documentation, sans code ni capture (aucun rendu ne change).
 - **Lecture des réponses** : « Phillipenne » seul nom du composant (la racine « Phillienne » aussi) ; « lupin, et c'est un champi » contredit la note (arbuste à fleurs et à sève) : règle du canon, je ne tranche pas, Q32 ; « non, le Lumel est le composant présent dans la plume » : la plume ne ramène nulle part, son effet fort reste à dire (Q32). Q31 a : connaissance **globale** par espèce, par paliers, et chaque tentative use un exemplaire ; b : la racine ne tue pas (repousse en 10 jours, chiffre proposé) ; c : arnica, gentiane, millepertuis gardés, avec trois composants inventés (Arnide, Amérine, Pertuisine), marqués *proposé*.

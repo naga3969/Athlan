@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.50.0 — 2026-12-14
+Version : 0.51.0 — 2026-12-14
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -266,9 +266,11 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 `notes/Empire` (≈ 56 Ko) est découpé en fiches dans `docs/monde/`, sans toucher à la note d'origine. Les incohérences d'orthographe relevées deviennent des questions.
 
-- [ ] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
+- [x] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
+  *Fait (PR claude/w1-empire) : `regions.md` § L'Empire catharin (territoire, voisins, tableau des 14 duchés et capitales, organisation, rangs de noblesse ; la langue est vide dans la note) ; `villes/cathare.md` (deux villes, quartiers, îles, trois sœurs, palais en trois enceintes ; points douteux à ne pas prendre pour base) ; 42 noms au glossaire ; Q35, Q36.*
 - [ ] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
-- [ ] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
+- [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
+  *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
 - [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
 - [ ] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
 - [x] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
