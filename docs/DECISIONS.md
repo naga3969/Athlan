@@ -1,8 +1,15 @@
 # Journal des décisions
 
-Version : 0.47.0 — 2026-12-14
+Version : 0.48.0 — 2026-12-15
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-061 — Reconnaître une plante : un savoir global, un nom calculé à l'affichage (M4-2, 2026-12-15)
+- **Pourquoi maintenant** : aucune PR en attente, M4-1 fusionnée ; M4-2 est la tâche suivante du jalon en cours.
+- **Le savoir vit dans `Botany`**, hors de la scène et sauvegardé sous `botany` (espèces reconnues, cueillettes comptées) ; une sauvegarde plus ancienne relit « seulement les plantes du départ », sans changer de format.
+- **L'objet ne change pas d'identifiant** quand on reconnaît la plante : on garde `muguet_fleur` dans le sac, et c'est `ItemDB.name_of(id)` qui l'appelle « Fleur inconnue (clochettes blanches) » ou « Fleurs de muguet ». Une seule règle, et tout ce qu'on porte, ce qui est au sol ou dans un coffre prend son nom au même instant (Q31 a : « au global »). Chaque objet cueilli appartient à une seule espèce (contrôlé au chargement).
+- **Choix proposés** (chiffres et textes à régler) : un **aspect** par espèce, court, pour l'invite et le nom provisoire ; difficultés muguet 0, forelle, bruyère, arnica, millepertuis 1, gentiane 2, belladone 3, pied de veuf 5 ; « à force d'en cueillir » (fiche § 3, une difficulté qui baisse d'un point toutes les cinq cueillettes) : quand elle passe **sous −2**, on reconnaît la plante en la cueillant (muguet : 15 cueillettes ; belladone : 30) ; **arnica et millepertuis** sont connus au départ, puisque le héros les a « cueillies en route » (M3-1). L'herbier est un **quatrième onglet du carnet** (le titre passe de « Journal » à « Carnet ») ; ses pages disent le milieu, les parties qu'on cueille et des notes à la première personne tirées du grand livre (usages connus, pas de composants : fiche § 3).
+- **Remis en cause si** Antoine trouve la reconnaissance trop lente ou trop rapide (seuils), ou veut que le héros ne connaisse rien au départ.
 
 ## D-060 — Un lanceur de tests qui ne fige plus ; des images, pas des pas de physique (O-1, O-2, 2026-12-13)
 - **Pourquoi maintenant** : trois PR attendent une relecture (#45, #46, #47) ; CLAUDE.md § 3 n'autorise alors qu'une tâche indépendante. J'ouvre une piste « O — Outillage et dette » dans `ROADMAP.md` pour ces tâches-là, avec deux pièges notés au JOURNAL (07/12 et 08/12).

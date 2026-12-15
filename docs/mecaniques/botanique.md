@@ -1,6 +1,6 @@
 # Botanique et cueillette *(validée, C-7a)*
 
-Version : 0.2.0 — 2026-12-12
+Version : 0.3.0 — 2026-12-15
 
 Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Validée par la fusion de la PR #44 (2026-12-11) ; les réponses d'Antoine à Q31 y sont appliquées (2026-12-12). Les chiffres restent des réglages de départ.
 
@@ -48,6 +48,7 @@ Le botaniste **apprend à voir** : la même lisière n'offre au débutant que «
 - Ce qu'on sait s'écrit dans **l'herbier**, un onglet du carnet (à côté du journal des quêtes, touche J) : dessin, nom, milieu, saison, parties utiles, usages connus. Comme le carnet des quêtes, il est **à la première personne** (Q26) : « Trouvée au bord du lac, sous les aulnes. Le fruit est un poison : vingt suffisent à tuer un homme, m'a dit la servante. »
 - L'herbier note les **usages** (cicatrisant, poison), pas les **composants** : connaître la Meloune et la mesurer en Ȼ, c'est le travail de l'alchimiste (fiche suivante de C-7a). Le botaniste sait *où* et *comment* ; l'alchimiste sait *ce qu'il y a dedans*.
 - C'est la récompense de l'exploration (pilier 2) : une page nouvelle pour chaque plante trouvée, un compte « 9 plantes sur 14 de Geberg » *(proposé)*.
+- **En jeu (M4-2)** *(proposé, D-061)* : chaque espèce a un **aspect** court (« clochettes blanches ») qui sert d'invite et de nom provisoire ; « à force d'en cueillir » : quand la difficulté, qui baisse d'un point toutes les cinq cueillettes, passe sous −2, on reconnaît la plante en la cueillant ; l'**arnica** et le **millepertuis** du paquetage sont connus dès le départ.
 
 ## 4. La compétence Botanique
 

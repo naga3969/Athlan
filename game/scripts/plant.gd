@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Plant
 extends Prop
 ## Une plante qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1 et § 2), posée par la
@@ -11,6 +11,10 @@ extends Prop
 ## s'il n'y a plus rien, elle dit quand ça repoussera. Une partie qui demande un outil (tige :
 ## faucille ou couteau, racine : houlette) ne se cueille pas sans lui. La cueillette prend un quart
 ## d'heure de jeu. Une plante dangereuse (pied de veuf) a son invite en rouge.
+##
+## M4-2 : l'invite nomme la plante, « Cueillir — Muguet », ou, tant qu'on ne la connaît pas, dit
+## seulement son aspect : « Cueillir — clochettes blanches » (`Botany`). Chaque cueillette est
+## comptée ; à force, on finit par la reconnaître.
 
 ## Temps que prend une cueillette, en heures de jeu (fiche § 2 : « quelques minutes »).
 const HARVEST_HOURS := 0.25
@@ -22,6 +26,8 @@ var _whole := true
 var _check_t := 0.0
 ## Parties proposées par la dernière ouverture du choix.
 var _offered: Array = []
+## `Botany.version` lue au dernier étiquetage.
+var _botany_version := -1
 
 
 ## `sp_id` : espèce (game/plantes/) ; `p_map`, `p_cell` : où elle pousse.
@@ -33,10 +39,8 @@ func setup_plant(sp_id: String, p_map: String, p_cell: Vector2i) -> void:
 	plant_key = WorldItems.key(p_map, p_cell)
 	setup(str(species.get("drawing", "")))
 	name = "Plante_%s_%d_%d" % [sp_id, p_cell.x, p_cell.y]
-	interact = {"verb": "Cueillir", "name": str(species.get("name", sp_id))}
-	if not str(species.get("danger", "")).is_empty():
-		interact["verb"] = "Cueillir sans gants"
-		interact["danger"] = true
+	interact = {}
+	_label()
 	add_to_group("interactable")
 	add_to_group("plants")
 	_whole = true
@@ -44,8 +48,22 @@ func setup_plant(sp_id: String, p_map: String, p_cell: Vector2i) -> void:
 	set_process(true)
 
 
-## Remet le dessin d'accord avec l'état : sur pied, ou cueillie.
+## Verbe et nom de l'invite, selon ce que le héros sait de l'espèce.
+func _label() -> void:
+	_botany_version = Botany.version
+	var label := Botany.plant_label(species_id)
+	interact["name"] = label if Botany.is_known(species_id) else label.substr(0, 1).to_upper() + label.substr(1)
+	if not str(species.get("danger", "")).is_empty():
+		interact["verb"] = "Cueillir sans gants — " + label
+		interact["danger"] = true
+	else:
+		interact["verb"] = "Cueillir — " + label
+
+
+## Remet le dessin d'accord avec l'état : sur pied, ou cueillie ; et l'invite, avec le savoir.
 func refresh() -> void:
+	if _botany_version != Botany.version:
+		_label()
 	var whole := Plants.is_whole(plant_key, species)
 	if whole == _whole and _sprite != null:
 		return
@@ -126,10 +144,14 @@ func harvest(part: String) -> String:
 	inv.add(item, 1)
 	Plants.harvest(plant_key, part)
 	Facts.remember("cueilli:" + species_id)  # les dialogues et les quêtes peuvent le lire
+	var learnt := Botany.note_harvest(species_id)
 	if Plants.clock != null and is_instance_valid(Plants.clock):
 		Plants.clock.advance(HARVEST_HOURS)
 	ExchangeNotice.announce({"gain": true, "id": item, "n": 1, "piastres": 0})
 	refresh()
+	if not learnt.is_empty():
+		Botany.announce(species_id)
+		return learnt
 	return ""
 
 
@@ -146,7 +168,7 @@ func _regrow_text() -> String:
 
 
 static func _with_article(item_id: String) -> String:
-	var nm := str(ItemDB.item(item_id).get("name", item_id)).to_lower()
+	var nm := ItemDB.name_of(item_id).to_lower()
 	return ("une " if nm.ends_with("e") else "un ") + nm
 
 

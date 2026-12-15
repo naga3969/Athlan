@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 class_name ContainerScreen
 extends CanvasLayer
 ## Fenêtre du coffre (M3-3, MECANIQUES § Prendre, poser, donner, DA § Interface) : deux colonnes,
@@ -193,7 +193,7 @@ func take(id: String, n := 1) -> int:
 		stolen += _take_one(id)
 		got += 1
 	if got > 0:
-		var item_name := String(ItemDB.item(id)["name"]).to_lower()
+		var item_name := ItemDB.name_of(id).to_lower()
 		if stolen == 0:
 			_say("Tu prends : %s%s." % [item_name, " × %d" % got if got > 1 else ""])
 		elif stolen == got:
@@ -213,7 +213,7 @@ func deposit(id: String, n := 1) -> int:
 	var done := inventory.remove(id, n)
 	WorldItems.put_in_container(key, id, done)
 	if done > 0:
-		_say("Tu déposes : %s." % String(ItemDB.item(id)["name"]).to_lower())
+		_say("Tu déposes : %s." % ItemDB.name_of(id).to_lower())
 	_after_change()
 	return done
 
@@ -412,7 +412,7 @@ func _draw_column(ci: CanvasItem, c: int) -> void:
 			ci.draw_texture(tex, Vector2(r.position.x + 6, y + 1))
 		var base := y + 4 + asc - 1
 		var col := UiStyle.color("accent") if on else UiStyle.color("text")
-		UiStyle.draw_text(ci, Vector2(r.position.x + 26, base), ItemDB.item(id)["name"], col)
+		UiStyle.draw_text(ci, Vector2(r.position.x + 26, base), ItemDB.name_of(id), col)
 		var cx := r.end.x - 2
 		if int(row["count"]) > 1:
 			var ctxt := "×%d" % int(row["count"])

@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.47.0 — 2026-12-14
+Version : 0.48.0 — 2026-12-15
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-15 — M4-2 Reconnaître les plantes et l'herbier (séance planifiée, 1 h 17)
+- Fait : aucune séance en cours (dernière branche poussée le 14 à 21 h 09, PR #47 fusionnée) ; aucune PR en attente (#45 à #48 fusionnées, sans commentaire) ; `main` vert (187 tests) ; INBOX vide, rien de neuf dans `notes/`, pas de réponse nouvelle dans `QUESTIONS.md`. M4-2 : aspect, difficulté, milieu, page d'herbier dans `game/plantes/` ; `Botany` (savoir global sauvegardé) ; `ItemDB.name_of` ; invite « Cueillir — clochettes blanches » ; E Examiner dans le sac ; reconnaissance à force de cueillir ; onglet Herbier du carnet ; option de capture `--know`, `--journal-row`. 6 tests (193) ; D-061.
+- Appris / piégeux : le nom d'un objet se lisait à huit endroits par `ItemDB.item(id)["name"]` : tout passe maintenant par `ItemDB.name_of(id)`, à employer pour tout nom que le joueur lit. L'invite ne montrait que le verbe : le nom de la plante est donc mis dans le verbe (« Cueillir — Muguet »). Le dessin d'une plante (22 × 24) dessiné à l'échelle 2 dans l'herbier : placer le texte sous la taille réelle de l'image, pas sous une hauteur fixe.
+- Prochaine étape : M4-3 (qualité et fraîcheur : objets à état dans l'inventaire), puis M4-4 (plantes rares).
 
 ## 2026-12-13 — O-1 Lanceur de tests plus sûr et O-2 Test instable du feu (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 12 à 13 h 49, avec sa PR #47) ; **trois PR en attente** (#45 alchimiste, #46 cueillette, #47 Empire), sans commentaire ; `main` vert (180 tests) ; INBOX vide, rien de neuf dans `notes/` ; les réponses à Q29-Q31 sont déjà appliquées par #45. Plus de deux PR en attente : tâche indépendante seulement (CLAUDE.md § 3) → nouvelle piste « O — Outillage et dette ». O-1 : le lanceur ne fige plus sur un fichier illisible, filtres `tools/check.sh inventaire::test_poids`, chien de garde de 120 s par test, délai global. O-2 : cause du feu instable trouvée et corrigée (`idle_frames`). 2 tests (182) ; D-060.

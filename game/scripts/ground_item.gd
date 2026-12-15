@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.3.1
 class_name GroundItem
 extends Node2D
 ## Une pile d'objets posée par terre (M3-3, MECANIQUES § Prendre, poser, donner) : l'icône de
@@ -44,7 +44,7 @@ func setup(p_map: String, p_pile: Dictionary, index := 0) -> void:
 
 func _refresh(it: Dictionary) -> void:
 	var n := int(pile["count"])
-	var label: String = it.get("name", pile["id"])
+	var label: String = ItemDB.name_of(str(pile["id"])) if not it.is_empty() else str(pile["id"])
 	if n > 1:
 		label += " × %d" % n
 	var owned := not str(pile.get("owner", "")).is_empty()

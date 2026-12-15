@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name ItemDB
 extends RefCounted
 ## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
@@ -90,6 +90,15 @@ static func has(id: String) -> bool:
 static func item(id: String) -> Dictionary:
 	load_all()
 	return _items.get(id, {})
+
+
+## Nom affiché d'un objet : son nom, ou, pour une plante cueillie qu'on ne connaît pas encore,
+## « Fleur inconnue (clochettes blanches) » (M4-2, `Botany`). À préférer à `item(id)["name"]`
+## partout où le joueur lit le nom.
+static func name_of(id: String) -> String:
+	if Botany.is_unknown_item(id):
+		return Botany.unknown_name(id)
+	return str(item(id).get("name", id))
 
 
 ## Identifiants, rangés par catégorie (ordre des onglets) puis par ordre du fichier.

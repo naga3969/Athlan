@@ -1,4 +1,4 @@
-# version 0.23.0
+# version 0.24.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -29,6 +29,8 @@ extends Node2D
 ## --chest-row=2 choisit la ligne du coffre (1 = la première) dans la fenêtre ouverte par --interact.
 ## --give=fer_a_cheval,pomme met ces objets dans le sac (M3-8). Faits, quêtes et objets sont posés avant
 ## --interact : un dialogue capturé peut en dépendre.
+## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal=herbier ouvre l'herbier,
+## --journal-row=2 y choisit la page (1 = la première).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -422,6 +424,11 @@ func _handle_capture_args(args: Dictionary) -> void:
 		interaction.notice.lines.clear()  # annonces d'avant la mise en place de la capture
 	if args.has("quest"):
 		Quests.clear()  # la quête a pu commencer d'elle-même à l'apparition du héros : on la rejoue
+	if args.has("know"):  # M4-2 : plantes déjà reconnues
+		for sp in str(args["know"]).split(",", false):
+			if not PlantDB.has(sp):
+				push_error("--know : plante « %s » inconnue" % sp)
+			Botany.learn(sp, "maitre")
 	if args.has("give"):  # M3-8 : objets mis dans le sac avant la capture (« fer_a_cheval,pomme »)
 		for id in str(args["give"]).split(",", false):
 			if Inventory.hero().add(id, 1) != 1:
@@ -487,6 +494,8 @@ func _handle_capture_args(args: Dictionary) -> void:
 		var jt := QuestJournal.TABS.find(str(args["journal"]))
 		if jt >= 0:
 			journal.set_tab(jt)
+		if args.has("journal-row"):
+			journal.move_selection(int(args["journal-row"]) - 1)
 	if args.has("bigmap"):
 		await get_tree().process_frame
 		mini_map.open()

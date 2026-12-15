@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name PlantDB
 extends RefCounted
 ## Les espèces de plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md`), lues dans
@@ -8,6 +8,11 @@ extends RefCounted
 ##
 ## Les règles communes à toutes les espèces (fiche § 1 et § 2) sont ici : jours de repousse de
 ## chaque partie, outil qu'il faut pour la cueillir.
+##
+## M4-2 (fiche § 3) : une espèce a aussi un **aspect** (ce qu'on voit d'elle tant qu'on ne la
+## connaît pas : « clochettes blanches »), une **difficulté** à l'identifier (0 à 9), un **milieu**
+## et une page d'**herbier** à la première personne. Chaque objet cueilli appartient à une seule
+## espèce (`species_of_item`) : c'est ce qui permet de l'appeler « Fleur inconnue (…) ».
 
 const FOLDER := "res://plantes"
 ## Parties connues, dans l'ordre où le choix les propose, et leur nom dans les phrases.
@@ -19,11 +24,18 @@ const REGROW_DAYS := {"fleur": 3, "feuille": 3, "tige": 3, "fruit": 5, "racine":
 ## Outil sans lequel une partie ne se cueille pas (fiche § 2) ; les autres se cueillent à la main.
 ## (La sève, au couteau et dans une fiole, viendra avec la première plante à sève.)
 const REQUIRED_TOOL := {"tige": ["faucille", "couteau"], "racine": ["houlette"]}
-const FIELDS := ["nom", "dessin", "danger"]
+const FIELDS := ["nom", "dessin", "danger", "aspect", "difficulte", "milieu", "herbier"]
+## Nom d'un exemplaire cueilli d'une espèce qu'on ne connaît pas, selon la partie (fiche § 3).
+const UNKNOWN_NAMES := {"fleur": "Fleur inconnue", "feuille": "Feuille inconnue", "fruit": "Fruit inconnu",
+	"tige": "Tige inconnue", "racine": "Racine inconnue", "tout": "Champignon inconnu"}
+## Difficulté d'identification quand la fiche n'en donne pas.
+const DEFAULT_DIFFICULTY := 2
 
 static var _species: Dictionary = {}
 static var _errors: PackedStringArray = []
 static var _loaded := false
+## Objet cueilli → {species, part}.
+static var _by_item: Dictionary = {}
 
 
 static func load_all(force := false) -> void:
@@ -31,6 +43,7 @@ static func load_all(force := false) -> void:
 		return
 	_species = {}
 	_errors = []
+	_by_item = {}
 	_loaded = true
 	for f in DirAccess.get_files_at(FOLDER):
 		if not f.ends_with(".txt"):
@@ -46,6 +59,11 @@ static func load_all(force := false) -> void:
 				_errors.append("%s ligne %d : espèce « %s » déjà définie dans %s" % [f, sp["line"], sp["id"], _species[sp["id"]]["file"]])
 				continue
 			_species[sp["id"]] = sp
+			for p: Dictionary in sp["parts"]:
+				if _by_item.has(p["item"]):
+					_errors.append("%s ligne %d : l'objet « %s » est déjà une partie de « %s »" % [f, sp["line"], p["item"], _by_item[p["item"]]["species"]])
+				else:
+					_by_item[p["item"]] = {"species": sp["id"], "part": p["part"]}
 
 
 static func errors() -> PackedStringArray:
@@ -69,6 +87,12 @@ static func ids() -> Array:
 	return _species.keys()
 
 
+## L'espèce et la partie dont vient l'objet `item_id` ({species, part}), ou {} s'il n'est pas cueilli.
+static func species_of_item(item_id: String) -> Dictionary:
+	load_all()
+	return _by_item.get(item_id, {})
+
+
 ## Lit un fichier d'espèces. Rend {species: Array, errors: PackedStringArray}.
 static func parse(text: String, file := "plantes.txt") -> Dictionary:
 	var out: Array = []
@@ -85,7 +109,8 @@ static func parse(text: String, file := "plantes.txt") -> Dictionary:
 		if line.begins_with("=="):
 			_finish(cur, out, errors, file)
 			var id := line.trim_prefix("==").strip_edges()
-			cur = {"id": id, "name": "", "drawing": "", "parts": [], "danger": "", "file": file, "line": n}
+			cur = {"id": id, "name": "", "drawing": "", "parts": [], "danger": "", "aspect": "",
+				"difficulty": DEFAULT_DIFFICULTY, "habitat": "", "herbarium": "", "file": file, "line": n}
 			if not id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [file, n, id])
 				cur["_bad"] = true
@@ -114,6 +139,17 @@ static func parse(text: String, file := "plantes.txt") -> Dictionary:
 			cur["drawing"] = val
 		elif key == "danger":
 			cur["danger"] = val
+		elif key == "aspect":
+			cur["aspect"] = val
+		elif key == "difficulte":
+			if not val.is_valid_int() or int(val) < 0 or int(val) > 9:
+				errors.append("%s ligne %d : difficulté « %s » (un nombre de 0 à 9)" % [file, n, val])
+			else:
+				cur["difficulty"] = int(val)
+		elif key == "milieu":
+			cur["habitat"] = val
+		elif key == "herbier":
+			cur["herbarium"] = (str(cur["herbarium"]) + " " + val).strip_edges()
 		else:
 			errors.append("%s ligne %d : champ inconnu « %s » (%s, ou une partie : %s)" % [file, n, key, ", ".join(FIELDS), ", ".join(PARTS)])
 	_finish(cur, out, errors, file)
@@ -136,6 +172,9 @@ static func _finish(cur: Dictionary, out: Array, errors: PackedStringArray, file
 		ok = false
 	if String(cur["drawing"]).is_empty():
 		errors.append("%s ligne %d : espèce « %s » sans dessin" % [file, cur["line"], cur["id"]])
+		ok = false
+	if String(cur["aspect"]).is_empty():
+		errors.append("%s ligne %d : espèce « %s » sans aspect (ce qu'on voit d'elle quand on ne la connaît pas)" % [file, cur["line"], cur["id"]])
 		ok = false
 	if (cur["parts"] as Array).is_empty():
 		errors.append("%s ligne %d : espèce « %s » sans partie à cueillir" % [file, cur["line"], cur["id"]])
