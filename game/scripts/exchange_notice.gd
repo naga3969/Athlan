@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.3.1
 class_name ExchangeNotice
 extends CanvasLayer
 ## Petite notification des échanges (M3-4) : « + Pain de seigle », « – 1 ◎ », en haut à gauche,
@@ -106,7 +106,7 @@ static func label(change: Dictionary) -> String:
 	var id := str(change["id"])
 	if id.is_empty():
 		return sign
-	var t: String = sign + str(ItemDB.item(id).get("name", id))
+	var t: String = sign + ItemDB.name_of(id)
 	if int(change["n"]) > 1:
 		t += " ×%d" % int(change["n"])
 	return t

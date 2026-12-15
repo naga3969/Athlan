@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name SaveGame
 extends RefCounted
 ## Sauvegarde de la partie (M3-5, MECANIQUES § Sauvegarde) : tout l'état de jeu dans un fichier
@@ -7,7 +7,8 @@ extends RefCounted
 ## - une **sauvegarde automatique** à chaque passage de porte.
 ##
 ## Ce qui est écrit : carte, case et regard du héros, jour et heure, faits retenus, PNJ (où ils
-## sont, quelle tranche), inventaire, coffres, objets au sol, cartes déjà semées, quêtes (M3-6). Ce qui ne l'est
+## sont, quelle tranche), inventaire, coffres, objets au sol, cartes déjà semées, quêtes (M3-6),
+## plantes cueillies (M4-1), plantes reconnues et cueillettes comptées (M4-2). Ce qui ne l'est
 ## pas : les réglages du menu de débogage (vitesse du temps, passe-muraille…), gardés tels quels.
 ##
 ## Le fichier porte le nom du jeu et un numéro de format (`FORMAT`). Une sauvegarde illisible,
@@ -47,6 +48,7 @@ static func capture(main: Node) -> Dictionary:
 		"world": WorldItems.to_dict(),
 		"quests": Quests.to_dict(),  # M3-6 ; absent d'une sauvegarde plus ancienne : aucune quête
 		"plants": Plants.to_dict(),  # M4-1 ; absent d'une sauvegarde plus ancienne : tout est sur pied
+		"botany": Botany.to_dict(),  # M4-2 ; absent : on ne connaît que les plantes du départ
 	}
 
 
@@ -125,6 +127,7 @@ static func restore_state(d: Dictionary) -> PackedStringArray:
 	var quests = d.get("quests", {})
 	Quests.from_dict(quests if quests is Dictionary else {})
 	Plants.from_dict(d.get("plants", {}))
+	Botany.from_dict(d.get("botany", {}))
 	return dropped
 
 

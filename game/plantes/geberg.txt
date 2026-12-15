@@ -1,5 +1,7 @@
 # Plantes de Geberg qu'on cueille (M4-1). Espèces du grand livre (docs/monde/alchimie.md) et
 # trois plantes du paquetage de départ ; parties et objets : docs/mecaniques/botanique.md.
+# Aspect, difficulté, milieu et page d'herbier (M4-2) : proposés, d'après le grand livre et les
+# textes des objets ; difficulté de 0 (muguet) à 5 (pied de veuf), fiche § 4.
 # Format : LISEZMOI.md
 
 == muguet
@@ -7,16 +9,31 @@ nom : Muguet
 dessin : plant_muguet
 fleur : muguet_fleur
 feuille : muguet_feuille
+aspect : clochettes blanches
+difficulte : 0
+milieu : forêts et clairières
+herbier : Sous les sapins et dans les clairières. Deux grandes feuilles en fer de lance, une hampe
+herbier : de clochettes blanches au parfum entêtant. On dit qu'il porte chance à qui le cueille.
 
 == forelle
 nom : Forelle à tête bleue
 dessin : plant_forelle
 tout : forelle
+aspect : chapeau bleu
+difficulte : 1
+milieu : prés, clairières, lisières
+herbier : Un petit champignon au chapeau bleu, qui pousse par trois ou quatre dans l'herbe.
+herbier : Je le prends entier.
 
 == bruyere
 nom : Bruyère de Fernouille
 dessin : plant_bruyere
 tige : bruyere
+aspect : fleurs bleu sombre
+difficulte : 1
+milieu : plaines, bois de conifères dégagés
+herbier : Des tiges basses aux fleurs d'un bleu presque noir, en plaques de plusieurs pas de large.
+herbier : Mise en pâte, elle lave les plaies et les referme vite.
 
 == belladone
 nom : Belladone
@@ -24,24 +41,48 @@ dessin : plant_belladone
 fruit : belladone_fruit
 fleur : belladone_fleur
 racine : belladone_racine
+aspect : clochettes pourpres
+difficulte : 3
+milieu : lisières de forêt humide
+herbier : Haute comme un homme. Elle porte en même temps ses clochettes pourpres et ses baies
+herbier : noires. Vingt baies suffisent à tuer un homme ; en pâte sur la paupière, elles font voir
+herbier : dans le noir.
 
 == pied_de_veuf
 nom : Pied de veuf
 dessin : plant_pied_de_veuf
 tout : pied_de_veuf
 danger : son poison tue s'il touche une coupure
+aspect : chapeau noir en cloche
+difficulte : 5
+milieu : forêts tempérées, très rare
+herbier : Un chapeau brun-noir en cloche sur un pied pâle. On dit qu'il pousse là où le sang a
+herbier : coulé. Son poison tue s'il touche une coupure : ne jamais le cueillir sans gants.
 
 == arnica
 nom : Arnica
 dessin : plant_arnica
 fleur : arnica
+aspect : fleur jaune
+difficulte : 1
+milieu : prés d'altitude
+herbier : Une fleur jaune des prés d'altitude. Les anciens en frottent les coups et les foulures.
 
 == gentiane
 nom : Gentiane
 dessin : plant_gentiane
 fleur : gentiane
+aspect : trompettes bleues
+difficulte : 2
+milieu : au-dessus des derniers mélèzes
+herbier : De petites trompettes d'un bleu profond, dressées, qui ne poussent qu'en altitude.
 
 == millepertuis
 nom : Millepertuis
 dessin : plant_millepertuis
 fleur : millepertuis
+aspect : bouquets jaunes
+difficulte : 1
+milieu : bords de chemins, prés secs
+herbier : Des bouquets plats de petites fleurs jaunes. Tenues au jour, ses feuilles sont piquées
+herbier : de points clairs.

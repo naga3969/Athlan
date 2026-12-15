@@ -1,6 +1,6 @@
 # Écrire une fiche de plante
 
-Version : 0.1.0 — 2026-12-12
+Version : 0.2.0 — 2026-12-15
 
 Les plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md`). Un fichier `.txt` par région ou par milieu (`geberg.txt`), et dedans une petite fiche par **espèce**. Les tests vérifient chaque fichier : une faute fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -13,6 +13,11 @@ dessin : plant_belladone
 fruit : belladone_fruit
 fleur : belladone_fleur
 racine : belladone_racine
+aspect : clochettes pourpres
+difficulte : 3
+milieu : lisières de forêt humide
+herbier : Haute comme un homme. Elle porte en même temps ses clochettes pourpres et ses baies
+herbier : noires.
 ```
 
 | Ligne | Effet |
@@ -22,6 +27,10 @@ racine : belladone_racine
 | `dessin : plant_belladone` | Le dessin au sol, sur pied et cueilli : un prop « plant_… » de `tools/assetgen/plants.py`. **Obligatoire.** |
 | `fleur : …`, `feuille : …`, `fruit : …`, `tige : …`, `racine : …`, `tout : …` | Une **partie** qu'on cueille et l'**objet** qu'elle donne (identifiant de `game/objets/`). Au moins une. Le choix les propose dans l'ordre de la fiche. `tout` : un champignon qu'on prend entier. |
 | `danger : …` | Facultatif. La plante est dangereuse à cueillir (le pied de veuf) : l'invite dit « Cueillir sans gants », en rouge. Le texte dit pourquoi, pour plus tard. |
+| `aspect : clochettes pourpres` | Ce qu'on voit de la plante tant qu'on ne la connaît pas (M4-2) : l'invite dit « Cueillir — clochettes pourpres », ce qu'on cueille s'appelle « Fruit inconnu (clochettes pourpres) ». **Obligatoire.** |
+| `difficulte : 3` | Difficulté à la reconnaître, de 0 à 9 (fiche § 4) ; 2 si absente. Chance à l'examen : 30 − 10 × difficulté, en pour cent. |
+| `milieu : …` | Où elle pousse, pour la page d'herbier. |
+| `herbier : …` | La page d'herbier, à la première personne ; plusieurs lignes `herbier :` se mettent bout à bout. |
 | `# …` | Commentaire. |
 
 ## Les règles communes (dans `game/scripts/plant_db.gd`)

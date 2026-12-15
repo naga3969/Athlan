@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.4.1
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -252,7 +252,7 @@ func use(id: String) -> String:
 	if not can_use(id):
 		return ""
 	remove(id, 1)
-	return "Tu manges : %s." % String(ItemDB.item(id)["name"]).to_lower()
+	return "Tu manges : %s." % ItemDB.name_of(id).to_lower()
 
 
 # --- Donner et payer (M3-4) ----------------------------------------------------------------------

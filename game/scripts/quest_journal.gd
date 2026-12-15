@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name QuestJournal
 extends CanvasLayer
 ## Journal des quêtes (M3-6, MECANIQUES § Quêtes, DA § Interface) : J l'ouvre et le ferme, Échap
@@ -17,6 +17,10 @@ extends CanvasLayer
 ##
 ## Rangé par lieu puis par importance (Q26) ; pas d'abandon : on **masque** une quête qu'on ne
 ## veut pas voir pour l'instant (H), elle passe dans « Masquées » et n'est plus suivie.
+##
+## M4-2 : quatrième onglet, l'**herbier** (`docs/mecaniques/botanique.md` § 3) : une page par
+## plante reconnue (dessin, nom, milieu, parties qu'on cueille, notes à la première personne), et
+## le compte « 3 plantes sur 8 ».
 
 signal opened
 signal closed
@@ -31,8 +35,8 @@ const DETAIL_X := 216
 const FOOTER_H := 20
 ## Intervalle entre deux regards des quêtes sur le monde (s de jeu).
 const TICK := 0.25
-const TABS := ["en_cours", "masquees", "terminees"]
-const TAB_NAMES := {"en_cours": "En cours", "masquees": "Masquées", "terminees": "Terminées"}
+const TABS := ["en_cours", "masquees", "terminees", "herbier"]
+const TAB_NAMES := {"en_cours": "En cours", "masquees": "Masquées", "terminees": "Terminées", "herbier": "Herbier"}
 
 var hero: Hero
 var day_night: DayNight
@@ -191,6 +195,16 @@ func set_tab(i: int) -> void:
 func _fill_rows() -> void:
 	var keep := selected_id()
 	rows.clear()
+	if TABS[tab] == "herbier":
+		var keep_plant := selected_plant()
+		for sp: String in Botany.known():
+			rows.append({"plant": sp})
+			if sp == keep_plant:
+				selected = rows.size() - 1
+		selected = clampi(selected, 0, maxi(0, rows.size() - 1))
+		_keep_visible()
+		canvas.queue_redraw()
+		return
 	var place := "\t"
 	for id in Quests.listed(TABS[tab]):
 		var q := Quests.def(id)
@@ -254,6 +268,13 @@ func selected_id() -> String:
 	if rows.is_empty() or selected >= rows.size():
 		return ""
 	return str(rows[selected].get("id", ""))
+
+
+## Espèce de la page choisie dans l'herbier ("" ailleurs).
+func selected_plant() -> String:
+	if rows.is_empty() or selected >= rows.size():
+		return ""
+	return str(rows[selected].get("plant", ""))
 
 
 # --- Actions ---------------------------------------------------------------------------------
@@ -361,7 +382,7 @@ func _click(event: InputEventMouseButton) -> void:
 	var list := Rect2(PANEL.position + Vector2(PAD, LIST_TOP), Vector2(LIST_W, visible_rows() * ROW_H))
 	if list.has_point(p):
 		var i := scroll + int((p.y - list.position.y) / ROW_H)
-		if i < rows.size() and rows[i].has("id"):
+		if i < rows.size() and (rows[i].has("id") or rows[i].has("plant")):
 			selected = i
 			canvas.queue_redraw()
 		return
@@ -378,12 +399,12 @@ func _draw_screen() -> void:
 	var asc := UiStyle.ascent()
 	var accent := UiStyle.color("accent")
 	var dim := UiStyle.color("dim")
-	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), "Journal", accent)
+	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), "Carnet", accent)
 	_tab_rects.clear()
 	var x := o.x + PAD
 	for i in TABS.size():
 		var label: String = TAB_NAMES[TABS[i]]
-		var n := Quests.listed(TABS[i]).size()
+		var n := Quests.listed(TABS[i]).size() if TABS[i] != "herbier" else 0
 		if n > 0:
 			label += " (%d)" % n
 		var w := UiStyle.text_width(label) - 1.0
@@ -409,7 +430,8 @@ func _draw_list(ci: CanvasItem) -> void:
 	var o := PANEL.position + Vector2(PAD, LIST_TOP)
 	var asc := UiStyle.ascent()
 	if rows.is_empty():
-		var empty := {"en_cours": "Rien en cours.", "masquees": "Aucune quête masquée.", "terminees": "Rien de terminé."}
+		var empty := {"en_cours": "Rien en cours.", "masquees": "Aucune quête masquée.", "terminees": "Rien de terminé.",
+			"herbier": "Aucune plante reconnue."}
 		UiStyle.draw_text(ci, o + Vector2(6, 4 + asc), empty[TABS[tab]], UiStyle.color("dim"))
 		return
 	for k in visible_rows():
@@ -422,6 +444,12 @@ func _draw_list(ci: CanvasItem) -> void:
 		if row.has("head"):
 			UiStyle.draw_text(ci, Vector2(o.x, base), str(row["head"]).to_upper(), UiStyle.color("dim"))
 			ci.draw_rect(Rect2(o.x, y + ROW_H - 3, LIST_W - 4, 1), UiStyle.color("shadow"))
+			continue
+		if row.has("plant"):
+			if i == selected:
+				_draw_marker(ci, Vector2(o.x, y + 5))
+			var pname := str(PlantDB.species(row["plant"]).get("name", row["plant"]))
+			UiStyle.draw_text(ci, Vector2(o.x + 15, base), _fit(pname, LIST_W - 22), UiStyle.color("accent" if i == selected else "text"))
 			continue
 		var id: String = row["id"]
 		var q := Quests.def(id)
@@ -439,6 +467,9 @@ func _draw_list(ci: CanvasItem) -> void:
 
 func _draw_detail(ci: CanvasItem) -> void:
 	_action_rects.clear()
+	if TABS[tab] == "herbier":
+		_draw_page(ci)
+		return
 	var id := selected_id()
 	if id.is_empty():
 		return
@@ -519,8 +550,61 @@ func _draw_footer(ci: CanvasItem) -> void:
 	UiStyle.draw_text(ci, Vector2(kx, y + 9), close_label, UiStyle.color("dim"))
 	var key_w := maxf(UiStyle.key_texture().get_width(), UiStyle.text_width("J") + 3.0)
 	UiStyle.draw_key_label(ci, Vector2(kx - key_w - 3, y), "J")
+	if TABS[tab] == "herbier":
+		var count := "%d plantes sur %d" % [Botany.count_known(), Botany.count_all()]
+		UiStyle.draw_text(ci, Vector2(PANEL.position.x + PAD, y + 9), count, UiStyle.color("dim"))
 	if TABS[tab] == "en_cours" and Quests.tracked.is_empty() and not rows.is_empty():
 		UiStyle.draw_text(ci, Vector2(PANEL.position.x + PAD, y + 9), "Aucune quête suivie", UiStyle.color("dim"))
+
+
+## Page de l'herbier : le dessin de la plante (sur pied, à l'échelle 2), son nom, son milieu, les
+## parties qu'on en cueille, puis les notes du héros.
+func _draw_page(ci: CanvasItem) -> void:
+	var sp := selected_plant()
+	if sp.is_empty():
+		return
+	var d := PlantDB.species(sp)
+	var o := PANEL.position + Vector2(DETAIL_X, LIST_TOP)
+	var w := PANEL.size.x - DETAIL_X - PAD
+	var asc := UiStyle.ascent()
+	var lh := UiStyle.line_height()
+	var prop := AssetsDB.prop(str(d.get("drawing", "")))
+	var tx := o.x
+	var pic_bottom := o.y
+	if not prop.is_empty() and ResourceLoader.exists(str(prop["texture"])):
+		var tex: Texture2D = load(str(prop["texture"]))
+		var sz := tex.get_size() * 2.0
+		ci.draw_style_box(UiStyle.panel(), Rect2(o + Vector2(-2, -2), sz + Vector2(4, 4)))
+		ci.draw_texture_rect(tex, Rect2(o, sz), false)
+		tx += sz.x + 8
+		pic_bottom = o.y + sz.y + 2
+	var tw := o.x + w - tx
+	UiStyle.draw_text(ci, Vector2(tx, o.y + asc), _fit(str(d.get("name", sp)), tw), UiStyle.color("accent"))
+	var y := o.y + 14 + asc
+	var parts: PackedStringArray = []
+	for p: Dictionary in d.get("parts", []):
+		parts.append(String(PlantDB.PART_LABELS.get(p["part"], p["part"])).to_lower())
+	var facts: PackedStringArray = []
+	if not str(d.get("habitat", "")).is_empty():
+		facts.append("Milieu : " + str(d["habitat"]))
+	facts.append("Je cueille : " + ", ".join(parts))
+	var n := Botany.harvests(sp)
+	if n > 0:
+		facts.append("Cueillie %d fois" % n)
+	for f in facts:
+		for l in UiStyle.wrap(f, tw):
+			UiStyle.draw_text(ci, Vector2(tx, y), l, UiStyle.color("dim"))
+			y += lh
+	y = maxf(y + 4, pic_bottom + 6 + asc)
+	var bottom := PANEL.end.y - FOOTER_H - 4
+	var notes := str(d.get("herbarium", ""))
+	if not str(d.get("danger", "")).is_empty() and notes.is_empty():
+		notes = "Attention : " + str(d["danger"]) + "."
+	for l in UiStyle.wrap(notes, w):
+		if y > bottom:
+			break
+		UiStyle.draw_text(ci, Vector2(o.x, y), l, UiStyle.color("text"))
+		y += lh
 
 
 ## Coupe un texte trop long d'un « … ».

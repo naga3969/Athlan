@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Plantes au sol et cueillette (M4-1, docs/mecaniques/botanique.md) : fiches d'espèces, section
 ## [plantes] des cartes, E Cueillir et choix de la partie, outil qu'il faut, repousse, sauvegarde.
@@ -35,6 +35,7 @@ func _reset() -> void:
 	Facts.clear()
 	WorldItems.clear()
 	Plants.clear()
+	Botany.reset()
 	Inventory.reset_hero()
 
 
@@ -84,7 +85,7 @@ dessin : plant_muguet
 == Mauvais
 """, "essai.txt")
 	var errs: PackedStringArray = bad["errors"]
-	check_eq(errs.size(), 5, "cinq erreurs signalées (%s)" % "; ".join(errs))
+	check_eq(errs.size(), 7, "sept erreurs signalées (%s)" % "; ".join(errs))
 	check(errs.size() > 0 and errs[0].begins_with("essai.txt ligne 5 : champ inconnu"), "à la bonne ligne")
 	check(String("\n".join(errs)).contains("objet inconnu « objet_inexistant »"), "objet inconnu signalé")
 	check(String("\n".join(errs)).contains("sans partie"), "espèce sans partie signalée")
@@ -110,7 +111,7 @@ func test_cueillir_choisir_et_repousser() -> void:
 	var muguet := _plant(main, Vector2i(3, 1))
 	check(muguet != null and muguet.is_whole(), "le muguet est sur pied")
 	check_eq(it.target, muguet, "le héros vise le muguet")
-	check_eq(muguet.interact.get("verb"), "Cueillir", "invite « Cueillir »")
+	check(str(muguet.interact.get("verb")).begins_with("Cueillir — "), "invite « Cueillir — … »")
 	var inv := Inventory.hero()
 	var hour0: float = main.day_night.hour
 	it._unhandled_input(_action("interact"))

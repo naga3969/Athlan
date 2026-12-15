@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -14,7 +14,7 @@ extends CanvasLayer
 ##   └─────────────────────────────────────────────── Tab Fermer ─────┘
 ##
 ## Gauche / droite : onglets ; haut / bas : objets ; E ou Entrée : action principale (Manger,
-## Équiper, Ôter) ; X : Jeter ; souris : clic sur un onglet, un objet, une action ; molette.
+## Équiper, Ôter, Examiner une plante inconnue — M4-2, l'examen use l'exemplaire) ; X : Jeter ; souris : clic sur un onglet, un objet, une action ; molette.
 ## Jeter (M3-3) : l'objet quitte le sac et le signal `dropped` le fait poser au sol, aux pieds du
 ## héros (la scène principale s'en charge).
 
@@ -35,6 +35,8 @@ const FOOTER_H := 20
 const MESSAGE_TIME := 2.5
 const TAB_ALL := ""
 const TAB_EQUIPPED := "equipe"
+## Description d'une plante cueillie qu'on ne connaît pas encore (M4-2).
+const UNKNOWN_TEXT := "Je ne sais pas ce que c'est. En l'examinant, je pourrais la reconnaître, mais l'examen use l'exemplaire."
 
 var hero: Hero
 var day_night: DayNight
@@ -194,6 +196,8 @@ func primary_verb() -> String:
 		return ""
 	if tabs[tab] == TAB_EQUIPPED:
 		return "Ôter"
+	if Botany.is_unknown_item(id):
+		return "Examiner"
 	if inventory.can_use(id):
 		return "Manger"
 	if ItemDB.item(id).get("slot", "") != "":
@@ -213,10 +217,16 @@ func do_primary() -> void:
 			_say(inventory.use(id))
 		"Équiper":
 			if inventory.equip(id):
-				_say("%s : %s." % [ItemDB.SLOT_NAMES.get(inventory.slot_of(id), ""), ItemDB.item(id)["name"]])
+				_say("%s : %s." % [ItemDB.SLOT_NAMES.get(inventory.slot_of(id), ""), ItemDB.name_of(id)])
+		"Examiner":
+			var src := PlantDB.species_of_item(id)
+			var res := Botany.examine(id, inventory)
+			_say(res["text"])
+			if res["ok"]:
+				Botany.announce(src["species"])
 		"Ôter":
 			if inventory.unequip(str(rows[selected]["slot"])):
-				_say("%s rangé dans le sac." % ItemDB.item(id)["name"])
+				_say("%s rangé dans le sac." % ItemDB.name_of(id))
 		_:
 			return
 	_after_change()
@@ -227,7 +237,7 @@ func do_drop() -> void:
 		return
 	var id := selected_id()
 	if inventory.drop(id):
-		_say("Tu poses par terre : %s." % String(ItemDB.item(id)["name"]).to_lower())
+		_say("Tu poses par terre : %s." % ItemDB.name_of(id).to_lower())
 		dropped.emit(id)
 	_after_change()
 
@@ -430,7 +440,7 @@ func _draw_list(ci: CanvasItem) -> void:
 		var tex := ItemDB.icon(id)
 		if tex:
 			ci.draw_texture(tex, Vector2(ix, y + 1))
-		var item_name: String = ItemDB.item(id)["name"]
+		var item_name: String = ItemDB.name_of(id)
 		UiStyle.draw_text(ci, Vector2(tx, base), item_name, UiStyle.color("accent" if on else "text"))
 		if equipped_tab:
 			continue
@@ -459,14 +469,18 @@ func _draw_detail(ci: CanvasItem) -> void:
 	var tex := ItemDB.icon(id)
 	if tex:
 		ci.draw_texture_rect(tex, Rect2(o, Vector2(32, 32)), false)
-	UiStyle.draw_text(ci, o + Vector2(38, 9 + asc - 2), it["name"], UiStyle.color("accent"))
+	UiStyle.draw_text(ci, o + Vector2(38, 9 + asc - 2), ItemDB.name_of(id), UiStyle.color("accent"))
+	var unknown := Botany.is_unknown_item(id)
 	var sub: String = ItemDB.CATEGORY_NAMES.get(it["category"], "")
 	var slot := inventory.slot_of(id) if tabs[tab] == TAB_EQUIPPED else ""
 	if not slot.is_empty():
 		sub += " — " + String(ItemDB.SLOT_NAMES.get(slot, slot)).to_lower()
 	UiStyle.draw_text(ci, o + Vector2(38, 21 + asc - 2), sub, UiStyle.color("dim"))
 	var y := o.y + 40 + asc
-	for l in UiStyle.wrap(it["description"], w):
+	var desc: String = it["description"]
+	if unknown:
+		desc = UNKNOWN_TEXT
+	for l in UiStyle.wrap(desc, w):
 		UiStyle.draw_text(ci, Vector2(o.x, y), l, UiStyle.color("text"))
 		y += lh
 	y += 4
@@ -486,6 +500,9 @@ func _draw_detail(ci: CanvasItem) -> void:
 	# Valeur en pièces dessinées (M3-3b), sous le poids.
 	var value := int(it["value"])
 	var vlabel := "Valeur :" if value > 0 else "Valeur : aucune"
+	if unknown:
+		value = 0
+		vlabel = "Valeur : presque rien"
 	facts.insert(1, vlabel)
 	for f in facts:
 		UiStyle.draw_text(ci, Vector2(o.x, y), f, UiStyle.color("dim"))
