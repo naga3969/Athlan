@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name SaveGame
 extends RefCounted
 ## Sauvegarde de la partie (M3-5, MECANIQUES § Sauvegarde) : tout l'état de jeu dans un fichier
@@ -49,6 +49,7 @@ static func capture(main: Node) -> Dictionary:
 		"quests": Quests.to_dict(),  # M3-6 ; absent d'une sauvegarde plus ancienne : aucune quête
 		"plants": Plants.to_dict(),  # M4-1 ; absent d'une sauvegarde plus ancienne : tout est sur pied
 		"botany": Botany.to_dict(),  # M4-2 ; absent : on ne connaît que les plantes du départ
+		"racks": HerbRack.to_dict(),  # M4-3 ; absent : les séchoirs sont vides
 	}
 
 
@@ -128,6 +129,7 @@ static func restore_state(d: Dictionary) -> PackedStringArray:
 	Quests.from_dict(quests if quests is Dictionary else {})
 	Plants.from_dict(d.get("plants", {}))
 	Botany.from_dict(d.get("botany", {}))
+	HerbRack.from_dict(d.get("racks", {}))
 	return dropped
 
 

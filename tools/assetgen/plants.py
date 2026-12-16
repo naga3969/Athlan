@@ -1,4 +1,4 @@
-"""assetgen.plants — version 0.1.0
+"""assetgen.plants — version 0.2.0
 
 Plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1) : un dessin **au sol**, à
 l'échelle du décor (Q24 : pas l'icône d'inventaire), en deux états qui ont la même toile et le
@@ -12,6 +12,9 @@ le passage (`solid=False`) ; les tiges se balancent un peu au vent. Lumière du 
 comme le reste : chaque feuille, fleur ou baie est claire en haut à gauche, sombre en bas à droite.
 Les espèces sont celles du grand livre que la fiche botaniste pose autour de l'Aberu, plus les trois
 plantes du paquetage de départ. Dessins *(proposés)*.
+
+M4-3 : le **séchoir à herbes** (`herb_rack`), deux montants et trois perches où l'on pend des
+bouquets tête en bas ; vide, ou **chargé** (image « ouverte ») quand des herbes y sèchent.
 """
 import numpy as np
 
@@ -320,3 +323,60 @@ def _millepertuis(cut):
 @prop("plant_millepertuis", pivot=PIVOT, footprint=FOOT, solid=False, sway=0.6, opened=lambda: _millepertuis(True))
 def millepertuis():
     return _millepertuis(False)
+
+
+
+# --- Séchoir à herbes (M4-3) ------------------------------------------------------------------
+
+RACK_W, RACK_H = 30, 34
+RACK_PIVOT = (15, 31)
+RACK_BARS = (7, 18)              # hauteur des deux perches
+RACK_X0, RACK_X1 = 3, 25         # montants
+
+
+def _bunch(c, x, top, ln, kind, seed):
+    """Un bouquet pendu tête en bas : lié en haut (ficelle), il s'évase vers les fleurs."""
+    flower = [("item_flower_yellow_light", "flower_yellow"), ("flower_blue", "item_gentian_dark"),
+              ("flower_white", "plant_white"), ("leaf_3", "leaf_1"), ("plant_heather_light", "plant_heather")][kind]
+    _px(c, x, top, hx("straw_1"), 0.2, 3.2)
+    _px(c, x, top + 1, hx("straw_2"), -0.1, 3.2)
+    for j in range(2, ln):
+        half = min(2, (j - 1) // 2)
+        for dx in range(-half, half + 1):
+            l = 0.25 if dx < 0 else (-0.25 if dx > 0 else 0.0)
+            is_head = j >= ln - 2
+            col = hx(flower[0] if dx <= 0 else flower[1]) if is_head else \
+                mix(hx("leaf_2"), hx("plant_stem"), hash2(x + dx, j, seed))
+            if is_head and hash2(x + dx, j, seed + 3) > 0.75:
+                col = hx("leaf_2")
+            _px(c, x + dx, top + j, mix(col, hx("straw_2"), 0.15), l, 2.8 - abs(dx) * 0.3)
+
+
+def _herb_rack(loaded):
+    """Séchoir à herbes : deux montants de mélèze plantés en terre et deux perches ; chargé, des
+    bouquets liés de ficelle pendent tête en bas (fleurs jaunes, bleues, blanches, bruyère,
+    feuillage), un peu passés de couleur."""
+    from buildings import beam, rect
+    c = Canvas(RACK_W, RACK_H)
+    base = RACK_PIVOT[1]
+    m = ((c.x + 0.5 - 17) / 13) ** 2 + ((c.y + 0.5 - base) / 2.4) ** 2 < 1
+    c.paint(m, hx("drop_shadow"), alpha=0.32)
+    for x in (RACK_X0, RACK_X1):
+        beam(c, rect(c, x, 4, 3, base - 4), "y", 9310 + x, light=0.1 if x == RACK_X0 else -0.15)
+        c.paint(rect(c, x, base - 2, 3, 2), lit(hx("timber_0"), np.full(c.x.shape, -0.3)), 3.0)
+    for i, bar in enumerate(RACK_BARS):
+        beam(c, rect(c, RACK_X0 - 1, bar, RACK_X1 - RACK_X0 + 5, 2), "x", 9320 + i, light=0.15)
+    xs = (RACK_X0 + 6, RACK_X0 + 11, RACK_X0 + 16)
+    for b, bar in enumerate(RACK_BARS):
+        for k, x in enumerate(xs):
+            if loaded:
+                kind = int(hash2(k, b, 9301) * 5)
+                _bunch(c, x + (b * 2 - 1), bar + 2, 7 + int(hash2(k, b, 9302) * 2), kind, 9303 + k + b * 7)
+            else:  # ficelles qui attendent les bouquets
+                _px(c, x + (b * 2 - 1), bar + 2, hx("straw_1"), 0.1, 3.0)
+    return c
+
+
+@prop("herb_rack", pivot=RACK_PIVOT, footprint=(-13, -3, 27, 4), opened=lambda: _herb_rack(True))
+def herb_rack():
+    return _herb_rack(False)

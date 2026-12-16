@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.48.0 — 2026-12-15
+Version : 0.49.0 — 2026-12-16
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-062 — Objets à état : l'état dans la clé de pile ; fraîcheur par pas de 12 h ; un séchoir à l'Aberu (M4-3, 2026-12-16)
+- **Pourquoi maintenant** : aucune PR en attente, M4-2 fusionnée ; M4-3 est la tâche suivante du jalon en cours.
+- **L'état est écrit dans la clé de pile** (`ItemState`) : `muguet_fleur@55:f3` (qualité 55, fraîche, âge 3 quarts de jour), `@27:w` (flétrie), `@45:s` (sèche). Les sacs, les coffres, le sol et la sauvegarde gardent leur forme (clé → nombre) ; `ItemDB` lit la fiche sous la clé, si bien que noms, icônes, poids et catégories marchent partout sans retouche. On peut toujours demander un objet par son seul identifiant (`count("arnica")`, `[si a 3 arnica]` d'un dialogue, `~ prends`) : toutes ses piles comptent, et l'on retire d'abord les moins bonnes. Écarté : une liste d'exemplaires par objet (tout le code de l'inventaire à reprendre pour un gain nul tant que la qualité est arrondie).
+- **La qualité est arrondie au palier dès la cueillette** (15, 35, 55, 75, 95) : la liste du sac reste courte (fiche § 5). Sécher (−10) ne fait donc pas changer de palier, flétrir (÷2) si.
+- **La fraîcheur avance par pas de 12 h de jeu**, en quarts de jour (2 par pas, 1 dans le sac à herbes), calculée **quand on regarde** (ouvrir le sac ou un coffre, cueillir, le séchoir) : rien ne tourne en fond ; une plante qui arrive dans le sac part de « maintenant ». Une plante dans un coffre ou au sol ne vieillit pas (simplification, à revoir si ça se remarque).
+- **Choix proposés** : jet de 1 à 40 ajouté à Botanique 30 (en attendant C-1) ; tige 3 jours et champignon 2 ; le séchoir prend toutes les herbes à sécher d'un coup et rend tout au bout de 12 h ; il est dans la cour de l'Aberu (lettre `y`) ; l'arnica et le millepertuis de départ sont sèches et ordinaires.
+- **Remis en cause si** Antoine veut choisir ce qu'il suspend au séchoir (fenêtre comme un coffre), une qualité plus fine que le palier, ou que les plantes se gâtent aussi dans les coffres.
 
 ## D-061 — Reconnaître une plante : un savoir global, un nom calculé à l'affichage (M4-2, 2026-12-15)
 - **Pourquoi maintenant** : aucune PR en attente, M4-1 fusionnée ; M4-2 est la tâche suivante du jalon en cours.

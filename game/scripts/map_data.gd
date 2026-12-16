@@ -1,4 +1,4 @@
-# version 0.19.0
+# version 0.20.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -69,6 +69,8 @@ const OBJECT_CHARS := {
 	# mobilier des intérieurs (M2-6) : cheminées, comptoir, tables, banc, vaisselier, escalier
 	"h": "hearth", "w": "kitchen_hearth", "r": "counter", "t": "table", "v": "kitchen_table",
 	"z": "inn_bench", "d": "dresser", "S": "stairs",
+	# séchoir à herbes (M4-3)
+	"y": "herb_rack",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade

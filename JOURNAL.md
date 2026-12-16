@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.48.0 — 2026-12-15
+Version : 0.49.0 — 2026-12-16
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-16 — M4-3 Qualité et fraîcheur (séance planifiée, 1 h 17)
+- Fait : aucune séance en cours (dernière branche poussée le 15 à 1 h 27, PR #49 fusionnée) ; aucune PR en attente ; `main` vert (193 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M4-3 : `ItemState` (clés de pile à état), qualité de cueillette selon l'outil, fraîcheur et flétrissure (sac à herbes ×2), séchoir à herbes dessiné (`herb_rack`, vide et chargé) et posé dans la cour de l'Aberu, palier et fraîcheur dans le sac, le coffre et l'annonce, sauvegarde (`racks`). 6 tests (199) ; D-062.
+- Appris / piégeux : mettre l'état dans la clé de pile et faire lire la fiche sous la clé par `ItemDB` évite de toucher aux coffres, au sol, aux dialogues : seuls les endroits qui **parcourent** `ItemDB.ids()` pour lire un sac (lignes du sac, d'un coffre) doivent parcourir les clés (`ItemState.sort_keys`). Une plante ajoutée au sac doit faire vieillir l'existant **avant** (sinon elle hérite du retard). Les tests qui lisaient `inv.main["arnica"]` passent par `count_in`. Captures : le héros cache le séchoir s'il se tient devant ; le prendre de côté.
+- Prochaine étape : M4-4 (plantes rares : aubépine, pied de veuf caché, repérer, gants), puis M4-5 dès que la fiche alchimiste est validée (elle l'est par la fusion de #45 : à découper).
 
 ## 2026-12-15 — M4-2 Reconnaître les plantes et l'herbier (séance planifiée, 1 h 17)
 - Fait : aucune séance en cours (dernière branche poussée le 14 à 21 h 09, PR #47 fusionnée) ; aucune PR en attente (#45 à #48 fusionnées, sans commentaire) ; `main` vert (187 tests) ; INBOX vide, rien de neuf dans `notes/`, pas de réponse nouvelle dans `QUESTIONS.md`. M4-2 : aspect, difficulté, milieu, page d'herbier dans `game/plantes/` ; `Botany` (savoir global sauvegardé) ; `ItemDB.name_of` ; invite « Cueillir — clochettes blanches » ; E Examiner dans le sac ; reconnaissance à force de cueillir ; onglet Herbier du carnet ; option de capture `--know`, `--journal-row`. 6 tests (193) ; D-061.

@@ -1,4 +1,4 @@
-# version 0.4.1
+# version 0.5.0
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -14,6 +14,12 @@ extends RefCounted
 ## L'inventaire du héros est gardé ici (`Inventory.hero()`), comme les faits : il survit aux
 ## changements de carte (le héros est recréé à chaque carte). La sauvegarde (M3-5) écrit `to_dict()`
 ## et relit `from_dict()`.
+##
+## M4-3 : une plante cueillie porte un **état** (qualité, fraîcheur) écrit dans sa **clé de pile**
+## (`ItemState`) : « muguet_fleur@55:f3 ». Les dictionnaires des sacs vont donc de clé de pile à
+## nombre. On peut demander un objet par son identifiant seul (`count("arnica")`, `remove`,
+## `has`) : toutes ses piles comptent, et l'on retire d'abord les moins bonnes. `age_to` fait
+## vieillir les plantes fraîches (plus lentement dans le sac à herbes) jusqu'à les flétrir.
 
 ## Charge de base, en grammes (≈ 30 kg proposés ; la Constitution la modifiera, C-1).
 const BASE_CAPACITY_G := 30000
@@ -25,7 +31,7 @@ const SLOW_END := 0.45
 const BAG_SLOTS := ["ceinture", "bandouliere"]
 const EQUIP_SLOTS := ["main", "autre_main", "tete", "corps", "pieds"]
 
-## Sac principal : identifiant → nombre.
+## Sac principal : clé de pile (identifiant, ou identifiant et état) → nombre.
 var main: Dictionary = {}
 ## Sacs spécialisés : emplacement → {id: sac porté ("" = aucun), items: {identifiant → nombre}}.
 var bags: Dictionary = {}
@@ -34,6 +40,8 @@ var equipped: Dictionary = {}
 ## Bourse, en piastres.
 var purse := 0
 var capacity_g := BASE_CAPACITY_G
+## Heure de jeu jusqu'où les plantes fraîches ont vieilli (−1 : pas encore commencé).
+var aged_until := -1.0
 
 static var _hero: Inventory
 
@@ -58,12 +66,13 @@ static func reset_hero() -> void:
 
 
 ## Paquetage de départ *(proposé)* : de quoi manger, se couper, s'éclairer, et le sac à herbes
-## à la ceinture avec quelques plantes cueillies en route.
+## à la ceinture avec quelques plantes cueillies en route, séchées, ordinaires (M4-3).
 static func starting_kit() -> Inventory:
 	var inv := Inventory.new()
 	for pair in [["lanterne", 1], ["couteau", 1], ["sac_herbes", 1], ["pain_seigle", 2], ["fromage", 1],
-			["pomme", 3], ["couverture", 1], ["corde", 1], ["chandelle", 2], ["arnica", 3],
-			["millepertuis", 2], ["lettre_cachetee", 1]]:
+			["pomme", 3], ["couverture", 1], ["corde", 1], ["chandelle", 2],
+			[ItemState.make("arnica", 35, ItemState.DRY), 3],
+			[ItemState.make("millepertuis", 35, ItemState.DRY), 2], ["lettre_cachetee", 1]]:
 		inv.add(pair[0], pair[1])
 	inv.equip("lanterne")
 	inv.equip("couteau")
@@ -76,9 +85,13 @@ static func starting_kit() -> Inventory:
 
 ## Ajoute `n` exemplaires ; chaque exemplaire va dans un sac spécialisé qui l'accepte et a la
 ## place, sinon dans le sac principal. Rend le nombre ajouté (0 si l'objet n'existe pas).
+## `id` peut être une clé de pile ; une plante donnée sans état est ordinaire et fraîche (M4-3).
 func add(id: String, n := 1) -> int:
 	if n <= 0 or not ItemDB.has(id):
 		return 0
+	id = ItemState.normalize(id)
+	if ItemState.has_state(id):
+		age_to(Plants.now())  # ce qui est déjà là vieillit d'abord : le nouveau venu part de maintenant
 	for i in n:
 		var slot := _bag_for(id)
 		var dest: Dictionary = main if slot.is_empty() else bags[slot]["items"]
@@ -88,19 +101,35 @@ func add(id: String, n := 1) -> int:
 
 ## Retire jusqu'à `n` exemplaires, du sac principal d'abord, puis des sacs spécialisés (pas de
 ## l'équipement). Rend le nombre retiré.
+## Une clé de pile ne retire que cette pile ; un identifiant seul, ses piles les moins bonnes d'abord.
 func remove(id: String, n := 1) -> int:
-	var done := _take(main, id, n)
+	var done := _take_matching(main, id, n)
 	for s in BAG_SLOTS:
 		if done < n:
-			done += _take(bags[s]["items"], id, n - done)
+			done += _take_matching(bags[s]["items"], id, n - done)
 	return done
 
 
-## Nombre d'exemplaires dans les sacs (sans l'équipement).
+## Nombre d'exemplaires dans les sacs (sans l'équipement) : d'une pile (clé de pile), ou de
+## toutes les piles d'un objet (identifiant seul).
 func count(id: String) -> int:
-	var c := int(main.get(id, 0))
+	var c := count_in("", id)
 	for s in BAG_SLOTS:
-		c += int(bags[s]["items"].get(id, 0))
+		c += count_in(s, id)
+	return c
+
+
+## Nombre d'exemplaires dans le sac principal (`where` = "") ou dans un sac spécialisé.
+func count_in(where: String, id: String) -> int:
+	var d: Dictionary = main if where.is_empty() else bags[where]["items"]
+	if d.has(id):
+		return int(d[id])
+	if ItemState.has_state(id):
+		return 0
+	var c := 0
+	for k: String in d:
+		if ItemState.base(k) == id:
+			c += int(d[k])
 	return c
 
 
@@ -301,10 +330,17 @@ func drop(id: String) -> bool:
 ## Piles à afficher, rangées par catégorie (ordre des onglets) puis comme ItemDB.ids() :
 ## [{id, count, where ("" = sac principal, sinon l'emplacement du sac spécialisé)}].
 ## `category` = "" pour toutes.
+## `id` est la clé de pile (M4-3 : les piles d'un même objet d'état différent font des lignes à part).
 func entries(category := "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for id in ItemDB.ids():
-		if not category.is_empty() and ItemDB.item(id)["category"] != category:
+	var keys := {}
+	for k: String in main:
+		keys[k] = true
+	for s in BAG_SLOTS:
+		for k: String in bags[s]["items"]:
+			keys[k] = true
+	for id: String in ItemState.sort_keys(keys.keys()):
+		if not ItemDB.has(id) or (not category.is_empty() and ItemDB.item(id)["category"] != category):
 			continue
 		for s in BAG_SLOTS:
 			var n := int(bags[s]["items"].get(id, 0))
@@ -313,6 +349,57 @@ func entries(category := "") -> Array[Dictionary]:
 		var m := int(main.get(id, 0))
 		if m > 0:
 			out.append({"id": id, "count": m, "where": ""})
+	return out
+
+
+# --- Fraîcheur (M4-3) --------------------------------------------------------------------------
+
+## Fait vieillir les plantes fraîches jusqu'à l'heure de jeu `now`, par pas de 12 h : deux quarts de
+## jour par pas, un seul dans un sac qui prend les plantes (le sac à herbes double le temps). Une
+## plante trop vieille flétrit. Le premier appel ne fait que noter l'heure. Rend les clés de pile
+## qui viennent de flétrir.
+func age_to(now: float) -> PackedStringArray:
+	var out: PackedStringArray = []
+	if aged_until < 0.0 or now < aged_until:
+		aged_until = now
+		return out
+	var ticks := int(floor((now - aged_until) / 12.0))
+	if ticks <= 0:
+		return out
+	aged_until += ticks * 12.0
+	main = _aged(main, ticks, false, out)
+	for s in BAG_SLOTS:
+		var b: Dictionary = bags[s]
+		b["items"] = _aged(b["items"], ticks, is_herb_bag(s), out)
+	return out
+
+
+## Le sac de cet emplacement prend-il les plantes (le sac à herbes) ? Il ralentit alors la fraîcheur.
+func is_herb_bag(slot: String) -> bool:
+	if not bags.has(slot) or bags[slot]["id"] == "":
+		return false
+	return str(ItemDB.item(bags[slot]["id"])["bag"].get("accept", "")) == "plante"
+
+
+func _aged(d: Dictionary, ticks: int, herb_bag: bool, wilted: PackedStringArray) -> Dictionary:
+	var out := {}
+	for k: String in d:
+		var nk := ItemState.aged(k, ticks, herb_bag)
+		if nk != k and ItemState.parse(nk)["fresh"] == ItemState.WILTED:
+			wilted.append(nk)
+		out[nk] = int(out.get(nk, 0)) + int(d[k])
+	return out
+
+
+## Retire du sac toutes les plantes qu'on peut faire sécher (fraîches ou flétries) ; rend
+## {clé de pile : nombre} (le séchoir, M4-3).
+func take_dryable() -> Dictionary:
+	var out := {}
+	for d: Dictionary in [main, bags[BAG_SLOTS[0]]["items"], bags[BAG_SLOTS[1]]["items"]]:
+		for k: String in d.keys():
+			if ItemState.can_dry(k):
+				out[k] = int(out.get(k, 0)) + int(d[k])
+				d.erase(k)
 	return out
 
 
@@ -327,7 +414,7 @@ func categories() -> PackedStringArray:
 
 func to_dict() -> Dictionary:
 	return {"main": main.duplicate(), "bags": bags.duplicate(true), "equipped": equipped.duplicate(),
-		"purse": purse, "capacity_g": capacity_g}
+		"purse": purse, "capacity_g": capacity_g, "aged_until": aged_until}
 
 
 ## Inventaire relu d'une sauvegarde (M3-5). Un objet qui n'existe plus dans les fiches est laissé
@@ -344,6 +431,7 @@ static func from_dict(d: Dictionary, dropped_ids: PackedStringArray = []) -> Inv
 		inv.equipped[s] = _known(str(eq.get(s, "")), dropped_ids)
 	inv.purse = maxi(int(d.get("purse", 0)), 0)
 	inv.capacity_g = int(d.get("capacity_g", BASE_CAPACITY_G))
+	inv.aged_until = float(d.get("aged_until", -1.0))
 	return inv
 
 
@@ -361,7 +449,8 @@ static func _counts(raw, dropped_ids: PackedStringArray) -> Dictionary:
 		if n <= 0:
 			continue
 		if ItemDB.has(str(id)):
-			out[str(id)] = n
+			var k := ItemState.normalize(str(id))  # une plante d'avant M4-3 devient ordinaire et fraîche
+			out[k] = int(out.get(k, 0)) + n
 		elif not dropped_ids.has(str(id)):
 			dropped_ids.append(str(id))
 	return out
@@ -382,6 +471,25 @@ func _weight(d: Dictionary) -> int:
 	for id: String in d:
 		w += int(ItemDB.item(id).get("weight_g", 0)) * int(d[id])
 	return w
+
+
+## Retire de `d` jusqu'à `n` exemplaires : de la pile `id`, ou, pour un identifiant seul d'objet à
+## état, de ses piles, les moins bonnes d'abord (flétries, puis fraîches, de la plus basse qualité).
+func _take_matching(d: Dictionary, id: String, n: int) -> int:
+	if d.has(id) or ItemState.has_state(id):
+		return _take(d, id, n)
+	var keys := []
+	for k: String in d:
+		if ItemState.base(k) == id:
+			keys.append(k)
+	keys = ItemState.sort_keys(keys)
+	keys.reverse()
+	var done := 0
+	for k: String in keys:
+		if done >= n:
+			break
+		done += _take(d, k, n - done)
+	return done
 
 
 func _take(d: Dictionary, id: String, n: int) -> int:
