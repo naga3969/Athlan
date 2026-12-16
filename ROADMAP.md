@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.52.0 — 2026-12-15
+Version : 0.52.1 — 2026-12-16
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -225,7 +225,7 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 - [x] M4-2 **Reconnaître et l'herbier** (fiche § 3, Q31 a) : plante jamais identifiée affichée par sa description (« fleur bleu sombre ») et cueillie en « Fleur inconnue (bleu sombre) » ; identification **une fois pour toutes**, qui renomme aussi ce qu'on porte ; Examiner un exemplaire cueilli **l'use** (jet de Botanique à 30 en attendant C-1) ; à force d'en cueillir ; onglet **Herbier** du carnet (J), à la première personne.
   *Fin : tests (inconnue puis connue partout ; l'examen use l'exemplaire, réussi ou non ; la connaissance se sauvegarde) ; captures de l'herbier.*
   *Fait (PR claude/m4-herbier) : aspect, difficulté, milieu et page d'herbier dans les fiches d'espèces ; « Cueillir — clochettes blanches », « Fleur inconnue (clochettes blanches) » ; `Botany` (savoir global, sauvegardé) ; E Examiner dans le sac, jet à 30 − 10 × difficulté, l'exemplaire usé ; difficulté −1 toutes les 5 cueillettes, reconnue d'elle-même sous −2 ; onglet Herbier du carnet (J), « 4 plantes sur 8 » ; arnica et millepertuis connus au départ ; 6 tests (193) ; D-061. Reste pour plus tard : le livre et le PNJ qui enseignent (`Botany.learn` est prêt) ; le prix d'une plante inconnue chez un marchand (M4-9).*
-- [ ] M4-3 **Qualité et fraîcheur** (fiche § 4 et § 5) : qualité de 1 à 100 à la cueillette (compétence 30, outil, à la main −20), arrondie aux cinq paliers dans le sac ; une plante fraîche flétrit (fleurs 2 jours…), le sac à herbes double ce temps ; le **séchoir** à l'Aberu (une nuit, qualité −10, se garde). Demande des objets à état dans l'inventaire (piles par palier et fraîcheur).
+- [ ] M4-3 *(en cours, claude/m4-qualite-fraicheur)* **Qualité et fraîcheur** (fiche § 4 et § 5) : qualité de 1 à 100 à la cueillette (compétence 30, outil, à la main −20), arrondie aux cinq paliers dans le sac ; une plante fraîche flétrit (fleurs 2 jours…), le sac à herbes double ce temps ; le **séchoir** à l'Aberu (une nuit, qualité −10, se garde). Demande des objets à état dans l'inventaire (piles par palier et fraîcheur).
   *Fin : tests (palier selon l'outil ; flétrir au bout du temps ; sécher) ; captures du sac avec des paliers.*
 - [ ] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
   *Fin : tests (plante rare invisible à l'invite puis repérée) ; captures de l'aubépine.*
