@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.23.0
+# Légende des cartes — version 0.24.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -53,6 +53,7 @@ L'eau ne se traverse pas à pied (sauf sur un ponton). Ses bords sont déformés
 | `l` | lavoir couvert | bassin de pierre sous un auvent, ≈ 4 cases de large ; laisser de la place devant (on y vient laver) |
 | `j` | potager | planche de 3 × 2 cases, rangs de choux, poireaux et salades ; on marche dedans |
 | `s` | séchoir à filets | 2 cases de large ; perches aux deux bouts |
+| `y` | séchoir à herbes (M4-3) | ≈ 2 cases de large ; E y suspend les plantes fraîches du sac, sèches au bout d'une nuit |
 | `q` | barque amarrée | à poser sur l'eau, à droite d'un ponton (l'amarre part vers la gauche) ; ≈ 3 cases de large |
 | `x` | coffre de chêne | ≈ 1 case ; s'ouvre (E) sur la fenêtre du coffre ; contenu dans la section `[contenus]` (sinon vide), propriétaire dans `[proprietaires]` |
 | `g` | forge du maréchal-ferrant (M2-4d) | forge ouverte sous un toit de bardeaux, ≈ 5 cases de large ; foyer et hotte à gauche (le foyer rougeoie au crépuscule et la nuit, la hotte fume), enclume, soufflet, baquet ; on bute sur toute sa largeur ; s'examine (E) ; ≈ 5 cases de haut avec le toit : rien derrière dans les mêmes colonnes |

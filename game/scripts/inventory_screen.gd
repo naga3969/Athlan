@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -17,6 +17,8 @@ extends CanvasLayer
 ## Équiper, Ôter, Examiner une plante inconnue — M4-2, l'examen use l'exemplaire) ; X : Jeter ; souris : clic sur un onglet, un objet, une action ; molette.
 ## Jeter (M3-3) : l'objet quitte le sac et le signal `dropped` le fait poser au sol, aux pieds du
 ## héros (la scène principale s'en charge).
+## M4-3 : une plante cueillie montre son palier et sa fraîcheur à côté du nom (« bonne »,
+## « belle, sèche ») ; le détail dit quand elle flétrira.
 
 signal opened
 signal closed
@@ -88,6 +90,7 @@ func open() -> void:
 	if is_open:
 		return
 	inventory = Inventory.hero()
+	inventory.age_to(Plants.now())  # M4-3 : les plantes ont pu flétrir depuis la dernière fois
 	is_open = true
 	visible = true
 	if hero:
@@ -445,6 +448,13 @@ func _draw_list(ci: CanvasItem) -> void:
 		if equipped_tab:
 			continue
 		var right := o.x + LIST_W - 2
+		var state := ItemState.short_label(id)  # M4-3 : palier et fraîcheur, en sourdine
+		if not state.is_empty():
+			var sx := tx + UiStyle.text_width(item_name) + 5
+			if sx + UiStyle.text_width(state) > right - 80:
+				state = ItemState.tier_name(int(ItemState.parse(id)["quality"]))
+			if sx + UiStyle.text_width(state) <= right - 80:
+				UiStyle.draw_text(ci, Vector2(sx, base), state, UiStyle.color("dim"))
 		var wtxt := ItemDB.format_weight(inventory.stack_counted_g(id, int(row["count"]), str(row["where"])))
 		UiStyle.draw_text(ci, Vector2(right - UiStyle.text_width(wtxt) + 1, base), wtxt, UiStyle.color("dim"))
 		var cx := right - 52
@@ -487,6 +497,7 @@ func _draw_detail(ci: CanvasItem) -> void:
 	var facts: PackedStringArray = []
 	facts.append("Poids : " + ItemDB.format_weight(int(it["weight_g"])))
 	var row := rows[selected]
+	facts.append_array(ItemState.detail_lines(id, inventory.is_herb_bag(str(row.get("where", "")))))
 	if str(row.get("where", "")) != "":
 		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
 		facts.append("Rangé dans : %s (compte %s)" % [String(bag["name"]).to_lower(), _fraction(bag["bag"])])

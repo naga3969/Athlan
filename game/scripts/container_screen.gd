@@ -1,4 +1,4 @@
-# version 0.2.1
+# version 0.3.0
 class_name ContainerScreen
 extends CanvasLayer
 ## Fenêtre du coffre (M3-3, MECANIQUES § Prendre, poser, donner, DA § Interface) : deux colonnes,
@@ -92,6 +92,7 @@ func open_for(p_chest: Node2D) -> void:
 	title = str(p_chest.interact.get("name", "Coffre"))
 	empty_text = str(p_chest.interact.get("text", ""))
 	inventory = Inventory.hero()
+	inventory.age_to(Plants.now())  # M4-3
 	is_open = true
 	visible = true
 	column = CHEST
@@ -412,8 +413,14 @@ func _draw_column(ci: CanvasItem, c: int) -> void:
 			ci.draw_texture(tex, Vector2(r.position.x + 6, y + 1))
 		var base := y + 4 + asc - 1
 		var col := UiStyle.color("accent") if on else UiStyle.color("text")
-		UiStyle.draw_text(ci, Vector2(r.position.x + 26, base), ItemDB.name_of(id), col)
+		var nm := ItemDB.name_of(id)
+		UiStyle.draw_text(ci, Vector2(r.position.x + 26, base), nm, col)
 		var cx := r.end.x - 2
+		# M4-3 : palier d'une plante, en sourdine, s'il y a la place
+		var tier := "" if not ItemState.has_state(id) else ItemState.tier_name(int(ItemState.parse(id)["quality"]))
+		var tx := r.position.x + 26 + UiStyle.text_width(nm) + 5
+		if not tier.is_empty() and tx + UiStyle.text_width(tier) < cx - 40:
+			UiStyle.draw_text(ci, Vector2(tx, base), tier, UiStyle.color("dim"))
 		if int(row["count"]) > 1:
 			var ctxt := "×%d" % int(row["count"])
 			cx -= UiStyle.text_width(ctxt) - 1

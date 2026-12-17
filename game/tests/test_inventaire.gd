@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Le sac et l'écran d'inventaire (M3-2) : ajouter, empiler, retirer, poids et surcharge, sac
 ## spécialisé qui allège son type et refuse les autres, équiper et ôter, écran qui arrête le temps.
@@ -62,7 +62,7 @@ func test_sac_specialise() -> void:
 	var sac_g := int(ItemDB.item("sac_herbes")["weight_g"])
 	var arnica_g := int(ItemDB.item("arnica")["weight_g"])
 	inv.add("arnica", 4)
-	check_eq(int(inv.bags["ceinture"]["items"].get("arnica", 0)), 4, "les plantes vont dans le sac à herbes")
+	check_eq(inv.count_in("ceinture", "arnica"), 4, "les plantes vont dans le sac à herbes")
 	check_eq(inv.carried_g(), sac_g + int(ceil(arnica_g * 4 / 2.0)), "elles comptent pour moitié")
 	inv.add("pain_seigle")
 	check_eq(int(inv.main.get("pain_seigle", 0)), 1, "le pain n'y entre pas : sac principal")
@@ -72,15 +72,15 @@ func test_sac_specialise() -> void:
 	var room := (cap - inv.bag_load_g("ceinture")) / arnica_g
 	inv.add("arnica", room + 2)
 	check(inv.bag_load_g("ceinture") <= cap, "le sac ne dépasse pas sa contenance")
-	check_eq(int(inv.main.get("arnica", 0)), 2, "le trop-plein va dans le sac principal")
+	check_eq(inv.count_in("", "arnica"), 2, "le trop-plein va dans le sac principal")
 	check_eq(inv.count("arnica"), 4 + room + 2, "rien de perdu")
 	# Ôter le sac : son contenu revient au sac principal.
 	check(inv.unequip("ceinture"), "le sac s'ôte")
-	check_eq(int(inv.main.get("arnica", 0)), 4 + room + 2, "les plantes sont dans le sac principal")
+	check_eq(inv.count_in("", "arnica"), 4 + room + 2, "les plantes sont dans le sac principal")
 	check_eq(int(inv.main.get("sac_herbes", 0)), 1, "le sac aussi")
 	# Le remettre : les plantes y retournent.
 	inv.equip("sac_herbes")
-	check(int(inv.bags["ceinture"]["items"].get("arnica", 0)) > 0, "en le remettant, les plantes y retournent")
+	check(inv.count_in("ceinture", "arnica") > 0, "en le remettant, les plantes y retournent")
 
 
 func test_equiper_et_oter() -> void:
@@ -122,7 +122,7 @@ func test_paquetage_de_depart() -> void:
 	var inv := Inventory.hero()
 	check_eq(inv.equipped["autre_main"], "lanterne", "la lanterne en main au départ")
 	check_eq(inv.bags["ceinture"]["id"], "sac_herbes", "le sac à herbes à la ceinture")
-	check(int(inv.bags["ceinture"]["items"].get("arnica", 0)) > 0, "les plantes de départ sont dans le sac à herbes")
+	check(inv.count_in("ceinture", "arnica") > 0, "les plantes de départ sont dans le sac à herbes")
 	check(inv.purse > 0, "quelques pièces dans la bourse")
 	check(not inv.overloaded(), "pas trop chargé au départ")
 	for e: Dictionary in inv.entries():

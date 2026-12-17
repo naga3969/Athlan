@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.36.0 — 2026-12-12
+Version : 0.37.0 — 2026-12-16
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -69,6 +69,8 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - **Cueillie** : même toile, tiges coupées net (un pixel clair `plant_stem_cut` au bout), quelques feuilles basses ; le pied seul pour un champignon. Elle garde ce dessin jusqu'à ce que **tout** ait repoussé.
 - Lumière du haut à gauche sur chaque feuille, fleur ou baie ; contour d'ombre léger (25 %), pour ne pas noyer les fleurs d'un pixel. Couleurs `plant_*`, `mushroom_*`, `item_root*` ajoutées à la palette (0.15.0).
 - Relu en jeu : les fleurs se lisent dans le pré ; le muguet se perd un peu dans le sous-bois chargé de la forêt (c'est presque voulu : on le cherche) ; à revoir à la passe de DA de M4.
+- **Séchoir à herbes** (M4-3) *(proposé)* : deux montants de mélèze et deux perches (30 × 34 px, ≈ 2 cases de large, un peu moins haut que le héros) ; vide, des bouts de ficelle attendent ; **chargé**, trois bouquets par perche, tête en bas, liés de ficelle de paille, qui s'évasent vers des fleurs jaunes, bleues, blanches, de bruyère ou du feuillage, un peu passés (mêlés de 15 % de `straw_2`).
+- **Dans le sac**, le palier et la fraîcheur d'une plante s'écrivent en sourdine après son nom (« bonne », « belle, sèche », « ordinaire, flétrie ») ; s'il n'y a pas la place, le palier seul.
 
 ## Sols *(proposé en M1-2b, à valider par la fusion de la PR)*
 

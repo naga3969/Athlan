@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.30.0 — 2026-12-15
+Version : 0.31.0 — 2026-12-16
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -50,7 +50,7 @@ Les fiches de métier sont longues : chacune a son fichier (D-056).
 
 | Métier | Fiche | État |
 |---|---|---|
-| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître et herbier (M4-2, PR claude/m4-herbier) ; à venir : qualité et fraîcheur (M4-3), plantes rares (M4-4) |
+| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître et herbier (M4-2) ; qualité, fraîcheur et séchoir à herbes (M4-3, PR claude/m4-qualite-fraicheur) ; à venir : plantes rares (M4-4) |
 | Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | *proposée* (2026-12-12, PR claude/c7a-alchimiste) ; Q33 ; ingrédients : `docs/monde/alchimie.md` |
 | Pêcheur, cuisinier, chasseur, forgeron, mineur… | — | à rédiger (C-7a) |
 
@@ -113,7 +113,7 @@ Ce qu'Antoine a demandé : « avoir un inventaire » (INBOX du 2026-12-05) ; un 
   - un objet d'un autre type n'y entre pas ; un objet du bon type y va tout seul tant qu'il reste de la place, sinon dans le sac principal ;
   - plus tard, certains sacs gardent aussi leur contenu frais plus longtemps (le casier à poissons, avec la fraîcheur de C-7).
 - Pourquoi pas une grille à la *Diablo* : trop contraignante (Antoine) ; pourquoi pas le poids seul : trop libre, tout finit dans un sac fourre-tout (Antoine). Le poids pousse aussi à revenir vendre ou déposer (le camp, sa maison, ses commerces : C-8, M10).
-- Les objets pareils s'**empilent** (« Pain de seigle × 3 »). Plus tard, deux objets de qualité ou de concentration différentes ne s'empilent pas.
+- Les objets pareils s'**empilent** (« Pain de seigle × 3 »). Deux objets de qualité ou de fraîcheur différentes ne s'empilent pas (en place depuis M4-3 pour les plantes cueillies : « Fleurs de muguet  bonne », « … belle, sèche », D-062) ; plus tard, de concentration différente non plus.
 - Les **pièces** vont dans la bourse, à part : affichées en haut de l'écran d'inventaire, sans poids. Monnaie de l'Empire : piastre, denier, liard, ob, tournoi (`docs/monde/monnaie.md`).
 
 #### Équipement (le minimum pour M3)

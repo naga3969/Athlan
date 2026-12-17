@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Reconnaître les plantes et l'herbier (M4-2, docs/mecaniques/botanique.md § 3) : une plante
 ## jamais identifiée ne montre que son aspect ; reconnue, elle porte son nom partout, y compris ce
@@ -104,7 +104,7 @@ func test_l_examen_use_l_exemplaire() -> void:
 	var screen: InventoryScreen = main.inventory_screen
 	screen.open()
 	for i in screen.rows.size():
-		if screen.rows[i]["id"] == "muguet_fleur":
+		if ItemState.base(screen.rows[i]["id"]) == "muguet_fleur":
 			screen.selected = i
 	check_eq(screen.primary_verb(), "Examiner", "dans le sac : E Examiner")
 	Botany.forced_roll = 100
@@ -114,14 +114,14 @@ func test_l_examen_use_l_exemplaire() -> void:
 	check(screen.message.contains("sans la reconnaître"), "le sac le dit : « %s »" % screen.message)
 	Botany.forced_roll = 30
 	for i in screen.rows.size():
-		if screen.rows[i]["id"] == "muguet_fleur":
+		if ItemState.base(screen.rows[i]["id"]) == "muguet_fleur":
 			screen.selected = i
 	screen.do_primary()
 	check_eq(inv.count("muguet_fleur"), 1, "réussi : l'exemplaire est usé aussi")
 	check(Botany.is_known("muguet"), "le muguet est reconnu")
 	check(screen.message.contains("du muguet"), "le sac le dit : « %s »" % screen.message)
 	for i in screen.rows.size():
-		if screen.rows[i]["id"] == "muguet_fleur":
+		if ItemState.base(screen.rows[i]["id"]) == "muguet_fleur":
 			screen.selected = i
 	check(screen.primary_verb() != "Examiner", "une plante connue ne s'examine plus")
 	check(not Botany.examine("muguet_fleur", inv)["ok"], "ni par le code")

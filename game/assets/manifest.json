@@ -1592,6 +1592,33 @@
       "open_texture": "res://assets/props/plant_millepertuis_open.png",
       "open_normal": "res://assets/props/plant_millepertuis_open_n.png",
       "open_top": 16
+    },
+    "herb_rack": {
+      "texture": "res://assets/props/herb_rack.png",
+      "normal": "res://assets/props/herb_rack_n.png",
+      "size": [
+        30,
+        34
+      ],
+      "pivot": [
+        15,
+        31
+      ],
+      "footprint": [
+        -13,
+        -3,
+        27,
+        4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 4,
+      "open_texture": "res://assets/props/herb_rack_open.png",
+      "open_normal": "res://assets/props/herb_rack_open_n.png",
+      "open_top": 4
     }
   },
   "characters": {
