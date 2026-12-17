@@ -26,15 +26,30 @@ En faisant `docs/monde/croyances.md` (W-3) : la note nomme le **dieu protecteur*
 
 ### Q32 — Le grand livre : trois restes de Q29 et Q30
 - **Le lupin flamboyant** : ta réponse à Q29 dit « lupin, et c'est un champi », mais la note le décrit comme un **arbuste de 2 m**, à **fleurs** et à **sève**. Est-ce (a) un arbuste (le « champi » parlait de la forelle, la ligne d'en dessous), ou (b) un champignon, et alors je réécris sa fiche (un champignon géant ? des « fleurs » qui sont des lamelles ?) ?
+
+Pardon j'ai dit des betise c'est bien un arbuste 
 - **Le Lumel** : celui de l'aubépine, concentré, ramène au pied de l'arbre ; celui de la plume d'alcyon, d'après Q30, ne ramène ni à l'aubépine ni au nid. Que fait-il, alors, à forte concentration ? Je propose qu'à faible dose il fasse **luire** ce qu'on en enduit (`docs/mecaniques/alchimiste.md` § 5) ; pour le fort, je te laisse dire (ou : il ne ramène que si le Lumel vient d'une aubépine, et la plume sert à autre chose).
+
+Pardon c'est un erreur de ma part le lumel ce trouve que dans l'aube epine c'est une erreur. je rajoute un tableau avec des compossant et leur effets (encore c'est un debut a travailler a compléter et a adapter) 
+
 - **Hellebord** : l'hellébore (la rose de Noël, une plante toxique), ou un nom à toi ?
 *Bloque : rien (le lupin et l'hellebord ne sont pas autour de l'Aberu ; le Lumel n'entre pas en M4).*
+
+c'est potentiellement un nom dont je me suis inspiré 
 
 ### Q33 — Alchimie : trois choix de la fiche
 Dans `docs/mecaniques/alchimiste.md` (proposée) :
 - (a) **tous les composants d'une préparation agissent**, chacun selon sa concentration : un mélange brut fait plusieurs choses à la fois, et purifier (distiller) devient le cœur du métier. Sinon, plus simple : seul le composant le plus concentré agit. Je penche pour le premier.
+Non tout les composants agisse il faut donc faire attention a travailler les ingrédients sinon il y a des effet secondaire. 
+il faut donc extraire les composants des ingrédients via un décantions ou distillation ce qui permet de complexifier les recette le chimique et rend plus intéressant. sur le métier d'alchimie le but justement est d'avoir plusieurs action possible sur les ingrédients pour faire un vrais recette a appliquer par exemple je prend l'ingredient je fais une distillation ce qui separe le composant le plus concentrée des autre puis apres un fais nos melange sachant que certain composant réagisse entre eux pour formé d'autre composant 
+
 - (b) **les poisons s'accumulent** : chaque prise ajoute concentration × doses à une charge qui baisse avec le temps ; au-delà d'un seuil, la mort. C'est ce qui rend vrais tes « vingt fruits » et « quelques gouttes » de belladone.
+
+oui la conncentration = enfette la quantité si j'ai 20 de concentration ou 0,5 j'ai pas le memem effet sur le compossent 
+
 - (c) **on découvre l'effet d'un composant en l'essayant sur soi** (risqué), ou par un livre ou un maître ; ou alors l'analyse donne tout d'un coup (composant et effets).
+
+oui on peut faire ca l'analyser coute le compostant aussi apres il y a des effet qui ne sont pas visible ou autre quand ils osnt essyer sur soit
 *Bloque : rien ; si tu ne dis rien, la fusion valide (a), (b) et « en l'essayant » pour (c).*
 
 ### Q34 — Cueillette : deux choix faits en M4-1
