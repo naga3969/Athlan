@@ -1,6 +1,6 @@
 # Botanique et cueillette *(validée, C-7a)*
 
-Version : 0.4.0 — 2026-12-16
+Version : 0.5.0 — 2026-12-17
 
 Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Validée par la fusion de la PR #44 (2026-12-11) ; les réponses d'Antoine à Q31 y sont appliquées (2026-12-12). Les chiffres restent des réglages de départ.
 
@@ -58,6 +58,7 @@ Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous com
 - **la qualité** de ce qu'on cueille (1 à 100, prévue par la fiche inventaire) : Botanique + **Dextérité**, plus l'outil, moins si la plante est flétrie. La qualité **multiplie la concentration** (Ȼ, Q30) des composants de ×0,5 (qualité 1) à ×1,5 (qualité 100) : un bon botaniste donne de meilleures potions à l'alchimiste, même s'il ne sait rien de l'alchimie.
 - On progresse en pratiquant (cueillir, identifier) et en apprenant (livres, maîtres), sans niveaux (VISION § 7) ; le détail vient avec C-1.
 - Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0.
+- **En jeu (M4-4)** *(proposé, D-063)* : une fiche d'espèce rare porte sa **rareté** (difficulté à la repérer : aubépine 1, pied de veuf 2), d'où une chance de 20 % ou 10 % par essai. Un essai quand le héros passe à moins de **quatre cases**, puis toutes les **demi-heures de jeu** (30 s réelles) tant qu'il reste ou revient ; la plante reste **dessinée**, c'est l'invite qui manque. Repérée, elle l'est pour toujours (sauvegardé) ; une annonce « Trouvaille » le dit. Les **gants de cuir** dans le sac rendent sûre la cueillette du pied de veuf (l'invite n'est plus rouge) ; il y en a dans le coffre du palefrenier.
 
 ## 5. Fraîcheur et séchage
 

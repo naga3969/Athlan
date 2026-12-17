@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.53.0 — 2026-12-16
+Version : 0.54.0 — 2026-12-17
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -228,8 +228,9 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 - [x] M4-3 **Qualité et fraîcheur** (fiche § 4 et § 5) : qualité de 1 à 100 à la cueillette (compétence 30, outil, à la main −20), arrondie aux cinq paliers dans le sac ; une plante fraîche flétrit (fleurs 2 jours…), le sac à herbes double ce temps ; le **séchoir** à l'Aberu (une nuit, qualité −10, se garde). Demande des objets à état dans l'inventaire (piles par palier et fraîcheur).
   *Fin : tests (palier selon l'outil ; flétrir au bout du temps ; sécher) ; captures du sac avec des paliers.*
   *Fait (PR claude/m4-qualite-fraicheur) : objets à état par clé de pile (`ItemState`, « muguet_fleur@55:f3 ») ; qualité de cueillette (30 + outil + jet de 1 à 40, au palier) ; fraîcheur par pas de 12 h, deux fois plus lente dans le sac à herbes, flétrie = qualité ÷2 ; séchoir à herbes (`herb_rack`, lettre `y`) dans la cour de l'Aberu, une nuit, qualité −10 ; palier et fraîcheur dans le sac, le coffre et l'annonce ; sauvegarde ; 6 tests (199) ; D-062. Reste pour plus tard : la valeur selon la qualité (M4-9) ; le séchoir « chez soi » ; les plantes qui se gâtent dans un coffre ; la qualité qui multiplie la concentration (M4-5).*
-- [ ] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
+- [x] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
   *Fin : tests (plante rare invisible à l'invite puis repérée) ; captures de l'aubépine.*
+  *Fait (PR claude/m4-plantes-rares) : champ `rare` des fiches d'espèces (aubépine 1, pied de veuf 2) ; `Botany.spot_chance` / `try_spot` (30 + Perception 0 − 10 × rareté) ; `Plant` cachée sans invite, essai à moins de 4 cases puis toutes les demi-heures de jeu, annonce « Trouvaille », fait `repere:<espèce>` ; repérage sauvegardé (`Plants`, clé `_reperees`) ; aubépine (arbre de 60 × 66, fleurs et premiers fruits, cueillie : feuillage seul) en 76,7 au pied de la falaise à la sortie de la gorge ; fleurs, feuilles et cenelles d'aubépine ; **gants de cuir** (coffre du palefrenier) qui rendent sûr le pied de veuf ; option de capture `--spot` ; palette 0.16.0 ; 6 tests (199) ; D-063. Reste pour plus tard : la Perception et la compétence réelles (C-1) ; un risque réel sans gants (blessures, C-4) ; une plante rare à l'écart d'un sentier, à trouver en fouillant (M8).*
 - [ ] M4-5 **Alchimie simple** (après la fusion de la fiche alchimiste, PR #45) : trousse, premiers gestes et préparations, grimoire ; découpage précis à la fusion.
 - [ ] M4-6 **Pêche** (après la fiche pêcheur de C-7a) : lancer chargé, ferrer, ramener (`MECANIQUES.md` § Idées « Pêche »), espèces du lac.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.

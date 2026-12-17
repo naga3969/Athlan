@@ -81,3 +81,24 @@ poids : 0,05
 valeur : 2 deniers
 types : plante, champignon
 Un champignon au chapeau brun-noir sur un pied blafard. Son poison tue s'il touche une coupure : le tenir avec soin.
+
+== aubepine_fleur
+nom : Fleurs d'aubépine
+poids : 0,02
+valeur : 3 deniers
+types : plante
+Des bouquets de petites fleurs blanches au cœur rose, au parfum amer. L'arbre est si rare qu'on les paie au poids de l'argent.
+
+== aubepine_feuille
+nom : Feuilles d'aubépine
+poids : 0,02
+valeur : 1 denier
+types : plante
+Des feuilles lobées, d'un vert franc, cueillies sur un rameau épineux.
+
+== aubepine_fruit
+nom : Cenelles
+poids : 0,03
+valeur : 2 deniers
+types : plante
+Les fruits de l'aubépine : de petites baies rouges et farineuses, les premières de l'été.

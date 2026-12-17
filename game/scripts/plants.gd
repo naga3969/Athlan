@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Plants
 extends RefCounted
 ## État des plantes posées sur les cartes (M4-1, `docs/mecaniques/botanique.md` § 1) : pour
@@ -9,18 +9,38 @@ extends RefCounted
 ##
 ## L'heure de jeu est comptée en heures depuis le début de la partie : (jour − 1) × 24 + heure.
 ## La scène principale donne son horloge (`clock`) ; sans horloge (tests), `manual_now` sert.
+##
+## M4-4 : les plantes **rares** déjà repérées (une fois pour toutes, plante par plante), écrites
+## dans la sauvegarde sous la clé `_reperees` du même dictionnaire.
+
+## Clé des plantes repérées dans `to_dict()`.
+const SPOTTED_KEY := "_reperees"
 
 ## « carte:x,y » → {partie: heure de jeu de la cueillette}.
 static var _taken: Dictionary = {}
 ## Horloge de la carte affichée (DayNight), posée par Main.load_map.
 static var clock: DayNight
+## Héros de la carte affichée, posé par Main.load_map : les plantes rares regardent s'il passe (M4-4).
+static var hero: Node2D
 ## Heure de jeu utilisée quand il n'y a pas d'horloge (tests).
 static var manual_now := 0.0
+## « carte:x,y » des plantes rares repérées → vrai.
+static var _spotted: Dictionary = {}
 
 
 static func clear() -> void:
 	_taken.clear()
+	_spotted.clear()
 	manual_now = 0.0
+
+
+## La plante rare `k` a-t-elle été repérée ?
+static func is_spotted(k: String) -> bool:
+	return _spotted.has(k)
+
+
+static func spot(k: String) -> void:
+	_spotted[k] = true
 
 
 ## Heure de jeu actuelle, en heures depuis le début de la partie.
@@ -80,15 +100,24 @@ static func tidy() -> void:
 
 static func to_dict() -> Dictionary:
 	tidy()
-	return _taken.duplicate(true)
+	var d := _taken.duplicate(true)
+	if not _spotted.is_empty():
+		var keys := _spotted.keys()
+		keys.sort()
+		d[SPOTTED_KEY] = keys
+	return d
 
 
 ## Relit l'état écrit par `to_dict()` (sauvegarde) ; remplace l'état courant. Une plante ou une
 ## partie mal écrite est laissée de côté.
 static func from_dict(d) -> void:
 	_taken.clear()
+	_spotted.clear()
 	if not d is Dictionary:
 		return
+	if d.get(SPOTTED_KEY) is Array:
+		for k in d[SPOTTED_KEY]:
+			_spotted[str(k)] = true
 	for k in d:
 		if not d[k] is Dictionary:
 			continue

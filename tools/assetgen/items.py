@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.4.0
+"""assetgen.items — version 0.5.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -58,6 +58,8 @@ LEGEND = {
     "(": "mushroom_blue", ")": "mushroom_blue_light", "[": "mushroom_stem", "]": "mushroom_gill",
     "{": "mushroom_widow", "}": "mushroom_widow_light",
     "O": "item_root", "=": "item_root_light",
+    # aubépine (M4-4)
+    "*": "plant_white_shade", "!": "plant_haw", "?": "plant_haw_light",
 }
 
 # Dessins *(proposés)*. Une ligne absente ou courte est complétée par du transparent.
@@ -232,6 +234,20 @@ ICONS = {
         ".pPPPPPPPPPqq",
         ".pPPPPPPPPqqq",
         "..qqqqqqqqqq",
+    ],
+    "gants": [
+        "",
+        "...t.t",
+        "..tttttt",
+        "..tttttT",
+        "..tttttT.t",
+        "..tttttTtT",
+        "..ttttttT",
+        "...tttTT",
+        "...TTTTT",
+        "...wwwww",
+        "...dddddd",
+        "",
     ],
     "chaperon": [
         "",
@@ -470,6 +486,51 @@ ICONS = {
         "....Od",
         "...O.d",
         "......d",
+    ],
+    "aubepine_fleur": [
+        "",
+        "...00",
+        "..00*.00",
+        "..0*.00*",
+        "...G.0*..00",
+        "...G..G.00*",
+        "..00G.G..*",
+        ".00*.GG.G",
+        ".0*...GG",
+        ".......G",
+        "......G",
+        ".....G",
+        "....G",
+    ],
+    "aubepine_feuille": [
+        "",
+        "......gH",
+        "....gHgGGg",
+        "...gHGGGGv.",
+        "..gHGgGGGv",
+        "...GGGGGv",
+        "..gHGG.Gv",
+        "...GGv.v",
+        "......v",
+        ".....v",
+        "....v",
+        "",
+    ],
+    "aubepine_fruit": [
+        "",
+        ".....G",
+        "....G.G",
+        "...G...G",
+        "..G.....G",
+        ".??.....??",
+        "?!!!...?!!!",
+        "?!!!...?!!!",
+        ".!!..G..!!",
+        "....G",
+        "...??",
+        "..?!!!",
+        "..?!!!",
+        "...!!",
     ],
     "pied_de_veuf": [
         "",

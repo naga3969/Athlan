@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.24.0
+# Légende des cartes — version 0.25.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -96,7 +96,7 @@ Les coffres et les objets au sol d'une carte ne sont lus qu'à sa **première vi
 
 ## [plantes] (facultatif, M4-1)
 
-Une ligne par plante qu'on cueille, `x,y : espèce` (identifiant d'une fiche de `game/plantes/`, voir son `LISEZMOI.md`). La case doit être franchissable, sans objet du calque `[objets]`, sans autre plante, et pas celle du départ. La plante est dessinée sur pied, puis cueillie (tiges coupées) jusqu'à ce que tout ait repoussé ; on passe à travers. E Cueillir. La carte est refusée si une ligne est mal écrite, nomme une espèce inconnue ou tombe sur une case prise. Ce qui a été cueilli, et quand, est gardé par la partie (et la sauvegarde), pas par la carte.
+Une ligne par plante qu'on cueille, `x,y : espèce` (identifiant d'une fiche de `game/plantes/`, voir son `LISEZMOI.md`). La case doit être franchissable, sans objet du calque `[objets]`, sans autre plante, et pas celle du départ. La plante est dessinée sur pied, puis cueillie (tiges coupées) jusqu'à ce que tout ait repoussé ; on passe à travers (sauf l'aubépine, un petit arbre : on bute sur son tronc, M4-4). E Cueillir. Une plante rare (`rare` dans sa fiche) n'a pas d'invite tant qu'on ne l'a pas repérée. La carte est refusée si une ligne est mal écrite, nomme une espèce inconnue ou tombe sur une case prise. Ce qui a été cueilli, et quand, est gardé par la partie (et la sauvegarde), pas par la carte.
 
 ## [portes] (facultatif, M2-5)
 

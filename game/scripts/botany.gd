@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Botany
 extends RefCounted
 ## Ce que le héros sait des plantes (M4-2, `docs/mecaniques/botanique.md` § 3) : les espèces
@@ -17,11 +17,15 @@ extends RefCounted
 ##   quand elle passe sous −2, on la reconnaît en la cueillant *(proposé)* ;
 ## - plus tard : un livre, un PNJ qui l'enseigne (`learn`).
 ## Comme Plants, cet état vit hors de la scène et la sauvegarde l'écrit.
+##
+## M4-4 (fiche § 4) : **repérer** une plante rare, jet de Botanique + Perception − 10 × rareté
+## (`spot_chance`, `try_spot`).
 
 ## Compétence Botanique et Intelligence, en attendant C-1 (fiche § 4 : « comme si la compétence
 ## valait 30 et chaque caractéristique 0 »).
 const SKILL := 30
 const INTELLIGENCE := 0
+const PERCEPTION := 0
 ## La difficulté baisse d'un point toutes les HARVESTS_PER_STEP cueillettes de l'espèce.
 const HARVESTS_PER_STEP := 5
 ## Sous cette difficulté (après les cueillettes), l'espèce est reconnue en la cueillant.
@@ -114,6 +118,21 @@ static func chance(sp: String) -> int:
 	return clampi(SKILL + INTELLIGENCE - 10 * difficulty(sp), 0, 100)
 
 
+## Chance de repérer la plante rare `sp` à un essai, en pour cent (M4-4, fiche § 4).
+static func spot_chance(sp: String) -> int:
+	return clampi(SKILL + PERCEPTION - 10 * int(PlantDB.species(sp).get("rare", 0)), 0, 100)
+
+
+## Un essai pour repérer `sp` : vrai si le tirage (de 1 à 100, ou `forced_roll`) tombe sous la chance.
+static func try_spot(sp: String) -> bool:
+	return roll() <= spot_chance(sp)
+
+
+## Tirage de 1 à 100, ou `forced_roll` dans les tests.
+static func roll() -> int:
+	return forced_roll if forced_roll >= 1 else randi_range(1, 100)
+
+
 ## Note une cueillette de `sp`. Rend le texte à annoncer si, à force, on vient de la reconnaître.
 static func note_harvest(sp: String) -> String:
 	_harvests[sp] = harvests(sp) + 1
@@ -129,8 +148,7 @@ static func examine(item_id: String, inv: Inventory) -> Dictionary:
 		return {"ok": false, "text": ""}
 	var sp: String = PlantDB.species_of_item(item_id)["species"]
 	inv.remove(item_id, 1)
-	var roll := forced_roll if forced_roll >= 1 else randi_range(1, 100)
-	if roll <= chance(sp):
+	if roll() <= chance(sp):
 		learn(sp, "examen")
 		return {"ok": true, "text": "Je la froisse et la goûte : c'est %s !" % _with_article(sp)}
 	return {"ok": false, "text": "Je l'ai abîmée à l'examiner, sans la reconnaître."}
