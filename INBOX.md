@@ -10,7 +10,8 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 n'hesite pas a bien documenter tout les infos que je te dit sur l'univers ou a synthetise par rapport au gros document que je te fournie car tout n'est pas a garde. 
-il y a des chose a retravaille a étouffer et a inventer il faut donc une bonne partie documentation que ce soit par rapport au peuple comme au fleure ou au composant etc. 
+il y a des chose a retravaille a étouffer et a inventer il faut donc une bonne partie documentation que ce soit par rapport au peuple comme au fleure ou au composant etc.
+fais un sommaire pour pas te perde et gagner du temps. prevoir aussi dans la road map des session de doc rangement/ invention 
 
 ## Traité
 
