@@ -9,7 +9,8 @@ Pour les textes longs sur le monde, utilise plutôt le dossier `notes/` (un fich
 Exemples : « je veux un système de réputation par village », « les ombres sont trop bleues », « le héros va trop vite », « Q2 : oui, dépôt public ».
 
 ## À traiter
-
+n'hesite pas a bien documenter tout les infos que je te dit sur l'univers ou a synthetise par rapport au gros document que je te fournie car tout n'est pas a garde. 
+il y a des chose a retravaille a étouffer et a inventer il faut donc une bonne partie documentation que ce soit par rapport au peuple comme au fleure ou au composant etc. 
 
 ## Traité
 
