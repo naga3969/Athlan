@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Plant
 extends Prop
 ## Une plante qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1 et § 2), posée par la
@@ -23,6 +23,9 @@ extends Prop
 ## là. Repérée, elle l'est une fois pour toutes (`Plants.spot`, sauvegardé) et une annonce le dit.
 ## Une plante dangereuse (pied de veuf) se cueille sans risque avec des **gants** dans le sac :
 ## l'invite redevient ordinaire.
+##
+## M4-3 : ce qu'on cueille a une **qualité** (`PlantDB.harvest_quality` : compétence, outil, jet),
+## arrondie au palier, et part **fraîche** (`ItemState`).
 
 ## Temps que prend une cueillette, en heures de jeu (fiche § 2 : « quelques minutes »).
 const HARVEST_HOURS := 0.25
@@ -196,13 +199,14 @@ func harvest(part: String) -> String:
 		return "Il me faudrait %s pour %s." % [_with_article(tool), _gesture(part)]
 	if not inv.can_pick_up():
 		return "Je porte déjà bien trop lourd pour m'encombrer de ça."
-	inv.add(item, 1)
+	var key := ItemState.make(item, PlantDB.harvest_quality(part, inv), ItemState.FRESH)
+	inv.add(key, 1)
 	Plants.harvest(plant_key, part)
 	Facts.remember("cueilli:" + species_id)  # les dialogues et les quêtes peuvent le lire
 	var learnt := Botany.note_harvest(species_id)
 	if Plants.clock != null and is_instance_valid(Plants.clock):
 		Plants.clock.advance(HARVEST_HOURS)
-	ExchangeNotice.announce({"gain": true, "id": item, "n": 1, "piastres": 0})
+	ExchangeNotice.announce({"gain": true, "id": key, "n": 1, "piastres": 0})
 	refresh()
 	if not learnt.is_empty():
 		Botany.announce(species_id)

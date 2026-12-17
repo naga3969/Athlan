@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name ItemDB
 extends RefCounted
 ## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
@@ -81,15 +81,17 @@ static func errors() -> PackedStringArray:
 	return _errors
 
 
+## `id` peut être une clé de pile à état (« muguet_fleur@55:f0 », M4-3, `ItemState`) : la fiche
+## est celle de l'objet, sans l'état. De même pour `item`, `name_of` et `icon`.
 static func has(id: String) -> bool:
 	load_all()
-	return _items.has(id)
+	return _items.has(ItemState.base(id))
 
 
 ## Fiche d'un objet ({} s'il n'existe pas).
 static func item(id: String) -> Dictionary:
 	load_all()
-	return _items.get(id, {})
+	return _items.get(ItemState.base(id), {})
 
 
 ## Nom affiché d'un objet : son nom, ou, pour une plante cueillie qu'on ne connaît pas encore,
@@ -117,7 +119,8 @@ static func ids() -> Array[String]:
 
 
 ## Icône d'un objet (null si absente du manifeste).
-static func icon(id: String) -> Texture2D:
+static func icon(key: String) -> Texture2D:
+	var id := ItemState.base(key)
 	if _icons.has(id):
 		return _icons[id]
 	var path: String = AssetsDB.manifest().get("items", {}).get(id, "")

@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name PlantDB
 extends RefCounted
 ## Les espèces de plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md`), lues dans
@@ -31,6 +31,16 @@ const FIELDS := ["nom", "dessin", "danger", "aspect", "difficulte", "milieu", "h
 ## Nom d'un exemplaire cueilli d'une espèce qu'on ne connaît pas, selon la partie (fiche § 3).
 const UNKNOWN_NAMES := {"fleur": "Fleur inconnue", "feuille": "Feuille inconnue", "fruit": "Fruit inconnu",
 	"tige": "Tige inconnue", "racine": "Racine inconnue", "tout": "Champignon inconnu"}
+## Qualité de la cueillette (M4-3, fiche § 4 *(proposé)*) : Botanique (30 en attendant C-1) +
+## Dextérité (0) + outil + un jet de 1 à 40, arrondie au palier. Une fleur ou une feuille cueillie
+## à la main, sans faucille ni couteau, perd 20 points.
+const DEXTERITY := 0
+const HARVEST_ROLL := 40
+const BY_HAND_LOSS := 20
+## Parties qu'un outil coupe mieux que la main (fiche § 2).
+const BETTER_WITH_TOOL := {"fleur": ["faucille", "couteau"], "feuille": ["faucille", "couteau"]}
+## Jet imposé (tests, captures) ; 0 = jet au hasard.
+static var forced_roll := 0
 ## Difficulté d'identification quand la fiche n'en donne pas.
 const DEFAULT_DIFFICULTY := 2
 
@@ -99,7 +109,7 @@ static func ids() -> Array:
 ## L'espèce et la partie dont vient l'objet `item_id` ({species, part}), ou {} s'il n'est pas cueilli.
 static func species_of_item(item_id: String) -> Dictionary:
 	load_all()
-	return _by_item.get(item_id, {})
+	return _by_item.get(ItemState.base(item_id), {})
 
 
 ## Lit un fichier d'espèces. Rend {species: Array, errors: PackedStringArray}.
@@ -206,3 +216,21 @@ static func missing_tool(part: String, inv: Inventory) -> String:
 		if inv.has(t):
 			return ""
 	return tools[0]
+
+
+## Points de l'outil pour cueillir `part` : −20 pour une fleur ou une feuille prise à la main,
+## 0 sinon (M4-3, fiche § 2).
+static func tool_bonus(part: String, inv: Inventory) -> int:
+	var tools: Array = BETTER_WITH_TOOL.get(part, [])
+	if tools.is_empty():
+		return 0
+	for t: String in tools:
+		if inv.has(t):
+			return 0
+	return -BY_HAND_LOSS
+
+
+## Qualité d'une cueillette de `part` (1 à 100, arrondie au palier, `ItemState.snap`).
+static func harvest_quality(part: String, inv: Inventory) -> int:
+	var roll := forced_roll if forced_roll >= 1 else randi_range(1, HARVEST_ROLL)
+	return ItemState.snap(clampi(Botany.SKILL + DEXTERITY + tool_bonus(part, inv) + roll, 1, 100))

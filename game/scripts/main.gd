@@ -1,4 +1,4 @@
-# version 0.25.0
+# version 0.26.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -139,7 +139,11 @@ func load_map(m: MapData) -> void:
 	hero.position = m.cell_to_feet(m.spawn)
 	for o: Dictionary in m.objects:
 		var node: Node2D
-		if o["kind"] == "prop":
+		if o["kind"] == "prop" and o["name"] == "herb_rack":
+			var hr := HerbRack.new()  # M4-3 : séchoir à herbes
+			hr.setup_rack(m.id, o["cell"])
+			node = hr
+		elif o["kind"] == "prop":
 			var p := Prop.new()
 			p.setup(o["name"])
 			p.place(m.id, o["cell"])

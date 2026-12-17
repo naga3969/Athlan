@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name WorldItems
 extends RefCounted
 ## Les objets du monde hors du sac du héros (M3-3, MECANIQUES § Prendre, poser, donner) :
@@ -78,7 +78,7 @@ static func container_owner(k: String) -> String:
 
 ## Nombre d'exemplaires de `id` que le héros peut encore prendre dans le coffre sans voler.
 static func allowance(k: String, id: String) -> int:
-	return int((_allowances.get(k, {}) as Dictionary).get(id, 0))
+	return int((_allowances.get(k, {}) as Dictionary).get(ItemState.base(id), 0))
 
 
 ## Vrai s'il reste au moins un objet permis dans ce coffre (l'invite n'est alors pas rouge).
@@ -106,7 +106,8 @@ static func permit(k: String, id: String, n := 1) -> void:
 
 
 ## Consomme jusqu'à `n` exemplaires permis de `id` ; rend le nombre consommé (le reste est volé).
-static func use_allowance(k: String, id: String, n := 1) -> int:
+static func use_allowance(k: String, key_or_id: String, n := 1) -> int:
+	var id := ItemState.base(key_or_id)
 	var t := mini(allowance(k, id), n)
 	if t <= 0:
 		return 0
@@ -120,12 +121,13 @@ static func use_allowance(k: String, id: String, n := 1) -> int:
 	return t
 
 
-## Lignes d'un coffre, dans l'ordre des fiches : [{id, count}].
+## Lignes d'un coffre, dans l'ordre des fiches : [{id, count}] ; `id` est la clé de pile (une
+## plante y garde sa qualité et sa fraîcheur, M4-3 ; elle ne vieillit pas dans un coffre).
 static func container_entries(k: String) -> Array[Dictionary]:
 	var d := container(k)
 	var out: Array[Dictionary] = []
-	for id in ItemDB.ids():
-		if int(d.get(id, 0)) > 0:
+	for id: String in ItemState.sort_keys(d.keys()):
+		if ItemDB.has(id) and int(d.get(id, 0)) > 0:
 			out.append({"id": id, "count": int(d[id])})
 	return out
 

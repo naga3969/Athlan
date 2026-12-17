@@ -1,6 +1,6 @@
 # Botanique et cueillette *(validée, C-7a)*
 
-Version : 0.4.0 — 2026-12-17
+Version : 0.5.0 — 2026-12-17
 
 Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Validée par la fusion de la PR #44 (2026-12-11) ; les réponses d'Antoine à Q31 y sont appliquées (2026-12-12). Les chiffres restent des réglages de départ.
 
@@ -65,6 +65,12 @@ Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous com
 - Une plante fraîche **flétrit** en quelques jours de jeu (fleurs 2, feuilles 3, fruits 4, racines 10) *(proposé)* ; flétrie, sa qualité tombe de moitié. Le sac à herbes double ce temps.
 - On peut la **faire sécher** (séchoir à herbes, à l'Aberu ou chez soi, une nuit) : elle ne bouge plus, perd un peu (qualité −10) mais se garde indéfiniment. Les champignons se sèchent aussi ; la sève ne se sèche pas, elle reste en fiole.
 - Deux objets de qualité ou de fraîcheur différentes ne s'empilent pas (fiche inventaire) : pour garder la liste lisible, on arrondit la qualité aux **cinq paliers** (médiocre, ordinaire, bonne, belle, parfaite).
+- **En jeu (M4-3)** *(proposé, D-062)* :
+  - qualité d'une cueillette = Botanique 30 + Dextérité 0 + outil + **un jet de 1 à 40**, arrondie au palier (1-20 médiocre, 21-40 ordinaire, 41-60 bonne, 61-80 belle, 81-100 parfaite ; on garde 15, 35, 55, 75 ou 95). Avec un couteau ou une faucille, une fleur ou une feuille sort ordinaire à belle (bonne en moyenne) ; à la main, médiocre à bonne. Faucille et couteau se valent pour l'instant ;
+  - fraîcheur par partie : fleur 2 jours, feuille 3, fruit 4, racine 10, et *(proposés)* tige 3, champignon 2 ; le temps se compte par pas de 12 h de jeu, deux fois plus lentement dans le sac à herbes ; flétrie, la qualité est divisée par deux ;
+  - le **séchoir à herbes** est dans la cour de l'Aberu, à l'ouest des tonneaux de la cuisine ; **E** y suspend d'un coup toutes les plantes fraîches ou flétries du sac ; au bout d'une nuit (12 h de jeu), **E** les décroche, sèches ; un séchoir chargé n'en prend pas d'autres avant qu'on l'ait vidé ;
+  - l'arnica et le millepertuis du paquetage de départ sont **sèches et ordinaires** ;
+  - une plante posée dans un coffre ou par terre ne vieillit pas (simplification) ; la valeur d'une plante ne dépend pas encore de sa qualité (avec la vente, M4-9).
 
 ## 6. Les plantes de départ, autour de l'Aberu
 
