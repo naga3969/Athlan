@@ -2,6 +2,7 @@
 # trois plantes du paquetage de départ ; parties et objets : docs/mecaniques/botanique.md.
 # Aspect, difficulté, milieu et page d'herbier (M4-2) : proposés, d'après le grand livre et les
 # textes des objets ; difficulté de 0 (muguet) à 5 (pied de veuf), fiche § 4.
+# Rareté (M4-4) : difficulté à repérer une plante rare (aubépine 1, pied de veuf 2) ; proposée.
 # Format : LISEZMOI.md
 
 == muguet
@@ -55,6 +56,7 @@ tout : pied_de_veuf
 danger : son poison tue s'il touche une coupure
 aspect : chapeau noir en cloche
 difficulte : 5
+rare : 2
 milieu : forêts tempérées, très rare
 herbier : Un chapeau brun-noir en cloche sur un pied pâle. On dit qu'il pousse là où le sang a
 herbier : coulé. Son poison tue s'il touche une coupure : ne jamais le cueillir sans gants.
@@ -86,3 +88,17 @@ difficulte : 1
 milieu : bords de chemins, prés secs
 herbier : Des bouquets plats de petites fleurs jaunes. Tenues au jour, ses feuilles sont piquées
 herbier : de points clairs.
+
+== aubepine
+nom : Aubépine
+dessin : plant_aubepine
+fleur : aubepine_fleur
+feuille : aubepine_feuille
+fruit : aubepine_fruit
+aspect : arbre aux fleurs blanches
+difficulte : 3
+rare : 1
+milieu : régions tempérées et montagneuses, très rare
+herbier : Un petit arbre tordu, épineux, seul au-dessus de la gorge. À la fin du printemps il se
+herbier : couvre de bouquets blancs, et les premiers fruits rougissent déjà. Si fragile qu'on n'en
+herbier : voit presque plus ; les alchimistes paient ses fleurs au poids de l'argent.

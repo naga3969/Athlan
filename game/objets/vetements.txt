@@ -8,3 +8,10 @@ valeur : 6 deniers
 types : vetement
 emplacement : tete
 Un chaperon de laine foulée, teint à la garance, avec sa pèlerine sur les épaules. Il garde du vent des cols.
+
+== gants
+nom : Gants de cuir
+poids : 0,2
+valeur : 1 liard
+types : vetement
+Des gants de cuir épais, cousus au fil poissé, qui montent haut sur le poignet. De quoi toucher ce qui pique, ce qui brûle et ce qui empoisonne.

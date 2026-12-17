@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.48.0 — 2026-12-15
+Version : 0.49.0 — 2026-12-17
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-17 — M4-4 Plantes rares (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 16 à 1 h 31, avec sa PR #50) ; une PR en attente (#50, M4-3, sans commentaire) ; `main` vert (193 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M4-4 : champ `rare`, repérage (jet, rayon de 4 cases, nouvel essai par demi-heure de jeu), annonce « Trouvaille », sauvegarde ; aubépine (arbre, trois parties, objets et icônes) en 76,7 ; gants de cuir dans le coffre du palefrenier ; `--spot` ; 6 tests (199) ; D-063 (D-062 est pris par #50).
+- Appris / piégeux : #50 touche aussi `plant.gd`, `plant_db.gd`, `plants.py`, `palette.json`, le manifeste, `DA.md` et les docs de pilotage : après la fusion de l'une, fusionner `main` dans l'autre et relancer `build.py` (manifeste et planches régénérés plutôt que fusionnés à la main). `refresh()` ne relisait l'invite que si le savoir changeait : il la relit aussi quand la plante passe de cachée à repérée et quand les gants entrent ou sortent du sac. En capture, l'état posé par `--give` doit l'être avant `--spot`, sinon l'invite garde l'ancien état (elle ne se relit qu'à la seconde). Capture de l'aubépine : `tools/capture.sh … 1224,150 --face=up --spot` ; du pied de veuf : `1672,770 --face=up --spot [--give=gants]`.
+- Prochaine étape : M4-5 (alchimie simple : la fiche est fusionnée, la découper d'abord), après la fusion de #50 (les préparations ont besoin de la qualité).
 
 ## 2026-12-15 — M4-2 Reconnaître les plantes et l'herbier (séance planifiée, 1 h 17)
 - Fait : aucune séance en cours (dernière branche poussée le 14 à 21 h 09, PR #47 fusionnée) ; aucune PR en attente (#45 à #48 fusionnées, sans commentaire) ; `main` vert (187 tests) ; INBOX vide, rien de neuf dans `notes/`, pas de réponse nouvelle dans `QUESTIONS.md`. M4-2 : aspect, difficulté, milieu, page d'herbier dans `game/plantes/` ; `Botany` (savoir global sauvegardé) ; `ItemDB.name_of` ; invite « Cueillir — clochettes blanches » ; E Examiner dans le sac ; reconnaissance à force de cueillir ; onglet Herbier du carnet ; option de capture `--know`, `--journal-row`. 6 tests (193) ; D-061.

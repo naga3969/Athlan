@@ -1,6 +1,6 @@
 # Direction artistique
 
-Version : 0.36.0 — 2026-12-12
+Version : 0.37.0 — 2026-12-17
 
 Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleurs, paramètres) est dans `tools/assetgen/palette.json` : **un asset ne peut pas utiliser une couleur absente de la palette**.
 
@@ -68,6 +68,7 @@ Règles appliquées par `tools/assetgen` et le jeu. La charte chiffrée (couleur
 - Ce qu'on peut cueillir **se voit** : clochettes blanches du muguet, chapeaux bleus de la forelle, fleurs bleu-noir de la bruyère, clochettes pourpres et baies noires de la belladone, capitules jaune-orangé de l'arnica, trompettes bleues de la gentiane, bouquets jaunes du millepertuis, chapeau brun-noir du pied de veuf. La couleur de la fleur est la **tache vive** (la palette réserve les couleurs vives aux points d'intérêt).
 - **Cueillie** : même toile, tiges coupées net (un pixel clair `plant_stem_cut` au bout), quelques feuilles basses ; le pied seul pour un champignon. Elle garde ce dessin jusqu'à ce que **tout** ait repoussé.
 - Lumière du haut à gauche sur chaque feuille, fleur ou baie ; contour d'ombre léger (25 %), pour ne pas noyer les fleurs d'un pixel. Couleurs `plant_*`, `mushroom_*`, `item_root*` ajoutées à la palette (0.15.0).
+- **Aubépine** *(proposé en M4-4)* : un petit **arbre** (60 × 66 px, un peu plus de deux personnages), dessiné comme les feuillus (`trees.py` : tronc tordu, couronne en touffes trouées) ; **en fleur**, des bouquets blancs de 2 × 2 px (`plant_white`, ombrés de `plant_white_shade`) surtout du côté éclairé, et quelques premiers fruits rouges (`plant_haw`) plus bas, dans l'ombre ; **cueillie**, le feuillage seul. On bute sur son tronc. Couleurs `plant_white_shade`, `plant_haw`, `plant_haw_light` ajoutées (palette 0.16.0). Relu en jeu : les fleurs blanches la signalent de loin, de jour comme de nuit, au pied de la falaise grise : c'est voulu, la trouver est une récompense ; c'est l'invite, pas le dessin, qui attend qu'on la repère.
 - Relu en jeu : les fleurs se lisent dans le pré ; le muguet se perd un peu dans le sous-bois chargé de la forêt (c'est presque voulu : on le cherche) ; à revoir à la passe de DA de M4.
 
 ## Sols *(proposé en M1-2b, à valider par la fusion de la PR)*

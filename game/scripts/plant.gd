@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Plant
 extends Prop
 ## Une plante qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1 et § 2), posée par la
@@ -15,9 +15,24 @@ extends Prop
 ## M4-2 : l'invite nomme la plante, « Cueillir — Muguet », ou, tant qu'on ne la connaît pas, dit
 ## seulement son aspect : « Cueillir — clochettes blanches » (`Botany`). Chaque cueillette est
 ## comptée ; à force, on finit par la reconnaître.
+##
+## M4-4 (fiche § 1 et § 4) : une plante **rare** (`rare` dans sa fiche) n'a **pas d'invite** tant
+## qu'on ne l'a pas repérée : on peut passer devant l'aubépine sans la voir. Quand le héros passe à
+## moins de SPOT_RADIUS, un jet de Botanique + Perception − 10 × rareté (`Botany.try_spot`) ; raté,
+## on peut réessayer une demi-heure de jeu plus tard (SPOT_RETRY_HOURS) en repassant ou en restant
+## là. Repérée, elle l'est une fois pour toutes (`Plants.spot`, sauvegardé) et une annonce le dit.
+## Une plante dangereuse (pied de veuf) se cueille sans risque avec des **gants** dans le sac :
+## l'invite redevient ordinaire.
 
 ## Temps que prend une cueillette, en heures de jeu (fiche § 2 : « quelques minutes »).
 const HARVEST_HOURS := 0.25
+## Distance (pieds du héros → pied de la plante) en deçà de laquelle on peut repérer une plante
+## rare : quatre cases *(proposé)*.
+const SPOT_RADIUS := 64.0
+## Délai avant un nouvel essai, en heures de jeu (une demi-heure = 30 s réelles) *(proposé)*.
+const SPOT_RETRY_HOURS := 0.5
+## Objet qui rend sûre la cueillette d'une plante dangereuse.
+const GLOVES := "gants"
 
 var species_id := ""
 var species: Dictionary = {}
@@ -28,6 +43,10 @@ var _check_t := 0.0
 var _offered: Array = []
 ## `Botany.version` lue au dernier étiquetage.
 var _botany_version := -1
+## Gants dans le sac au dernier étiquetage (une plante dangereuse change d'invite avec eux).
+var _gloved := false
+## Heure de jeu à partir de laquelle un nouvel essai de repérage est permis (plante rare).
+var _next_spot_try := -INF
 
 
 ## `sp_id` : espèce (game/plantes/) ; `p_map`, `p_cell` : où elle pousse.
@@ -48,21 +67,53 @@ func setup_plant(sp_id: String, p_map: String, p_cell: Vector2i) -> void:
 	set_process(true)
 
 
-## Verbe et nom de l'invite, selon ce que le héros sait de l'espèce.
+## Verbe et nom de l'invite, selon ce que le héros sait de l'espèce et ce qu'il porte. Une
+## plante rare pas encore repérée n'a pas d'invite (entrée `interact` vide).
 func _label() -> void:
 	_botany_version = Botany.version
+	_gloved = Inventory.hero().has(GLOVES)
+	interact.clear()
+	if is_hidden():
+		return
 	var label := Botany.plant_label(species_id)
 	interact["name"] = label if Botany.is_known(species_id) else label.substr(0, 1).to_upper() + label.substr(1)
-	if not str(species.get("danger", "")).is_empty():
+	if not str(species.get("danger", "")).is_empty() and not _gloved:
 		interact["verb"] = "Cueillir sans gants — " + label
 		interact["danger"] = true
 	else:
 		interact["verb"] = "Cueillir — " + label
 
 
+## Vrai pour une plante rare que le héros n'a pas encore repérée (M4-4).
+func is_hidden() -> bool:
+	return PlantDB.is_rare(species_id) and not Plants.is_spotted(plant_key)
+
+
+## Un essai de repérage, si le héros est assez près et que le délai est passé. Rend vrai si la
+## plante vient d'être repérée.
+func try_spot(hero_feet: Vector2) -> bool:
+	if not is_hidden() or hero_feet.distance_to(global_position) > SPOT_RADIUS:
+		return false
+	var now := Plants.now()
+	if now < _next_spot_try:
+		return false
+	_next_spot_try = now + SPOT_RETRY_HOURS
+	if not Botany.try_spot(species_id):
+		return false
+	Plants.spot(plant_key)
+	Facts.remember("repere:" + species_id)  # les dialogues et les quêtes peuvent le lire
+	_label()
+	var notice := ExchangeNotice.current
+	if notice != null and is_instance_valid(notice):
+		var label := Botany.plant_label(species_id)
+		notice.push_quest("Trouvaille", label.substr(0, 1).to_upper() + label.substr(1), "Je ne l'avais pas remarquée.")
+	return true
+
+
 ## Remet le dessin d'accord avec l'état : sur pied, ou cueillie ; et l'invite, avec le savoir.
 func refresh() -> void:
-	if _botany_version != Botany.version:
+	var stale := _botany_version != Botany.version or is_hidden() != interact.is_empty()
+	if stale or (not str(species.get("danger", "")).is_empty() and _gloved != Inventory.hero().has(GLOVES)):
 		_label()
 	var whole := Plants.is_whole(plant_key, species)
 	if whole == _whole and _sprite != null:
@@ -82,9 +133,13 @@ func is_whole() -> bool:
 func _process(delta: float) -> void:
 	super(delta)
 	_check_t += delta
-	if _check_t >= 1.0:  # la repousse se voit à la seconde près, c'est assez
+	# La repousse se voit à la seconde près, c'est assez ; une plante cachée regarde plus souvent
+	# si le héros passe (il marche vite).
+	if _check_t >= (0.2 if is_hidden() else 1.0):
 		_check_t = 0.0
 		refresh()
+		if is_hidden() and Plants.hero != null and is_instance_valid(Plants.hero):
+			try_spot(Plants.hero.global_position)
 
 
 ## Appelé par Interaction (E ou clic) avant d'afficher quoi que ce soit : prépare la boîte (texte,

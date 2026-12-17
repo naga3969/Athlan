@@ -1,4 +1,4 @@
-# version 0.24.0
+# version 0.25.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -31,6 +31,8 @@ extends Node2D
 ## --interact : un dialogue capturé peut en dépendre.
 ## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal=herbier ouvre l'herbier,
 ## --journal-row=2 y choisit la page (1 = la première).
+## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
+## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
 
 const DEFAULT_MAP := "res://maps/auberge.txt"
@@ -189,6 +191,7 @@ func load_map(m: MapData) -> void:
 	day_night.indoor = m.interior  # M2-6 : ni soleil ni ciel sous un toit, le jour entre par les fenêtres
 	add_child(day_night)
 	Plants.clock = day_night  # M4-1 : la repousse se compte en heures de jeu
+	Plants.hero = hero  # M4-4 : les plantes rares regardent si le héros passe
 	clock = ClockHud.new()
 	clock.setup(day_night)
 	add_child(clock)
@@ -433,6 +436,12 @@ func _handle_capture_args(args: Dictionary) -> void:
 		for id in str(args["give"]).split(",", false):
 			if Inventory.hero().add(id, 1) != 1:
 				push_error("--give : « %s » refusé" % id)
+	if args.has("spot"):  # M4-4 : plantes rares déjà repérées (après --give : les gants comptent)
+		for n in get_tree().get_nodes_in_group("plants"):
+			Plants.spot(n.plant_key)
+			n.refresh()
+	else:
+		Botany.forced_roll = 100  # en capture, pas de trouvaille au hasard
 	if args.has("fact"):
 		for f in str(args["fact"]).split(";", false):
 			Facts.remember(f)

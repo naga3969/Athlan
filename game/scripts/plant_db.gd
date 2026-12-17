@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name PlantDB
 extends RefCounted
 ## Les espèces de plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md`), lues dans
@@ -13,6 +13,9 @@ extends RefCounted
 ## connaît pas : « clochettes blanches »), une **difficulté** à l'identifier (0 à 9), un **milieu**
 ## et une page d'**herbier** à la première personne. Chaque objet cueilli appartient à une seule
 ## espèce (`species_of_item`) : c'est ce qui permet de l'appeler « Fleur inconnue (…) ».
+##
+## M4-4 (fiche § 1 et § 4) : une espèce **rare** porte `rare : N`, la difficulté à la repérer
+## (0 à 9) ; elle n'a pas d'invite tant que le héros ne l'a pas repérée (`Plant`, `Botany`).
 
 const FOLDER := "res://plantes"
 ## Parties connues, dans l'ordre où le choix les propose, et leur nom dans les phrases.
@@ -24,7 +27,7 @@ const REGROW_DAYS := {"fleur": 3, "feuille": 3, "tige": 3, "fruit": 5, "racine":
 ## Outil sans lequel une partie ne se cueille pas (fiche § 2) ; les autres se cueillent à la main.
 ## (La sève, au couteau et dans une fiole, viendra avec la première plante à sève.)
 const REQUIRED_TOOL := {"tige": ["faucille", "couteau"], "racine": ["houlette"]}
-const FIELDS := ["nom", "dessin", "danger", "aspect", "difficulte", "milieu", "herbier"]
+const FIELDS := ["nom", "dessin", "danger", "aspect", "difficulte", "milieu", "herbier", "rare"]
 ## Nom d'un exemplaire cueilli d'une espèce qu'on ne connaît pas, selon la partie (fiche § 3).
 const UNKNOWN_NAMES := {"fleur": "Fleur inconnue", "feuille": "Feuille inconnue", "fruit": "Fruit inconnu",
 	"tige": "Tige inconnue", "racine": "Racine inconnue", "tout": "Champignon inconnu"}
@@ -76,10 +79,16 @@ static func has(id: String) -> bool:
 	return _species.has(id)
 
 
-## {id, name, drawing, parts: [{part, item}], danger, file, line} ; vide si inconnue.
+## {id, name, drawing, parts: [{part, item}], danger, aspect, difficulty, habitat, herbarium,
+## rare (−1 : commune), file, line} ; vide si inconnue.
 static func species(id: String) -> Dictionary:
 	load_all()
 	return _species.get(id, {})
+
+
+## Vrai si l'espèce `id` est rare : il faut la repérer avant de pouvoir la cueillir (M4-4).
+static func is_rare(id: String) -> bool:
+	return int(species(id).get("rare", -1)) >= 0
 
 
 static func ids() -> Array:
@@ -110,7 +119,7 @@ static func parse(text: String, file := "plantes.txt") -> Dictionary:
 			_finish(cur, out, errors, file)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "name": "", "drawing": "", "parts": [], "danger": "", "aspect": "",
-				"difficulty": DEFAULT_DIFFICULTY, "habitat": "", "herbarium": "", "file": file, "line": n}
+				"difficulty": DEFAULT_DIFFICULTY, "habitat": "", "herbarium": "", "rare": -1, "file": file, "line": n}
 			if not id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [file, n, id])
 				cur["_bad"] = true
@@ -146,6 +155,11 @@ static func parse(text: String, file := "plantes.txt") -> Dictionary:
 				errors.append("%s ligne %d : difficulté « %s » (un nombre de 0 à 9)" % [file, n, val])
 			else:
 				cur["difficulty"] = int(val)
+		elif key == "rare":
+			if not val.is_valid_int() or int(val) < 0 or int(val) > 9:
+				errors.append("%s ligne %d : rareté « %s » (difficulté à la repérer, un nombre de 0 à 9)" % [file, n, val])
+			else:
+				cur["rare"] = int(val)
 		elif key == "milieu":
 			cur["habitat"] = val
 		elif key == "herbier":

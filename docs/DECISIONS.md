@@ -1,8 +1,11 @@
 # Journal des décisions
 
-Version : 0.48.0 — 2026-12-15
+Version : 0.49.0 — 2026-12-17
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-063 — Repérer une plante rare : l'invite manque, pas le dessin ; un essai par passage et par demi-heure (M4-4, 2026-12-17)
+Une espèce rare porte `rare : N` dans sa fiche (aubépine 1, pied de veuf 2). Tant qu'elle n'est pas repérée, sa plante est **dessinée** mais n'a pas d'invite (entrée `interact` vide : Interaction ne la prend pas pour cible). Le héros a une chance de la repérer (30 + Perception 0 − 10 × rareté, fiche § 4) quand il passe à moins de **4 cases**, puis à nouveau toutes les **demi-heures de jeu** (30 s réelles) s'il reste ou revient ; la plante regarde où est le héros toutes les 0,2 s (`Plants.hero`, posé par Main). Repérée une fois pour toutes, plante par plante (pas espèce par espèce : en trouver une n'apprend pas où sont les autres), sauvegardé dans le dictionnaire des plantes sous `_reperees` (pas de nouvelle clé de sauvegarde ; une sauvegarde ancienne relit « rien de repéré »). Pourquoi garder le dessin : cacher l'image ferait un arbre qui « apparaît » d'un coup, et le canon dit qu'on peut passer devant une aubépine sans la voir, pas qu'elle est invisible. Les **gants** comptent dans le sac (comme les outils), sans emplacement « mains » : il n'y en a pas encore. En capture, aucun tirage au hasard : `--spot` repère tout, sinon rien. Ce qui la remettrait en cause : C-1 (Perception réelle, compétence qui progresse) ; un repérage trop lent en jouant (réduire le délai ou élargir le rayon) ; des blessures (C-4), qui donneront un vrai risque à cueillir sans gants.
 
 ## D-061 — Reconnaître une plante : un savoir global, un nom calculé à l'affichage (M4-2, 2026-12-15)
 - **Pourquoi maintenant** : aucune PR en attente, M4-1 fusionnée ; M4-2 est la tâche suivante du jalon en cours.

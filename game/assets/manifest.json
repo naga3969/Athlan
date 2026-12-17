@@ -1,6 +1,6 @@
 {
   "version": "0.17.0",
-  "palette_version": "0.15.0",
+  "palette_version": "0.16.0",
   "cell": 16,
   "terrain_texture": 128,
   "terrains": {
@@ -1592,6 +1592,33 @@
       "open_texture": "res://assets/props/plant_millepertuis_open.png",
       "open_normal": "res://assets/props/plant_millepertuis_open_n.png",
       "open_top": 16
+    },
+    "plant_aubepine": {
+      "texture": "res://assets/props/plant_aubepine.png",
+      "normal": "res://assets/props/plant_aubepine_n.png",
+      "size": [
+        60,
+        66
+      ],
+      "pivot": [
+        27,
+        60
+      ],
+      "footprint": [
+        -4,
+        -3,
+        8,
+        4
+      ],
+      "light": null,
+      "solid": true,
+      "sway": 0.3,
+      "flat": false,
+      "shelter": false,
+      "top": 8,
+      "open_texture": "res://assets/props/plant_aubepine_open.png",
+      "open_normal": "res://assets/props/plant_aubepine_open_n.png",
+      "open_top": 8
     }
   },
   "characters": {
@@ -2672,6 +2699,7 @@
     "lanterne": "res://assets/items/lanterne.png",
     "chandelle": "res://assets/items/chandelle.png",
     "sac_herbes": "res://assets/items/sac_herbes.png",
+    "gants": "res://assets/items/gants.png",
     "chaperon": "res://assets/items/chaperon.png",
     "couverture": "res://assets/items/couverture.png",
     "corde": "res://assets/items/corde.png",
@@ -2688,6 +2716,9 @@
     "belladone_fleur": "res://assets/items/belladone_fleur.png",
     "belladone_fruit": "res://assets/items/belladone_fruit.png",
     "belladone_racine": "res://assets/items/belladone_racine.png",
+    "aubepine_fleur": "res://assets/items/aubepine_fleur.png",
+    "aubepine_feuille": "res://assets/items/aubepine_feuille.png",
+    "aubepine_fruit": "res://assets/items/aubepine_fruit.png",
     "pied_de_veuf": "res://assets/items/pied_de_veuf.png",
     "houlette": "res://assets/items/houlette.png",
     "buche": "res://assets/items/buche.png",

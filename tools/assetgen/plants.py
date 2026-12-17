@@ -1,4 +1,4 @@
-"""assetgen.plants — version 0.1.0
+"""assetgen.plants — version 0.2.0
 
 Plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1) : un dessin **au sol**, à
 l'échelle du décor (Q24 : pas l'icône d'inventaire), en deux états qui ont la même toile et le
@@ -10,6 +10,9 @@ même pivot :
 Les plantes sont petites (une case, un peu plus pour la belladone, 1,5 à 2 m) et ne bloquent pas
 le passage (`solid=False`) ; les tiges se balancent un peu au vent. Lumière du haut à gauche,
 comme le reste : chaque feuille, fleur ou baie est claire en haut à gauche, sombre en bas à droite.
+M4-4 : l'**aubépine** est un petit arbre (≈ 3,5 m, un peu plus de deux personnages), dessiné
+comme les feuillus (`trees.py`) : tronc tordu, couronne en touffes, fleurs blanches en bouquets
+et premiers fruits rouges ; cueillie, il ne reste que le feuillage. Elle bloque au tronc.
 Les espèces sont celles du grand livre que la fiche botaniste pose autour de l'Aberu, plus les trois
 plantes du paquetage de départ. Dessins *(proposés)*.
 """
@@ -17,7 +20,7 @@ import numpy as np
 
 from core import Canvas, hash2, hx, lit, mix
 from props import prop
-from trees import outline_shadow_side
+from trees import branch, broadleaf, ground_shadow, outline_shadow_side, project, ramp, trunk
 
 W, H = 22, 24
 PIVOT = (11, 21)
@@ -320,3 +323,52 @@ def _millepertuis(cut):
 @prop("plant_millepertuis", pivot=PIVOT, footprint=FOOT, solid=False, sway=0.6, opened=lambda: _millepertuis(True))
 def millepertuis():
     return _millepertuis(False)
+
+
+# --- Aubépine (M4-4) : petit arbre tordu, fleurs blanches en bouquets, premiers fruits rouges ----
+
+AW, AH = 60, 66
+APIV = (27, 60)
+
+
+def _aubepine(cut):
+    c = Canvas(AW, AH)
+    cx, base = APIV
+    clumps = [  # (x, y, rayon, décalage de lumière), du fond vers l'avant
+        (24, 18, 10, 0.10), (38, 21, 9, -0.05), (14, 28, 9, -0.05),
+        (29, 29, 12, 0.0), (43, 33, 8, -0.20), (19, 38, 8, -0.25), (33, 40, 8, -0.30),
+    ]
+    ground_shadow(c, [project(x, y, r, base) for x, y, r, _ in clumps] + [(cx + 5, base - 1, 7, 2.2)])
+    trunk(c, cx, 30, base, 1.8, 2.8, 931, flare=2.5)
+    branch(c, cx - 1, 46, 14, 33, 1.5, 0.6, 932)
+    branch(c, cx + 1, 43, 42, 30, 1.5, 0.6, 933)
+    branch(c, cx, 36, 22, 20, 1.2, 0.6, 934)
+    solid = broadleaf(c, clumps, 941, ramp("leaf", 6), dab=(1.9, 2.8), holes=0.22)
+    # Fleurs et fruits, posés sur les touffes : bouquets blancs surtout du côté éclairé (haut-gauche),
+    # fruits rouges plus bas et dans l'ombre. Cueillie : seulement le feuillage.
+    if not cut:
+        i = 0
+        for k, (x0, y0, r, _) in enumerate(clumps):
+            for j in range(int(r * 1.6)):
+                i += 1
+                a = hash2(i, 1, 951) * np.pi * 2
+                d = np.sqrt(hash2(i, 2, 951)) * r * 0.95
+                x, y = int(round(x0 + np.cos(a) * d)), int(round(y0 + np.sin(a) * d * 0.9))
+                if not (0 <= x < AW - 1 and 0 <= y < AH - 1) or not solid[y, x]:
+                    continue
+                lit_side = (x - x0) + (y - y0) < 0
+                if hash2(i, 3, 951) < (0.75 if lit_side else 0.45):
+                    _px(c, x, y, hx("plant_white"), 0.25, 5.0)
+                    _px(c, x + 1, y, hx("plant_white"), -0.1, 4.8)
+                    _px(c, x, y + 1, hx("plant_white_shade"), 0.0, 4.6)
+                    if hash2(i, 4, 951) < 0.5:
+                        _px(c, x + 1, y + 1, hx("plant_white_shade"), -0.3, 4.4)
+                elif hash2(i, 5, 951) < 0.55 and y > y0:
+                    _px(c, x, y, hx("plant_haw_light"), 0.1, 4.8)
+                    _px(c, x + 1, y, hx("plant_haw"), -0.2, 4.6)
+    return _finish(c)
+
+
+@prop("plant_aubepine", pivot=APIV, footprint=(-4, -3, 8, 4), sway=0.3, opened=lambda: _aubepine(True))
+def aubepine():
+    return _aubepine(False)
