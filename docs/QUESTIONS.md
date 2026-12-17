@@ -9,20 +9,76 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 ### Q35 — L'Empire : frontières, hiérarchie et graphies
 En structurant la vue d'ensemble de l'Empire (`docs/monde/regions.md`, W-1) :
 - **Frontières** : la note dit « de l'océan Sempitique à l'ouest à la mer Esquissienne à l'est et au sud est au nord elle est bordée par les monts de Talem et la Trève (un bras de mer) au nord l'imposante chaîne des Moyard ». J'ai compris : **au sud** (et sud-est), les monts de Talem et la Trève ; **au nord**, les Moyard. C'est bien ça ?
+je te met un description aussi je met un image de la carte de l'empire:
+L'Empire occupe une grande terre de forme massive, ouverte vers le sud et entourée d'eau sur trois côtés :
+
+à l'ouest, l'Océan Sempitique ;
+au sud, la mer de La Trève ;
+à l'est, la Mer Esquissien.   
+Le relief
+La grande chaîne du Nord est la colonne vertébrale du continent et sa frontière naturelle. Ses contreforts s'avancent sur des centaines de kilomètres dans les provinces du nord : Geberg, le haut Brakbourg, le nord de Molen et de Corante, les confins de Barabante. Ce sont des pays de piémont, rudes et boisés, où naissent tous les grands fleuves de l'Empire.
+Les collines de Harris forment un petit massif isolé à l'ouest, autour de Hirs. C'est là que naît le Quitton.
+Le massif du Sud est une chaîne secondaire qui traverse Aren d'ouest en est et coupe en deux la grande péninsule du sud-est.
+Entre ces reliefs s'étendent de vastes plaines et vallées, surtout au centre (Hensten, Atyre, Corante, nord d'Aren). C'est le cœur agricole et le plus peuplé de l'Empire.
+Les fleuves
+
+Les fleuves descendent tous de la chaîne du Nord, et presque tous coulent vers le sud-ouest.
+
+La Lyra coule entre Ulten et Geberg et se jette dans le golfe de Solten.
+Le Lys est le grand fleuve de l'ouest. Il naît entre Geberg et Brakbourg et descend jusqu'à La Trève. Sur des centaines de kilomètres, il sépare l'Ouest (Harris, Tyrol) du Centre (Hensten, Arfois).
+Le Quitton part des collines de Harris vers l'océan. Il sert de limite nord à la province de Tyrol.
+L'Erlont et la Sambre forment le grand système fluvial de l'Empire. L'Erlont descend entre Brakbourg et Molen, la Sambre longe Corante, et les deux se rejoignent à Cathare, la capitale. La Sambre poursuit ensuite seule vers le sud-ouest, sur environ 700 km, à travers Atyre et Aren, jusqu'à la baie qui sépare Arfois d'Aren. C'est l'artère commerciale de l'Empire.
+Le Madour marque la frontière nord-est avec la Lande de Berry. Il se termine par des chutes près de son embouchure, sur la Mer Esquissien.
+Côtes et mers
+Sur l'Océan Sempitique, la côte ouest est très découpée. Le golfe de Solten s'enfonce profondément entre Ulten et Harris, avec un îlot à son entrée. La péninsule de Laxe s'avance vers le large, avec le port d'Epicour sur sa façade.
+Sur La Trève, trois avancées de terre se suivent : la péninsule du Tyrol au sud-ouest, celle d'Arfois au centre et la grande péninsule d'Aren au sud-est. La Sambre se jette dans la baie située entre les deux dernières.
+Sur la Mer Esquissien, la côte d'Aren se termine par une presqu'île en crochet qui protège la baie de Hauden. La côte remonte ensuite vers le nord par Garle et Karane jusqu'à l'embouchure du Madour.
+Les provinces
+
+L'Ouest océanique
+
+Ulten : province du nord-ouest, ouverte sur le golfe. Ville : Solten.
+Harris : pays de collines entre le golfe et le Lys. Ville : Hirs.
+Laxe : péninsule tournée vers l'océan. Ville : Epicour.
+Tyrol : tout le sud-ouest, sous le Quitton, jusqu'à la péninsule de La Trève. Ville : Mondrach.
+
+Le Centre
+
+Geberg : piémont montagneux entre la Lyra et le Lys. Ville : Hauss.
+Hensten : plaine de la rive est du Lys. Ville : Lambrie.
+Brakbourg : grande province entre le Lys et l'Erlont, adossée aux montagnes. Ville : Valmon.
+Atyre : plaine entre Hensten et la Sambre. Ville : Arenteral.
+Arfois : péninsule méridionale entre le Lys et la Sambre. Ville : Colchaux.
+
+L'Est
+
+Molen : petite province entre l'Erlont et la Sambre. Ville : Jordu.
+Corante : cœur politique de l'Empire, au bord de la Sambre, avec la capitale Cathare à la confluence.
+Aren : la plus vaste province, au sud-est, coupée par le massif du Sud. Villes : Hauden, et Garle sur la côte est.
+Barabante : province du nord-est, le long du Madour. Ville : Herbatie.
+Karane : province de la côte est. Ville : Karnic.
+
 - **Hiérarchie** : l'en-tête dit « empereur → duc → seigneur → comte », le tableau détaillé met le comte (haute noblesse, sous le duc) **au-dessus** du seigneur (basse noblesse). J'ai retenu le tableau détaillé. Et le banneret : sous les ordres de qui ?
+tres bien bannert depent il peuvent etre sous des seigneur compte et duc
 - **Graphies retenues** (provisoires, au glossaire) : océan **Sempitique** (« sepitique » une fois), mer **Esquissienne** (« esquissiene »), la **Trève** (« trêve » une fois), **Tyrole** (« tyrol », « tyrl »), **Barabanthe** (« barabante », « barbante »), **Molen** (« molan »), **Hensten** (« hensen »).
 *Bloque : rien (les graphies provisoires servent).*
+non regarde la description
 
 ### Q36 — Cathare : les îles et le texte du palais
 En faisant la fiche de la capitale (`docs/monde/villes/cathare.md`) :
 - **Les îles** : le paragraphe « La capitale » met la forteresse sur la plus grande, **les ambassades sur l'île du milieu** et l'école des Muses sur la plus petite ; celui de la fondation fait bâtir à Ombline, sur la plus petite, **l'académie des Muses et le quartier des ambassades**, et à Falaine, sur l'île centrale, le quartier d'or, la guilde marchande et le grand marché « sur la rive côté Cathare ». Lequel garder ? Le quartier d'or est-il sur l'île centrale ou sur la rive ouest ?
+alors je suis pas trop sur d'avoir comprie la question mais sur les trois iles par ordre décroissant il y a la forteresse, les ambassade et l'academie. les quartier marchant sont bien sur la rive coté cathare. 
 - **Le texte du palais** semble venir d'ailleurs : « quinze siècles d'histoire », une verrière de quatre siècles, l'impératrice Eleonor II (il y a deux siècles), les empereurs Théodoric le Conciliateur et Maximilien Ier, la pierre du « duché de Morneval » (pas parmi les quatorze), le palais « sur les hauteurs nord-est ». Or l'Empire a un peu plus de cent ans et cinq empereurs. Je propose de garder la description des lieux (enceintes, salles, fêtes, Griffe pourpre, griffon bicéphale) et de **retirer ou réécrire les dates et les noms** ; ou bien le palais est-il plus ancien que l'Empire (bâti par les ducs de Corante, puis agrandi) ?
-- « la griffe Pourpres » : **la Griffe pourpre** (retenu) ou « les Griffes pourpres » ?
+
+oui la description est pas mal fausse il faut pas trop la prendre en compte 
+- « la griffe Pourpres » : **la Griffe pourpre** (retenu) ou « les Griffes pourpres » ? LA
 *Bloque : rien tant qu'on ne dessine pas Cathare ; les points douteux sont marqués « à ne pas prendre pour base » dans la fiche.*
 
 ### Q37 — Croyances : les dieux
 En faisant `docs/monde/croyances.md` (W-3) : la note nomme le **dieu protecteur** de Barabanthe (« l'ordre de protecteur ») et **l'Ancien**. Le premier s'appelle-t-il « le Protecteur », ou a-t-il un nom ? Que veut dire, pour l'Ancien, « ses prêtres ont perdu le contact avec son domaine » : il ne répond plus, ou son domaine (un lieu) est perdu ? Et qui prie-t-on à Crest-Ogel (la chapelle viendra en M7) : l'Ancien, ou une croyance moyard, ou les deux ?
 *Bloque : rien maintenant ; la chapelle de Crest-Ogel (M7) en dépend.*
+
+non on ne connais pas le nom du dieu protecteur. effectivement le domaine de l'ancien a été fermé (le domain est un dimmension propre a chaque dieux ) a crest-ogle on est plus proche du dieu suma dieu des mont ainsi que catiar. (il faut que je te donne plus d'info sur les dieux)
 
 ### Q32 — Le grand livre : trois restes de Q29 et Q30
 - **Le lupin flamboyant** : ta réponse à Q29 dit « lupin, et c'est un champi », mais la note le décrit comme un **arbuste de 2 m**, à **fleurs** et à **sève**. Est-ce (a) un arbuste (le « champi » parlait de la forelle, la ligne d'en dessous), ou (b) un champignon, et alors je réécris sa fiche (un champignon géant ? des « fleurs » qui sont des lamelles ?) ?
@@ -40,7 +96,8 @@ c'est potentiellement un nom dont je me suis inspiré
 ### Q33 — Alchimie : trois choix de la fiche
 Dans `docs/mecaniques/alchimiste.md` (proposée) :
 - (a) **tous les composants d'une préparation agissent**, chacun selon sa concentration : un mélange brut fait plusieurs choses à la fois, et purifier (distiller) devient le cœur du métier. Sinon, plus simple : seul le composant le plus concentré agit. Je penche pour le premier.
-Non tout les composants agisse il faut donc faire attention a travailler les ingrédients sinon il y a des effet secondaire. 
+  
+tout les composants agisse il faut donc faire attention a travailler les ingrédients sinon il y a des effet secondaire. 
 il faut donc extraire les composants des ingrédients via un décantions ou distillation ce qui permet de complexifier les recette le chimique et rend plus intéressant. sur le métier d'alchimie le but justement est d'avoir plusieurs action possible sur les ingrédients pour faire un vrais recette a appliquer par exemple je prend l'ingredient je fais une distillation ce qui separe le composant le plus concentrée des autre puis apres un fais nos melange sachant que certain composant réagisse entre eux pour formé d'autre composant 
 
 - (b) **les poisons s'accumulent** : chaque prise ajoute concentration × doses à une charge qui baisse avec le temps ; au-delà d'un seuil, la mort. C'est ce qui rend vrais tes « vingt fruits » et « quelques gouttes » de belladone.
@@ -54,8 +111,12 @@ oui on peut faire ca l'analyser coute le compostant aussi apres il y a des effet
 
 ### Q34 — Cueillette : deux choix faits en M4-1
 - (a) Le **plateau** au nord est une falaise **infranchissable** : la bruyère, l'arnica et la gentiane, que la fiche met « sur le plateau », poussent pour l'instant dans le **pré dégagé au débouché de la gorge**, juste en dessous. Veux-tu un **sentier qui monte sur le plateau** (un jour, M8) pour qu'on aille les y chercher ?
+oui un jour on va agrandir la carte mais pas pour l'instant. pour le moment il faudrais juste que les plante soit accessible a la cuilette pour tester les mecanique
+
 - (b) Les **champignons** (forelle, pied de veuf) vont dans le **sac à herbes**, comme les plantes (je leur ai donné les deux étiquettes). Ou faut-il un sac, ou un panier, à part ?
 *Bloque : rien ; si tu ne dis rien, la fusion garde les deux choix.*
+
+non c'est dans le sac a herbe
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
