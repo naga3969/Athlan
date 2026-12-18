@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.31.0 — 2026-12-16
+Version : 0.32.0 — 2026-12-18
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -51,7 +51,7 @@ Les fiches de métier sont longues : chacune a son fichier (D-056).
 | Métier | Fiche | État |
 |---|---|---|
 | Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître et herbier (M4-2) ; qualité, fraîcheur et séchoir à herbes (M4-3, PR claude/m4-qualite-fraicheur) ; à venir : plantes rares (M4-4) |
-| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | *proposée* (2026-12-12, PR claude/c7a-alchimiste) ; Q33 ; ingrédients : `docs/monde/alchimie.md` |
+| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | **validée** (fusion de la PR #45 ; réponses à Q33 et seuils du tableau des composants le 2026-12-17) ; Q38 (éléments, réactions) ; ingrédients et composants : `docs/monde/alchimie.md` |
 | Pêcheur, cuisinier, chasseur, forgeron, mineur… | — | à rédiger (C-7a) |
 
 ### Vie du coin de monde (M2) *(proposé en M2-0, à valider par la fusion de la PR)*

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.54.0 — 2026-12-17
+Version : 0.55.0 — 2026-12-18
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -231,7 +231,7 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 - [x] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
   *Fin : tests (plante rare invisible à l'invite puis repérée) ; captures de l'aubépine.*
   *Fait (PR claude/m4-plantes-rares) : champ `rare` des fiches d'espèces (aubépine 1, pied de veuf 2) ; `Botany.spot_chance` / `try_spot` (30 + Perception 0 − 10 × rareté) ; `Plant` cachée sans invite, essai à moins de 4 cases puis toutes les demi-heures de jeu, annonce « Trouvaille », fait `repere:<espèce>` ; repérage sauvegardé (`Plants`, clé `_reperees`) ; aubépine (arbre de 60 × 66, fleurs et premiers fruits, cueillie : feuillage seul) en 76,7 au pied de la falaise à la sortie de la gorge ; fleurs, feuilles et cenelles d'aubépine ; **gants de cuir** (coffre du palefrenier) qui rendent sûr le pied de veuf ; option de capture `--spot` ; palette 0.16.0 ; 6 tests (199) ; D-063. Reste pour plus tard : la Perception et la compétence réelles (C-1) ; un risque réel sans gants (blessures, C-4) ; une plante rare à l'écart d'un sentier, à trouver en fouillant (M8).*
-- [ ] M4-5 **Alchimie simple** (après la fusion de la fiche alchimiste, PR #45) : trousse, premiers gestes et préparations, grimoire ; découpage précis à la fusion.
+- [ ] M4-5 **Alchimie simple** (fiche validée ; Q33 répondue et seuils du tableau des composants, W-7) : trousse, premiers gestes et préparations, grimoire ; à découper d'abord (`alchimiste.md` § Ce que M4 en tirerait).
 - [ ] M4-6 **Pêche** (après la fiche pêcheur de C-7a) : lancer chargé, ferrer, ramener (`MECANIQUES.md` § Idées « Pêche »), espèces du lac.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
@@ -267,17 +267,36 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 ## W — Monde (structuration de `notes/`)
 
-`notes/Empire` (≈ 56 Ko) est découpé en fiches dans `docs/monde/`, sans toucher à la note d'origine. Les incohérences d'orthographe relevées deviennent des questions.
+`notes/Empire` (≈ 56 Ko) est découpé en fiches dans `docs/monde/`, sans toucher à la note d'origine. Les incohérences d'orthographe relevées deviennent des questions. Où est quoi : `docs/SOMMAIRE.md`.
+
+**Séances de documentation** (demande d'Antoine, INBOX du 2026-12-17 ; D-064). Le gros document d'Antoine n'est pas à garder tel quel : il y a à **ranger** (structurer une note, relire la bible, trancher les doublons), à **retravailler** ou **étouffer** (ce qui contredit le reste ou en fait trop, comme le passage du palais), et à **inventer** (ce qui manque, marqué *(proposé)*). Trois sortes de séances, sur la piste W :
+- **structurer** : dès qu'Antoine dépose une note ou répond à une question sur le monde, la séance suivante l'intègre (c'est un « retour d'Antoine », il passe d'abord) ;
+- **ranger** : une séance de rangement de la bible (type W-11) **tous les deux jalons**, et au plus tard toutes les dix séances ;
+- **inventer** : quand une tâche de code a besoin de contenu qui n'existe pas (ingrédients, PNJ, lieux), une séance d'invention avant elle (type W-9) ; et quand plus de deux PR attendent, une tâche W est le premier choix de tâche indépendante.
 
 - [x] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
   *Fait (PR claude/w1-empire) : `regions.md` § L'Empire catharin (territoire, voisins, tableau des 14 duchés et capitales, organisation, rangs de noblesse ; la langue est vide dans la note) ; `villes/cathare.md` (deux villes, quartiers, îles, trois sœurs, palais en trois enceintes ; points douteux à ne pas prendre pour base) ; 42 noms au glossaire ; Q35, Q36.*
 - [ ] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
+  *La situation, le relief et la ville de chacun sont posés par W-7 (description d'Antoine) ; reste le détail de `notes/Empire` § 1 à 14.*
 - [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
   *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
 - [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
-- [ ] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
+- [x] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
+  *Fait par Antoine : sa carte au crayon (`notes/CarteEmpire.jpg`, 2026-12-17) fait foi ; une version redessinée (pour le jeu : carte du monde, M11) attendra d'en avoir besoin.*
 - [x] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
   *Fait (PR claude/c7a-botanique) : `docs/monde/alchimie.md` (12 ingrédients en flore, champignons, roche, faune ; parties et composants en Ȼ ; milieu, saison, usages ; tableau des 13 composants, effets déduits marqués *proposé*) ; glossaire ; Q29 (graphies), Q30 (le Ȼ).*
+
+- [x] W-7 **Réponses du 2026-12-17 et tableau des composants** : réponses d'Antoine à Q32 à Q37 appliquées ; `notes/Alchimie - Tableau des composant.xlsx` structuré dans `docs/monde/alchimie.md` ; la description et la carte de l'Empire (réponse à Q35, `notes/CarteEmpire.jpg`) dans `regions.md`.
+  *Fin : chaque réponse reportée dans `QUESTIONS.md` (Répondues) avec sa destination ; les 43 composants au grand livre et au glossaire ; la fiche alchimiste à jour ; les écarts nouveaux posés en question.*
+  *Fait (PR claude/w7-reponses-composants-sommaire) : `alchimie.md` 0.3.0 (43 composants : élément, usage, seuils, effets ; où on les trouve ; lupin arbuste, plume sans Lumel) ; `alchimiste.md` 0.2.0 (validée : décanter, distiller le plus concentré, seuils par composant, réactions, essai sur soi) ; `regions.md` 0.5.0 (territoire, relief, fleuves, côtes, 14 provinces en trois groupes, banneret) ; `cathare.md` (îles, palais en inspiration) ; `croyances.md` (Suma, Catiar, domaine fermé) ; glossaire (≈ 125 noms) ; D-064 ; Q38, Q39.*
+- [x] W-8 **Sommaire de la documentation** (INBOX du 2026-12-17) : `docs/SOMMAIRE.md`, et des séances de documentation prévues dans la ROADMAP.
+  *Fin : un sommaire par question et par fichier, avec l'état de chaque document ; lu en début de séance (CLAUDE.md § 2) ; règle des séances de documentation écrite ci-dessus.*
+  *Fait (même PR) : `docs/SOMMAIRE.md` ; CLAUDE.md 0.6.0 (§ 1 et § 2 : lire le sommaire ; § 3 : séances de documentation) ; règle ci-dessus ; W-9 à W-11 ; D-064.*
+- [ ] W-9 **Invention : des ingrédients pour les composants orphelins** *(séance d'invention)* : 30 composants du tableau n'ont aucun ingrédient (`alchimie.md` § Où on les trouve). Proposer pour chacun une plante, un champignon, une roche ou une partie d'animal, d'abord ceux de Geberg (milieu, saison, rareté, parties, Ȼ), en tenant compte de l'élément ; tout *(proposé)*.
+  *Fin : chaque composant a au moins une source proposée ; les ingrédients de Geberg sont distingués des importés ; questions s'il le faut.*
+- [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
+- [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches ; mettre à jour `SOMMAIRE.md`.
+  *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
 
 ## O — Outillage et dette (tâches indépendantes)
 

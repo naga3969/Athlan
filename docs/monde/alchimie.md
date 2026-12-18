@@ -1,15 +1,16 @@
 # Le grand livre des ingrédients
 
-Version : 0.2.0 — 2026-12-12
+Version : 0.3.0 — 2026-12-18
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ; ce que j'en déduis ou ajoute est marqué *(proposé)*.
-Source : `notes/alchemie` (2026-12-07) ; réponses d'Antoine à Q29, Q30, Q31 (`QUESTIONS.md`, 2026-12-11).
+Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17).
 
 ## Comment lire une fiche
 
 - Un **ingrédient** (plante, champignon, roche, produit animal) se divise en **parties** (fleur, feuille, fruit, racine, sève, tige, plume, miel…), ou se prend **tout entier** (les champignons).
 - Chaque partie contient un ou plusieurs **composants**, chacun à une **concentration notée en Ȼ** (ex. « Soladune Ȼ 1 ») (Q30 : « c'est la concentration »).
-- Un composant a des **effets différents selon sa concentration** (Q30) ; on peut l'extraire, le concentrer, en combiner deux (`MECANIQUES.md` § Idées, « Alchimie : composants et concentration » ; fiche alchimiste : `docs/mecaniques/alchimiste.md`).
+- Un composant a des **effets différents selon sa concentration** (Q30) : le tableau d'Antoine donne, pour certains, les **seuils** en Ȼ à partir desquels un effet apparaît (§ Les composants). On peut l'extraire, le concentrer, en combiner (`docs/mecaniques/alchimiste.md`).
+- Chaque composant a un **élément** (feu, eau, air, terre, lumière, obscurité ou ombre) ; ce qu'il en découle n'est pas encore dit (Q38).
 - **Milieu** et **saison** disent où et quand on le trouve ; ils serviront à la botanique (`docs/mecaniques/botanique.md`).
 
 ## Flore
@@ -55,15 +56,15 @@ Tiges jusqu'à **30 cm**, très reconnaissable à ses **fleurs bleu très foncé
 | tige et feuille | Meloune Ȼ 0,5 |
 
 ### Lupin flamboyant
-Arbuste jusqu'à **2 m de haut**, aux fleurs qui passent de l'**orangé-jaune à la base au rouge à l'extrémité**. Nom retenu : « lupin » (Q29). La réponse à Q29 ajoute « c'est un champi », alors que la note le décrit comme un arbuste à fleurs et à sève : je le laisse dans la flore en attendant Q32.
+Arbuste jusqu'à **2 m de haut**, aux fleurs qui passent de l'**orangé-jaune à la base au rouge à l'extrémité**. Nom retenu : « lupin » (Q29). C'est bien un **arbuste** (Q32 : le « champi » de la réponse à Q29 était une erreur).
 
 | Partie | Composants |
 |---|---|
 | fleur | Ignias Ȼ 0,5 |
-| sève | Ignias Ȼ 1 · Indurnette Ȼ 0,05 |
+| sève | Ignias Ȼ 1 · Indurnette Ȼ 0,05 (« Indurenette » dans le tableau des composants, Q38) |
 
 ### Hellebord
-Nom seul, sans description ni composant pour l'instant (« hellébore » ? : sans réponse à Q29, repris en Q32).
+Nom seul, sans description ni composant pour l'instant. Un nom d'Antoine, « potentiellement » inspiré de l'hellébore (Q32) : on garde « Hellebord ».
 
 ### Papouilles
 Plante aux **grandes feuilles qui forment chacune un petit bassin d'eau**. Elle vit en **symbiose avec une espèce de grenouille dite « jardinier »**, qui prend soin de la plante en échange d'un écosystème. Pas encore de composants.
@@ -101,15 +102,11 @@ Produit par les **abeilles rouges du nord du continent du Kalifa**. **Cicatrisan
 ### Plume d'alcyon
 L'**alcyon** est un oiseau très rare qui vit sur les côtes et en mer ; il fait son nid sur la mer.
 
-| Partie | Composants |
-|---|---|
-| plume | Lumel Ȼ 1 |
-
-Le Lumel de la plume ne ramène ni au pied d'une aubépine ni au nid de l'oiseau (Q30 : « non, le Lumel est le composant présent dans la plume d'alcyon »).
+La note lui donnait du **Lumel** (Ȼ 1) ; Antoine a précisé que c'était une erreur : **le Lumel ne se trouve que dans l'aubépine** (Q32). La plume n'a donc pas encore de composant.
 
 ## Ingrédients proposés *(proposé)*
 
-Antoine (Q31 c) : « il reste encore beaucoup de choses à inventer ; ce sont des exemples, on peut rajouter des composants et inventer d'autres ingrédients à volonté, avec leurs composants et leurs effets ». Les trois plantes du paquetage de départ (M3-1) restent des plantes **communes** de Geberg et reçoivent ici des composants. Tout ce qui suit est *(proposé)* tant que la PR n'est pas fusionnée.
+Antoine (Q31 c) : « il reste encore beaucoup de choses à inventer ; ce sont des exemples, on peut rajouter des composants et inventer d'autres ingrédients à volonté, avec leurs composants et leurs effets ». Les trois plantes du paquetage de départ (M3-1) restent des plantes **communes** de Geberg et reçoivent ici des composants. Les trois composants qu'ils reçoivent (Arnide, Amérine, Pertuisine) sont inventés et restent *(proposés)* : ils ne sont pas dans le tableau d'Antoine.
 
 ### Arnica *(proposé)*
 Fleur jaune des **prés d'altitude** ; les anciens en frottent les coups et les foulures (texte de l'objet, M3-1).
@@ -139,28 +136,85 @@ Grappes de fleurs jaunes aux feuilles piquées de points clairs (texte de l'obje
 
 ## Les composants
 
-Ce que la note dit de chacun. Les effets « déduits » viennent de ce que deux ingrédients aux usages connus ont en commun : ce sont des pistes, pas du canon. Les effets **selon la concentration** sont proposés dans la fiche alchimiste (`docs/mecaniques/alchimiste.md` § 5).
+Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un début à travailler, à compléter et à adapter » (Antoine, Q32). L'orthographe est corrigée (accents, accords), les noms sont mis avec une majuscule ; « poisson » dans le tableau se lit « poison » (Belara, Albina). Les **seuils** sont ceux du tableau : à partir de cette concentration, l'effet apparaît. « Niv. » est le niveau d'un mal ou d'un soin (dégâts niv. 1, poison niv. 2) : son échelle attend le combat (C-4).
 
-| Composant | Où on le trouve | Effet connu | Effet déduit *(proposé)* |
+### Composants à seuils
+
+| Composant | Élément | Usage | Description | Seuils |
+|---|---|---|---|---|
+| Acide Deratique | feu | dissolution | Substance dangereuse, qui provoque de graves dégâts sur les tissus ; concentrée, elle peut dissoudre presque tous les matériaux. | Ȼ 0,5 : mort à l'ingestion, odeur très forte · Ȼ 3,7 : dissout les métaux |
+| Acide glanique | eau | dissolution | Substance inoffensive au goût acidulé. | Ȼ 1 : on en sent le goût · Ȼ 3,5 : détachant efficace ; dégâts à l'ingestion niv. 1 |
+| Acide Salemique | air | dissolution | Peut provoquer des brûlures quand il est concentré. | Ȼ 1 : dégâts à l'ingestion niv. 2 ; dissout les tissus · Ȼ 2,4 : dégâts au toucher niv. 1 ; rend aveugle |
+| Alcyne | lumière | remède des maux internes | Très utile en médecine : soigne de nombreux maux internes (estomac, muscles, tête) ; c'est aussi un fortifiant. | Ȼ 2,3 : soigne les douleurs internes (coups, hématomes…) niv. 1 · Ȼ 3,1 : niv. 2 |
+| Belara | air | remède, antidote | Utilisée en médecine contre certaines maladies et poisons ; elle sollicite toutes les défenses du corps et fatigue, selon sa concentration. | Ȼ 1,7 : purge les poisons niv. 1 ingérés depuis peu · Ȼ 2,3 : purge les poisons niv. 2 ; baisse toutes les caractéristiques niv. 3 · Ȼ 2,4 : purge les poisons niv. 2 ; plonge dans le coma |
+| Débrumel | feu | amélioration | Augmente la concentration, donc l'intelligence et la sagesse. | Ȼ 0,5 : mémoire et réflexion niv. 1 · Ȼ 0,7 : rend paranoïaque · Ȼ 1 : hallucinations |
+| Ignias | feu | flamboiement, excitant | Inflammable ; c'est aussi un très fort excitant. | Ȼ 1,4 : annule les effets de la fatigue · Ȼ 2,3 : inflammable ; annule les effets de la fatigue |
+| Sermocepte | — | amélioration | Surtout une drogue ; bien dosée, elle développe l'inspiration et l'éloquence : charisme et toute capacité de création. | Ȼ 1,1 : charisme niv. 1 · Ȼ 1,2 : rend ivre |
+| Virganilon | terre | engrais | Fait croître vite les plantes, mais les fait vieillir avant l'heure mêlée à des éléments magiques. | Ȼ 0,3 : fait pousser la pilosité · Ȼ 2,7 : fait pousser les plantes niv. 1 · Ȼ 4,7 : niv. 2 |
+
+### Composants à un seul effet (« à Ȼ 1 » quand le tableau le dit)
+
+| Composant | Élément | Usage | Effet |
 |---|---|---|---|
-| Alcyne | muguet (fleur, feuille) | — | — |
-| Amérine *(proposé)* | gentiane (racine) | — | tonique amer : redonne appétit et forces |
-| Arnide *(proposé)* | arnica (fleur) | — | calme les coups et les foulures ; à boire, irrite le ventre |
-| Belara | miel rouge | — | antidote (le miel rouge en est un, la Meloune est cicatrisante) |
-| Epharimine | pied de veuf (tout) | — | le poison fort du pied de veuf (son seul composant) |
-| Ignias | lupin flamboyant (fleur, sève) | — | — |
-| Indurnette | lupin flamboyant (sève) | — | — |
-| Lumel | aubépine (fleur), plume d'alcyon | **se téléporter au pied de l'arbre** (celui de l'aubépine) ; pas avec la plume (Q30) | ce qu'il fait hors de l'aubépine : Q32 |
-| Maillilis | muguet (fleur) | — | — |
-| Malerne | aubépine (fruit) | — | — |
-| Meloune | bruyère de Fernouille (tige et feuille), miel rouge | — | antiseptique et cicatrisant (commun aux deux) |
-| Pertuisine *(proposé)* | millepertuis (fleur, feuille) | — | apaise l'esprit, chasse les mauvais rêves |
-| Phillipenne | aubépine (fleur, fruit), belladone (fruit, fleur, racine) | — | — (présente aussi dans l'aubépine, qui n'est pas un poison) |
-| Soladune | aubépine (fleur, feuille) | — | — |
-| Suterne | forelle à tête bleue (tout) | — | — |
-| Varbulle | belladone (fruit, racine) | — | la vision dans le noir **et** la toxicité du fruit, selon la concentration (Q30) |
+| Albina | lumière | détection des poisons | se colore en rouge au contact des poisons |
+| Archistite | feu | — | ajoute un goût sucré |
+| Areltan | — | amélioration | améliore un peu toutes les caractéristiques |
+| Aurisalt | air | — | neutralise toutes les odeurs |
+| Baremis | eau | dissimulation | rend la peau ou les objets légèrement translucides, ce qui aide à passer inaperçu |
+| Caeli | air | légèreté | rend les choses très légères |
+| Caldrine | feu | réchauffement | réchauffe aussitôt le corps ou un liquide ; utile contre le froid |
+| Cholome | air | — | augmente la température au contact de l'air |
+| Cladone | eau | nettoyage | nettoie et stérilise toute surface ou plaie, même sans eau claire |
+| Elaman | lumière | purification | purifie l'eau de toute impureté |
+| Epharimine | — | poison par contact interne | poison par ingestion ou au contact du sang : arrêt du cœur au bout de 30 minutes |
+| Féruline | terre | solidification | durcit les matières molles (argile, tissu) |
+| Indurnette | feu | explosion | instable et explosive ; sa cendre a des effets énergisants (« Indurenette » dans le tableau, Q38) |
+| Libron | terre | altération des sens | rend sourd |
+| Livé | eau | changement de température | baisse la température au contact de l'air |
+| Lumel | air | — | à Ȼ 1, **téléporte là où la substance a été créée** ; ne se trouve que dans l'aubépine (Q32) |
+| Lumini | lumière | catalyseur de lumière | — |
+| Maillilis | — | — | donne de la chance : à Ȼ 1, **permet de relancer un prochain jet** |
+| Malerne | — | altération magique | bloque la magie en l'absorbant |
+| Meloune | — | remède cicatrisant | soigne les plaies ouvertes, évite les infections, cicatrise |
+| Obscuranti | obs. | catalyseur d'obs. | — |
+| Phillipenne | obs. | poison par ingestion | mort par apoplexie deux à trois jours après l'ingestion ; premiers symptômes au bout de 4 à 6 heures (« philipenne » dans le tableau ; « Phillipenne » retenu, Q29) |
+| Potensia | — | amélioration | augmente la concentration, donc la force et la constitution |
+| Rasbau | ombre | pigmentation | pigmente en sombre les membranes et les tissus |
+| Silliane | air | apaisement | calme les émotions fortes et aide à se concentrer ; augmente la dextérité et la sagesse |
+| Soladune | eau | sédatif | sédatif puissant : à Ȼ 1, fait dormir |
+| Spesentine | — | altération de l'apparence | change l'apparence des objets, voire des êtres vivants |
+| Suterne | terre | altération magique | devient lumineuse au contact de la magie ; augmente la magie de qui l'ingère |
+| Tacitine | terre | — | rend insensible à la douleur |
+| Valherbe | eau | — | au contact de l'eau, crée une déflagration d'air, un souffle |
+| Varbulle | — | vision nocturne | permet aux yeux de voir dans le noir ; leur donne une brillance |
+| Virelle | air | allègement | réduit la fatigue des muscles pendant une heure |
+| Viscidite | terre | piégeage | rend les surfaces collantes |
+| Yenouki | air | — | filtre d'amour |
+
+### Où on les trouve
+
+Treize des quarante-trois composants du tableau ont déjà un ingrédient (les fiches plus haut) : Alcyne, Belara, Epharimine, Ignias, Indurnette, Lumel, Maillilis, Malerne, Meloune, Phillipenne, Soladune, Suterne, Varbulle. Les **trente autres n'ont pas encore d'ingrédient** : c'est la matière d'une séance d'invention (W-9, `ROADMAP.md`), qui leur proposera des plantes, des roches ou des parties d'animaux.
+
+| Composant | Où on le trouve |
+|---|---|
+| Alcyne | muguet (fleur Ȼ 0,25, feuille Ȼ 1) |
+| Belara | miel rouge (Ȼ 1) |
+| Epharimine | pied de veuf (tout, Ȼ 1) |
+| Ignias | lupin flamboyant (fleur Ȼ 0,5, sève Ȼ 1) |
+| Indurnette | lupin flamboyant (sève Ȼ 0,05) |
+| Lumel | aubépine (fleur Ȼ 0,25) |
+| Maillilis | muguet (fleur Ȼ 0,5) |
+| Malerne | aubépine (fruit Ȼ 0,25) |
+| Meloune | bruyère de Fernouille (Ȼ 0,5), miel rouge (Ȼ 1) |
+| Phillipenne | aubépine (fleur, fruit Ȼ 0,5), belladone (fruit Ȼ 1, fleur Ȼ 0,2, racine Ȼ 0,25) |
+| Soladune | aubépine (fleur Ȼ 1, feuille Ȼ 0,5) |
+| Suterne | forelle à tête bleue (tout, Ȼ 1) |
+| Varbulle | belladone (fruit Ȼ 1, racine Ȼ 1) |
+| Amérine, Arnide, Pertuisine *(proposés)* | gentiane, arnica, millepertuis (§ Ingrédients proposés) |
+
+**Ce que le tableau change aux ingrédients** : la belladone tue par sa **Phillipenne** (mort lente, deux à trois jours) et fait voir la nuit par sa **Varbulle** ; l'aubépine, à cause de sa Phillipenne, est elle aussi un peu toxique ; le muguet ne soigne qu'une fois son Alcyne concentrée (seuil Ȼ 2,3, la feuille en a Ȼ 1). Les effets que j'avais déduits (fiche du 2026-12-11) sont remplacés par ceux du tableau.
 
 ## Ce qui reste à savoir (questions à Antoine)
 
-- **Q32** — Le lupin flamboyant est-il un champignon (réponse à Q29) ou l'arbuste de la note ? Que fait le Lumel hors de l'aubépine ? « Hellebord » est-il l'hellébore ?
+- **Q38** — Les éléments des composants (à quoi servent-ils ? « obs. » et « ombre » sont-ils le même ?), les catalyseurs (Lumini, Obscuranti), les seuils qui se remplacent ou s'ajoutent, « Indurnette » ou « Indurenette ».
 - Le **continent du Kalifa** est hors de l'Empire : le miel rouge et la plume d'alcyon (oiseau des côtes) sont des ingrédients **importés** à Geberg, qu'on achète plutôt qu'on ne récolte.

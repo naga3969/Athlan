@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.15.0 — 2026-12-07
+Version : 0.16.0 — 2026-12-18
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -9,12 +9,11 @@ Pour les textes longs sur le monde, utilise plutôt le dossier `notes/` (un fich
 Exemples : « je veux un système de réputation par village », « les ombres sont trop bleues », « le héros va trop vite », « Q2 : oui, dépôt public ».
 
 ## À traiter
-n'hesite pas a bien documenter tout les infos que je te dit sur l'univers ou a synthetise par rapport au gros document que je te fournie car tout n'est pas a garde. 
-il y a des chose a retravaille a étouffer et a inventer il faut donc une bonne partie documentation que ce soit par rapport au peuple comme au fleure ou au composant etc.
-fais un sommaire pour pas te perde et gagner du temps. prevoir aussi dans la road map des session de doc rangement/ invention 
 
 ## Traité
 
+- 2026-12-17 — Bien documenter l'univers, synthétiser le gros document (tout n'est pas à garder ; à retravailler, à étouffer, à inventer) ; faire un sommaire ; prévoir dans la roadmap des séances de rangement et d'invention → `docs/SOMMAIRE.md` (W-8), `ROADMAP.md` § W (« Séances de documentation » : structurer, ranger tous les deux jalons, inventer ; W-9 ingrédients des composants orphelins, W-10 dieux, W-11 rangement), `CLAUDE.md` § 2 et § 3, D-064
+- 2026-12-17 — Réponses à Q32 à Q37, tableau des composants (`notes/Alchimie - Tableau des composant.xlsx`) et carte de l'Empire (`notes/CarteEmpire.jpg`), signalés dans `QUESTIONS.md` → `QUESTIONS.md` § Répondues, W-7 (`docs/monde/alchimie.md`, `docs/mecaniques/alchimiste.md`, `regions.md`, `cathare.md`, `croyances.md`, glossaire) ; Q38, Q39
 - 2026-12-07 — Une image par pièce dans l'inventaire : fer, bronze, argent, or, or et noir obsidienne → `ROADMAP.md` M3-3b, faite dans la PR claude/m3-pieces-echanges (`DA.md` § Interface « Pièces de l'Empire », `docs/monde/monnaie.md` : piastre en fer, tournoi d'or et d'obsidienne, D-048)
 - 2026-12-07 — La touche d'inventaire sur Tab → appliqué en M3-2 (PR claude/m3-inventaire : Tab, et I garde le même effet), `MECANIQUES.md` § L'écran d'inventaire, D-046
 - 2026-12-07 — Exemples d'ingrédients et de composants dans le livre alchimique (`notes/alchemie`) → `ROADMAP.md` W-6 (structurer dans `docs/monde/alchimie.md`), `MECANIQUES.md` § Idées (« Alchimie »), C-7a
@@ -33,5 +32,3 @@ fais un sommaire pour pas te perde et gagner du temps. prevoir aussi dans la roa
 - 2026-12-05 — Métiers : un métier = une ou plusieurs compétences avec une mécanique propre (botaniste, pêcheur, cuisinier, alchimiste, forgeron façon KCD2, mineur, tailleur, bijoutier, chasseur, d'autres à trouver) → MECANIQUES.md § Idées (« Métiers : une mécanique propre à chacun »), ROADMAP.md C-7a (précisions) ; l'alchimie attend ton texte (dépose-le dans `notes/`)
 - 2026-12-05 — Rendre le village plus organique, maisons moins carrées, différentes hauteurs → fait dans la PR claude/m1-village-organique (ROADMAP.md M1-8b, DA.md § Village organique, DECISIONS.md D-027)
 - 2026-12-05 — La roadmap est courte, la revoir avec une vision plus grande → ROADMAP.md refondue en trois phases jusqu'à M13 (DECISIONS.md D-028), dans la même PR
-- 2026-12-05 — Commencer la rédaction des mécaniques de métier avec les objets à récolter → MECANIQUES.md § Idées (« Métiers et ressources »), ROADMAP.md C-7a (prochaine tâche de la piste C) puis M4
-- 2026-12-05 — Mettre le menu sur une autre touche, B par exemple, c'est provisoire → fait dans la PR claude/m1-maison-bois (`autoload/inputs.gd`, DECISIONS.md D-022)

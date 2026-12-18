@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.5.1 — 2026-12-13
+Version : 0.6.0 — 2026-12-18
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -10,6 +10,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 
 | Fichier | Rôle | Qui écrit |
 |---|---|---|
+| `docs/SOMMAIRE.md` | Où trouver quoi, état de chaque document | Toi (à jour dans chaque PR qui crée ou change un document) |
 | `INBOX.md` | Idées et retours d'Antoine, en vrac | Antoine (tu vides après tri) |
 | `notes/` | Textes longs d'Antoine sur le monde, un fichier par sujet | **Antoine seulement** (tu ne modifies jamais) |
 | `docs/VISION.md` | Pitch, piliers, ce que le jeu n'est pas | **Antoine seulement** |
@@ -28,12 +29,12 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 
 0. **Vérifier qu'aucune autre séance ne tourne.** Plusieurs séances peuvent être lancées en même temps (planifiée + manuelle). Liste les branches distantes : `git ls-remote --heads origin 'claude/*'`, puis pour chacune la date de son dernier commit. Une branche `claude/*` modifiée il y a **moins de 2 heures** et **sans PR** (vérifie avec l'API GitHub publique : `https://api.github.com/repos/naga3969/athlan/pulls?state=all`) signale une séance en cours : dans ce cas, n'entreprends aucune tâche, termine par un résumé d'une ligne (« séance en cours sur <branche>, je m'arrête »).
 1. **Mettre en place l'environnement** (voir § 6), puis `tools/check.sh` sur `main` : tout doit passer avant de commencer.
-2. **Lire** : ce fichier, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`, et les fichiers de `notes/` modifiés depuis la dernière séance (`git log` sur `notes/`).
+2. **Lire** : ce fichier, `docs/SOMMAIRE.md`, les 3 dernières entrées de `JOURNAL.md`, `INBOX.md`, `docs/QUESTIONS.md`, `ROADMAP.md`, et les fichiers de `notes/` modifiés depuis la dernière séance (`git log` sur `notes/`).
 3. **Retours d'Antoine d'abord** : commentaires sur les PR ouvertes (via `gh` ou l'API GitHub si disponibles, sinon ce qu'il a recopié dans `INBOX.md`). Une PR commentée passe avant toute nouvelle tâche : corrige-la sur sa branche.
 4. **Trier l'INBOX** (§ 4).
 5. **Choisir un lot** : les premières tâches non faites du jalon en cours dans `ROADMAP.md` (une ou plusieurs qui se tiennent : même sujet, ou l'une prépare l'autre), sauf si une tâche débloquée par un retour d'Antoine est plus urgente. Si le jalon n'est pas découpé, découpe-le d'abord (c'est une tâche en soi).
 6. **Réserver puis réaliser** : crée la branche `claude/<jalon>-<sujet-court>` (ex. `claude/m1-auberge-facade`) depuis `main` à jour et **pousse-la immédiatement** avec un premier commit (les tâches du lot marquées « en cours » dans `ROADMAP.md`), pour qu'une autre séance la voie. Puis réalise la tâche dessus.
-7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige.
+7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige. Une séance de documentation qui ne change aucun rendu n'a pas de capture (dis-le dans la PR).
 8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
    Si aucun outil de la séance ne permet d'ouvrir une PR, pousse la branche et donne à Antoine le lien `https://github.com/naga3969/athlan/compare/main...<branche>?expand=1`, avec le texte du gabarit prêt à coller.
 9. **Mettre à jour** `JOURNAL.md`, `ROADMAP.md` (cocher, ajuster), `docs/QUESTIONS.md`, `docs/DECISIONS.md` si besoin, dans la même PR.
@@ -50,6 +51,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
   - Antoine seul : `VISION.md`, réponses aux `QUESTIONS.md`.
 - **Assets** : tout asset vient de `tools/assetgen` et de `palette.json`. Après une modification du générateur, relance `build.py` et committe les PNG. Pas d'asset externe sans licence claire notée dans `DECISIONS.md`.
 - **Versions** : chaque fichier porte une ligne de version en en-tête (`version x.y.z`). Incrémente-la quand tu modifies le fichier (patch = correction, mineure = ajout). Ne touche pas un fichier juste pour changer sa version.
+- **Documentation** : le monde et les fiches se rangent, se retravaillent et s'inventent aussi ; les séances de documentation (structurer, ranger, inventer) et leur rythme sont dans `ROADMAP.md` § W.
 - **Tests** : toute mécanique nouvelle arrive avec au moins un test dans `game/tests/test_*.gd` (base `TestCase`).
 - **Langue** : documents, commits, PR et commentaires de code en français. Noms de code (variables, fonctions) en anglais.
 - **Commits** : messages courts à l'impératif (« Ajoute la façade de l'auberge »), suivis des lignes d'attribution demandées par la session.
