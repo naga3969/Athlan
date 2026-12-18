@@ -1,8 +1,8 @@
 # Bible du monde
 
-Version : 0.4.0 — 2026-12-12
+Version : 0.5.0 — 2026-12-18
 
-Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`).
+Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`). Vue d'ensemble de toute la documentation, avec l'état de chaque fiche : `docs/SOMMAIRE.md`.
 
 ## Règle du canon
 
@@ -17,12 +17,12 @@ Version structurée de l'univers d'Athlan, construite à partir des notes d'Anto
 | `regions.md` | L'Empire (territoire, duchés, organisation, rangs de noblesse) ; géographie, climat, ambiance visuelle de chaque région |
 | `peuples.md` | Cultures, apparence, langues, rapports entre peuples |
 | `villes/` | Un fichier par lieu important (`cathare.md` : la capitale et le palais) |
-| `croyances.md` | Les cinq régions de croyance, l'Ancien, le Protecteur |
+| `croyances.md` | Les cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar |
 | `histoire.md` | Chronologie et grands événements |
 | `monnaie.md` | Les pièces de l'Empire et leur valeur |
-| `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants |
+| `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants ; les 43 composants, leurs éléments et leurs seuils |
 | `glossaire.md` | Noms propres, orthographe de référence |
 
 ## Carte d'ensemble
 
-À venir.
+La carte d'Antoine, au crayon : `notes/CarteEmpire.jpg` (2026-12-17). Elle fait foi avec sa description (`regions.md` § Territoire).

@@ -1,41 +1,71 @@
 # Régions
 
-Version : 0.4.0 — 2026-12-12
+Version : 0.5.0 — 2026-12-18
 
 Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés seront détaillés avec la tâche W-2 de `ROADMAP.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
 
 ## L'Empire catharin
 
-Source de toute cette section : `notes/Empire` (§ Géographie, § Organisation, § Titre de noblesse, § Langue). Les graphies hésitantes de la note sont relevées dans `docs/QUESTIONS.md` (Q35).
+Source de toute cette section : `notes/Empire` (§ Géographie, § Organisation, § Titre de noblesse, § Langue). La description et la carte d'Antoine (réponse à Q35) complètent et corrigent la note.
 
 ### Territoire
 
-Un immense territoire, de l'**océan Sempitique** à l'ouest à la **mer Esquissienne** à l'est. Au nord, l'imposante chaîne des **montagnes Moyard** borde l'Empire. Au sud (et au sud-est), il est bordé par les **monts de Talem** et la **Trève**, un bras de mer (le duché d'Arfois est « bordé par la mer de la Trève »). La phrase de la note qui décrit ces frontières est ambiguë : Q35.
-Le fleuve **Sambre** traverse le centre de l'Empire et la capitale, **Cathare** (`villes/cathare.md`) ; la **Lyra**, la **Lys** et l'**Erlont** sont les autres fleuves nommés.
-Voisins nommés : les **Moyard** (au nord, un peuple dont les croyances et les légendes débordent sur Geberg et Brakbourg), le **royaume de Ruthen** (frontalier de Barabanthe et de Karane, comme les Moyard), des **royaumes du Nord**, des **cités-États** (dont la culture est proche de celle d'Arfois) ; et, hors de l'Empire, le continent de **Kalifa** (`notes/alchemie`).
+Sources : la description et la carte qu'Antoine a données en réponse à Q35 (`QUESTIONS.md`, 2026-12-17 ; `notes/CarteEmpire.jpg`, dessin au crayon) ; `notes/Empire` (§ Géographie) pour ce qu'elles ne disent pas. Quand la description et la note diffèrent, **la description fait foi** (réponse à Q35 : « regarde la description ») ; les écarts sont relevés plus bas.
 
-### Les quatorze duchés
+L'Empire occupe une grande terre de forme massive, ouverte vers le sud et **entourée d'eau sur trois côtés** :
+- à l'**ouest**, l'**océan Sempitique** ;
+- au **sud**, la **mer de La Trève** ;
+- à l'**est**, la **mer Esquissien**.
+Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note) est la frontière naturelle.
 
-L'Empire est composé de 14 duchés, que la note range en cinq groupes. Le détail de chacun viendra avec W-2 ; Geberg est décrit plus bas.
+**Le relief.**
+- La **chaîne du Nord** est la colonne vertébrale du continent. Ses contreforts s'avancent sur des centaines de kilomètres dans les provinces du nord : Geberg, le haut Brakbourg, le nord de Molen et de Corante, les confins de Barabante. Ce sont des **pays de piémont, rudes et boisés, où naissent tous les grands fleuves** de l'Empire.
+- Les **collines de Harris** forment un petit massif isolé à l'ouest, autour de Hirs ; le Quitton y naît.
+- Le **massif du Sud** est une chaîne secondaire qui traverse Aren d'ouest en est et coupe en deux la grande péninsule du sud-est.
+- Entre ces reliefs, de **vastes plaines et vallées**, surtout au centre (Hensten, Atyre, Corante, nord d'Aren) : le **cœur agricole** et le plus peuplé de l'Empire.
 
-| Groupe | Duché | Capitale |
-|---|---|---|
-| Nord-Ouest | 1. Ulten | Solten |
-| | 2. Laxe | Epicour |
-| | 3. Harris | Hirs |
-| | 4. Tyrole | Mondarche |
-| Centre-Nord | 5. **Geberg** (zone de départ) | Hauss |
-| | 6. Hensten | Lambire |
-| | 7. Atyre | Arenterol |
-| Sud et Centre | 8. Arfois | Colchaux |
-| | 9. Brakbourg | Valmont |
-| | 10. Molen | Joredu |
-| Est | 11. Aren | Hautdon |
-| | 12. Corante | Garle (depuis la fondation de l'Empire, qui a pris Cathare à Corante) |
-| | 13. Barabanthe | Herbatie |
-| | 14. Karane | Karpic |
+**Les fleuves.** Tous descendent de la chaîne du Nord, et presque tous coulent vers le sud-ouest.
+- La **Lyra** coule entre Ulten et Geberg et se jette dans le golfe de Solten.
+- Le **Lys**, grand fleuve de l'ouest, naît entre Geberg et Brakbourg et descend jusqu'à La Trève ; sur des centaines de kilomètres, il sépare l'Ouest (Harris, Tyrol) du Centre (Hensten, Arfois).
+- Le **Quitton** part des collines de Harris vers l'océan ; c'est la limite nord du Tyrol.
+- L'**Erlont** et la **Sambre** forment le grand système fluvial de l'Empire : l'Erlont descend entre Brakbourg et Molen, la Sambre longe Corante, et les deux se rejoignent à **Cathare**, la capitale. La Sambre poursuit seule vers le sud-ouest, sur environ **700 km**, à travers Atyre et Aren, jusqu'à la baie qui sépare Arfois d'Aren : c'est **l'artère commerciale** de l'Empire.
+- Le **Madour** marque la frontière nord-est avec la **Lande de Berry** ; il finit par des **chutes** près de son embouchure, sur la mer Esquissien.
 
-La capitale impériale, Cathare, n'appartient à aucun duché : c'est un petit territoire à cheval sur la Sambre, entre Molen, Corante et Aren.
+**Côtes et mers.**
+- Sur l'océan Sempitique, la côte ouest est très découpée. Le **golfe de Solten** s'enfonce profondément entre Ulten et Harris, avec un îlot à son entrée. La **péninsule de Laxe** s'avance vers le large, avec le port d'**Epicour** sur sa façade.
+- Sur La Trève, trois avancées de terre se suivent : la **péninsule du Tyrol** au sud-ouest, celle d'**Arfois** au centre et la **grande péninsule d'Aren** au sud-est. La Sambre se jette dans la baie entre les deux dernières.
+- Sur la mer Esquissien, la côte d'Aren finit par une **presqu'île en crochet** qui protège la **baie de Hauden**. La côte remonte ensuite vers le nord par Garle et Karane jusqu'à l'embouchure du Madour.
+
+**Voisins nommés** : la **Lande de Berry** (au nord-est, au-delà du Madour) ; les **Moyard** (au nord, un peuple dont les croyances et les légendes débordent sur Geberg et Brakbourg) ; le **royaume de Ruthen** (frontalier de Barabante et de Karane) ; des **royaumes du Nord** ; des **cités-États** (dont la culture est proche de celle d'Arfois) ; et, hors de l'Empire, le continent de **Kalifa** (`notes/alchemie`).
+**Sur la carte seulement** : **Melbour** (?), un point au nord-ouest, sur la côte, au-delà d'Ulten ; **Ragte**, un point en Aren, au bord de la Sambre, au pied du massif du Sud (lectures du crayon à confirmer, Q39).
+
+### Les quatorze provinces (duchés)
+
+Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et les range en cinq groupes, la description en trois. Le détail de chacun viendra avec W-2 ; Geberg est décrit plus bas.
+
+| Groupe | Province | Où | Ville |
+|---|---|---|---|
+| **L'Ouest océanique** | Ulten | nord-ouest, ouverte sur le golfe | Solten |
+| | Harris | pays de collines entre le golfe et le Lys | Hirs |
+| | Laxe | péninsule tournée vers l'océan | Epicour |
+| | Tyrol | tout le sud-ouest, sous le Quitton, jusqu'à la péninsule de La Trève | Mondrach |
+| **Le Centre** | **Geberg** (zone de départ) | piémont montagneux entre la Lyra et le Lys | Hauss |
+| | Hensten | plaine de la rive est du Lys | Lambrie |
+| | Brakbourg | grande province entre le Lys et l'Erlont, adossée aux montagnes | Valmon |
+| | Atyre | plaine entre Hensten et la Sambre | Arenteral |
+| | Arfois | péninsule méridionale entre le Lys et la Sambre | Colchaux |
+| **L'Est** | Molen | petite province entre l'Erlont et la Sambre | Jordu |
+| | Corante | cœur politique de l'Empire, au bord de la Sambre | **Cathare**, la capitale, à la confluence |
+| | Aren | la plus vaste, au sud-est, coupée par le massif du Sud | Hauden, et Garle sur la côte est |
+| | Barabante | nord-est, le long du Madour | Herbatie |
+| | Karane | côte est | Karnic |
+
+**Ce qui change par rapport à `notes/Empire`** (la description fait foi ; à confirmer en Q39) :
+- **Graphies** : Tyrol (note : Tyrole), Barabante (Barabanthe), mer Esquissien (Esquissienne), Mondrach (Mondarche ; la carte semble dire « Montarch »), Lambrie (Lambire, comme la carte), Arenteral (Arenterol), Valmon (Valmont), Jordu (Joredu), Hauden (Hautdon ; la carte dit « Haudon »), Karnic (Karpic).
+- **Cathare** : la note en faisait un petit territoire qui n'appartient à aucun duché, entre Molen, Corante et Aren ; la description la met **en Corante**, comme ville de la province.
+- **Garle** : la note en faisait la capitale de Corante (depuis que Cathare lui a été prise) ; la description la met **en Aren**, sur la côte est, et la carte l'entoure d'une petite frontière à elle, entre Corante, Aren et Karane.
+- **Les monts de Talem**, que la note mettait au sud, ne sont ni dans la description ni sur la carte ; au sud, il y a le **massif du Sud** (en Aren).
+- **Harris** : la note le disait « au sud de Geberg » ; la carte le met au sud-ouest, entre le golfe et le Lys : pas de contradiction.
 
 ### Organisation
 
@@ -55,10 +85,10 @@ Du plus haut au plus bas. « Sous les ordres de » dit à qui le titre doit obé
 | | **Vicomte** | un vicomté : une petite région | un duc |
 | Basse noblesse (« noblesse des terres ») | **Baron** | un territoire minime, quelques villes ou villages ; il possède une forteresse, d'où un pouvoir militaire | un marquis ou un comte |
 | | **Seigneur** | une ville de taille moyenne et ses terres | un marquis, un comte, un vicomte, plus rarement un baron |
-| | **Banneret** | peu ou pas de terres, mais des hommes qu'il peut lever pour des nobles plus élevés ; des affaires et des positions hautes. Souvent un titre honorifique acquis | — (non précisé) |
+| | **Banneret** | peu ou pas de terres, mais des hommes qu'il peut lever pour des nobles plus élevés ; des affaires et des positions hautes. Souvent un titre honorifique acquis | selon les cas, un seigneur, un comte ou un duc (Q35) |
 | | **Chevalier** | parfois rien, parfois une petite ville ou un village | un baron, un seigneur, un vicomte, un comte, un marquis ou un duc |
 
-La note dit « compte » pour comte et comté (graphie corrigée ici) ; son en-tête résume la hiérarchie en « empereur → duc → seigneur → comte », qui place le comte sous le seigneur, au contraire du tableau détaillé : Q35. Le tableau détaillé est retenu en attendant.
+La note dit « compte » pour comte et comté (graphie corrigée ici) ; son en-tête résume la hiérarchie en « empereur → duc → seigneur → comte », mais c'est le **tableau détaillé qui fait foi** : le comte est au-dessus du seigneur (Q35, « très bien »).
 Pour le jeu : c'est l'échelle de l'ascension sociale de M12 (chevalier au service d'un seigneur, conseiller d'un duc, seigneur d'une région).
 
 ### Langue
@@ -67,7 +97,7 @@ La note a un titre « Langue » encore vide : rien à structurer pour l'instant.
 
 ## Geberg — zone de départ du jeu
 
-**Situation.** Au nord du duché de Harris, au pied des montagnes Moyard. Terre « de mystères et de beauté sauvage ». Capitale : **Hauss**, bâtie autour d'un lac réputé pour ses propriétés curatives.
+**Situation.** Piémont montagneux entre la Lyra (à l'ouest, vers Ulten) et le Lys (à l'est, vers Brakbourg et Hensten), au nord de Harris, au pied de la chaîne du Nord (les montagnes Moyard) ; le Lys naît à sa limite, entre Geberg et Brakbourg. Terre « de mystères et de beauté sauvage ». Capitale : **Hauss**, bâtie autour d'un lac réputé pour ses propriétés curatives.
 **Le coin du jeu.** Près d'un petit village de Geberg : une région au pied des montagnes, fleurie, avec des cours d'eau d'une rare pureté. L'auberge est le point de départ ; le village commence à l'est.
 Région **montagneuse avec de nombreux lacs**, façon Alpes. L'auberge s'appelle **l'auberge de l'Aberu** ; le village, **Crest-Ogel** (graphies à confirmer, Q7).
 Sources : `notes/Empire` (§ 5. Geberg), `INBOX.md` (2026-12-05, dont la réponse à Q6).

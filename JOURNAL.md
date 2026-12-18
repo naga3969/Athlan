@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.50.0 — 2026-12-17
+Version : 0.51.0 — 2026-12-18
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.
+- Appris / piégeux : le tableau est en `.xlsx` : `openpyxl` le lit (`data_only=True`). « poisson » y veut dire « poison ». La description de l'Empire contredit la note sur Cathare (en Corante) et Garle (en Aren) : écrit et demandé (Q39), pas tranché. La carte fait 4032 × 3024 : la réduire à 1600 px pour la regarder, puis zoomer par morceaux pour lire le crayon. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : M4-5 (alchimie simple) : la découper d'abord, à partir de `alchimiste.md` § Ce que M4 en tirerait (les seuils du tableau changent les quatre premiers effets : Varbulle, Soladune, Maillilis, fatigue).
 
 ## 2026-12-17 — M4-4 Plantes rares (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 16 à 1 h 31, avec sa PR #50) ; une PR en attente (#50, M4-3, sans commentaire) ; `main` vert (193 tests) ; INBOX vide, rien de neuf dans `notes/` ni dans `QUESTIONS.md`. M4-4 : champ `rare`, repérage (jet, rayon de 4 cases, nouvel essai par demi-heure de jeu), annonce « Trouvaille », sauvegarde ; aubépine (arbre, trois parties, objets et icônes) en 76,7 ; gants de cuir dans le coffre du palefrenier ; `--spot` ; 6 tests (199) ; D-063 (D-062 est pris par #50).

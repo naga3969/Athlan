@@ -1,26 +1,29 @@
-# Alchimie *(proposé, C-7a, à valider par la fusion de la PR)*
+# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17)
 
-Version : 0.1.0 — 2026-12-12
+Version : 0.2.0 — 2026-12-18
 
-Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. Rien n'est codé avant la fusion ; la fusion valide la fiche, sauf les points laissés en question (Q33). Les chiffres sont des réglages de départ, modifiables en une ligne.
+Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
 **Ce qu'Antoine a dit** :
 - il faut des **ingrédients** (plantes du botaniste, parties d'animaux du chasseur) ; chacun contient **un ou plusieurs composants** ; chaque composant a ses **propres effets selon sa concentration** ; on peut **extraire** le composant qui nous intéresse, le **concentrer**, voire en **combiner** deux pour obtenir un autre composant (INBOX du 2026-12-07, `MECANIQUES.md` § Idées) ;
-- les exemples du « grand livre des ingrédients » (`notes/alchemie`, structuré dans `docs/monde/alchimie.md`) ;
-- le **Ȼ est une concentration**, et un composant peut avoir des effets différents selon elle (Q30) ;
+- le **Ȼ est une concentration** (Q30), et c'est « en fait la quantité » : Ȼ 20 ou Ȼ 0,5, ce n'est pas le même effet (Q33 b) ;
 - on **reconnaît** d'abord la plante, **ensuite** on connaît ses composants, et **reconnaître consomme l'ingrédient** (Q31 a) ;
-- on peut inventer d'autres ingrédients, composants et effets « à volonté » (Q31 c) : ils restent *(proposés)* jusqu'à la fusion.
+- **tous les composants agissent** : il faut donc travailler les ingrédients, sinon il y a des effets secondaires ; on **extrait** les composants par **décantation** ou **distillation**, qui sépare le composant le plus concentré des autres ; puis on **mélange**, sachant que **certains composants réagissent entre eux pour en former d'autres** ; le but du métier est d'avoir plusieurs actions possibles sur les ingrédients, pour faire une vraie recette à appliquer (Q33 a) ;
+- les **poisons s'accumulent** (Q33 b) ;
+- **analyser coûte** l'ingrédient ; et certains effets **ne se voient pas** quand on essaie sur soi (Q33 c) ;
+- chaque composant a des **seuils** de concentration à partir desquels ses effets apparaissent, et un **élément** (tableau du 2026-12-17) ;
+- on peut inventer d'autres ingrédients, composants et effets « à volonté » (Q31 c) : ils restent *(proposés)*.
 
 ## L'idée en une phrase
 
-L'alchimiste **sépare** : la belladone donne à la fois la vision dans le noir et la mort ; le débutant pile le fruit et obtient les deux ; l'alchimiste confirmé isole la Varbulle, la dose juste, et voit la nuit sans s'empoisonner. On progresse en **connaissant** (chaque composant découvert, chaque effet noté dans le grimoire) et en **maîtrisant** (moins de pertes, des concentrations plus justes).
+L'alchimiste **sépare** puis **assemble** : la racine de belladone donne à la fois la vision dans le noir (Varbulle) et une mort lente (Phillipenne) ; le débutant la pile et obtient les deux ; l'alchimiste confirmé distille la Varbulle, la dose juste, et voit la nuit sans s'empoisonner. On progresse en **connaissant** (chaque composant découvert, chaque effet noté dans le grimoire) et en **maîtrisant** (moins de pertes, des concentrations plus justes, des réactions connues).
 
 ## 1. Ce qu'on manipule : composants et concentration
 
 - Une **partie cueillie** (fleur d'aubépine, racine de belladone) contient ses composants à la concentration du grand livre, multipliée par la **qualité** de la cueillette (×0,5 à ×1,5, `botanique.md` § 4) ; une plante flétrie a perdu la moitié de sa qualité.
-- Une **préparation** (pâte, teinture, potion) est un objet qui porte une **liste de composants, chacun à sa concentration**, et un **nombre de doses** (1 dose = une fiole, ou une noix de pâte). Exemple : « Teinture · Meloune Ȼ 1,2 · Arnide Ȼ 0,4 · 2 doses ».
-- **Tous les composants présents agissent** *(proposé)*, chacun selon sa concentration (§ 5) : c'est ce qui donne son sens au métier. Un mélange brut fait plusieurs choses à la fois, dont certaines non voulues ; purifier, c'est choisir.
-- On arrondit les concentrations au quart de Ȼ pour que les préparations identiques s'empilent dans le sac (règle d'empilement de la fiche inventaire).
+- Une **préparation** (pâte, teinture, potion) est un objet qui porte une **liste de composants, chacun à sa concentration**, et un **nombre de doses** (1 dose = une fiole, ou une noix de pâte). Exemple : « Teinture · Meloune Ȼ 1,2 · Alcyne Ȼ 0,4 · 2 doses ».
+- **Tous les composants présents agissent** (Q33 a), chacun selon sa concentration (§ 5) : un mélange brut fait plusieurs choses à la fois, dont certaines non voulues ; purifier, c'est choisir.
+- On arrondit les concentrations au dixième de Ȼ *(proposé)* : les seuils du tableau d'Antoine sont au dixième (Ȼ 2,3, Ȼ 2,4) ; les préparations identiques s'empilent dans le sac.
 
 ## 2. Les gestes
 
@@ -28,61 +31,46 @@ L'alchimiste **sépare** : la belladone donne à la fois la vision dans le noir 
 |---|---|---|---|---|
 | **Piler** | trousse (mortier) | 1 partie → 1 dose de **pâte** | tous les composants, sans perte | 10 min |
 | **Macérer** | trousse (fiole, eau, vin ou huile) | 1 partie → 1 dose de **teinture** | tous les composants, ×0,8 | une nuit (8 h) |
-| **Mélanger** | trousse | 2 préparations → 1 | moyenne pondérée par les doses | 5 min |
+| **Décanter** (extraire, Q33 a) | trousse (fiole) | 1 dose de teinture → 2 préparations : le composant **le plus concentré**, et le reste | le plus concentré ×0,6, mêlé d'un quart des autres *(proposé)* ; le reste garde le sien | une nuit (8 h) |
+| **Distiller** (extraire, Q33 a) | atelier (alambic) | 1 dose de teinture → 1 dose du composant **le plus concentré**, seul | ×0,5 à ×0,9 selon la compétence ; le reste part en résidu | 2 h |
+| **Mélanger** | trousse | 2 préparations → 1 | moyenne pondérée par les doses, **puis les réactions** (§ 7) | 5 min |
 | **Diluer** | trousse | 1 dose + eau → 2 doses | ÷2 | 5 min |
 | **Réduire** (concentrer) | atelier (feu) | 2 doses de teinture → 1 | ×2, puis perte de 10 % (5 % pour un bon alchimiste) | 1 h |
-| **Distiller** (extraire) | atelier (alambic) | 1 dose de teinture → 1 dose d'un **seul** composant, choisi | ×0,5 à ×0,9 selon la compétence ; le reste part en résidu | 2 h |
-| **Combiner** | atelier (cornue) | deux composants purs → un troisième | selon la combinaison | plus tard (§ 7) |
 
-- **La trousse** (mortier, pilon, fioles vides) se porte dans le sac à potions : on pile et on macère en voyage, au camp, à l'auberge.
+- **Décanter ou distiller** (Q33 a) : les deux séparent le composant le plus concentré des autres. *(Proposé :)* décanter se fait partout, sans feu, mais sépare mal ; distiller demande l'atelier et sépare net. Quand deux composants sont à égalité, aucun ne se sépare : il faut d'abord réduire ou diluer autrement (ex. le fruit de belladone, Phillipenne Ȼ 1 et Varbulle Ȼ 1).
+- **La trousse** (mortier, pilon, fioles vides) se porte dans le sac à potions : on pile, macère et décante en voyage, au camp, à l'auberge.
 - **L'atelier** (table d'alchimiste : feu, alambic, cornue) est un lieu ; on y réduit, distille, analyse. Le premier est **dans la cuisine de l'Aberu**, contre la grande cheminée, prêté par l'aubergiste *(proposé)* ; plus tard on en achète un (C-7b, M10). L'herboriste de Hauss en a un meilleur.
 - Le geste se fait par une petite fenêtre « Table d'alchimiste » : on pose les ingrédients ou les fioles à gauche, on choisit le geste, on voit à droite la préparation obtenue (composants **connus** en clair, les autres en « ? »). Le temps passe ensuite d'un coup, comme pour la cueillette.
 
-Exemple de bout en bout : 4 fruits de belladone (Phillipenne Ȼ 1, Varbulle Ȼ 1) → macérer : 4 doses à Ȼ 0,8 chacune → distiller la Varbulle : 4 doses de Varbulle Ȼ 0,6 (bon alchimiste) → réduire deux fois : 1 dose de Varbulle Ȼ 2,2, sans Phillipenne. Ou, sans atelier : piler un fruit et s'en mettre sur la paupière (Varbulle Ȼ 1 : vision dans le noir, § 5), en avalant un peu de Phillipenne au passage si on s'y prend mal.
+Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 0,25) → macérer : 4 doses (Varbulle Ȼ 0,8, Phillipenne Ȼ 0,2) → distiller : 4 doses de Varbulle Ȼ 0,6 (bon alchimiste), sans Phillipenne → réduire : 2 doses de Varbulle Ȼ 1,1. Ou, sans atelier : piler une racine et s'en mettre sur la paupière (la Varbulle fait voir la nuit), avec un peu de Phillipenne qui passe si on s'y prend mal.
 
 ## 3. User d'une préparation
 
 - **Boire** (potion, teinture) : chaque composant agit **par la bouche**.
 - **Appliquer** (pâte, onguent) : sur soi (une plaie, la paupière) ; les composants agissent **par la peau**, sans passer par le ventre : la pâte de belladone fait voir la nuit sans empoisonner (canon : « réduit en pâte et appliqué sur la paupière »).
-- **Enduire** une lame ou une flèche (poisons, plus tard avec le combat, C-4) : agit **par le sang**. Le pied de veuf est « mortel s'il entre en contact avec une coupure » : c'est la même voie.
-- **Durée** : une heure de jeu par dose, à concentration moyenne ; plus courte en faible, plus longue en fort *(proposé)*.
-- **Toxicité qui s'accumule** *(proposé)* : pour les composants toxiques, chaque prise ajoute **concentration × doses** à une charge qui baisse de 1 par heure de jeu ; au-delà d'un seuil, c'est la mort (rattrapable : la mort n'est pas définitive, VISION § 12). C'est ce qui rend vrai le canon de la belladone : « il en suffit de vingt pour tuer un homme » (20 fruits × Varbulle Ȼ 1 = seuil 20), « assez concentré, quelques gouttes peuvent suffire » (une seule dose réduite à Ȼ 8 en apporte déjà 8 ; deux et demie, c'est la mort).
+- **Enduire** une lame ou une flèche (poisons, plus tard avec le combat, C-4) : agit **par le sang**. L'Epharimine du pied de veuf tue « par ingestion ou au contact du sang » : c'est la même voie.
+- **Durée** : une heure de jeu par dose *(proposé)*, sauf quand le tableau en donne une (Virelle : une heure ; Epharimine : arrêt du cœur au bout de 30 minutes ; Phillipenne : mort deux à trois jours après, premiers signes au bout de 4 à 6 heures).
+- **Les poisons s'accumulent** (Q33 b) : pour un composant toxique, chaque prise ajoute **concentration × doses** à une charge qui baisse de 1 par heure de jeu *(proposé)* ; au-delà d'un seuil, c'est la mort (rattrapable : la mort n'est pas définitive, VISION § 12). La Belara purge une partie de la charge (« les poisons de niv. 1 ingérés depuis peu »). C'est ce qui rend vrai le canon de la belladone : « vingt suffisent à tuer un homme » (20 fruits × Phillipenne Ȼ 1 = seuil 20) ; « assez concentré, quelques gouttes peuvent suffire ». Quand un poison a un seuil de mort propre (Acide Deratique : Ȼ 0,5), c'est lui qui compte.
 
 ## 4. Connaître : l'analyse et le grimoire
 
-La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (botaniste, `botanique.md` § 3), **ensuite** connaître **ses composants** (alchimiste), enfin **leurs effets** à chaque concentration.
+La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (botaniste, `botanique.md` § 3), **ensuite** connaître **ses composants** (alchimiste), enfin **leurs effets** à chaque seuil.
 
-- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration à un quart de Ȼ près.
+- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant *(proposé)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près.
 - **Un composant connu l'est partout** : découvrir la Meloune dans la bruyère la fait apparaître en clair dans le miel rouge. De même qu'une plante reconnue l'est sur toutes les cartes.
-- **Les effets** d'un composant se découvrent **palier par palier** (faible, moyen, fort, § 5) : en essayant sur soi (risqué : c'est ainsi qu'on découvre un poison), par un **livre**, ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*.
-- **Le grimoire** est un onglet du carnet (avec le journal et l'herbier, touche J), à la première personne (Q26) : les composants connus, où on les trouve, leurs effets par palier, et les **préparations réussies**, qu'on peut refaire d'un clic à la table si on a les ingrédients (« Refaire : pâte de bruyère »). Il n'y a pas de liste de recettes donnée d'avance : c'est le joueur qui les trouve.
+- **Les effets** d'un composant se découvrent seuil par seuil : en **essayant sur soi**, risqué, et qui ne montre que les effets **visibles** (Q33 c : la Phillipenne ne se sent pas avant des heures, la Suterne n'agit que sur la magie, l'Albina ne rougit qu'au contact d'un poison) ; par un **livre** ; ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*. Ce qu'un essai sur soi n'a pas montré reste « ? » dans le grimoire.
+- **Le grimoire** est un onglet du carnet (avec le journal et l'herbier, touche J), à la première personne (Q26) : les composants connus, où on les trouve, leurs effets par seuil, les réactions découvertes, et les **préparations réussies** qu'on peut refaire d'un clic à la table si on a les ingrédients (« Refaire : pâte de bruyère »). Il n'y a pas de liste de recettes donnée d'avance : c'est le joueur qui les trouve, et une recette est une **suite de gestes** (Q33 a : « je prends l'ingrédient, je fais une distillation… puis je fais mon mélange »).
 
 ## 5. Effets selon la concentration
 
-Paliers *(proposé)* : **trace** (sous Ȼ 0,25) — aucun effet ; **faible** (Ȼ 0,25 à 1) ; **moyen** (Ȼ 1 à 2) ; **fort** (Ȼ 2 et plus). Une concentration de Ȼ 4 et plus ajoute aux effets « forts » ceux d'un excès (en général une brûlure, une fièvre ou un malaise).
+**Les seuils sont propres à chaque composant** (tableau d'Antoine, `docs/monde/alchimie.md` § Les composants) : au-dessous du premier seuil, le composant ne fait rien ; à partir de chaque seuil, l'effet écrit apparaît. Exemples : l'Alcyne ne soigne qu'à partir de Ȼ 2,3 (la feuille de muguet en a Ȼ 1 : il faut réduire) ; la Belara purge à Ȼ 1,7, mais à Ȼ 2,4 elle plonge dans le coma ; le Débrumel aiguise l'esprit à Ȼ 0,5, rend paranoïaque à Ȼ 0,7. Doser juste, c'est tout le métier.
 
-Ce qui vient d'Antoine est en **gras** ; tout le reste est *(proposé)*, et sert de point de départ pour les quatre premières potions de M4.
+- **Un seul effet** : quand le tableau ne donne qu'une description, l'effet apparaît à Ȼ 1 (le tableau le dit pour Lumel, Soladune, Maillilis) *(proposé pour les autres)* ; au-delà, il dure plus longtemps ou agit plus fort, sans changer de nature.
+- **Les seuils se remplacent** *(proposé, Q38)* : c'est l'effet du plus haut seuil atteint qui agit. Quand Antoine répète l'effet du seuil d'avant (Ignias à Ȼ 2,3 « annule encore la fatigue »), c'est qu'il reste.
+- **Les composants inventés** (Arnide, Amérine, Pertuisine) gardent leurs effets proposés de la première version de la fiche : Arnide (appliquée : calme coups et foulures dès Ȼ 0,5 ; bue à Ȼ 1 : maux de ventre) ; Amérine (Ȼ 1 : tonique, moins de fatigue) ; Pertuisine (Ȼ 0,5 : apaise l'esprit, nuit réparatrice).
+- **Les effets proposés pour les composants du grand livre** dans la première version (Phillipenne qui calme, Soladune qui réchauffe, Malerne qui fortifie le cœur, Lumel qui luit…) sont **retirés** : le tableau d'Antoine les remplace.
 
-| Composant | Faible | Moyen | Fort |
-|---|---|---|---|
-| **Meloune** | antiseptique : une plaie ne s'infecte pas | **cicatrisation rapide**, en pâte surtout (bruyère de Fernouille, miel rouge) | referme une plaie grave, mais donne la fièvre |
-| **Belara** | apaise un empoisonnement léger | **antidote contre nombre de poisons** (miel rouge) : vide la charge toxique de moitié | vide la charge toxique ; insensible aux poisons pendant une heure |
-| **Varbulle** | appliquée sur la paupière : **voir dans le noir** (belladone) ; bue : toxique | appliquée : vision nocturne nette, mais le jour éblouit ; bue : toxique | appliquée : aveugle pour une heure ; bue : **poison** (charge, seuil 20) |
-| **Epharimine** | engourdit : apaise la douleur | paralyse pour quelques minutes (par le sang) | **poison fort**, mortel par une coupure (pied de veuf) ; charge, seuil 5 |
-| **Phillipenne** | calme, ôte la peur | sommeil profond | le cœur ralentit jusqu'à s'arrêter (charge, seuil 15) |
-| **Lumel** | l'objet enduit luit faiblement dans le noir | — | **se téléporter au pied de l'arbre** (Lumel d'aubépine) ; celui de la plume ne ramène ni à l'aubépine ni au nid (Q30) : son effet fort est la Q32 |
-| **Soladune** | réchauffe | protège du froid une nuit en montagne | fièvre |
-| **Malerne** | fortifie le cœur : moins de fatigue | efface la fatigue d'une journée de marche | le cœur s'emballe |
-| **Maillilis** | petite chance (le muguet **porte chance**) | chance nette aux jets d'une heure | malchance quand l'effet retombe |
-| **Alcyne** | souffle plus long | souffle d'altitude : on ne s'essouffle pas au col | toux, vertiges |
-| **Ignias** | chaleur douce | huile qui brûle longtemps (lanterne, torche) | s'enflamme à l'air : feu qu'on lance |
-| **Indurnette** | durcit le cuir (soin des bottes, des sacs) | la peau durcit : coups moins graves | raidit jusqu'à la paralysie ; Ȼ 0,05 dans la sève : il faut beaucoup réduire |
-| **Suterne** | rêves vifs | visions : on voit ce qui est caché (traces, plantes rares) | délire |
-| **Arnide** (arnica) | appliquée : calme coups et foulures | appliquée : efface une foulure ; bue : maux de ventre | brûle la peau |
-| **Amérine** (gentiane) | ouvre l'appétit | tonique : forces revenues | nausée |
-| **Pertuisine** (millepertuis) | apaise l'esprit | chasse les mauvais rêves : nuit réparatrice | la peau brûle au soleil |
-
-**Le corps** : tant qu'il n'y a ni santé ni blessures (C-4), M4 ne joue que les effets qui ont déjà un sens en jeu : voir dans le noir (la nuit existe), la fatigue (vitesse de marche), la charge toxique (affichée, sans conséquence avant C-4), la chance (affichée, avant C-1). Les autres sont écrits dans le grimoire et attendent leur système.
+**Le corps** : tant qu'il n'y a ni santé ni blessures (C-4) ni magie, M4 ne joue que les effets qui ont déjà un sens en jeu : voir dans le noir (Varbulle : la nuit existe) ; dormir (Soladune : le temps passe) ; la fatigue (Ignias, Virelle, Amérine : vitesse de marche) ; la chance (Maillilis : relancer le prochain jet raté, et la botanique a déjà des jets) ; la charge toxique (affichée, et la mort lente de la Phillipenne attend C-4). Les autres s'écrivent dans le grimoire et attendent leur système.
 
 ## 6. La compétence Alchimie
 
@@ -93,17 +81,21 @@ Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous com
 - **juger** une préparation inconnue (achetée, trouvée) : Alchimie + **Perception**, sans la consommer, révèle ses composants **déjà connus**.
 - On progresse en pratiquant (chaque geste réussi), en analysant, en lisant, auprès d'un maître ; sans niveaux (VISION § 7). Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0, comme pour la botanique.
 
-## 7. Combiner (plus tard)
+## 7. Réactions et combinaisons
 
-Antoine : on peut « en combiner deux pour obtenir un autre composant ». Proposé : à la cornue, deux composants **purs** (distillés), chacun au-dessus d'une concentration donnée, se changent en un troisième qu'on ne trouve dans aucune plante, ou presque. Les combinaisons sont rares, se découvrent (essai, livre, maître) et s'écrivent dans le grimoire. Exemple *(proposé)* : Soladune moyen + Ignias moyen → **Brasine** (un feu qui ne brûle pas : réchauffe tout un camp). Pas en M4 : il faut d'abord la distillation et assez de composants pour que les combinaisons aient de l'intérêt. Antoine écrira les siennes dans `notes/alchemie` s'il le souhaite ; une table `combinaisons` les recevra.
+Antoine (Q33 a) : « certains composants réagissent entre eux pour former d'autres composants ». C'est ce qui fait d'une recette une vraie suite de gestes.
+- *(Proposé)* Une **réaction** se produit au **mélange** quand deux composants précis s'y trouvent chacun au-dessus d'une concentration donnée : ils disparaissent (en tout ou en partie) et un troisième apparaît. Une réaction peut être voulue (un composant qu'aucune plante ne donne) ou un piège (un mélange brut qui tourne au poison).
+- *(Proposé)* Les **éléments** du tableau (feu, eau, air, terre, lumière, obscurité, ombre) et les deux **catalyseurs** (Lumini pour la lumière, Obscuranti pour l'obscurité) en donnent la clé : deux composants réagissent d'autant plus volontiers que leurs éléments s'opposent ou s'accordent, et un catalyseur déclenche les réactions de son élément. Ce n'est qu'une piste : Q38.
+- Les réactions se découvrent (essai, livre, maître) et s'écrivent dans le grimoire. Antoine écrira les siennes s'il le souhaite ; une table `reactions` les recevra.
+- Pas en M4-5 : il faut d'abord la distillation et assez de composants extraits pour que les réactions aient de l'intérêt (M4 les réserve à une tâche à part, après les premières préparations).
 
 ## 8. Hors champ pour cette fiche
 
 - Vendre ses potions, le prix selon la concentration : commerce (C-3).
-- Les poisons en combat et les soins des blessures : combat (C-4).
+- Les poisons en combat, les dégâts et les soins « niv. 1, niv. 2 » : combat (C-4).
 - Les parties d'animaux (chasseur), les roches (mineur) : leurs fiches ; leurs composants suivent les mêmes règles.
-- La magie, que la note d'Antoine sur le monde annonce : à part, quand il la décrira ; le Lumel est peut-être à la frontière.
+- La magie (Malerne, Suterne, Lumel, les catalyseurs), que la note d'Antoine sur le monde annonce : à part, quand il la décrira.
 
-## Ce que M4 en tirerait (pour le découpage, M4-0)
+## Ce que M4 en tirerait (pour le découpage de M4-5)
 
-Dans l'ordre : préparations comme objets à composants (fiche d'objet + concentrations sauvegardées) ; trousse (piler, macérer, mélanger, diluer) ; table d'alchimiste de l'Aberu (réduire, analyser) ; boire et appliquer, avec les effets de quatre composants qui ont déjà un sens en jeu (Varbulle : voir la nuit ; Amérine : moins de fatigue ; Maillilis : chance affichée ; Phillipenne : charge toxique) ; les autres s'écrivent au grimoire ; grimoire dans le carnet. La distillation suit, puis la combinaison. Chaque étape a son test.
+Dans l'ordre : préparations comme objets à composants (fiche d'objet + concentrations sauvegardées) ; trousse (piler, macérer, décanter, mélanger, diluer) ; table d'alchimiste de l'Aberu (réduire, distiller, analyser) ; boire et appliquer, avec les seuils du tableau et les effets qui ont déjà un sens en jeu (Varbulle, Soladune, Maillilis, la fatigue, la charge toxique) ; les autres s'écrivent au grimoire ; grimoire dans le carnet. Les réactions suivent. Chaque étape a son test.

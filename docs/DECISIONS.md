@@ -1,8 +1,18 @@
 # Journal des décisions
 
-Version : 0.50.0 — 2026-12-17
+Version : 0.51.0 — 2026-12-18
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-064 — Réponses du 17 décembre : la description de l'Empire fait foi ; des seuils par composant ; un sommaire et des séances de documentation (W-7, W-8, 2026-12-18)
+- **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q32 à Q37, déposé un tableau de 43 composants et une carte, et demandé dans l'INBOX un sommaire et des séances de documentation. Les retours d'Antoine passent avant M4-5 (CLAUDE.md § 2), et M4-5 en dépend (Q33, seuils).
+- **La description de l'Empire fait foi sur `notes/Empire`** (Antoine : « regarde la description ») : graphies (Tyrol, Barabante, mer Esquissien, Mondrach, Lambrie…), trois groupes de provinces, Cathare en Corante, Garle en Aren. Les écarts sont écrits dans `regions.md` et demandés en Q39 plutôt que tranchés en silence ; rien n'en dépend encore dans le jeu.
+- **Les seuils sont propres à chaque composant** (le tableau) : les paliers communs proposés (trace, faible, moyen, fort) sont retirés, comme les effets que j'avais proposés pour les composants du grand livre. Le plus haut seuil atteint remplace les autres *(proposé, Q38)*. Les concentrations s'arrondissent au dixième (les seuils du tableau sont au dixième).
+- **Extraire = séparer le plus concentré** (Q33 a) : la distillation n'extrait plus le composant qu'on choisit ; décanter (sans atelier, moins pur) est ajouté. À égalité, rien ne se sépare.
+- **Les réactions entrent dans la fiche** (Q33 a), mais pas dans M4-5 ; les éléments et les catalyseurs en seraient la clé *(proposé, Q38)*.
+- **Un sommaire** (`docs/SOMMAIRE.md`), lu en début de séance, par question et par fichier, avec l'état de chaque document : la doc a passé trente fichiers, et chaque séance recommençait par chercher.
+- **Séances de documentation** (`ROADMAP.md` § W) : structurer dès qu'Antoine dépose, ranger tous les deux jalons, inventer avant une tâche qui manque de contenu ; une tâche W est le premier choix quand plus de deux PR attendent.
+- **Remis en cause si** Antoine préfère la note à la description sur un point de Q39, veut des seuils qui s'ajoutent, ou trouve le rythme des séances de documentation trop lent ou trop rapide.
 
 ## D-063 — Repérer une plante rare : l'invite manque, pas le dessin ; un essai par passage et par demi-heure (M4-4, 2026-12-17)
 Une espèce rare porte `rare : N` dans sa fiche (aubépine 1, pied de veuf 2). Tant qu'elle n'est pas repérée, sa plante est **dessinée** mais n'a pas d'invite (entrée `interact` vide : Interaction ne la prend pas pour cible). Le héros a une chance de la repérer (30 + Perception 0 − 10 × rareté, fiche § 4) quand il passe à moins de **4 cases**, puis à nouveau toutes les **demi-heures de jeu** (30 s réelles) s'il reste ou revient ; la plante regarde où est le héros toutes les 0,2 s (`Plants.hero`, posé par Main). Repérée une fois pour toutes, plante par plante (pas espèce par espèce : en trouver une n'apprend pas où sont les autres), sauvegardé dans le dictionnaire des plantes sous `_reperees` (pas de nouvelle clé de sauvegarde ; une sauvegarde ancienne relit « rien de repéré »). Pourquoi garder le dessin : cacher l'image ferait un arbre qui « apparaît » d'un coup, et le canon dit qu'on peut passer devant une aubépine sans la voir, pas qu'elle est invisible. Les **gants** comptent dans le sac (comme les outils), sans emplacement « mains » : il n'y en a pas encore. En capture, aucun tirage au hasard : `--spot` repère tout, sinon rien. Ce qui la remettrait en cause : C-1 (Perception réelle, compétence qui progresse) ; un repérage trop lent en jouant (réduire le délai ou élargir le rayon) ; des blessures (C-4), qui donneront un vrai risque à cueillir sans gants.

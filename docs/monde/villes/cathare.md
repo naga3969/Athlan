@@ -1,12 +1,12 @@
 # Cathare, capitale de l'Empire
 
-Version : 0.1.0 — 2026-12-12
+Version : 0.2.0 — 2026-12-18
 
-Source de toute la fiche : `notes/Empire` (§ La capitale, § Le palais impérial de Cathare, et, pour la fondation, § Histoire de la création de l'empire). Les contradictions entre ces passages sont relevées dans `docs/QUESTIONS.md` (Q36) ; rien n'est tranché ici.
+Source de toute la fiche : `notes/Empire` (§ La capitale, § Le palais impérial de Cathare, et, pour la fondation, § Histoire de la création de l'empire). Les contradictions entre ces passages ont été tranchées par Antoine (Q36, 2026-12-17).
 
 ## Situation
 
-Un petit territoire **à cheval sur la Sambre**, entre les duchés de **Molen**, de **Corante** et d'**Aren**, qui n'appartient à aucun d'eux. Hors de la ville, le territoire sert surtout à de nombreux fermiers qui nourrissent la capitale.
+Un petit territoire **à cheval sur la Sambre**, à la **confluence de l'Erlont et de la Sambre**, entre les duchés de **Molen**, de **Corante** et d'**Aren**, qui n'appartient à aucun d'eux d'après la note ; la description d'Antoine du 2026-12-17 la met **en Corante** (`regions.md` § Les quatorze provinces, Q39). Hors de la ville, le territoire sert surtout à de nombreux fermiers qui nourrissent la capitale.
 
 ## Deux villes en une
 
@@ -26,7 +26,7 @@ La capitale réunit deux villes, unifiées à la création de l'Empire (le trait
 - **La plus grande**, où se rejoignent les deux ponts qui relient les deux rives : une grande forteresse et la caserne de l'armée de l'empereur. C'est le bastion érigé par **Astaire**.
 - **L'île du milieu** : le quartier des ambassades, lieu de diplomatie à l'écart des regards et de l'agitation de la ville, où se prennent les décisions ordinaires de politique étrangère.
 - **La plus petite** : l'école (ou académie) des Muses.
-Le passage sur la fondation dit autrement (Ombline, sur la plus petite île, y bâtit l'académie des Muses **et** le quartier des ambassades ; Falaine, sur l'île centrale, le quartier d'or, la guilde marchande et le grand marché « sur la rive côté Cathare ») : Q36.
+Antoine a tranché (Q36) : sur les trois îles, par ordre de taille décroissant, **la forteresse, les ambassades, l'académie**. Les **quartiers marchands** (le quartier d'or, la guilde marchande et le grand marché que le passage sur la fondation attribue à Falaine) sont **sur la rive, côté Cathare**, pas sur une île.
 
 **Rive gauche (l'ancienne Cathare)**
 - **Quartier des marchands**, au bord de la Sambre : riche, bourdonnant de vie, avec de nombreux marchés spécialisés, de la nourriture aux bijoux en passant par les épices.
@@ -57,4 +57,4 @@ Défense et communication : enceintes isolables (herses, portes blindées), pass
 
 Fêtes du palais : la **Cérémonie de l'Eau** (printemps, remise en eau des fontaines), la **Grande Exposition estivale** des Ateliers, la **Bénédiction des Étendards** (automne, avant les expéditions militaires), le **Solstice d'hiver** (l'empereur allume le Grand Phare), et les grandes chasses du solstice d'été. Audiences publiques chaque semaine, où tout sujet peut en principe présenter sa requête.
 
-**À ne pas encore prendre pour base** (Q36) : le passage sur le palais semble venir d'un autre texte. Il parle de « quinze siècles d'histoire », d'une verrière vieille de quatre siècles, d'une impératrice **Eleonor II** (il y a deux siècles), d'empereurs **Théodoric le Conciliateur** et **Maximilien Ier**, et d'une pierre bleue « du duché de **Morneval** », qui n'est pas l'un des quatorze ; alors que l'Empire a, d'après la chronologie de la note, un peu plus de cent ans et cinq empereurs. Il place aussi le palais « sur les hauteurs nord-est » de la capitale, quand le reste de la note le met sur la rive ouest.
+**Ne pas prendre pour base** (Q36 : « la description est pas mal fausse, il ne faut pas trop la prendre en compte ») : on garde les lieux (enceintes, salles, fêtes, la Griffe pourpre, le griffon bicéphale) comme une **inspiration**, à reprendre ; on écarte les dates et les noms qui suivent. Le passage semble venir d'un autre texte. Il parle de « quinze siècles d'histoire », d'une verrière vieille de quatre siècles, d'une impératrice **Eleonor II** (il y a deux siècles), d'empereurs **Théodoric le Conciliateur** et **Maximilien Ier**, et d'une pierre bleue « du duché de **Morneval** », qui n'est pas l'un des quatorze ; alors que l'Empire a, d'après la chronologie de la note, un peu plus de cent ans et cinq empereurs. Il place aussi le palais « sur les hauteurs nord-est » de la capitale, quand le reste de la note le met sur la rive ouest.
