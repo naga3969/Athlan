@@ -9,18 +9,29 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 ### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
 En structurant ton tableau (`docs/monde/alchimie.md` § Les composants) :
 - **Les éléments** (feu, eau, air, terre, lumière, « obs », ombre) : à quoi servent-ils ? Je propose qu'ils règlent les **réactions** entre composants (deux composants réagissent selon leurs éléments ; Lumini et Obscuranti, les catalyseurs, déclenchent celles de leur élément : `docs/mecaniques/alchimiste.md` § 7). Et « obs » (Obscuranti, Phillipenne) est-il la même chose que « ombre » (Rasbau) : l'obscurité ?
+Pour l'instant cela ne sert a rien j'avais plusieurs piste mais je ne suis pas encore sur de moi 
+
 - **Les seuils** : quand un composant franchit un seuil plus haut, l'effet d'avant **disparaît**-il (le Débrumel à Ȼ 0,7 rend paranoïaque, mais aiguise-t-il encore la mémoire ?) ou **s'ajoute**-t-il ? J'ai retenu « le plus haut seuil remplace les autres, sauf quand tu répètes l'effet » (Ignias).
-- **Indurnette** (le grand livre) ou **Indurenette** (le tableau) ?
+le plus haut seuil remplace ceux de en desssus mais il faudrais une mecanique pour pouvoir cumuler je n'ai pas encore cette mecanique.
+  
+- **Indurnette** (le grand livre) ou **Indurenette** (le tableau) ? indurnette
 *Bloque : rien pour M4-5 (les premières préparations n'ont pas besoin des réactions) ; les réactions en dépendent.*
 
 ### Q39 — La description de l'Empire et la note : cinq écarts
 Ta description (réponse à Q35) fait foi ; je l'ai reportée dans `docs/monde/regions.md`. Cinq points la font diverger de `notes/Empire` ou de ta carte :
 - **Cathare** : la note en fait un petit territoire qui n'appartient à aucun duché ; la description la met **en Corante**. Laquelle ?
+oui historiquement la petit region appartenant a Corante a la fondation de la captiale la ville et un petit territoir alentour sont devenu un territoir administratif independant de tout ducher (mais toujours ratacher a l'empire bien sur) 
 - **Garle** : la note en fait la capitale de Corante ; la description la met **en Aren**, et la carte l'entoure d'une petite frontière à elle. Est-ce une ville libre, ou une ville d'Aren ?
+je pense que tu li mal la carte Garle est bien la capitale de Corante elle ce trouve sur le litoral de la mer esquisienne pret de la frontiere d'Aren il est vrais mais bien dans corante.
+
 - **Graphies** entre la description et la carte : **Lambrie** ou **Lambire** ; **Hauden** ou **Haudon** ; **Mondrach** ou **Montarch** (je lis mal le crayon). J'ai pris la description.
+Lambrie/haudon/mondrache
 - **Sur la carte** : je lis **Melbour** au nord-ouest, au-delà d'Ulten, et **Ragte** en Aren, au bord de la Sambre. C'est bien ça ? Qu'est-ce que c'est ?
+C'est Nebour : une ville d'une petit royaute coincer entre la mer et les montagne il possede la fameuse touré de nebour et les vallé et la cole permettant un passage vers les autre contré. le pays et petit mais par sa zone strategique il est important et sous menace de l'empire.
+Ragte est une ville de l'empire du duché d'aren le dernier avant de rentre en tambre (territoir au sud) c'est une ville fluvial relativement tranquille 
 - **Les monts de Talem** (la note, au sud) : on les oublie, ou est-ce un autre nom du massif du Sud ?
 *Bloque : rien tant qu'on ne dessine pas ces lieux.*
+Le mont de Talemn sont les montagne au sud de arene de l'autre coté ce trouve lee cité etats (un regroupement de cité et leur territoir)
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
