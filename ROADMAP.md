@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.54.0 — 2026-12-17
+Version : 0.55.0 — 2026-12-18
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -278,6 +278,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
 - [x] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
   *Fait (PR claude/c7a-botanique) : `docs/monde/alchimie.md` (12 ingrédients en flore, champignons, roche, faune ; parties et composants en Ȼ ; milieu, saison, usages ; tableau des 13 composants, effets déduits marqués *proposé*) ; glossaire ; Q29 (graphies), Q30 (le Ȼ).*
+
+- [ ] W-7 **Réponses du 2026-12-17 et tableau des composants** *(en cours, PR claude/w7-reponses-composants-sommaire)* : réponses d'Antoine à Q32 à Q37 appliquées (bible, fiche alchimiste, glossaire) ; `notes/Alchimie - Tableau des composant.xlsx` structuré dans `docs/monde/alchimie.md` ; la description et la carte de l'Empire (réponse à Q35, `notes/CarteEmpire.jpg`) dans `regions.md`.
+- [ ] W-8 **Sommaire de la documentation** *(en cours, même PR)* (INBOX du 2026-12-17) : `docs/SOMMAIRE.md`, et des séances de documentation prévues dans la ROADMAP.
 
 ## O — Outillage et dette (tâches indépendantes)
 
