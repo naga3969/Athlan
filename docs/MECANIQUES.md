@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.32.0 — 2026-12-18
+Version : 0.33.0 — 2026-12-19
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -29,6 +29,7 @@ Version : 0.32.0 — 2026-12-18
 | Les PNJ se déplacent | emploi du temps par PNJ (`game/pnj/*.txt` : heure → carte et case → regard → action, `~ cache` pour disparaître) ; chemin A* sur la grille (bâtiments, eau, falaises, murs, meubles solides ; pas de coin coupé) ; marche à 40 px/s ; passage des portes dans les deux sens ; saut direct hors de vue ; le héros barre la route → attente 0,8 s puis détour, abandon au bout de 3 s s'il est planté sur l'arrivée ; arrêt pendant un dialogue ; menu de débogage : chemins et état des PNJ. Premier emploi du temps : l'aubergiste *(proposé, Q14)* (D-042) | `scripts/schedule.gd`, `scripts/walk_grid.gd`, `scripts/townsfolk.gd`, `scripts/town_life.gd`, `scripts/npc.gd` | `test_pnj.gd` |
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
 | Eau | mare et ruisseau infranchissables à pied ; roseaux et galets traversables | `scripts/water_body.gd`, `shaders/ground.gdshader` | `test_monde.gd`, `test_carte.gd` |
+| Alchimie : composants et préparations | 46 fiches de composants (`game/alchimie/composants.txt` : nom, élément, usage, difficulté d'analyse, seuils en Ȼ ; format dans son `LISEZMOI.md`), tirées du tableau d'Antoine ; champ `composants` des fiches d'objets (les parties cueillies, concentrations du grand livre) ; concentration d'une partie = grand livre × qualité (×0,5 à ×1,5), au dixième de Ȼ ; **préparations** (pâte, teinture, extrait, onglet Préparations) à composants dans la clé de pile (`pate#varbulle=9+phillipenne=2`), qui s'empilent quand elles sont égales ; dans le sac, composants **connus** en clair, les autres en « ? », rien pour une plante pas encore reconnue ; savoir alchimique global (aucun composant connu au départ *(proposé)*, fait `composant:<id>`), sauvegardé ; option de capture `--know-comp` (D-066). Les gestes, user, la table et le grimoire viennent en M4-5b à M4-5e | `scripts/alchemy.gd`, `scripts/alchemy_db.gd`, `scripts/item_db.gd`, `scripts/item_state.gd`, `scripts/inventory_screen.gd` | `test_preparations.gd` |
 
 ## Validées
 

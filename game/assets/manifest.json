@@ -2631,7 +2631,7 @@
     "font": "res://assets/ui/pixel_font.fnt",
     "font_size": 11,
     "line_height": 12,
-    "glyphs": 119,
+    "glyphs": 121,
     "panel": {
       "texture": "res://assets/ui/panel.png",
       "margin": 4
@@ -2726,6 +2726,9 @@
     "lanterne": "res://assets/items/lanterne.png",
     "chandelle": "res://assets/items/chandelle.png",
     "sac_herbes": "res://assets/items/sac_herbes.png",
+    "pate": "res://assets/items/pate.png",
+    "teinture": "res://assets/items/teinture.png",
+    "extrait": "res://assets/items/extrait.png",
     "gants": "res://assets/items/gants.png",
     "chaperon": "res://assets/items/chaperon.png",
     "couverture": "res://assets/items/couverture.png",
