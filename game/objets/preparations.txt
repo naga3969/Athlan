@@ -1,0 +1,26 @@
+# Préparations de l'alchimie (M4-5a, docs/mecaniques/alchimiste.md § 1 et § 2). Ce sont des objets
+# à état : leurs composants et leurs concentrations sont dans la clé de pile (scripts/alchemy.gd),
+# pas dans la fiche ; un exemplaire = une dose. Poids et descriptions proposés ; pas encore de
+# valeur (vendre : M4-9).
+# Format : LISEZMOI.md
+
+== pate
+nom : Pâte
+poids : 0,02
+valeur : aucune
+types : preparation
+Une noix de pâte pilée au mortier, à appliquer sur la peau.
+
+== teinture
+nom : Teinture
+poids : 0,1
+valeur : aucune
+types : preparation, fiole
+Une petite fiole bouchée de cire, où une plante a macéré. On la boit.
+
+== extrait
+nom : Extrait
+poids : 0,1
+valeur : aucune
+types : preparation, fiole
+Une fiole d'un liquide plus clair, tiré d'une teinture : un composant presque seul.

@@ -1,10 +1,14 @@
 # Questions ouvertes
 
-Version : 0.28.0 — 2026-12-18
+Version : 0.29.0 — 2026-12-19
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q41 — Le héros connaît-il déjà des composants ?
+Les préparations montrent en clair les composants connus, les autres en « ? » (M4-5a). J'ai mis **aucun composant connu au départ** : c'est l'analyse, à la table de l'Aberu (M4-5d), qui les fera découvrir. Mais le héros reconnaît déjà l'arnica et le millepertuis, « cueillis en route » : sait-il aussi ce qu'il y a dedans (Arnide, Meloune, Pertuisine) ? Ou est-il un pur débutant en alchimie ?
+*Bloque : rien (une ligne à changer, `Alchemy`).*
 
 ### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
 En structurant ton tableau (`docs/monde/alchimie.md` § Les composants) :

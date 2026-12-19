@@ -1,6 +1,6 @@
 # Ingrédients — plantes de départ (M3-1) et parties cueillies (M4-1). Noms, poids, valeurs et
 # descriptions proposés ; un objet par partie de plante (docs/mecaniques/botanique.md § 2) ;
-# leurs composants : docs/monde/alchimie.md (ils viendront dans les fiches avec l'alchimie, M4-5).
+# leurs composants : docs/monde/alchimie.md, recopiés au champ `composants` (M4-5a).
 # Les trois premières sont aussi la fleur cueillie de leur plante (game/plantes/geberg.txt).
 # Les champignons portent `plante` (le sac à herbes les prend) et `champignon`.
 # Format : LISEZMOI.md
@@ -10,6 +10,7 @@ nom : Arnica
 poids : 0,05
 valeur : 3 piastres
 types : plante
+composants : arnide 1 · meloune 0,25
 Une fleur jaune des prés d'altitude. Les anciens en frottent les coups et les foulures.
 
 == gentiane
@@ -17,6 +18,7 @@ nom : Gentiane
 poids : 0,05
 valeur : 4 piastres
 types : plante
+composants : soladune 0,25
 De petites trompettes d'un bleu profond, qui ne poussent qu'au-dessus des derniers mélèzes.
 
 == millepertuis
@@ -24,6 +26,7 @@ nom : Millepertuis
 poids : 0,05
 valeur : 2 piastres
 types : plante
+composants : pertuisine 0,5 · meloune 0,25
 Des grappes de fleurs jaunes aux feuilles piquées de points clairs quand on les tient au jour.
 
 == muguet_fleur
@@ -31,6 +34,7 @@ nom : Fleurs de muguet
 poids : 0,02
 valeur : 3 piastres
 types : plante
+composants : maillilis 0,5 · alcyne 0,25
 Une hampe de clochettes blanches au parfum entêtant. On dit qu'elles portent chance à qui les cueille.
 
 == muguet_feuille
@@ -38,6 +42,7 @@ nom : Feuilles de muguet
 poids : 0,03
 valeur : 1 piastre
 types : plante
+composants : alcyne 1
 Deux grandes feuilles lisses, en fer de lance, d'un vert profond.
 
 == forelle
@@ -45,6 +50,7 @@ nom : Forelle à tête bleue
 poids : 0,05
 valeur : 2 piastres
 types : plante, champignon
+composants : suterne 1
 Un petit champignon au chapeau bleu, qui pousse par trois ou quatre dans l'herbe des prés et des lisières.
 
 == bruyere
@@ -52,6 +58,7 @@ nom : Brins de bruyère
 poids : 0,05
 valeur : 2 piastres
 types : plante
+composants : meloune 0,5
 Des tiges de bruyère de Fernouille, aux fleurs d'un bleu presque noir. Mises en pâte, elles referment les plaies.
 
 == belladone_fleur
@@ -59,6 +66,7 @@ nom : Fleurs de belladone
 poids : 0,02
 valeur : 2 piastres
 types : plante
+composants : phillipenne 0,2
 Des clochettes pourpres et ternes, veinées de sombre.
 
 == belladone_fruit
@@ -66,6 +74,7 @@ nom : Baies de belladone
 poids : 0,03
 valeur : 4 piastres
 types : plante
+composants : phillipenne 1 · varbulle 1
 Des baies noires et luisantes, douceâtres. Vingt suffisent à tuer un homme : surtout, ne pas y goûter.
 
 == belladone_racine
@@ -73,6 +82,7 @@ nom : Racine de belladone
 poids : 0,1
 valeur : 5 piastres
 types : plante
+composants : varbulle 1 · phillipenne 0,25
 Une racine épaisse et brune, qui sent la terre humide.
 
 == pied_de_veuf
@@ -80,6 +90,7 @@ nom : Pied de veuf
 poids : 0,05
 valeur : 2 deniers
 types : plante, champignon
+composants : epharimine 1
 Un champignon au chapeau brun-noir sur un pied blafard. Son poison tue s'il touche une coupure : le tenir avec soin.
 
 == aubepine_fleur
@@ -87,6 +98,7 @@ nom : Fleurs d'aubépine
 poids : 0,02
 valeur : 3 deniers
 types : plante
+composants : soladune 1 · phillipenne 0,5 · lumel 0,25
 Des bouquets de petites fleurs blanches au cœur rose, au parfum amer. L'arbre est si rare qu'on les paie au poids de l'argent.
 
 == aubepine_feuille
@@ -94,6 +106,7 @@ nom : Feuilles d'aubépine
 poids : 0,02
 valeur : 1 denier
 types : plante
+composants : soladune 0,5
 Des feuilles lobées, d'un vert franc, cueillies sur un rameau épineux.
 
 == aubepine_fruit
@@ -101,4 +114,5 @@ nom : Cenelles
 poids : 0,03
 valeur : 2 deniers
 types : plante
+composants : phillipenne 0,5 · malerne 0,25
 Les fruits de l'aubépine : de petites baies rouges et farineuses, les premières de l'été.
