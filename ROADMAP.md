@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.55.0 — 2026-12-18
+Version : 0.55.1 — 2026-12-19
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -280,7 +280,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *La situation, le relief et la ville de chacun sont posés par W-7 (description d'Antoine) ; reste le détail de `notes/Empire` § 1 à 14.*
 - [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
   *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
-- [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
+- [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée). *En cours (branche claude/w4-histoire).*
 - [x] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
   *Fait par Antoine : sa carte au crayon (`notes/CarteEmpire.jpg`, 2026-12-17) fait foi ; une version redessinée (pour le jeu : carte du monde, M11) attendra d'en avoir besoin.*
 - [x] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
