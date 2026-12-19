@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.51.0 — 2026-12-18
+Version : 0.52.0 — 2026-12-19
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-19 — W-4 Histoire de l'Empire (séance planifiée, 13 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 9 h 55, avec sa PR #54) ; **deux PR en attente** (#53, #54), sans commentaire : limite atteinte, donc tâche indépendante, et la piste W d'abord. `main` vert (205 tests) ; INBOX vide ; la correction de `notes/Empire` du 18 (« au sud… monts de Talem ») est déjà traitée par #53. W-4 : `histoire.md` 0.2.0 (calendrier, cinq empereurs, Confédération des trois et secret des trois sœurs, traité de la Sambre, chronologie de −24 à 108, entrée des quatorze provinces, ce qui en reste) ; glossaire 0.12.0 (traités, Valerm, Processions de l'Unification) ; D-067 ; Q42.
+- Appris / piégeux : les dates des empereurs de la note sont cohérentes entre elles (âges, filiation, empereur à 9 ans en 108) : le quatrième est le petit-fils du troisième. #53 a pris D-065 et Q40, #54 D-066 et Q41 : d'où D-067 et Q42. Les trois PR touchent `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md`, `SOMMAIRE.md` et le glossaire (#53 : version 0.12.0 aussi) : après la fusion des autres, fusionner `main` dans la branche, garder toutes les lignes et remonter la version du glossaire. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : selon les fusions, la suite de M4-5 (M4-5b, la trousse, découpée par #53) après #54 ; si deux PR attendent encore, W-2 (les 13 autres duchés, après #53, qui change `regions.md`) ou W-9 (ingrédients des composants orphelins).
 
 ## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.

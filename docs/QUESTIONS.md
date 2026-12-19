@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.28.0 — 2026-12-18
+Version : 0.29.0 — 2026-12-19
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -32,6 +32,16 @@ Ragte est une ville de l'empire du duché d'aren le dernier avant de rentre en t
 - **Les monts de Talem** (la note, au sud) : on les oublie, ou est-ce un autre nom du massif du Sud ?
 *Bloque : rien tant qu'on ne dessine pas ces lieux.*
 Le mont de Talemn sont les montagne au sud de arene de l'autre coté ce trouve lee cité etats (un regroupement de cité et leur territoir)
+
+### Q42 — L'histoire de l'Empire : six points
+En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
+- **L'année du jeu** : le cinquième empereur règne depuis l'an 108, à 9 ans. En quelle année commence le jeu (peu après, l'empereur encore enfant ; ou des années plus tard) ?
+- **Les noms** des cinq empereurs (et de leur dynastie) : en as-tu ? Je les appelle « le premier empereur »… en attendant.
+- **La régence de 108** : « régence par sa mère et ses sœurs » : la mère de l'enfant et **ses sœurs à elle** ? ou la mère et les sœurs du défunt (la grand-mère et les tantes) ?
+- **Karane** : la chronologie la fait entrer dans le « grand traité de la Sambre » après le soulèvement de 43-45 ; sa section dit « traité de la Sambre-Lys », qui n'existe qu'en 58. Entrée vers 45, ou après 58 ?
+- **La capitale** : « construction du palais et des trois sœurs, 1 an » : commencée **en l'an 1**, ou faite **en un an** ?
+- **Le traité de la Lys** : le fleuve est « le Lys » (masculin) dans ta description ; le traité, « de la Lys » dans la note. Je garde les deux ; à corriger ?
+*Bloque : rien tant qu'on n'écrit ni dialogue ni quête qui date les choses (M7).*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
