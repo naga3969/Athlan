@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.0 — 2026-12-18
+Version : 0.1.1 — 2026-12-20
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,7 +12,7 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-064, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-069, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
@@ -37,7 +37,8 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 
 | Fichier | Contenu | État | Source |
 |---|---|---|---|
-| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes), voisins, les 14 provinces et leur ville, organisation, rangs de noblesse ; **Geberg** en détail | canon ; les 13 autres provinces : **à faire** (W-2) | `notes/Empire`, description et carte (Q35) |
+| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes), voisins, les 14 provinces et leur ville, organisation, rangs de noblesse ; **Geberg** en détail | canon | `notes/Empire`, description et carte (Q35) |
+| `duches.md` | les 13 autres duchés : situation, ville, architecture, artisanat, climat, société, tensions, entrée dans l'Empire | canon (structuré, rien d'inventé) ; écarts en Q44 | `notes/Empire` § 1 à 14, Q39 |
 | `villes/cathare.md` | la capitale : deux villes, quartiers, trois îles, trois sœurs, le palais (inspiration seulement) | canon | `notes/Empire` |
 | `croyances.md` | cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar | canon, **incomplet** (Antoine annonce la suite, W-10) | `notes/Empire`, Q37 |
 | `histoire.md` | chronologie | **à faire** (W-4) | `notes/Empire` § Histoire |
@@ -47,7 +48,7 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | `glossaire.md` | orthographe de référence (≈ 125 noms) | canon, graphies provisoires signalées | toutes |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
-**Ce qui reste dans `notes/Empire` sans être structuré** : le détail des 13 autres duchés (§ 1 à 14 de la note, sauf Geberg : architecture, artisanat, tensions → W-2) ; l'histoire de la création de l'Empire et ses empereurs (→ W-4).
+**Ce qui reste dans `notes/Empire` sans être structuré** : l'histoire de la création de l'Empire et ses empereurs (→ W-4).
 
 ## 4. Les mécaniques
 

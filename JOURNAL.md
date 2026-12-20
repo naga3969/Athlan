@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.51.0 — 2026-12-18
+Version : 0.52.0 — 2026-12-20
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-20 — W-2 Les quatorze duchés (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 20 à 1 h 25, avec sa PR #56) ; **quatre PR en attente** (#53 à #56), sans commentaire ; `main` vert (205 tests) ; INBOX vide ; les réponses d'Antoine à Q38 et Q39 (sur `main` le 18 au soir) sont reprises par #53. Tâche indépendante, une W d'abord (D-064) : W-2. `docs/monde/duches.md` (13 duchés), glossaire (11 noms), `regions.md`, `README.md`, `SOMMAIRE.md` ; D-069 ; Q44. Séance de documentation : pas de capture.
+- Appris / piégeux : les PR ouvertes prennent déjà D-065 à D-068 et Q40 à Q43 : regarder les numéros dans les branches ouvertes avant d'en prendre un. #53 change des graphies (Mondrache, Lambrie, Haudon) et la place de Garle et de Cathare : `duches.md` suit les réponses de Q39 (sur `main`), pas encore reportées dans `regions.md`. #55 ajoute aussi des noms au glossaire (Processions de l'Unification, Valerm) : je ne les ai pas ajoutés, pour éviter les doublons à la fusion. La carte, réduite à 1600 px, suffit pour situer les baies et les collines.
+- Prochaine étape : attendre les relectures ; à la fusion des quatre PR, conflits attendus seulement sur les lignes de version et les tableaux de pilotage. Puis M4-5b (suite de l'alchimie) ou, si les PR attendent encore, W-11 (rangement) ou une fiche de métier C-7a (pêcheur).
 
 ## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.

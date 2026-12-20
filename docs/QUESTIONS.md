@@ -1,10 +1,17 @@
 # Questions ouvertes
 
-Version : 0.28.0 — 2026-12-18
+Version : 0.29.0 — 2026-12-20
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q44 — Les duchés : trois points de géographie
+En structurant les treize duchés de ta note (`docs/monde/duches.md`, W-2) :
+- La **ria de Lyra** (la note : Ulten et Laxe se font face de part et d'autre) est-elle le **golfe de Solten** de ta description ? Sur ta carte, c'est le même bras de mer ; je l'appelle golfe de Solten.
+- Le **massif du Ventèr** (la note : il isole Laxe, et ses neiges font déborder les rivières du Tyrol) est-il les **collines de Harris** de ta description (le petit massif autour de Hirs sur la carte) ?
+- **Le cœur politique** : la note le dit d'**Atyre** (« cœur politique et culturel de l'Empire », la mode, la bureaucratie) ; ta description le dit de **Corante**. Les deux (Corante le pouvoir, Atyre la cour et la culture) ?
+*Bloque : rien tant qu'on ne dessine ni ne visite ces duchés (M11).*
 
 ### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
 En structurant ton tableau (`docs/monde/alchimie.md` § Les composants) :
