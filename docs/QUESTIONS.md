@@ -1,10 +1,18 @@
 # Questions ouvertes
 
-Version : 0.28.0 — 2026-12-18
+Version : 0.29.0 — 2026-12-20
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q43 — Les ingrédients inventés pour les trente composants orphelins
+La séance d'invention W-9 propose trente-trois ingrédients, au moins un par composant qui n'en avait pas (`docs/monde/ingredients-proposes.md`, tableau en tête) : surtout des plantes, champignons, roches et bêtes de Geberg aux noms vrais (airelle, serpolet, ortie, prêle, coprin, fourmis rousses…), et trois importés (plume d'alcyon, kalfé, ambre gris).
+- Tu les valides **en bloc**, ou tu barres ceux qui ne te vont pas (je les retire ou les remplace) ?
+- J'ai donné des composants à tes noms encore vides : l'**hellebord** (Tacitine, acide Salemique, Lumini), les **papouilles** (Elaman : l'eau de leurs feuilles est toujours claire), le **grès d'Épard** (Féruline), la **plume d'alcyon** (Caeli). Ça te va ?
+- La **grenouille jardinier** comme source (on recueille son mucus collant sans la tuer) : oui ou non ?
+- Où est **Épard** (province, montagne, village) ?
+*Bloque : rien. Les ingrédients ne seront posés sur la carte ou dessinés qu'une fois validés ; M4-5 n'en a pas besoin (l'airelle donnerait la Virelle de M4-5c).*
 
 ### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
 En structurant ton tableau (`docs/monde/alchimie.md` § Les composants) :

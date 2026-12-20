@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.51.0 — 2026-12-18
+Version : 0.52.0 — 2026-12-20
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-068 — Des ingrédients pour les composants orphelins : une fiche à part, Geberg d'abord, des noms vrais (W-9, 2026-12-20)
+- **Pourquoi maintenant** : trois PR attendent une relecture (#53, #54, #55) ; plus de deux, donc tâche indépendante, et une tâche W est le premier choix (D-064). W-2 (les duchés) et W-11 (rangement) dépendent des corrections de #53 et de l'histoire de #55 ; W-9 ne dépend que du tableau des composants, déjà sur `main`. D-065 à D-067 sont pris par les PR en attente.
+- **Une fiche à part**, `docs/monde/ingredients-proposes.md`, tout entière *(proposée)*, plutôt que trente fiches de plus dans le grand livre : Antoine valide ou barre au même endroit, ce qu'il valide passe dans `alchimie.md`, et la PR ne touche presque pas les lignes que #53 et #54 modifient.
+- **Geberg d'abord** (30 ingrédients sur 33, dont 22 qu'on peut poser autour de l'Aberu), trois importés seulement ; **des noms vrais** quand une plante vraie convient (comme l'arnica), des noms inventés pour l'importé et le merveilleux ; l'élément du composant guide la sorte d'ingrédient (résine pour le feu, plume pour l'air…), sans règle de jeu (Q38).
+- **Concentrations crues sous le premier seuil** (il faut préparer pour obtenir l'effet), très basses pour ce qui tue (acide Deratique Ȼ 0,15) ; quelques parties à deux composants pour que décanter et distiller servent.
+- **Les noms d'Antoine encore vides** (hellebord, papouilles, grès d'Épard, plume d'alcyon) reçoivent des composants : c'est la façon la plus économe de remplir les trous, mais c'est à lui de dire oui (Q43).
+- **Remis en cause si** Antoine préfère des noms tout inventés, veut d'autres régions que Geberg, ou refuse des sources animales vivantes (grenouille jardinier).
 
 ## D-064 — Réponses du 17 décembre : la description de l'Empire fait foi ; des seuils par composant ; un sommaire et des séances de documentation (W-7, W-8, 2026-12-18)
 - **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q32 à Q37, déposé un tableau de 43 composants et une carte, et demandé dans l'INBOX un sommaire et des séances de documentation. Les retours d'Antoine passent avant M4-5 (CLAUDE.md § 2), et M4-5 en dépend (Q33, seuils).

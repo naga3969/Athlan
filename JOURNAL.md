@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.51.0 — 2026-12-18
+Version : 0.52.0 — 2026-12-20
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-20 — W-9 Ingrédients des composants orphelins (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 19 à 13 h 50, avec sa PR #55) ; **trois PR en attente** (#53, #54, #55), sans commentaire ; les réponses d'Antoine à Q38 et Q39 (sur `main` le 18 au soir) sont déjà appliquées par #53 ; INBOX vide ; `main` vert (205 tests). Plus de deux PR : tâche indépendante, une tâche W d'abord (D-064) ; W-2 et W-11 dépendent de #53 et #55, d'où W-9. `docs/monde/ingredients-proposes.md` (33 ingrédients proposés, tableau des 30 composants), `alchimie.md`, glossaire, sommaire ; D-068 ; Q43.
+- Appris / piégeux : les numéros pris par les PR en attente se lisent dans leurs diffs (`git diff main...origin/claude/<branche> -- docs/QUESTIONS.md docs/DECISIONS.md`) : Q40 à Q42 et D-065 à D-067 sont pris, d'où Q43 et D-068. Pour limiter les conflits avec #53, la fiche est à part et les lignes que #53 change (en-tête, Indurnette, § Ce qui reste à savoir, ligne `alchimie.md` du sommaire) ne sont pas touchées ; les lignes de version de `alchimie.md`, du glossaire, du sommaire, de `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md` et `QUESTIONS.md` entreront en conflit : garder les deux entrées, la version la plus haute. Séance de documentation : pas de capture.
+- Prochaine étape : selon les fusions, M4-5b (la trousse, après #54) ; si plus de deux PR attendent encore, W-2 (les duchés) une fois #53 fusionnée, ou une tâche de la piste O.
 
 ## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.
