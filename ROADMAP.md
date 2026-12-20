@@ -276,7 +276,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 - [x] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
   *Fait (PR claude/w1-empire) : `regions.md` § L'Empire catharin (territoire, voisins, tableau des 14 duchés et capitales, organisation, rangs de noblesse ; la langue est vide dans la note) ; `villes/cathare.md` (deux villes, quartiers, îles, trois sœurs, palais en trois enceintes ; points douteux à ne pas prendre pour base) ; 42 noms au glossaire ; Q35, Q36.*
-- [ ] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
+- [ ] W-2 **Les 14 duchés** *(en cours, claude/w2-duches)* : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
   *La situation, le relief et la ville de chacun sont posés par W-7 (description d'Antoine) ; reste le détail de `notes/Empire` § 1 à 14.*
 - [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
   *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
