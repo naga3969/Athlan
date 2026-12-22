@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.1 — 2026-12-19
+Version : 0.1.2 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,12 +12,12 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-065, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-066, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
 | une plante, un composant, un effet d'alchimie | `docs/monde/alchimie.md` (le grand livre) ; les règles : `docs/mecaniques/botanique.md`, `docs/mecaniques/alchimiste.md` |
-| comment écrire une carte, un dialogue, une quête, un objet, une plante, un PNJ | `game/maps/LEGENDE.md`, `game/dialogues/LISEZMOI.md`, `game/quetes/LISEZMOI.md`, `game/objets/LISEZMOI.md`, `game/plantes/LISEZMOI.md`, `game/pnj/LISEZMOI.md` |
+| comment écrire une carte, un dialogue, une quête, un objet, une plante, un composant, un PNJ | `game/maps/LEGENDE.md`, `game/dialogues/LISEZMOI.md`, `game/quetes/LISEZMOI.md`, `game/objets/LISEZMOI.md`, `game/plantes/LISEZMOI.md`, `game/alchimie/LISEZMOI.md`, `game/pnj/LISEZMOI.md` |
 | comment lancer, tester, capturer | `CLAUDE.md` § 6 |
 
 ## 2. Pilotage
@@ -55,13 +55,13 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 |---|---|---|
 | `docs/MECANIQUES.md` | tableau de tout ce qui est **en place** (avec code et test), les fiches **validées** et **proposées** courtes, les **idées** d'Antoine | à jour à chaque PR |
 | `docs/mecaniques/botanique.md` | plantes au sol, cueillir, reconnaître et herbier, compétence Botanique, fraîcheur et séchage, plantes de l'Aberu | validée, codée en M4-1 à M4-4 |
-| `docs/mecaniques/alchimiste.md` | composants et concentration, gestes (piler, macérer, décanter, distiller, mélanger, diluer, réduire), user d'une préparation, charge toxique, analyse et grimoire, seuils, réactions | validée (Q33, Q38 : le plus haut seuil remplace) ; éléments et réactions **en attente** d'Antoine ; à coder en M4-5a à M4-5e |
+| `docs/mecaniques/alchimiste.md` | composants et concentration, gestes (piler, macérer, décanter, distiller, mélanger, diluer, réduire), user d'une préparation, charge toxique, analyse et grimoire, seuils, réactions | validée (Q33, Q38 : le plus haut seuil remplace) ; éléments et réactions **en attente** d'Antoine ; M4-5a codée (composants et préparations), M4-5b à M4-5e à coder |
 
 Fiches de métier **à faire** (C-7a) : pêcheur, bûcheron, mineur, cuisinier, chasseur, forgeron… Fiches de conception **à faire** : C-1 compétences, C-2 réputation, C-3 commerce, C-4 combat, C-7b posséder et produire, C-8 camp et compagnons.
 
 ## 5. Le jeu (`game/`) et les outils
 
-- `game/maps/` : cartes en texte et leur légende ; `game/dialogues/`, `game/quetes/`, `game/objets/`, `game/plantes/`, `game/pnj/` : contenus en texte, chacun avec son `LISEZMOI.md`.
+- `game/maps/` : cartes en texte et leur légende ; `game/dialogues/`, `game/quetes/`, `game/objets/`, `game/plantes/`, `game/alchimie/` (composants), `game/pnj/` : contenus en texte, chacun avec son `LISEZMOI.md`.
 - `game/scripts/`, `game/autoload/` : le code ; `game/tests/test_*.gd` : les tests.
 - `tools/assetgen/` : le générateur d'assets et `palette.json` ; `tools/check.sh`, `tools/capture.sh`, `tools/carte.sh` (CLAUDE.md § 6).
 - `docs/captures/<branche>/` : les captures jointes aux PR ; `docs/apercu_*.png` : planches des assets.
