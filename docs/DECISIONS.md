@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.53.0 — 2026-12-22
+Version : 0.54.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -11,6 +11,16 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Le secret des trois sœurs** est écrit avec les trois versions (accident, suicide, meurtre) : c'est la matière d'une grande histoire (C-5) et il faut que les dialogues sachent ce que chacun croit.
 - **Ce qui la remettrait en cause** : les réponses à Q42 (année du jeu, noms) ; une nouvelle note d'Antoine sur l'histoire.
 
+
+## D-066 — Composants et préparations : des fiches à part, le dixième de Ȼ, la préparation dans la clé de pile (M4-5a, 2026-12-19)
+- **Pourquoi maintenant** : une seule PR en attente (#53, qui découpe M4-5) ; M4-5a est sa première étape. Le découpage de #53 est recopié tel quel dans `ROADMAP.md` pour que les deux PR se fusionnent sans heurt (D-065 est pris par #53).
+- **Les composants ont leur fichier** (`game/alchimie/composants.txt`, lu par `AlchemyDB`), séparé des objets : un composant n'est pas un objet qu'on porte, il est **dans** un objet. Les 43 du tableau et les 3 proposés y sont, avec leurs seuils ; ceux du tableau sans seuil (un seul effet) reçoivent un seuil à Ȼ 1 *(proposé)*, sauf Lumel, Soladune et Maillilis, pour qui le tableau le dit. Difficultés d'analyse *(proposées)* : 0 à 5 selon la rareté.
+- **Les parties cueillies portent leurs composants dans leur fiche d'objet** (`composants : varbulle 1 · phillipenne 0,25`) : la fiche d'espèce (`game/plantes/`) dit où pousse la plante, la fiche d'objet ce qu'elle contient, comme le grand livre partie par partie.
+- **Tout se compte en dixièmes de Ȼ** (fiche § 1), en entiers : qualité × concentration est calculé sans flottant (`(centièmes × (50 + qualité) + 500) / 1000`), pour qu'un 0,85 ne tombe pas à 0,8 par arrondi. Un composant qui tombe sous Ȼ 0,05 disparaît (l'Indurnette de la sève de lupin, Ȼ 0,05, ne survivra qu'à une bonne cueillette).
+- **Une préparation est une clé de pile** (comme l'état d'une plante, D-062) : `pate#varbulle=9+phillipenne=2`, composants triés du plus concentré au moins concentré. Deux préparations égales ont la même clé, donc s'empilent ; sac, coffres, sol et sauvegarde marchent sans retouche. Le séparateur `#` la distingue de l'état d'une plante (`@`).
+- **Le savoir** : comme la botanique, un dictionnaire global sauvegardé (`alchemy`) ; aucun composant connu au départ *(proposé)* : c'est l'analyse (M4-5d) qui les fera découvrir. Une plante pas encore reconnue ne montre pas ses composants (on connaît la plante avant ses composants, Q31 a).
+- **Nouveaux glyphes** de la police pixel : « Ȼ » et « · ». Icônes de la pâte (pot de bois), de la teinture (fiole verte) et de l'extrait (fiole bleue, plus claire) *(proposées)*.
+- **Remis en cause si** Antoine veut des concentrations plus fines que le dixième, des composants connus au départ (le héros a « cueilli en route » l'arnica et le millepertuis : connaît-il la Meloune ?), ou les composants dans les fiches d'espèces plutôt que d'objets.
 ## D-065 — Réponses du 18 décembre appliquées ; M4-5 découpée en cinq étapes, « user » avant la table (W-12, M4-5, 2026-12-19)
 - **Pourquoi maintenant** : aucune PR en attente, INBOX vide ; Antoine a répondu à Q38 et Q39 sous les questions : les retours d'abord (CLAUDE.md § 2). Q38 tranche la règle des seuils dont M4-5 a besoin : le découpage de M4-5, prochaine étape du journal, se tient avec elle (même sujet, l'une prépare l'autre).
 - **Q39** : la note avait raison sur Cathare (territoire hors duché) et Garle (capitale de Corante) ; la description sur le reste. Les graphies retenues sont celles d'Antoine (Lambrie, Haudon, Mondrache), même quand elles diffèrent de sa description : sa réponse la plus récente fait foi. « Melbour » était une mauvaise lecture : Nebour, hors de l'Empire.
