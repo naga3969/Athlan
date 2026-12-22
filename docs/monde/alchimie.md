@@ -1,6 +1,6 @@
 # Le grand livre des ingrédients
 
-Version : 0.4.0 — 2026-12-20
+Version : 0.4.0 — 2026-12-22
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ; ce que j'en déduis ou ajoute est marqué *(proposé)*.
 Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17).
@@ -10,7 +10,7 @@ Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composan
 - Un **ingrédient** (plante, champignon, roche, produit animal) se divise en **parties** (fleur, feuille, fruit, racine, sève, tige, plume, miel…), ou se prend **tout entier** (les champignons).
 - Chaque partie contient un ou plusieurs **composants**, chacun à une **concentration notée en Ȼ** (ex. « Soladune Ȼ 1 ») (Q30 : « c'est la concentration »).
 - Un composant a des **effets différents selon sa concentration** (Q30) : le tableau d'Antoine donne, pour certains, les **seuils** en Ȼ à partir desquels un effet apparaît (§ Les composants). On peut l'extraire, le concentrer, en combiner (`docs/mecaniques/alchimiste.md`).
-- Chaque composant a un **élément** (feu, eau, air, terre, lumière, obscurité ou ombre) ; ce qu'il en découle n'est pas encore dit (Q38).
+- Chaque composant a un **élément** (feu, eau, air, terre, lumière, obscurité ou ombre) ; pour l'instant, **cela ne sert à rien** : Antoine a plusieurs pistes mais n'est pas encore décidé (Q38, 2026-12-18). On garde l'élément dans le tableau, sans règle qui en dépende.
 - **Milieu** et **saison** disent où et quand on le trouve ; ils serviront à la botanique (`docs/mecaniques/botanique.md`).
 
 ## Flore
@@ -61,7 +61,7 @@ Arbuste jusqu'à **2 m de haut**, aux fleurs qui passent de l'**orangé-jaune à
 | Partie | Composants |
 |---|---|
 | fleur | Ignias Ȼ 0,5 |
-| sève | Ignias Ȼ 1 · Indurnette Ȼ 0,05 (« Indurenette » dans le tableau des composants, Q38) |
+| sève | Ignias Ȼ 1 · Indurnette Ȼ 0,05 |
 
 ### Hellebord
 Nom seul, sans description ni composant pour l'instant. Un nom d'Antoine, « potentiellement » inspiré de l'hellébore (Q32) : on garde « Hellebord ».
@@ -136,7 +136,7 @@ Grappes de fleurs jaunes aux feuilles piquées de points clairs (texte de l'obje
 
 ## Les composants
 
-Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un début à travailler, à compléter et à adapter » (Antoine, Q32). L'orthographe est corrigée (accents, accords), les noms sont mis avec une majuscule ; « poisson » dans le tableau se lit « poison » (Belara, Albina). Les **seuils** sont ceux du tableau : à partir de cette concentration, l'effet apparaît. « Niv. » est le niveau d'un mal ou d'un soin (dégâts niv. 1, poison niv. 2) : son échelle attend le combat (C-4).
+Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un début à travailler, à compléter et à adapter » (Antoine, Q32). L'orthographe est corrigée (accents, accords), les noms sont mis avec une majuscule ; « poisson » dans le tableau se lit « poison » (Belara, Albina). Les **seuils** sont ceux du tableau : à partir de cette concentration, l'effet apparaît, et **le plus haut seuil atteint remplace ceux d'en dessous** (Antoine, Q38) ; une mécanique pour cumuler les effets viendra peut-être plus tard. « Niv. » est le niveau d'un mal ou d'un soin (dégâts niv. 1, poison niv. 2) : son échelle attend le combat (C-4).
 
 ### Composants à seuils
 
@@ -168,7 +168,7 @@ Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un débu
 | Elaman | lumière | purification | purifie l'eau de toute impureté |
 | Epharimine | — | poison par contact interne | poison par ingestion ou au contact du sang : arrêt du cœur au bout de 30 minutes |
 | Féruline | terre | solidification | durcit les matières molles (argile, tissu) |
-| Indurnette | feu | explosion | instable et explosive ; sa cendre a des effets énergisants (« Indurenette » dans le tableau, Q38) |
+| Indurnette | feu | explosion | instable et explosive ; sa cendre a des effets énergisants (« Indurenette » dans le tableau ; Antoine retient Indurnette, Q38) |
 | Libron | terre | altération des sens | rend sourd |
 | Livé | eau | changement de température | baisse la température au contact de l'air |
 | Lumel | air | — | à Ȼ 1, **téléporte là où la substance a été créée** ; ne se trouve que dans l'aubépine (Q32) |
@@ -217,5 +217,5 @@ Treize des quarante-trois composants du tableau ont déjà un ingrédient (les f
 
 ## Ce qui reste à savoir (questions à Antoine)
 
-- **Q38** — Les éléments des composants (à quoi servent-ils ? « obs. » et « ombre » sont-ils le même ?), les catalyseurs (Lumini, Obscuranti), les seuils qui se remplacent ou s'ajoutent, « Indurnette » ou « Indurenette ».
+- **En attente d'Antoine** (Q38, 2026-12-18) : le rôle des éléments (et donc si « obs. » et « ombre » sont la même chose) et des catalyseurs (Lumini, Obscuranti) ; une mécanique qui permettrait de cumuler les effets de plusieurs seuils. Rien n'en dépend avant les réactions.
 - Le **continent du Kalifa** est hors de l'Empire : le miel rouge et la plume d'alcyon (oiseau des côtes) sont des ingrédients **importés** à Geberg, qu'on achète plutôt qu'on ne récolte.
