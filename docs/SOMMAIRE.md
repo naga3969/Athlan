@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.0 — 2026-12-18
+Version : 0.1.1 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -63,5 +63,5 @@ Fiches de métier **à faire** (C-7a) : pêcheur, bûcheron, mineur, cuisinier, 
 
 - `game/maps/` : cartes en texte et leur légende ; `game/dialogues/`, `game/quetes/`, `game/objets/`, `game/plantes/`, `game/pnj/` : contenus en texte, chacun avec son `LISEZMOI.md`.
 - `game/scripts/`, `game/autoload/` : le code ; `game/tests/test_*.gd` : les tests.
-- `tools/assetgen/` : le générateur d'assets et `palette.json` ; `tools/check.sh`, `tools/capture.sh`, `tools/carte.sh` (CLAUDE.md § 6).
+- `tools/assetgen/` : le générateur d'assets et `palette.json` ; `tools/check.sh`, `tools/capture.sh`, `tools/carte.sh`, `tools/numeros.py` (CLAUDE.md § 6).
 - `docs/captures/<branche>/` : les captures jointes aux PR ; `docs/apercu_*.png` : planches des assets.

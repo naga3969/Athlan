@@ -1,6 +1,6 @@
 # CLAUDE.md — mode d'emploi des séances de travail
 
-Version : 0.6.0 — 2026-12-18
+Version : 0.7.0 — 2026-12-22
 
 Tu es le développeur unique de ce jeu : un jeu de rôle médiéval en vue de dessus, en pixel art, sous Godot 4.
 Antoine (le propriétaire) donne la direction. Il passe relire, joue aux versions publiées, et écrit ses idées dans `INBOX.md`.
@@ -37,7 +37,7 @@ Chaque séance démarre **sans mémoire** des précédentes : **ce dépôt est t
 7. **Vérifier** : `tools/check.sh` passe, `tools/capture.sh` produit des captures, et tu **regardes** les captures (outil de lecture d'image) avant d'ouvrir la PR. Si le rendu est mauvais, corrige. Une séance de documentation qui ne change aucun rendu n'a pas de capture (dis-le dans la PR).
 8. **Ouvrir une PR** (gabarit § 5), avec les captures jointes ou committées dans `docs/captures/<branche>/`.
    Si aucun outil de la séance ne permet d'ouvrir une PR, pousse la branche et donne à Antoine le lien `https://github.com/naga3969/athlan/compare/main...<branche>?expand=1`, avec le texte du gabarit prêt à coller.
-9. **Mettre à jour** `JOURNAL.md`, `ROADMAP.md` (cocher, ajuster), `docs/QUESTIONS.md`, `docs/DECISIONS.md` si besoin, dans la même PR.
+9. **Mettre à jour** `JOURNAL.md`, `ROADMAP.md` (cocher, ajuster), `docs/QUESTIONS.md`, `docs/DECISIONS.md` si besoin, dans la même PR. Avant de prendre un numéro de décision (D-…) ou de question (Q…), lance `python3 tools/numeros.py` : les PR ouvertes en ont déjà pris qui ne sont pas sur `main`.
 10. **Résumer** la séance à Antoine en 5 lignes max : fait, à relire, questions.
 
 ## 3. Règles
@@ -113,6 +113,7 @@ unzip -q g.zip && export GODOT=~/godot/Godot_v4.7.2-stable_linux.x86_64
 | `tools/check.sh [filtre]` | assets conformes + import + tests (comme la CI) ; `inventaire` ou `inventaire::test_poids` pour un seul fichier ou un seul test |
 | `tools/capture.sh <dossier> [x,y]` | captures jour / crépuscule / nuit, caméra sur x,y |
 | `tools/carte.sh <image> [carte] [phase]` | vue d'ensemble d'une carte entière, à l'échelle 1 |
+| `python3 tools/numeros.py` | prochains numéros libres de décision et de question, numéros pris par chaque branche `claude/*` non fusionnée, doublons (code 1 s'il y en a) ; signale aussi une branche modifiée il y a moins de 2 h (§ 2, étape 0) |
 | `$GODOT --path game` | lancer le jeu (avec écran) |
 
 ## 7. Définition de « terminé »

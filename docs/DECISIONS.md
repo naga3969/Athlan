@@ -1,8 +1,14 @@
 # Journal des décisions
 
-Version : 0.51.0 — 2026-12-18
+Version : 0.52.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-070 — Numéros libres lus dans les branches ouvertes ; le doublon D-013 devient « D-013 bis » (O-3, 2026-12-22)
+- **Pourquoi maintenant** : cinq PR attendent une relecture (#53 à #57, sans commentaire) : au-delà de deux, seule une tâche indépendante est permise (CLAUDE.md § 3). Les tâches W qui restent ne le sont pas : W-10 attend les notes d'Antoine sur les dieux, W-11 (rangement) relirait des fiches que trois des PR ouvertes changent. Une tâche d'outillage, qui ne touche à aucune fiche de ces PR, ne fait pas grossir la pile à relire.
+- **Le besoin** : chaque PR prend des numéros de décision et de question qui n'arrivent sur `main` qu'à la fusion ; la séance du 2026-12-20 a dû les chercher à la main dans quatre branches (JOURNAL). `tools/numeros.py` lit `main` et chaque branche `claude/*` qui a des commits absents de `main`, et donne les numéros ajoutés par chacune, les doublons et le prochain numéro libre. Il ne lit que git (rien sur le réseau hors `git fetch`) : il ne sait pas si une branche a une PR, il signale seulement celles modifiées il y a moins de deux heures (étape 0).
+- **Doublon trouvé** : D-013 était pris deux fois sur `main` (l'eau, puis les personnages, deux séances du 5 décembre). Rien d'autre ne cite D-013 ; la plus récente devient **D-013 bis** plutôt que de renuméroter tout ce qui suit. L'outil compte « bis » à part.
+- **Remis en cause si** Antoine fusionne assez vite pour que les numéros ne se croisent plus, ou si on préfère des numéros réservés dans la ROADMAP au moment de réserver la branche.
 
 ## D-064 — Réponses du 17 décembre : la description de l'Empire fait foi ; des seuils par composant ; un sommaire et des séances de documentation (W-7, W-8, 2026-12-18)
 - **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q32 à Q37, déposé un tableau de 43 composants et une carte, et demandé dans l'INBOX un sommaire et des séances de documentation. Les retours d'Antoine passent avant M4-5 (CLAUDE.md § 2), et M4-5 en dépend (Q33, seuils).
