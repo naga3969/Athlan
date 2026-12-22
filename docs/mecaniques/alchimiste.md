@@ -1,6 +1,6 @@
-# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17)
+# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18)
 
-Version : 0.2.0 — 2026-12-18
+Version : 0.3.0 — 2026-12-19
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -12,6 +12,8 @@ Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botani
 - les **poisons s'accumulent** (Q33 b) ;
 - **analyser coûte** l'ingrédient ; et certains effets **ne se voient pas** quand on essaie sur soi (Q33 c) ;
 - chaque composant a des **seuils** de concentration à partir desquels ses effets apparaissent, et un **élément** (tableau du 2026-12-17) ;
+- **le plus haut seuil remplace ceux d'en dessous** ; il faudrait une mécanique pour pouvoir **cumuler**, qu'Antoine n'a pas encore (Q38) ;
+- les **éléments ne servent à rien pour l'instant** : Antoine a plusieurs pistes et n'est pas encore décidé (Q38) ;
 - on peut inventer d'autres ingrédients, composants et effets « à volonté » (Q31 c) : ils restent *(proposés)*.
 
 ## L'idée en une phrase
@@ -66,7 +68,7 @@ La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (
 **Les seuils sont propres à chaque composant** (tableau d'Antoine, `docs/monde/alchimie.md` § Les composants) : au-dessous du premier seuil, le composant ne fait rien ; à partir de chaque seuil, l'effet écrit apparaît. Exemples : l'Alcyne ne soigne qu'à partir de Ȼ 2,3 (la feuille de muguet en a Ȼ 1 : il faut réduire) ; la Belara purge à Ȼ 1,7, mais à Ȼ 2,4 elle plonge dans le coma ; le Débrumel aiguise l'esprit à Ȼ 0,5, rend paranoïaque à Ȼ 0,7. Doser juste, c'est tout le métier.
 
 - **Un seul effet** : quand le tableau ne donne qu'une description, l'effet apparaît à Ȼ 1 (le tableau le dit pour Lumel, Soladune, Maillilis) *(proposé pour les autres)* ; au-delà, il dure plus longtemps ou agit plus fort, sans changer de nature.
-- **Les seuils se remplacent** *(proposé, Q38)* : c'est l'effet du plus haut seuil atteint qui agit. Quand Antoine répète l'effet du seuil d'avant (Ignias à Ȼ 2,3 « annule encore la fatigue »), c'est qu'il reste.
+- **Les seuils se remplacent** (Antoine, Q38) : c'est l'effet du plus haut seuil atteint qui agit. Quand le tableau répète l'effet du seuil d'avant (Ignias à Ȼ 2,3 « annule encore la fatigue »), c'est qu'il reste. Une mécanique pour **cumuler** les effets de plusieurs seuils viendra peut-être (Antoine ne l'a pas encore) : le code garde les seuils en liste, pour qu'elle puisse s'ajouter sans tout reprendre.
 - **Les composants inventés** (Arnide, Amérine, Pertuisine) gardent leurs effets proposés de la première version de la fiche : Arnide (appliquée : calme coups et foulures dès Ȼ 0,5 ; bue à Ȼ 1 : maux de ventre) ; Amérine (Ȼ 1 : tonique, moins de fatigue) ; Pertuisine (Ȼ 0,5 : apaise l'esprit, nuit réparatrice).
 - **Les effets proposés pour les composants du grand livre** dans la première version (Phillipenne qui calme, Soladune qui réchauffe, Malerne qui fortifie le cœur, Lumel qui luit…) sont **retirés** : le tableau d'Antoine les remplace.
 
@@ -85,7 +87,7 @@ Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous com
 
 Antoine (Q33 a) : « certains composants réagissent entre eux pour former d'autres composants ». C'est ce qui fait d'une recette une vraie suite de gestes.
 - *(Proposé)* Une **réaction** se produit au **mélange** quand deux composants précis s'y trouvent chacun au-dessus d'une concentration donnée : ils disparaissent (en tout ou en partie) et un troisième apparaît. Une réaction peut être voulue (un composant qu'aucune plante ne donne) ou un piège (un mélange brut qui tourne au poison).
-- *(Proposé)* Les **éléments** du tableau (feu, eau, air, terre, lumière, obscurité, ombre) et les deux **catalyseurs** (Lumini pour la lumière, Obscuranti pour l'obscurité) en donnent la clé : deux composants réagissent d'autant plus volontiers que leurs éléments s'opposent ou s'accordent, et un catalyseur déclenche les réactions de son élément. Ce n'est qu'une piste : Q38.
+- Les **éléments** du tableau (feu, eau, air, terre, lumière, obscurité, ombre) et les deux **catalyseurs** (Lumini, Obscuranti) : **en attente**. J'avais proposé qu'ils donnent la clé des réactions ; Antoine a plusieurs pistes et n'a pas encore choisi (Q38, 2026-12-18). Rien n'en dépend avant les réactions.
 - Les réactions se découvrent (essai, livre, maître) et s'écrivent dans le grimoire. Antoine écrira les siennes s'il le souhaite ; une table `reactions` les recevra.
 - Pas en M4-5 : il faut d'abord la distillation et assez de composants extraits pour que les réactions aient de l'intérêt (M4 les réserve à une tâche à part, après les premières préparations).
 
@@ -99,3 +101,5 @@ Antoine (Q33 a) : « certains composants réagissent entre eux pour former d'aut
 ## Ce que M4 en tirerait (pour le découpage de M4-5)
 
 Dans l'ordre : préparations comme objets à composants (fiche d'objet + concentrations sauvegardées) ; trousse (piler, macérer, décanter, mélanger, diluer) ; table d'alchimiste de l'Aberu (réduire, distiller, analyser) ; boire et appliquer, avec les seuils du tableau et les effets qui ont déjà un sens en jeu (Varbulle, Soladune, Maillilis, la fatigue, la charge toxique) ; les autres s'écrivent au grimoire ; grimoire dans le carnet. Les réactions suivent. Chaque étape a son test.
+
+**Découpage retenu** (`ROADMAP.md` M4-5a à M4-5e, D-065) : composants et préparations ; la trousse ; **user** une préparation (avancé avant la table, pour qu'on puisse jouer la boucle cueillir → piler → appliquer dès la troisième étape) ; la table d'alchimiste ; le grimoire. Les réactions attendent Q38.

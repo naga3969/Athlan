@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.52.0 — 2026-12-22
+Version : 0.53.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -9,6 +9,15 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Le besoin** : chaque PR prend des numéros de décision et de question qui n'arrivent sur `main` qu'à la fusion ; la séance du 2026-12-20 a dû les chercher à la main dans quatre branches (JOURNAL). `tools/numeros.py` lit `main` et chaque branche `claude/*` qui a des commits absents de `main`, et donne les numéros ajoutés par chacune, les doublons et le prochain numéro libre. Il ne lit que git (rien sur le réseau hors `git fetch`) : il ne sait pas si une branche a une PR, il signale seulement celles modifiées il y a moins de deux heures (étape 0).
 - **Doublon trouvé** : D-013 était pris deux fois sur `main` (l'eau, puis les personnages, deux séances du 5 décembre). Rien d'autre ne cite D-013 ; la plus récente devient **D-013 bis** plutôt que de renuméroter tout ce qui suit. L'outil compte « bis » à part.
 - **Remis en cause si** Antoine fusionne assez vite pour que les numéros ne se croisent plus, ou si on préfère des numéros réservés dans la ROADMAP au moment de réserver la branche.
+
+## D-065 — Réponses du 18 décembre appliquées ; M4-5 découpée en cinq étapes, « user » avant la table (W-12, M4-5, 2026-12-19)
+- **Pourquoi maintenant** : aucune PR en attente, INBOX vide ; Antoine a répondu à Q38 et Q39 sous les questions : les retours d'abord (CLAUDE.md § 2). Q38 tranche la règle des seuils dont M4-5 a besoin : le découpage de M4-5, prochaine étape du journal, se tient avec elle (même sujet, l'une prépare l'autre).
+- **Q39** : la note avait raison sur Cathare (territoire hors duché) et Garle (capitale de Corante) ; la description sur le reste. Les graphies retenues sont celles d'Antoine (Lambrie, Haudon, Mondrache), même quand elles diffèrent de sa description : sa réponse la plus récente fait foi. « Melbour » était une mauvaise lecture : Nebour, hors de l'Empire.
+- **La Tambre** n'est ni placée ni qualifiée au-delà de ce qu'a dit Antoine (« territoire au sud ») : son lien avec les cités-États et avec le massif du Sud est demandé (Q40) plutôt qu'inventé.
+- **Seuils** : le plus haut remplace (validé). Les seuils restent une **liste** par composant dans les données, pour qu'une future mécanique de cumul s'ajoute sans reprise.
+- **Éléments** : gardés dans le tableau, sans règle ; les réactions restent hors de M4-5.
+- **Découpage de M4-5** : a) composants et préparations (données, objets à état, sauvegarde) ; b) la trousse (cinq gestes sans atelier) ; c) user une préparation (seuils, effets jouables, charge toxique) ; d) la table d'alchimiste (réduire, distiller, analyser) ; e) le grimoire. « User » passe avant la table, contre l'ordre de la fiche : la boucle cueillir → piler → appliquer → voir la nuit devient jouable dès la troisième étape, sans attendre l'atelier. La trousse est dans le sac au départ *(proposé)* pour qu'on puisse essayer tout de suite.
+- **Remis en cause si** Antoine veut l'atelier avant les effets, ou une trousse à trouver ou à acheter plutôt que donnée.
 
 ## D-064 — Réponses du 17 décembre : la description de l'Empire fait foi ; des seuils par composant ; un sommaire et des séances de documentation (W-7, W-8, 2026-12-18)
 - **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q32 à Q37, déposé un tableau de 43 composants et une carte, et demandé dans l'INBOX un sommaire et des séances de documentation. Les retours d'Antoine passent avant M4-5 (CLAUDE.md § 2), et M4-5 en dépend (Q33, seuils).

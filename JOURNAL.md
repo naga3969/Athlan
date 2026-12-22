@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.52.0 — 2026-12-22
+Version : 0.53.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -8,6 +8,11 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 20 à 9 h 50, avec sa PR #57) ; **cinq PR en attente** (#53 à #57), sans commentaire ni relecture ; `main` vert (205 tests) ; INBOX vide ; rien de neuf dans `notes/` ni dans `QUESTIONS.md` depuis le 18 au soir (repris par #53). Tâche indépendante : W-10 attend les notes d'Antoine, W-11 relirait des fiches changées par trois PR ouvertes ; O-3 à la place, pour ne pas ajouter de contenu à relire. `tools/numeros.py` ; D-013 bis ; CLAUDE.md 0.7.0 ; D-070. Pas de capture (aucun rendu ne change).
 - Appris / piégeux : `git branch -r --no-merged` liste aussi de vieilles branches de décembre dont l'historique a divergé ; ne compter que les numéros **absents de `main`** les écarte sans liste à tenir. `main` avait deux D-013 depuis le 5 décembre (deux séances parallèles), invisibles à l'œil. L'outil prend en compte la branche courante une fois poussée : relancer après le push pour voir son propre numéro.
 - Prochaine étape : attendre les relectures (six PR). À la fusion, les conflits restent sur les lignes de version et les tableaux de pilotage. Si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR.
+
+## 2026-12-19 — W-12 Réponses du 18 décembre, découpage de M4-5 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 18 à 1 h 29, PR #52 fusionnée) ; aucune PR en attente ; `main` vert (205 tests) ; INBOX vide ; Antoine a répondu à Q38 et Q39 sous les questions et corrigé `notes/Empire` (« au sud elle est bordée par les monts de Talem »). Réponses reportées : `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Lambrie, Haudon, Mondrache, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md`, `alchimiste.md` 0.3.0 (le plus haut seuil remplace ; éléments en attente), glossaire 0.12.0 ; M4-5 découpée en M4-5a à M4-5e ; D-065 ; Q40 (la Tambre, les deux chaînes du sud).
+- Appris / piégeux : les graphies d'Antoine dans sa réponse (Haudon, Mondrache) diffèrent de sa propre description (Hauden, Mondrach) : la réponse la plus récente fait foi. « arene » dans sa réponse = Aren. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : M4-5a (composants et préparations), et M4-5b (la trousse) dans le même lot si la première finit tôt.
 
 ## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.

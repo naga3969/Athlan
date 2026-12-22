@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.1 — 2026-12-22
+Version : 0.1.2 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,7 +12,7 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-064, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-065, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
@@ -37,13 +37,13 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 
 | Fichier | Contenu | État | Source |
 |---|---|---|---|
-| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes), voisins, les 14 provinces et leur ville, organisation, rangs de noblesse ; **Geberg** en détail | canon ; les 13 autres provinces : **à faire** (W-2) | `notes/Empire`, description et carte (Q35) |
+| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39) ; la Tambre : Q40 ; les 13 autres provinces : **à faire** (W-2) | `notes/Empire`, description et carte (Q35, Q39) |
 | `villes/cathare.md` | la capitale : deux villes, quartiers, trois îles, trois sœurs, le palais (inspiration seulement) | canon | `notes/Empire` |
 | `croyances.md` | cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar | canon, **incomplet** (Antoine annonce la suite, W-10) | `notes/Empire`, Q37 |
 | `histoire.md` | chronologie | **à faire** (W-4) | `notes/Empire` § Histoire |
 | `peuples.md` | cultures, apparence, langues | **à faire** (vide) | — |
 | `monnaie.md` | piastre, denier, liard, ob, tournoi | canon | Q21, Q22 |
-| `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve | canon ; 3 composants et 3 plantes *proposés* ; 30 composants **sans ingrédient** (W-9) | `notes/alchemie`, tableau des composants |
+| `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve | canon ; 3 composants et 3 plantes *proposés* ; 30 composants **sans ingrédient** (W-9) ; éléments sans usage pour l'instant (Q38) | `notes/alchemie`, tableau des composants |
 | `glossaire.md` | orthographe de référence (≈ 125 noms) | canon, graphies provisoires signalées | toutes |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
@@ -55,7 +55,7 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 |---|---|---|
 | `docs/MECANIQUES.md` | tableau de tout ce qui est **en place** (avec code et test), les fiches **validées** et **proposées** courtes, les **idées** d'Antoine | à jour à chaque PR |
 | `docs/mecaniques/botanique.md` | plantes au sol, cueillir, reconnaître et herbier, compétence Botanique, fraîcheur et séchage, plantes de l'Aberu | validée, codée en M4-1 à M4-4 |
-| `docs/mecaniques/alchimiste.md` | composants et concentration, gestes (piler, macérer, décanter, distiller, mélanger, diluer, réduire), user d'une préparation, charge toxique, analyse et grimoire, seuils, réactions | validée (Q33) ; réactions et éléments *proposés* (Q38) ; à coder en M4-5 |
+| `docs/mecaniques/alchimiste.md` | composants et concentration, gestes (piler, macérer, décanter, distiller, mélanger, diluer, réduire), user d'une préparation, charge toxique, analyse et grimoire, seuils, réactions | validée (Q33, Q38 : le plus haut seuil remplace) ; éléments et réactions **en attente** d'Antoine ; à coder en M4-5a à M4-5e |
 
 Fiches de métier **à faire** (C-7a) : pêcheur, bûcheron, mineur, cuisinier, chasseur, forgeron… Fiches de conception **à faire** : C-1 compétences, C-2 réputation, C-3 commerce, C-4 combat, C-7b posséder et produire, C-8 camp et compagnons.
 
