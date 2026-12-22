@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.55.0 — 2026-12-22
+Version : 0.56.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -8,6 +8,11 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 20 à 9 h 50, avec sa PR #57) ; **cinq PR en attente** (#53 à #57), sans commentaire ni relecture ; `main` vert (205 tests) ; INBOX vide ; rien de neuf dans `notes/` ni dans `QUESTIONS.md` depuis le 18 au soir (repris par #53). Tâche indépendante : W-10 attend les notes d'Antoine, W-11 relirait des fiches changées par trois PR ouvertes ; O-3 à la place, pour ne pas ajouter de contenu à relire. `tools/numeros.py` ; D-013 bis ; CLAUDE.md 0.7.0 ; D-070. Pas de capture (aucun rendu ne change).
 - Appris / piégeux : `git branch -r --no-merged` liste aussi de vieilles branches de décembre dont l'historique a divergé ; ne compter que les numéros **absents de `main`** les écarte sans liste à tenir. `main` avait deux D-013 depuis le 5 décembre (deux séances parallèles), invisibles à l'œil. L'outil prend en compte la branche courante une fois poussée : relancer après le push pour voir son propre numéro.
 - Prochaine étape : attendre les relectures (six PR). À la fusion, les conflits restent sur les lignes de version et les tableaux de pilotage. Si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR.
+
+## 2026-12-20 — W-9 Ingrédients des composants orphelins (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 19 à 13 h 50, avec sa PR #55) ; **trois PR en attente** (#53, #54, #55), sans commentaire ; les réponses d'Antoine à Q38 et Q39 (sur `main` le 18 au soir) sont déjà appliquées par #53 ; INBOX vide ; `main` vert (205 tests). Plus de deux PR : tâche indépendante, une tâche W d'abord (D-064) ; W-2 et W-11 dépendent de #53 et #55, d'où W-9. `docs/monde/ingredients-proposes.md` (33 ingrédients proposés, tableau des 30 composants), `alchimie.md`, glossaire, sommaire ; D-068 ; Q43.
+- Appris / piégeux : les numéros pris par les PR en attente se lisent dans leurs diffs (`git diff main...origin/claude/<branche> -- docs/QUESTIONS.md docs/DECISIONS.md`) : Q40 à Q42 et D-065 à D-067 sont pris, d'où Q43 et D-068. Pour limiter les conflits avec #53, la fiche est à part et les lignes que #53 change (en-tête, Indurnette, § Ce qui reste à savoir, ligne `alchimie.md` du sommaire) ne sont pas touchées ; les lignes de version de `alchimie.md`, du glossaire, du sommaire, de `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md` et `QUESTIONS.md` entreront en conflit : garder les deux entrées, la version la plus haute. Séance de documentation : pas de capture.
+- Prochaine étape : selon les fusions, M4-5b (la trousse, après #54) ; si plus de deux PR attendent encore, W-2 (les duchés) une fois #53 fusionnée, ou une tâche de la piste O.
 
 ## 2026-12-19 — W-4 Histoire de l'Empire (séance planifiée, 13 h 43)
 - Fait : aucune séance en cours (dernière branche poussée à 9 h 55, avec sa PR #54) ; **deux PR en attente** (#53, #54), sans commentaire : limite atteinte, donc tâche indépendante, et la piste W d'abord. `main` vert (205 tests) ; INBOX vide ; la correction de `notes/Empire` du 18 (« au sud… monts de Talem ») est déjà traitée par #53. W-4 : `histoire.md` 0.2.0 (calendrier, cinq empereurs, Confédération des trois et secret des trois sœurs, traité de la Sambre, chronologie de −24 à 108, entrée des quatorze provinces, ce qui en reste) ; glossaire 0.12.0 (traités, Valerm, Processions de l'Unification) ; D-067 ; Q42.
