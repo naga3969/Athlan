@@ -6,6 +6,10 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 
 ## Ouvertes
 
+### Q41 — Le héros connaît-il déjà des composants ?
+Les préparations montrent en clair les composants connus, les autres en « ? » (M4-5a). J'ai mis **aucun composant connu au départ** : c'est l'analyse, à la table de l'Aberu (M4-5d), qui les fera découvrir. Mais le héros reconnaît déjà l'arnica et le millepertuis, « cueillis en route » : sait-il aussi ce qu'il y a dedans (Arnide, Meloune, Pertuisine) ? Ou est-il un pur débutant en alchimie ?
+*Bloque : rien (une ligne à changer, `Alchemy`).*
+
 ### Q40 — La Tambre et les montagnes du sud
 Tu écris (Q39) que Ragte est la dernière ville d'Aren « avant de rentrer en Tambre (territoire au sud) », et que les monts de Talem sont au sud d'Aren, avec les cités-États de l'autre côté. Je l'ai reporté tel quel dans `docs/monde/regions.md` § Territoire.
 - La **Tambre** : est-ce le territoire des **cités-États**, une contrée à part (un royaume, une terre sans maître), ou une partie de l'Empire ?
