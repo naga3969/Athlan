@@ -1,6 +1,6 @@
 # Glossaire
 
-Version : 0.14.0 — 2026-12-22
+Version : 0.15.0 — 2026-12-22
 
 Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
@@ -21,6 +21,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Arenteral | ville d'Atyre (« Arenterol » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Arfois | province du Centre, péninsule méridionale entre le Lys et la Sambre, sur la mer de La Trève ; ville Colchaux ; adjectif : arfoisien | `notes/Empire` |
 | Arnide | composant *(proposé)* (arnica) | `docs/monde/alchimie.md` |
+| Assemblées des Eaux | à Brakbourg, assemblées où les communautés négocient l'usage des rivières (`duches.md`) | `notes/Empire` § 9 |
 | Astaire | une des trois sœurs du premier empereur, versée dans les arts martiaux ; donne son nom à la plus grande île de Cathare | `notes/Empire` § Histoire |
 | Atyre | province du Centre, plaine entre Hensten et la Sambre ; ville Arenteral ; adjectif : atyrien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | aubépine | arbre très fragile et rare ; source du Lumel | `notes/alchemie` |
@@ -37,12 +38,14 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Caldrine | composant ; source *(proposée)* : résine d'arolle (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Cathare | capitale de l'Empire, à la confluence de l'Erlont et de la Sambre ; réunit l'ancienne Cathare (rive ouest) et Melay (rive est) ; jadis en Corante, aujourd'hui territoire administratif indépendant de tout duché (Q39) ; adjectif de l'Empire : catharin | `notes/Empire` § La capitale, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Catiar | divinité priée à Crest-Ogel, avec Suma (Q37) | `QUESTIONS.md` (Q37) |
+| Cérémonies de la Pierre | passage à l'âge adulte en Aren : chaque jeune taille le bloc de sa future sépulture (`duches.md`) | `notes/Empire` § 11 |
 | chaîne du Nord | la grande chaîne au nord de l'Empire, colonne vertébrale du continent (les montagnes Moyard) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | cités-États | regroupement de cités et de leur territoire, au sud d'Aren, de l'autre côté des monts de Talem ; culture proche de celle d'Arfois | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Cholome | composant ; source *(proposée)* : soufre jaune (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Cladone | composant ; source *(proposée)* : cladonie des rennes (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Colchaux | capitale d'Arfois | `notes/Empire` |
 | Confédération des trois | l'union de Corante, Molen et Aren avant le traité de la Sambre, d'où est né l'Empire (`histoire.md`) | `notes/Empire` § Histoire, § 9. Molen |
+| Conseils des Anciens Arbres | à Molen, assemblées des communautés forestières dans des clairières sacrées (`duches.md`) | `notes/Empire` § 10 |
 | Corante | province de l'Est, cœur politique de l'Empire, au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien ; berceau du premier empereur ; capitale Garle depuis que Cathare lui a été prise (Q39) ; adjectif : corantien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Crest-Ogel | le village à l'est de l'auberge (graphie retenue, Q7) | `INBOX.md` (Q6, 2026-12-05) |
 | Débrumel | composant ; source *(proposée)* : serpolet, kalfé (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
@@ -57,10 +60,13 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | étoile d'argent | *(proposé)* fleur laineuse des hautes pentes de Geberg, très rare ; source de l'Areltan | `docs/monde/ingredients-proposes.md` (W-9) |
 | Falaine | une des trois sœurs du premier empereur, négociante ; donne son nom à l'île centrale de Cathare | `notes/Empire` § Histoire |
 | Féruline | composant ; source *(proposée)* : grès d'Épard (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Festivités du Port Ouvert | fête de Karnic, au début de la saison de navigation (`duches.md`) | `notes/Empire` § 14 |
+| Fêtes des Moissons | fêtes du Tyrol, avec les Veillées des Semailles (`duches.md`) | `notes/Empire` § 4 |
 | forelle à tête bleue | champignon des clairières, prés et lisières (Q29) | `notes/alchemie`, `QUESTIONS.md` (Q29) |
 | Gardiens des Eaux | gardiens des lacs et sources sacrés de Geberg | `notes/Empire` § 5 |
 | Garle | capitale de Corante, sur le littoral de la mer Esquissien, près de la frontière d'Aren | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Geberg | province de l'Empire, piémont entre la Lyra et le Lys ; zone de départ ; ville Hauss ; adjectif : gebergeois | `notes/Empire` § 5, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| Grand Bal des Constellations | bal d'Atyre au solstice d'hiver, sommet de la saison mondaine (`duches.md`) | `notes/Empire` § 7 |
 | grenouille jardinier | grenouille en symbiose avec les papouilles ; *(proposé)* son mucus donne de la Viscidite | `notes/alchemie`, `docs/monde/ingredients-proposes.md` (W-9) |
 | grès d'Épard | roche, d'Épard | `notes/alchemie`, `QUESTIONS.md` (Q29) |
 | grand traité de la Sambre | le traité de la Sambre élargi en l'an 31 à Brakbourg, Hensten et Atyre (confédération de Brakbourg) ; devient le traité de la Sambre-Lys en 58 | `notes/Empire` § Histoire |
@@ -94,6 +100,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Madour | fleuve du nord-est, frontière avec la Lande de Berry ; finit par des chutes sur la mer Esquissien | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Maillilis | composant (muguet) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Malerne | composant (aubépine) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
+| Maltareccia (baie de) | baie à l'est d'Arfois, où se jette la Sambre, entre Arfois et Aren (`duches.md`) | `notes/Empire` § 8 |
 | massif du Sud | chaîne secondaire qui traverse Aren d'ouest en est | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Melay | l'ancienne ville de la rive est de Cathare, pauvre ; quartiers des pêcheurs et des ébénistes | `notes/Empire` § La capitale |
 | Meloune | composant (bruyère de Fernouille, miel rouge) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
@@ -121,6 +128,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Sempitique (océan) | océan à l'ouest de l'Empire (« sepitique » une fois dans la note) | `notes/Empire` |
 | Sermocepte | composant ; source *(proposée)* : genévrier (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Silliane | composant ; source *(proposée)* : fleur de tilleul (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Sinane (baie de) | baie entre le Tyrol et Arfois, où se jette le Lys (`duches.md`) | `notes/Empire` § 4, § 8 |
 | Soladune | composant (aubépine) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Solten | capitale d'Ulten | `notes/Empire` |
 | Solten (golfe de) | golfe profond entre Ulten et Harris, avec un îlot à son entrée ; la Lyra s'y jette | `QUESTIONS.md` (Q35, description, 2026-12-17) |
@@ -139,6 +147,9 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Valerm | ville du centre de Karane, près de la frontière de Barabante, où les armées impériales se rejoignent pendant la conquête | `notes/Empire` § Histoire |
 | Valmon | ville de Brakbourg (« Valmont » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Varbulle | composant (belladone) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
+| Veillées des Semailles | fêtes du Tyrol, avec les Fêtes des Moissons (`duches.md`) | `notes/Empire` § 4 |
+| Vendanges d'Or | fête des vendanges de Hensten, au début de l'automne (`duches.md`) | `notes/Empire` § 6 |
+| Ventèr (massif du) | massif qui isole Laxe et d'où descendent les crues du Tyrol (« et non Ventr », dit la note) ; sans doute les collines de Harris (Q44) | `notes/Empire` § 2, § 4 |
 | Virelle | composant ; source *(proposée)* : airelle (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Virganilon | composant ; source *(proposée)* : ortie (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Viscidite | composant ; source *(proposée)* : gui, mucus de grenouille jardinier (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |

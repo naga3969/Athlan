@@ -1,6 +1,6 @@
 # Bible du monde
 
-Version : 0.6.0 — 2026-12-20
+Version : 0.7.0 — 2026-12-22
 
 Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`). Vue d'ensemble de toute la documentation, avec l'état de chaque fiche : `docs/SOMMAIRE.md`.
 
@@ -15,6 +15,7 @@ Version structurée de l'univers d'Athlan, construite à partir des notes d'Anto
 | Fichier | Contenu |
 |---|---|
 | `regions.md` | L'Empire (territoire, duchés, organisation, rangs de noblesse) ; géographie, climat, ambiance visuelle de chaque région |
+| `duches.md` | Les 13 duchés autres que Geberg : situation, ville, architecture, artisanat, climat, société, tensions, entrée dans l'Empire |
 | `peuples.md` | Cultures, apparence, langues, rapports entre peuples |
 | `villes/` | Un fichier par lieu important (`cathare.md` : la capitale et le palais) |
 | `croyances.md` | Les cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar |
