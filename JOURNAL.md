@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.54.0 — 2026-12-22
+Version : 0.55.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -8,6 +8,11 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 20 à 9 h 50, avec sa PR #57) ; **cinq PR en attente** (#53 à #57), sans commentaire ni relecture ; `main` vert (205 tests) ; INBOX vide ; rien de neuf dans `notes/` ni dans `QUESTIONS.md` depuis le 18 au soir (repris par #53). Tâche indépendante : W-10 attend les notes d'Antoine, W-11 relirait des fiches changées par trois PR ouvertes ; O-3 à la place, pour ne pas ajouter de contenu à relire. `tools/numeros.py` ; D-013 bis ; CLAUDE.md 0.7.0 ; D-070. Pas de capture (aucun rendu ne change).
 - Appris / piégeux : `git branch -r --no-merged` liste aussi de vieilles branches de décembre dont l'historique a divergé ; ne compter que les numéros **absents de `main`** les écarte sans liste à tenir. `main` avait deux D-013 depuis le 5 décembre (deux séances parallèles), invisibles à l'œil. L'outil prend en compte la branche courante une fois poussée : relancer après le push pour voir son propre numéro.
 - Prochaine étape : attendre les relectures (six PR). À la fusion, les conflits restent sur les lignes de version et les tableaux de pilotage. Si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR.
+
+## 2026-12-19 — W-4 Histoire de l'Empire (séance planifiée, 13 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 9 h 55, avec sa PR #54) ; **deux PR en attente** (#53, #54), sans commentaire : limite atteinte, donc tâche indépendante, et la piste W d'abord. `main` vert (205 tests) ; INBOX vide ; la correction de `notes/Empire` du 18 (« au sud… monts de Talem ») est déjà traitée par #53. W-4 : `histoire.md` 0.2.0 (calendrier, cinq empereurs, Confédération des trois et secret des trois sœurs, traité de la Sambre, chronologie de −24 à 108, entrée des quatorze provinces, ce qui en reste) ; glossaire 0.12.0 (traités, Valerm, Processions de l'Unification) ; D-067 ; Q42.
+- Appris / piégeux : les dates des empereurs de la note sont cohérentes entre elles (âges, filiation, empereur à 9 ans en 108) : le quatrième est le petit-fils du troisième. #53 a pris D-065 et Q40, #54 D-066 et Q41 : d'où D-067 et Q42. Les trois PR touchent `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md`, `SOMMAIRE.md` et le glossaire (#53 : version 0.12.0 aussi) : après la fusion des autres, fusionner `main` dans la branche, garder toutes les lignes et remonter la version du glossaire. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : selon les fusions, la suite de M4-5 (M4-5b, la trousse, découpée par #53) après #54 ; si deux PR attendent encore, W-2 (les 13 autres duchés, après #53, qui change `regions.md`) ou W-9 (ingrédients des composants orphelins).
 
 ## 2026-12-19 — M4-5a Composants et préparations (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 19 à 1 h 24, avec sa PR #53) ; une PR en attente (#53, sans commentaire), sous la limite de deux ; `main` vert (205 tests) ; INBOX vide. M4-5a, première étape du découpage de #53 (recopié à l'identique dans `ROADMAP.md`) : 46 fiches de composants (`game/alchimie/`, `AlchemyDB`), champ `composants` des parties cueillies, concentration × qualité au dixième, pâte / teinture / extrait à composants dans la clé de pile, « ? » pour l'inconnu, savoir `Alchemy` sauvegardé, glyphes Ȼ et ·, `--know-comp` ; 5 tests (210) ; D-066 (D-065 est pris par #53) ; Q41.

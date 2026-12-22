@@ -1,6 +1,6 @@
 # Glossaire
 
-Version : 0.12.0 — 2026-12-19
+Version : 0.13.0 — 2026-12-22
 
 Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
@@ -42,6 +42,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Cholome | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Cladone | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Colchaux | capitale d'Arfois | `notes/Empire` |
+| Confédération des trois | l'union de Corante, Molen et Aren avant le traité de la Sambre, d'où est né l'Empire (`histoire.md`) | `notes/Empire` § Histoire, § 9. Molen |
 | Corante | province de l'Est, cœur politique de l'Empire, au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien ; berceau du premier empereur ; capitale Garle depuis que Cathare lui a été prise (Q39) ; adjectif : corantien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Crest-Ogel | le village à l'est de l'auberge (graphie retenue, Q7) | `INBOX.md` (Q6, 2026-12-05) |
 | Débrumel | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
@@ -60,6 +61,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Garle | capitale de Corante, sur le littoral de la mer Esquissien, près de la frontière d'Aren | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Geberg | province de l'Empire, piémont entre la Lyra et le Lys ; zone de départ ; ville Hauss ; adjectif : gebergeois | `notes/Empire` § 5, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | grès d'Épard | roche, d'Épard | `notes/alchemie`, `QUESTIONS.md` (Q29) |
+| grand traité de la Sambre | le traité de la Sambre élargi en l'an 31 à Brakbourg, Hensten et Atyre (confédération de Brakbourg) ; devient le traité de la Sambre-Lys en 58 | `notes/Empire` § Histoire |
 | Griffe pourpre (la) | l'élite de la Garde impériale (« la griffe Pourpres » dans la note, Q36) | `notes/Empire` § Le palais |
 | Harris | province de l'Ouest, pays de collines entre le golfe de Solten et le Lys ; ville Hirs ; adjectif : harrissien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Harris (collines de) | petit massif isolé à l'ouest, autour de Hirs, où naît le Quitton | `QUESTIONS.md` (Q35, description, 2026-12-17) |
@@ -74,7 +76,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Jordu | ville de Molen (« Joredu » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Kalifa | continent hors de l'Empire ; au nord vivent les abeilles rouges du miel rouge | `notes/alchemie` |
 | Karane | province de la côte est, porte orientale de l'Empire ; ville Karnic ; adjectif : karanais | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Karnic | ville de Karane (« Karpic » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| Karnic | capitale de Karane, assiégée six mois pendant la conquête (ans 2 à 8) (« Karpic », « Karpik », « Krapic » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Lambrie | ville de Hensten (« Lambire » dans la note et sur la carte) | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Laxe | province de l'Ouest, péninsule tournée vers l'océan Sempitique ; port d'Epicour ; adjectif : laxien | `notes/Empire` |
 | liard | pièce d'argent, 8 deniers (« liar » une fois dans la réponse à Q21 ; « liard » retenu, Q22) | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
@@ -85,6 +87,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | lupin flamboyant | arbuste aux fleurs orangé-jaune à rouge (« lupine » dans la note ; « lupin » retenu, Q29 ; arbuste, Q32) | `notes/alchemie`, `QUESTIONS.md` (Q29, Q32) |
 | Lyra | fleuve entre Ulten et Geberg, qui se jette dans le golfe de Solten | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Lys | grand fleuve de l'ouest, de Geberg et Brakbourg jusqu'à La Trève ; a donné son nom au traité de la Lys ; masculin | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| Lys (traité de la) | traité de l'an 58 par lequel Geberg et Harris entrent dans l'Empire ; « de la Lys » comme dans la note, alors que le fleuve est masculin (Q42) | `notes/Empire` § Histoire |
 | Madour | fleuve du nord-est, frontière avec la Lande de Berry ; finit par des chutes sur la mer Esquissien | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Maillilis | composant (muguet) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Malerne | composant (aubépine) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
@@ -104,12 +107,14 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | piastre | la plus petite pièce de l'Empire, en fer | `QUESTIONS.md` (Q21), `INBOX.md` (2026-12-07) |
 | pied de veuf | champignon très rare au poison mortel ; pousse, dit-on, là où le sang a coulé | `notes/alchemie` |
 | Potensia | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Processions de l'Unification | fêtes de Corante qui commémorent la signature du traité de la Sambre, cœur du culte du premier empereur | `notes/Empire` § 12. Corante |
 | Protecteur (le) | dieu protecteur de l'Est, servi par l'ordre du Protecteur, à Barabante ; son nom n'est pas connu (Q37) | `notes/Empire` § Croyance, `QUESTIONS.md` (Q37) |
 | Quitton | fleuve des collines de Harris à l'océan, limite nord du Tyrol | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Ragte | ville fluviale d'Aren, sur la Sambre, tranquille ; la dernière avant la Tambre | `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Rasbau | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Ruthen | royaume voisin, frontalier de Barabanthe et de Karane | `notes/Empire` § Croyance |
 | Sambre | fleuve, l'artère commerciale de l'Empire : longe Corante, reçoit l'Erlont à Cathare, puis va vers le sud-ouest (≈ 700 km) jusqu'à la baie entre Arfois et Aren ; a donné son nom au traité de la Sambre (fondation de l'Empire, an 0) ; féminin | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| Sambre (traité de la) | traité de fondation de l'Empire, signé en l'an 0 par Corante, Molen et Aren après trois ans de négociation ; élargi en « grand traité de la Sambre » (31), puis « traité de la Sambre-Lys » (58) | `notes/Empire` § Histoire |
 | Sempitique (océan) | océan à l'ouest de l'Empire (« sepitique » une fois dans la note) | `notes/Empire` |
 | Sermocepte | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Silliane | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
@@ -127,6 +132,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Tyrol | province de l'Ouest, tout le sud-ouest sous le Quitton, terres fertiles ; ville Mondrache (« Tyrole », « tyrl » dans la note) ; adjectif : tyrolien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Ulten | province du nord-ouest, ouverte sur le golfe de Solten ; ville Solten ; adjectif : ultènois | `notes/Empire` |
 | Valherbe | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Valerm | ville du centre de Karane, près de la frontière de Barabante, où les armées impériales se rejoignent pendant la conquête | `notes/Empire` § Histoire |
 | Valmon | ville de Brakbourg (« Valmont » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Varbulle | composant (belladone) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Virelle | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |

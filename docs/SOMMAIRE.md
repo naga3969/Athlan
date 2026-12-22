@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.3 — 2026-12-22
+Version : 0.1.4 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -40,14 +40,14 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39) ; la Tambre : Q40 ; les 13 autres provinces : **à faire** (W-2) | `notes/Empire`, description et carte (Q35, Q39) |
 | `villes/cathare.md` | la capitale : deux villes, quartiers, trois îles, trois sœurs, le palais (inspiration seulement) | canon | `notes/Empire` |
 | `croyances.md` | cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar | canon, **incomplet** (Antoine annonce la suite, W-10) | `notes/Empire`, Q37 |
-| `histoire.md` | chronologie | **à faire** (W-4) | `notes/Empire` § Histoire |
+| `histoire.md` | calendrier (an 0 = traité de la Sambre), les cinq empereurs, la Confédération des trois et le secret des trois sœurs, chronologie de −24 à 108, l'entrée de chaque province, ce qui en reste au temps du jeu | canon ; points ouverts en Q42 | `notes/Empire` § Histoire et sections des duchés |
 | `peuples.md` | cultures, apparence, langues | **à faire** (vide) | — |
 | `monnaie.md` | piastre, denier, liard, ob, tournoi | canon | Q21, Q22 |
 | `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve | canon ; 3 composants et 3 plantes *proposés* ; 30 composants **sans ingrédient** (W-9) ; éléments sans usage pour l'instant (Q38) | `notes/alchemie`, tableau des composants |
 | `glossaire.md` | orthographe de référence (≈ 125 noms) | canon, graphies provisoires signalées | toutes |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
-**Ce qui reste dans `notes/Empire` sans être structuré** : le détail des 13 autres duchés (§ 1 à 14 de la note, sauf Geberg : architecture, artisanat, tensions → W-2) ; l'histoire de la création de l'Empire et ses empereurs (→ W-4).
+**Ce qui reste dans `notes/Empire` sans être structuré** : le détail des 13 autres duchés (§ 1 à 14 de la note, sauf Geberg : architecture, artisanat, tensions → W-2) ; rien d'autre (l'histoire est dans `histoire.md`, W-4).
 
 ## 4. Les mécaniques
 

@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.54.0 — 2026-12-22
+Version : 0.55.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -9,6 +9,14 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Le besoin** : chaque PR prend des numéros de décision et de question qui n'arrivent sur `main` qu'à la fusion ; la séance du 2026-12-20 a dû les chercher à la main dans quatre branches (JOURNAL). `tools/numeros.py` lit `main` et chaque branche `claude/*` qui a des commits absents de `main`, et donne les numéros ajoutés par chacune, les doublons et le prochain numéro libre. Il ne lit que git (rien sur le réseau hors `git fetch`) : il ne sait pas si une branche a une PR, il signale seulement celles modifiées il y a moins de deux heures (étape 0).
 - **Doublon trouvé** : D-013 était pris deux fois sur `main` (l'eau, puis les personnages, deux séances du 5 décembre). Rien d'autre ne cite D-013 ; la plus récente devient **D-013 bis** plutôt que de renuméroter tout ce qui suit. L'outil compte « bis » à part.
 - **Remis en cause si** Antoine fusionne assez vite pour que les numéros ne se croisent plus, ou si on préfère des numéros réservés dans la ROADMAP au moment de réserver la branche.
+
+## D-067 — Histoire de l'Empire : la chronologie de la note fait foi, le passage du palais reste écarté (W-4, 2026-12-19)
+- **Pourquoi maintenant** : deux PR attendent une relecture (#53, #54) : limite atteinte (CLAUDE.md § 3), donc tâche indépendante, et la piste W est le premier choix (ROADMAP § W). W-4 ne touche aucun fichier de code et, dans la bible, seulement `histoire.md` (vide) et le glossaire ; W-2 et W-9 auraient retouché `regions.md` et `alchimie.md`, déjà changés par #53.
+- **Ce qui fait foi** : la chronologie de `notes/Empire` § Histoire (dates, empereurs, traités), complétée par les passages d'histoire des sections de chaque duché ; Q36 et Q39 pour Cathare et Garle. Les graphies sont celles du glossaire (Karnic, Barabante…), les variantes de la note y sont notées.
+- **Les empereurs restent sans nom** (« le premier empereur ») : la note n'en donne pas, et les noms du passage sur le palais sont écartés depuis Q36. Rien n'est inventé dans cette fiche : les trous et les écarts sont posés en Q42.
+- **Le secret des trois sœurs** est écrit avec les trois versions (accident, suicide, meurtre) : c'est la matière d'une grande histoire (C-5) et il faut que les dialogues sachent ce que chacun croit.
+- **Ce qui la remettrait en cause** : les réponses à Q42 (année du jeu, noms) ; une nouvelle note d'Antoine sur l'histoire.
+
 
 ## D-066 — Composants et préparations : des fiches à part, le dixième de Ȼ, la préparation dans la clé de pile (M4-5a, 2026-12-19)
 - **Pourquoi maintenant** : une seule PR en attente (#53, qui découpe M4-5) ; M4-5a est sa première étape. Le découpage de #53 est recopié tel quel dans `ROADMAP.md` pour que les deux PR se fusionnent sans heurt (D-065 est pris par #53).

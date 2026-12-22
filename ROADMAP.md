@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.57.0 — 2026-12-22
+Version : 0.58.0 — 2026-12-22
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -292,7 +292,8 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *La situation, le relief et la ville de chacun sont posés par W-7 (description d'Antoine) ; reste le détail de `notes/Empire` § 1 à 14.*
 - [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
   *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
-- [ ] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
+- [x] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).
+  *Fait (PR claude/w4-histoire) : `histoire.md` 0.2.0 (calendrier, cinq empereurs et leurs dates, Confédération des trois et secret des trois sœurs, traité de la Sambre, chronologie de −24 à 108, l'entrée des quatorze provinces, ce qui en reste au temps du jeu, écarts) ; glossaire (traités, Valerm, Processions de l'Unification) ; D-067 ; Q42.*
 - [x] W-5 **Carte d'ensemble** schématique de l'Empire *(proposée, à valider)*.
   *Fait par Antoine : sa carte au crayon (`notes/CarteEmpire.jpg`, 2026-12-17) fait foi ; une version redessinée (pour le jeu : carte du monde, M11) attendra d'en avoir besoin.*
 - [x] W-6 **Grand livre des ingrédients** (`notes/alchemie`, INBOX du 2026-12-07) → `docs/monde/alchimie.md` : chaque ingrédient (milieu, saison, rareté, usages connus) et ses composants par partie, avec leur quantité en Ȼ ; liste des composants et de leurs effets connus ; graphies au glossaire (« Phillipenne » / « philipenne » / « Phillienne », « Hellebord », « Papouilles » sans composants : questions). Prépare C-7a (fiche alchimiste) et les fiches d'objets d'ingrédients.
@@ -307,7 +308,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] W-9 **Invention : des ingrédients pour les composants orphelins** *(séance d'invention)* : 30 composants du tableau n'ont aucun ingrédient (`alchimie.md` § Où on les trouve). Proposer pour chacun une plante, un champignon, une roche ou une partie d'animal, d'abord ceux de Geberg (milieu, saison, rareté, parties, Ȼ), en tenant compte de l'élément ; tout *(proposé)*.
   *Fin : chaque composant a au moins une source proposée ; les ingrédients de Geberg sont distingués des importés ; questions s'il le faut.*
 - [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
-- [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches ; mettre à jour `SOMMAIRE.md`.
+- [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches (renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; la construction de la capitale, que `cathare.md` met « dans l'année qui a suivi la fondation », à reprendre d'après `histoire.md` et Q42) ; mettre à jour `SOMMAIRE.md`.
   *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
 - [x] W-12 **Réponses du 2026-12-18** (Q38, Q39) : éléments et seuils des composants, Indurnette ; Cathare, Garle, graphies (Lambrie, Haudon, Mondrache), Nebour, Ragte, monts de Talem → `alchimie.md`, `alchimiste.md`, `regions.md`, `cathare.md`, glossaire.
   *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
