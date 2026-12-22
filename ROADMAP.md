@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.55.0 — 2026-12-18
+Version : 0.56.0 — 2026-12-22
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -308,6 +308,8 @@ Petites tâches sans lien avec les PR en attente : on les prend quand plus de de
 - [x] O-2 **Test instable du feu** : `test_interieur_auberge :: test_lumiere_des_fenetres_et_du_feu` échoue parfois (« le feu vacille », JOURNAL du 2026-12-07) ; le rendre sûr.
   *Fin : le test passe vingt fois de suite.*
   *Fait (PR claude/o1-outils-tests) : cause trouvée — `frames(n)` attend des pas de physique, et après une image lente plusieurs s'enchaînent sans `_process`, où le feu vacille ; `TestCase.idle_frames(n)` (images) employé par ce test ; vingt passages de suite, deux à la fois pour charger la machine ; D-060.*
+- [ ] O-3 **Numéros libres** *(en cours, claude/o3-numeros-libres)* : un outil qui lit `main` et les branches `claude/*` non fusionnées et donne le prochain numéro libre de décision (D-…) et de question (Q…), les numéros pris par chaque branche, et les doublons (un même numéro pris par deux branches). Piège relevé au JOURNAL du 2026-12-20 : avec quatre PR ouvertes, D-065 à D-068 et Q40 à Q43 étaient déjà pris sans être sur `main`.
+  *Fin : `tools/numeros.py` donne les bons numéros sur l'état actuel du dépôt (cinq PR ouvertes) ; un doublon fabriqué est signalé ; CLAUDE.md dit quand l'employer.*
 
 ## Plus tard (non planifié)
 
