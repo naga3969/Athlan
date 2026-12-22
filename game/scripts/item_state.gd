@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name ItemState
 extends RefCounted
 ## Objets à état (M4-3, `docs/mecaniques/botanique.md` § 4 et § 5, D-062) : une plante cueillie a
@@ -35,9 +35,13 @@ const AGE_OUT := 2
 const AGE_IN_HERB_BAG := 1
 
 
-## Identifiant d'objet d'une clé de pile (« muguet_fleur@55:f3 » → « muguet_fleur »).
+## Identifiant d'objet d'une clé de pile (« muguet_fleur@55:f3 » → « muguet_fleur ») ; une
+## préparation (M4-5a) porte ses composants après « # » (« pate#varbulle=10+phillipenne=3 », `Alchemy`).
 static func base(key: String) -> String:
 	var i := key.find("@")
+	var j := key.find("#")
+	if j >= 0 and (i < 0 or j < i):
+		i = j
 	return key if i < 0 else key.substr(0, i)
 
 
@@ -194,5 +198,7 @@ static func sort_keys(keys: Array) -> Array:
 			return fa < fb
 		if sa["quality"] != sb["quality"]:
 			return sa["quality"] > sb["quality"]
-		return sa["age"] < sb["age"])
+		if sa["age"] != sb["age"]:
+			return sa["age"] < sb["age"]
+		return a < b)  # préparations d'un même type (M4-5a) : ordre stable
 	return out

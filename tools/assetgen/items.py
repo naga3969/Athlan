@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.5.0
+"""assetgen.items — version 0.6.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -234,6 +234,48 @@ ICONS = {
         ".pPPPPPPPPPqq",
         ".pPPPPPPPPqqq",
         "..qqqqqqqqqq",
+    ],
+    # --- préparations (M4-5a) : pot de pâte, fiole de teinture, fiole d'extrait
+    "pate": [
+        "",
+        "",
+        "",
+        "",
+        ".....gGgG",
+        "...gGHGGHGg",
+        "..WGHGGGHGGW",
+        "..wWWWWWWWWd",
+        "..wwWWWWWWdd",
+        "...wWWWWWWd",
+        "....dddddd",
+    ],
+    "teinture": [
+        "",
+        "......tt",
+        "......TT",
+        ".....8888",
+        "......88",
+        ".....8gg8",
+        "....8gGgg8",
+        "...8gGgggG8",
+        "...8ggggGG8",
+        "...8gggGGG8",
+        "....8GGGG8",
+        ".....8888",
+    ],
+    "extrait": [
+        "",
+        ".......t",
+        ".......T",
+        "......888",
+        ".......8",
+        ".......8",
+        "......8U8",
+        ".....8UUu8",
+        ".....8Uuu8",
+        ".....8uuu8",
+        ".....8uuu8",
+        "......888",
     ],
     "gants": [
         "",

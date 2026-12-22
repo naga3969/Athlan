@@ -1,6 +1,6 @@
 # Écrire une fiche d'objet
 
-Version : 0.3.0 — 2026-12-12
+Version : 0.4.0 — 2026-12-19
 
 Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et dans chaque fichier une petite fiche par objet. Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -13,6 +13,7 @@ Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et d
 | `vetements.txt` | Vêtements | chaperon |
 | `nourriture.txt` | Nourriture | pain, fromage, truite |
 | `ingredients.txt` | Ingrédients | plantes, parties d'animaux |
+| `preparations.txt` | Préparations | pâte, teinture, extrait (M4-5a) |
 | `matieres.txt` | Matières | bois, cuir, laine, minerai |
 | `objets.txt` | Objets | chandelle, corde, clé, sac à herbes |
 | `quete.txt` | Quête | ne se jette pas, ne se vend pas |
@@ -41,6 +42,7 @@ Elle tient au corps toute une journée de marche.
 | `emplacement : main` | Facultatif (M3-2). Où l'objet s'équipe : `main`, `autre_main`, `tete`, `corps`, `pieds`, ou `sac` (un sac spécialisé, porté à la ceinture ou en bandoulière). Sans ce champ, l'objet ne s'équipe pas. Une lumière (`types : lumiere`) tenue dans l'autre main éclaire la nuit. |
 | `accepte : plante` | Pour un sac seulement (`emplacement : sac`), **obligatoire** : le type d'objet qu'il prend (un seul). |
 | `contenance : 3` | Pour un sac seulement, **obligatoire** : ce qu'il contient au plus, en kg de poids réel. |
+| `composants : varbulle 1 · phillipenne 0,25` | Facultatif (M4-5a). Les composants de l'objet et leur concentration en Ȼ, recopiés du grand livre (`docs/monde/alchimie.md`), séparés par `·` ou `;`. L'identifiant est celui de `game/alchimie/composants.txt` ; un composant inconnu fait échouer les tests. La qualité de cueillette multiplie ces concentrations. |
 | `compte : 1/2` | Pour un sac seulement, **obligatoire** : la part du poids de son contenu qui compte dans la charge (Q23 : `1/2` pour un sac ordinaire, `1/3` pour un beau sac). |
 | toute autre ligne | La **description**, celle qu'on lit en examinant l'objet. **Obligatoire.** Plusieurs lignes se mettent bout à bout. |
 | `# …` | Commentaire (ignoré). |
@@ -74,6 +76,10 @@ Une petite besace de toile cirée…
 
 Un objet du type accepté va tout seul dans le sac tant qu'il reste de la place, sinon dans le sac principal ; un objet d'un autre type n'y entre pas.
 
+## Les préparations
+
+Une pâte, une teinture, un extrait n'ont pas de composants dans leur fiche : chaque exemplaire porte les siens dans sa **clé de pile**, en dixièmes de Ȼ, du plus concentré au moins concentré : `pate#varbulle=9+phillipenne=2` (Varbulle Ȼ 0,9, Phillipenne Ȼ 0,2). C'est cette clé qu'on écrit dans un coffre ou un `--give` de capture. Deux préparations égales s'empilent ; un exemplaire = une dose.
+
 ## Pas encore lu
 
-La qualité, les composants et leur concentration (alchimie), la fraîcheur, l'usure viendront avec les métiers (C-7, M4) : de nouveaux champs s'ajouteront à la fiche.
+L'usure viendra avec les métiers (C-7, M4) : de nouveaux champs s'ajouteront à la fiche. La qualité et la fraîcheur sont dans la clé de pile (M4-3).
