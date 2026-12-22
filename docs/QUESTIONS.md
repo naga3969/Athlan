@@ -1,10 +1,18 @@
 # Questions ouvertes
 
-Version : 0.31.0 — 2026-12-22
+Version : 0.32.0 — 2026-12-22
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q43 — Les ingrédients inventés pour les trente composants orphelins
+La séance d'invention W-9 propose trente-trois ingrédients, au moins un par composant qui n'en avait pas (`docs/monde/ingredients-proposes.md`, tableau en tête) : surtout des plantes, champignons, roches et bêtes de Geberg aux noms vrais (airelle, serpolet, ortie, prêle, coprin, fourmis rousses…), et trois importés (plume d'alcyon, kalfé, ambre gris).
+- Tu les valides **en bloc**, ou tu barres ceux qui ne te vont pas (je les retire ou les remplace) ?
+- J'ai donné des composants à tes noms encore vides : l'**hellebord** (Tacitine, acide Salemique, Lumini), les **papouilles** (Elaman : l'eau de leurs feuilles est toujours claire), le **grès d'Épard** (Féruline), la **plume d'alcyon** (Caeli). Ça te va ?
+- La **grenouille jardinier** comme source (on recueille son mucus collant sans la tuer) : oui ou non ?
+- Où est **Épard** (province, montagne, village) ?
+*Bloque : rien. Les ingrédients ne seront posés sur la carte ou dessinés qu'une fois validés ; M4-5 n'en a pas besoin (l'airelle donnerait la Virelle de M4-5c).*
 
 ### Q41 — Le héros connaît-il déjà des composants ?
 Les préparations montrent en clair les composants connus, les autres en « ? » (M4-5a). J'ai mis **aucun composant connu au départ** : c'est l'analyse, à la table de l'Aberu (M4-5d), qui les fera découvrir. Mais le héros reconnaît déjà l'arnica et le millepertuis, « cueillis en route » : sait-il aussi ce qu'il y a dedans (Arnide, Meloune, Pertuisine) ? Ou est-il un pur débutant en alchimie ?

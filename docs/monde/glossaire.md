@@ -1,22 +1,22 @@
 # Glossaire
 
-Version : 0.13.0 — 2026-12-22
+Version : 0.14.0 — 2026-12-22
 
 Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
 | Nom | Nature | Source |
 |---|---|---|
 | Aberu (l') | l'auberge de départ, « l'auberge de l'Aberu » ; ancien mot savoyard pour l'abreuvoir | `INBOX.md` (Q6), `QUESTIONS.md` (Q7), 2026-12-05 |
-| Acide Deratique | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Acide glanique | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Acide Salemique | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Albina | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Acide Deratique | composant ; source *(proposée)* : euphorbe des pierriers (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Acide glanique | composant ; source *(proposée)* : gland du chêne des vallées (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Acide Salemique | composant ; source *(proposée)* : fourmis rousses, racine d'hellebord (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Albina | composant ; source *(proposée)* : écorce de bouleau blanc (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Alcyne | composant (muguet) ; à ne pas confondre avec l'alcyon | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | alcyon | oiseau très rare des côtes et de la mer, qui niche sur la mer ; sa plume n'a pas encore de composant (le Lumel était une erreur, Q32) | `notes/alchemie`, `QUESTIONS.md` (Q32) |
 | Amérine | composant *(proposé)* (gentiane) | `docs/monde/alchimie.md` |
 | Ancien (l') | dieu dont le culte domine le Centre-Nord (dont Geberg) ; disparu depuis plus d'un siècle, son domaine a été fermé (Q37) | `notes/Empire` § Croyance, `QUESTIONS.md` (Q37) |
-| Archistite | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Areltan | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Archistite | composant ; source *(proposée)* : miel de montagne (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Areltan | composant ; source *(proposée)* : étoile d'argent (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Aren | province du sud-est, la plus vaste, coupée par le massif du Sud, bordée au sud par les monts de Talem ; villes Haudon et Ragte ; adjectif : arenois | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
 | Arenteral | ville d'Atyre (« Arenterol » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Arfois | province du Centre, péninsule méridionale entre le Lys et la Sambre, sur la mer de La Trève ; ville Colchaux ; adjectif : arfoisien | `notes/Empire` |
@@ -24,42 +24,44 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Astaire | une des trois sœurs du premier empereur, versée dans les arts martiaux ; donne son nom à la plus grande île de Cathare | `notes/Empire` § Histoire |
 | Atyre | province du Centre, plaine entre Hensten et la Sambre ; ville Arenteral ; adjectif : atyrien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | aubépine | arbre très fragile et rare ; source du Lumel | `notes/alchemie` |
-| Aurisalt | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Aurisalt | composant ; source *(proposée)* : sel blond (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | baie de Haudon | baie de la côte est d'Aren, protégée par une presqu'île en crochet | `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
 | Barabante | province du nord-est, le long du Madour, épicentre du culte du Protecteur ; ville Herbatie (« Barabanthe », « barbante » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Baremis | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Baremis | composant ; source *(proposée)* : truite de verre (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Belara | composant (miel rouge) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | belladone | plante toxique des lisières humides | `notes/alchemie` |
 | Berry (Lande de) | pays voisin au nord-est, au-delà du Madour | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Brakbourg | province du Centre, entre le Lys et l'Erlont, adossée aux montagnes ; ville Valmon ; adjectif : brakbourgeois | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | bruyère de Fernouille | bruyère aux fleurs bleu très foncé ; Fernouille est un nom propre (Q29) | `notes/alchemie`, `QUESTIONS.md` (Q29) |
-| Caeli | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Caldrine | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Caeli | composant ; source *(proposée)* : plume d'alcyon, linaigrette (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Caldrine | composant ; source *(proposée)* : résine d'arolle (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Cathare | capitale de l'Empire, à la confluence de l'Erlont et de la Sambre ; réunit l'ancienne Cathare (rive ouest) et Melay (rive est) ; jadis en Corante, aujourd'hui territoire administratif indépendant de tout duché (Q39) ; adjectif de l'Empire : catharin | `notes/Empire` § La capitale, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Catiar | divinité priée à Crest-Ogel, avec Suma (Q37) | `QUESTIONS.md` (Q37) |
 | chaîne du Nord | la grande chaîne au nord de l'Empire, colonne vertébrale du continent (les montagnes Moyard) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | cités-États | regroupement de cités et de leur territoire, au sud d'Aren, de l'autre côté des monts de Talem ; culture proche de celle d'Arfois | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
-| Cholome | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Cladone | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Cholome | composant ; source *(proposée)* : soufre jaune (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Cladone | composant ; source *(proposée)* : cladonie des rennes (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Colchaux | capitale d'Arfois | `notes/Empire` |
 | Confédération des trois | l'union de Corante, Molen et Aren avant le traité de la Sambre, d'où est né l'Empire (`histoire.md`) | `notes/Empire` § Histoire, § 9. Molen |
 | Corante | province de l'Est, cœur politique de l'Empire, au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien ; berceau du premier empereur ; capitale Garle depuis que Cathare lui a été prise (Q39) ; adjectif : corantien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Crest-Ogel | le village à l'est de l'auberge (graphie retenue, Q7) | `INBOX.md` (Q6, 2026-12-05) |
-| Débrumel | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Débrumel | composant ; source *(proposée)* : serpolet, kalfé (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | denier | pièce de bronze, 16 piastres ; le prix d'un repas | `QUESTIONS.md` (Q21, 2026-12-07) |
-| Elaman | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Elaman | composant ; source *(proposée)* : papouilles (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Empire catharin | l'empire où se déroule le jeu | `notes/Empire` |
 | Épard | lieu, qui donne son nom au grès d'Épard (Q29) | `QUESTIONS.md` (Q29) |
 | Epharimine | composant (pied de veuf) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Epicour | capitale de Laxe | `notes/Empire` |
 | Erlont | fleuve entre Brakbourg et Molen, qui rejoint la Sambre à Cathare | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Esquissien (mer) | mer à l'est de l'Empire (« esquissiene » dans la note, « Esquissienne » retenu avant la description) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| étoile d'argent | *(proposé)* fleur laineuse des hautes pentes de Geberg, très rare ; source de l'Areltan | `docs/monde/ingredients-proposes.md` (W-9) |
 | Falaine | une des trois sœurs du premier empereur, négociante ; donne son nom à l'île centrale de Cathare | `notes/Empire` § Histoire |
-| Féruline | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Féruline | composant ; source *(proposée)* : grès d'Épard (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | forelle à tête bleue | champignon des clairières, prés et lisières (Q29) | `notes/alchemie`, `QUESTIONS.md` (Q29) |
 | Gardiens des Eaux | gardiens des lacs et sources sacrés de Geberg | `notes/Empire` § 5 |
 | Garle | capitale de Corante, sur le littoral de la mer Esquissien, près de la frontière d'Aren | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Geberg | province de l'Empire, piémont entre la Lyra et le Lys ; zone de départ ; ville Hauss ; adjectif : gebergeois | `notes/Empire` § 5, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| grenouille jardinier | grenouille en symbiose avec les papouilles ; *(proposé)* son mucus donne de la Viscidite | `notes/alchemie`, `docs/monde/ingredients-proposes.md` (W-9) |
 | grès d'Épard | roche, d'Épard | `notes/alchemie`, `QUESTIONS.md` (Q29) |
 | grand traité de la Sambre | le traité de la Sambre élargi en l'an 31 à Brakbourg, Hensten et Atyre (confédération de Brakbourg) ; devient le traité de la Sambre-Lys en 58 | `notes/Empire` § Histoire |
 | Griffe pourpre (la) | l'élite de la Garde impériale (« la griffe Pourpres » dans la note, Q36) | `notes/Empire` § Le palais |
@@ -74,16 +76,17 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Ignias | composant (lupin flamboyant) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Indurnette | composant (lupin flamboyant), explosif (« Indurenette » dans le tableau des composants ; graphie confirmée, Q38) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Jordu | ville de Molen (« Joredu » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| kalfé | *(proposé)* graine du Kalifa, grillée et infusée ; source de Débrumel et d'Ignias | `docs/monde/ingredients-proposes.md` (W-9) |
 | Kalifa | continent hors de l'Empire ; au nord vivent les abeilles rouges du miel rouge | `notes/alchemie` |
 | Karane | province de la côte est, porte orientale de l'Empire ; ville Karnic ; adjectif : karanais | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Karnic | capitale de Karane, assiégée six mois pendant la conquête (ans 2 à 8) (« Karpic », « Karpik », « Krapic » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Lambrie | ville de Hensten (« Lambire » dans la note et sur la carte) | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Laxe | province de l'Ouest, péninsule tournée vers l'océan Sempitique ; port d'Epicour ; adjectif : laxien | `notes/Empire` |
 | liard | pièce d'argent, 8 deniers (« liar » une fois dans la réponse à Q21 ; « liard » retenu, Q22) | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
-| Libron | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Livé | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Libron | composant ; source *(proposée)* : vesse-de-loup (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Livé | composant ; source *(proposée)* : menthe des ruisseaux (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Lumel | composant (aubépine seulement, Q32) ; à Ȼ 1, téléporte là où la substance a été créée | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
-| Lumini | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Lumini | composant ; source *(proposée)* : ver luisant, fleur d'hellebord (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | lupin flamboyant | arbuste aux fleurs orangé-jaune à rouge (« lupine » dans la note ; « lupin » retenu, Q29 ; arbuste, Q32) | `notes/alchemie`, `QUESTIONS.md` (Q29, Q32) |
 | Lyra | fleuve entre Ulten et Geberg, qui se jette dans le golfe de Solten | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Lys | grand fleuve de l'ouest, de Geberg et Brakbourg jusqu'à La Trève ; a donné son nom au traité de la Lys ; masculin | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
@@ -99,44 +102,45 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Moyard | la chaîne du Nord, frontière nord de l'Empire ; aussi un peuple et ses traditions | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | ob | pièce d'or, 16 liards ; un salaire de paysan ; pluriel « obs » | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
 | Nebour | ville d'une petite royauté hors de l'Empire, au nord-ouest, au-delà d'Ulten, entre la mer et les montagnes ; la tour de Nebour ; ses vallées et son col ouvrent un passage vers d'autres contrées ; sous la menace de l'Empire (« Melbour » : mauvaise lecture de la carte) | `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
-| Obscuranti | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Obscuranti | composant ; source *(proposée)* : coprin encreur (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Ombline | une des trois sœurs du premier empereur, régente de Molen ; donne son nom à la plus petite île de Cathare | `notes/Empire` § Histoire |
 | papouilles | plante à feuilles en bassins, en symbiose avec la grenouille « jardinier » | `notes/alchemie` |
 | Pertuisine | composant *(proposé)* (millepertuis) | `docs/monde/alchimie.md` |
 | Phillipenne | composant (aubépine, belladone), poison lent ; un seul composant, aussi écrit « Philipenne », « Phillienne » et « philipenne » (Q29) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx`, `QUESTIONS.md` (Q29) |
 | piastre | la plus petite pièce de l'Empire, en fer | `QUESTIONS.md` (Q21), `INBOX.md` (2026-12-07) |
 | pied de veuf | champignon très rare au poison mortel ; pousse, dit-on, là où le sang a coulé | `notes/alchemie` |
-| Potensia | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Potensia | composant ; source *(proposée)* : velours du bois de cerf (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Processions de l'Unification | fêtes de Corante qui commémorent la signature du traité de la Sambre, cœur du culte du premier empereur | `notes/Empire` § 12. Corante |
 | Protecteur (le) | dieu protecteur de l'Est, servi par l'ordre du Protecteur, à Barabante ; son nom n'est pas connu (Q37) | `notes/Empire` § Croyance, `QUESTIONS.md` (Q37) |
 | Quitton | fleuve des collines de Harris à l'océan, limite nord du Tyrol | `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Ragte | ville fluviale d'Aren, sur la Sambre, tranquille ; la dernière avant la Tambre | `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
-| Rasbau | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Rasbau | composant ; source *(proposée)* : brou de noix (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Ruthen | royaume voisin, frontalier de Barabanthe et de Karane | `notes/Empire` § Croyance |
 | Sambre | fleuve, l'artère commerciale de l'Empire : longe Corante, reçoit l'Erlont à Cathare, puis va vers le sud-ouest (≈ 700 km) jusqu'à la baie entre Arfois et Aren ; a donné son nom au traité de la Sambre (fondation de l'Empire, an 0) ; féminin | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Sambre (traité de la) | traité de fondation de l'Empire, signé en l'an 0 par Corante, Molen et Aren après trois ans de négociation ; élargi en « grand traité de la Sambre » (31), puis « traité de la Sambre-Lys » (58) | `notes/Empire` § Histoire |
 | Sempitique (océan) | océan à l'ouest de l'Empire (« sepitique » une fois dans la note) | `notes/Empire` |
-| Sermocepte | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Silliane | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Sermocepte | composant ; source *(proposée)* : genévrier (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Silliane | composant ; source *(proposée)* : fleur de tilleul (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Soladune | composant (aubépine) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Solten | capitale d'Ulten | `notes/Empire` |
 | Solten (golfe de) | golfe profond entre Ulten et Harris, avec un îlot à son entrée ; la Lyra s'y jette | `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Spesentine | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Spesentine | composant ; source *(proposée)* : ophrys mouche (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Suma | dieu des monts ; à Crest-Ogel, on est plus proche de lui que de l'Ancien (Q37) | `QUESTIONS.md` (Q37) |
 | Suterne | composant (forelle à tête bleue) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
-| Tacitine | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Tacitine | composant ; source *(proposée)* : racine d'hellebord (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Talem (monts de) | montagnes au sud d'Aren, avant les cités-États (« Talemn » une fois dans la réponse) | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Tambre | territoire au sud d'Aren, où l'on entre après Ragte ; nature à préciser (Q40) | `QUESTIONS.md` (Q39, 2026-12-18) |
 | tournoi | grosse pièce d'or et d'obsidienne noire, 8 obs ; le prix d'un attelage ; pluriel « tournois » | `QUESTIONS.md` (Q21, Q22), `INBOX.md` (2026-12-07) |
 | Trève (La) | mer au sud de l'Empire, « mer de La Trève » (« trêve » une fois dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| truite de verre | *(proposé)* petite truite translucide des torrents de Geberg ; ses écailles donnent le Baremis | `docs/monde/ingredients-proposes.md` (W-9) |
 | Tyrol | province de l'Ouest, tout le sud-ouest sous le Quitton, terres fertiles ; ville Mondrache (« Tyrole », « tyrl » dans la note) ; adjectif : tyrolien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Ulten | province du nord-ouest, ouverte sur le golfe de Solten ; ville Solten ; adjectif : ultènois | `notes/Empire` |
-| Valherbe | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Valherbe | composant ; source *(proposée)* : prêle des torrents (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Valerm | ville du centre de Karane, près de la frontière de Barabante, où les armées impériales se rejoignent pendant la conquête | `notes/Empire` § Histoire |
 | Valmon | ville de Brakbourg (« Valmont » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Varbulle | composant (belladone) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
-| Virelle | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Virganilon | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Viscidite | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Yenouki | composant, sans ingrédient connu (`docs/monde/alchimie.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Virelle | composant ; source *(proposée)* : airelle (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Virganilon | composant ; source *(proposée)* : ortie (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Viscidite | composant ; source *(proposée)* : gui, mucus de grenouille jardinier (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
+| Yenouki | composant ; source *(proposée)* : ambre gris (`docs/monde/ingredients-proposes.md`) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Ȼ | unité de **concentration** d'un composant (« Soladune Ȼ 1 ») (Q30) | `notes/alchemie`, `QUESTIONS.md` (Q30) |

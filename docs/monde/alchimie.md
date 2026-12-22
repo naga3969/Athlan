@@ -1,6 +1,6 @@
 # Le grand livre des ingrédients
 
-Version : 0.3.1 — 2026-12-19
+Version : 0.4.0 — 2026-12-22
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ; ce que j'en déduis ou ajoute est marqué *(proposé)*.
 Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17).
@@ -193,7 +193,7 @@ Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un débu
 
 ### Où on les trouve
 
-Treize des quarante-trois composants du tableau ont déjà un ingrédient (les fiches plus haut) : Alcyne, Belara, Epharimine, Ignias, Indurnette, Lumel, Maillilis, Malerne, Meloune, Phillipenne, Soladune, Suterne, Varbulle. Les **trente autres n'ont pas encore d'ingrédient** : c'est la matière d'une séance d'invention (W-9, `ROADMAP.md`), qui leur proposera des plantes, des roches ou des parties d'animaux.
+Treize des quarante-trois composants du tableau ont déjà un ingrédient (les fiches plus haut) : Alcyne, Belara, Epharimine, Ignias, Indurnette, Lumel, Maillilis, Malerne, Meloune, Phillipenne, Soladune, Suterne, Varbulle. Les **trente autres n'avaient pas d'ingrédient** : la séance d'invention W-9 leur en propose au moins un chacun (trente-trois ingrédients, dont trente de Geberg), dans une fiche à part, **`ingredients-proposes.md`**, tout entière *(proposée)* ; ce qu'Antoine en valide passera ici (Q43).
 
 | Composant | Où on le trouve |
 |---|---|
@@ -211,6 +211,7 @@ Treize des quarante-trois composants du tableau ont déjà un ingrédient (les f
 | Suterne | forelle à tête bleue (tout, Ȼ 1) |
 | Varbulle | belladone (fruit Ȼ 1, racine Ȼ 1) |
 | Amérine, Arnide, Pertuisine *(proposés)* | gentiane, arnica, millepertuis (§ Ingrédients proposés) |
+| les trente autres *(proposés, W-9)* | `ingredients-proposes.md` § Les trente composants et leurs sources |
 
 **Ce que le tableau change aux ingrédients** : la belladone tue par sa **Phillipenne** (mort lente, deux à trois jours) et fait voir la nuit par sa **Varbulle** ; l'aubépine, à cause de sa Phillipenne, est elle aussi un peu toxique ; le muguet ne soigne qu'une fois son Alcyne concentrée (seuil Ȼ 2,3, la feuille en a Ȼ 1). Les effets que j'avais déduits (fiche du 2026-12-11) sont remplacés par ceux du tableau.
 
