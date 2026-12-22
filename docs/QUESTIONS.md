@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.30.0 — 2026-12-22
+Version : 0.31.0 — 2026-12-22
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 

@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.53.0 — 2026-12-22
+Version : 0.54.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
