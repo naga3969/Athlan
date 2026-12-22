@@ -1,6 +1,6 @@
 # Régions
 
-Version : 0.5.0 — 2026-12-18
+Version : 0.6.0 — 2026-12-19
 
 Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés seront détaillés avec la tâche W-2 de `ROADMAP.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
 
@@ -34,10 +34,14 @@ Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note)
 **Côtes et mers.**
 - Sur l'océan Sempitique, la côte ouest est très découpée. Le **golfe de Solten** s'enfonce profondément entre Ulten et Harris, avec un îlot à son entrée. La **péninsule de Laxe** s'avance vers le large, avec le port d'**Epicour** sur sa façade.
 - Sur La Trève, trois avancées de terre se suivent : la **péninsule du Tyrol** au sud-ouest, celle d'**Arfois** au centre et la **grande péninsule d'Aren** au sud-est. La Sambre se jette dans la baie entre les deux dernières.
-- Sur la mer Esquissien, la côte d'Aren finit par une **presqu'île en crochet** qui protège la **baie de Hauden**. La côte remonte ensuite vers le nord par Garle et Karane jusqu'à l'embouchure du Madour.
+- Sur la mer Esquissien, la côte d'Aren finit par une **presqu'île en crochet** qui protège la **baie de Haudon**. La côte remonte ensuite vers le nord par Garle (en Corante, au bout de son corridor) et Karane jusqu'à l'embouchure du Madour.
+
+**Au sud** : les **monts de Talem** bordent Aren au sud ; de l'autre côté se trouvent les **cités-États**, « un regroupement de cités et leur territoire » (Antoine, Q39). La note met aussi La Trève au sud de l'Empire. Au sud d'Aren s'étend la **Tambre**, un territoire où l'on entre en quittant Ragte (Q39) ; son lien avec les cités-États et avec le massif du Sud n'est pas dit (Q40).
 
 **Voisins nommés** : la **Lande de Berry** (au nord-est, au-delà du Madour) ; les **Moyard** (au nord, un peuple dont les croyances et les légendes débordent sur Geberg et Brakbourg) ; le **royaume de Ruthen** (frontalier de Barabante et de Karane) ; des **royaumes du Nord** ; des **cités-États** (dont la culture est proche de celle d'Arfois) ; et, hors de l'Empire, le continent de **Kalifa** (`notes/alchemie`).
-**Sur la carte seulement** : **Melbour** (?), un point au nord-ouest, sur la côte, au-delà d'Ulten ; **Ragte**, un point en Aren, au bord de la Sambre, au pied du massif du Sud (lectures du crayon à confirmer, Q39).
+**Deux lieux de la carte** (Antoine, Q39) :
+- **Nebour**, au nord-ouest, sur la côte, au-delà d'Ulten : la ville d'une **petite royauté** coincée entre la mer et les montagnes, hors de l'Empire. Elle a la fameuse **tour de Nebour**, et ses vallées et son col ouvrent un passage vers les autres contrées. Le pays est petit, mais sa position stratégique le rend important, et il vit **sous la menace de l'Empire**. (Le nom du royaume n'est pas dit.)
+- **Ragte**, en Aren, au bord de la Sambre : une **ville fluviale** relativement tranquille, la dernière du duché avant d'entrer en Tambre, au sud.
 
 ### Les quatorze provinces (duchés)
 
@@ -48,23 +52,24 @@ Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et l
 | **L'Ouest océanique** | Ulten | nord-ouest, ouverte sur le golfe | Solten |
 | | Harris | pays de collines entre le golfe et le Lys | Hirs |
 | | Laxe | péninsule tournée vers l'océan | Epicour |
-| | Tyrol | tout le sud-ouest, sous le Quitton, jusqu'à la péninsule de La Trève | Mondrach |
+| | Tyrol | tout le sud-ouest, sous le Quitton, jusqu'à la péninsule de La Trève | Mondrache |
 | **Le Centre** | **Geberg** (zone de départ) | piémont montagneux entre la Lyra et le Lys | Hauss |
 | | Hensten | plaine de la rive est du Lys | Lambrie |
 | | Brakbourg | grande province entre le Lys et l'Erlont, adossée aux montagnes | Valmon |
 | | Atyre | plaine entre Hensten et la Sambre | Arenteral |
 | | Arfois | péninsule méridionale entre le Lys et la Sambre | Colchaux |
 | **L'Est** | Molen | petite province entre l'Erlont et la Sambre | Jordu |
-| | Corante | cœur politique de l'Empire, au bord de la Sambre | **Cathare**, la capitale, à la confluence |
-| | Aren | la plus vaste, au sud-est, coupée par le massif du Sud | Hauden, et Garle sur la côte est |
+| | Corante | cœur politique de l'Empire, au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien | Garle, sur la côte, près de la frontière d'Aren |
+| | Aren | la plus vaste, au sud-est, coupée par le massif du Sud | Haudon ; Ragte sur la Sambre |
+| *(hors duché)* | **Cathare** | territoire impérial à la confluence de l'Erlont et de la Sambre, pris jadis à Corante | **Cathare**, la capitale |
 | | Barabante | nord-est, le long du Madour | Herbatie |
 | | Karane | côte est | Karnic |
 
-**Ce qui change par rapport à `notes/Empire`** (la description fait foi ; à confirmer en Q39) :
-- **Graphies** : Tyrol (note : Tyrole), Barabante (Barabanthe), mer Esquissien (Esquissienne), Mondrach (Mondarche ; la carte semble dire « Montarch »), Lambrie (Lambire, comme la carte), Arenteral (Arenterol), Valmon (Valmont), Jordu (Joredu), Hauden (Hautdon ; la carte dit « Haudon »), Karnic (Karpic).
-- **Cathare** : la note en faisait un petit territoire qui n'appartient à aucun duché, entre Molen, Corante et Aren ; la description la met **en Corante**, comme ville de la province.
-- **Garle** : la note en faisait la capitale de Corante (depuis que Cathare lui a été prise) ; la description la met **en Aren**, sur la côte est, et la carte l'entoure d'une petite frontière à elle, entre Corante, Aren et Karane.
-- **Les monts de Talem**, que la note mettait au sud, ne sont ni dans la description ni sur la carte ; au sud, il y a le **massif du Sud** (en Aren).
+**Écarts entre la note, la description et la carte, tranchés par Antoine** (Q39, 2026-12-18) :
+- **Graphies** : Tyrol (note : Tyrole), Barabante (Barabanthe), mer Esquissien (Esquissienne), **Mondrache** (note : Mondarche ; description : Mondrach), **Lambrie** (note et carte : Lambire), Arenteral (Arenterol), Valmon (Valmont), Jordu (Joredu), **Haudon** (note : Hautdon ; description : Hauden), Karnic (Karpic).
+- **Cathare** : historiquement en Corante ; à la fondation de la capitale, la ville et un petit territoire alentour sont devenus un **territoire administratif indépendant de tout duché**, toujours rattaché à l'Empire. La note avait raison.
+- **Garle** est bien la **capitale de Corante** (depuis que Cathare lui a été prise) : sur le littoral de la mer Esquissien, près de la frontière d'Aren, mais en Corante (le corridor de la note). La description avait été mal lue.
+- **Les monts de Talem** sont les montagnes au sud d'Aren, avant les cités-États (§ Territoire, « Au sud »).
 - **Harris** : la note le disait « au sud de Geberg » ; la carte le met au sud-ouest, entre le golfe et le Lys : pas de contradiction.
 
 ### Organisation

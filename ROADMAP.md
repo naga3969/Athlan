@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.55.0 — 2026-12-18
+Version : 0.56.0 — 2026-12-19
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -231,7 +231,18 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 - [x] M4-4 **Plantes rares** (fiche § 1 et § 4) : l'**aubépine** au-dessus de la gorge du torrent (un arbre, dessin à part) et le **pied de veuf** caché ; **repérer** (Botanique + Perception) : pas d'invite tant que la plante rare n'est pas repérée ; les **gants** pour le pied de veuf.
   *Fin : tests (plante rare invisible à l'invite puis repérée) ; captures de l'aubépine.*
   *Fait (PR claude/m4-plantes-rares) : champ `rare` des fiches d'espèces (aubépine 1, pied de veuf 2) ; `Botany.spot_chance` / `try_spot` (30 + Perception 0 − 10 × rareté) ; `Plant` cachée sans invite, essai à moins de 4 cases puis toutes les demi-heures de jeu, annonce « Trouvaille », fait `repere:<espèce>` ; repérage sauvegardé (`Plants`, clé `_reperees`) ; aubépine (arbre de 60 × 66, fleurs et premiers fruits, cueillie : feuillage seul) en 76,7 au pied de la falaise à la sortie de la gorge ; fleurs, feuilles et cenelles d'aubépine ; **gants de cuir** (coffre du palefrenier) qui rendent sûr le pied de veuf ; option de capture `--spot` ; palette 0.16.0 ; 6 tests (199) ; D-063. Reste pour plus tard : la Perception et la compétence réelles (C-1) ; un risque réel sans gants (blessures, C-4) ; une plante rare à l'écart d'un sentier, à trouver en fouillant (M8).*
-- [ ] M4-5 **Alchimie simple** (fiche validée ; Q33 répondue et seuils du tableau des composants, W-7) : trousse, premiers gestes et préparations, grimoire ; à découper d'abord (`alchimiste.md` § Ce que M4 en tirerait).
+- [ ] M4-5 **Alchimie simple** (fiche validée ; Q33 répondue et seuils du tableau des composants, W-7) : trousse, premiers gestes et préparations, grimoire, en cinq étapes (M4-5a à M4-5e).
+  *Découpée (PR claude/w12-reponses-decoupage-alchimie, D-065) en cinq étapes jouables, chacune avec son test, dans l'ordre de `alchimiste.md` § Ce que M4 en tirerait, sauf **user** une préparation, avancé avant la table d'alchimiste : dès M4-5c, on pile une racine de belladone, on l'applique et on voit la nuit, sans attendre l'atelier. Les réactions (§ 7) attendent qu'Antoine décide du rôle des éléments (Q38) : elles ne sont pas dans M4-5.*
+  - [ ] M4-5a **Composants et préparations** : les composants des parties cueillies dans leurs fiches d'objets (`game/objets/ingredients.txt`, concentrations du grand livre) ; une fiche par composant (`game/alchimie/composants.txt` : nom, élément, seuils et effets, difficulté d'analyse) avec son `LISEZMOI.md` ; concentration d'une partie = grand livre × qualité de cueillette (×0,5 à ×1,5) ; une **préparation** est un objet à état (`ItemState`) qui porte ses composants au dixième de Ȼ et son type (pâte, teinture, extrait) ; deux préparations identiques s'empilent ; dans le sac, les composants **connus** en clair, les autres en « ? » ; sauvegarde du savoir alchimique (composants connus, au départ aucun *(proposé)*).
+    *Fin : tests (concentration selon la qualité, arrondi et empilement, composants inconnus masqués, sauvegarde) ; capture du sac avec une pâte et une teinture posées par `--give`.*
+  - [ ] M4-5b **La trousse** : l'objet trousse (mortier, pilon, fioles ; dessin et icône, dans le sac à potions), au départ dans le sac du héros *(proposé)* ; la fenêtre « Alchimie » (ingrédients ou fioles à gauche, geste au milieu, préparation obtenue à droite) ; **piler**, **macérer**, **décanter**, **mélanger**, **diluer** (fiche § 2), le temps qui passe d'un coup.
+    *Fin : un test par geste (concentrations et doses attendues, décantation à égalité qui ne sépare rien) ; captures de la fenêtre avant et après un geste.*
+  - [ ] M4-5c **User d'une préparation** : **boire** et **appliquer** depuis le sac ; seuils (le plus haut atteint remplace les autres, Q38) ; durée ; les effets qui ont un sens en jeu : **Varbulle** (voir dans le noir), **Soladune** (dormir : le temps avance), la **fatigue** (Ignias, Virelle, Amérine : vitesse de marche), **Maillilis** (relancer le prochain jet raté), la **charge toxique** (affichée, baisse de 1 par heure) ; les autres effets sont seulement notés comme « ressentis » ou rien.
+    *Fin : tests (seuil remplacé, durée, charge qui monte et descend, effet invisible non montré) ; captures de nuit sans et avec Varbulle.*
+  - [ ] M4-5d **La table d'alchimiste de l'Aberu** : dessinée dans la cuisine, contre la grande cheminée, prêtée par l'aubergiste *(proposé)* ; **réduire**, **distiller** (rendement selon la compétence, 30 en attendant C-1), **analyser** (jet, consomme l'exemplaire, révèle un composant ; savoir global).
+    *Fin : tests (réduire, distiller, analyse qui use et révèle le plus concentré inconnu) ; captures de la cuisine et de la table.*
+  - [ ] M4-5e **Le grimoire** : onglet du carnet (J) à la première personne : composants connus, où on les trouve, effets découverts par seuil (« ? » sinon), préparations réussies avec **Refaire** à la table.
+    *Fin : tests (une préparation réussie s'inscrit, Refaire rejoue les gestes) ; capture de l'onglet.*
 - [ ] M4-6 **Pêche** (après la fiche pêcheur de C-7a) : lancer chargé, ferrer, ramener (`MECANIQUES.md` § Idées « Pêche »), espèces du lac.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
@@ -297,6 +308,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
 - [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches ; mettre à jour `SOMMAIRE.md`.
   *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
+- [x] W-12 **Réponses du 2026-12-18** (Q38, Q39) : éléments et seuils des composants, Indurnette ; Cathare, Garle, graphies (Lambrie, Haudon, Mondrache), Nebour, Ragte, monts de Talem → `alchimie.md`, `alchimiste.md`, `regions.md`, `cathare.md`, glossaire.
+  *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
+  *Fait (PR claude/w12-reponses-decoupage-alchimie) : Q38 et Q39 reportées ; `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Mondrache, Lambrie, Haudon, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md` (éléments sans usage pour l'instant, plus haut seuil qui remplace, Indurnette), `alchimiste.md` 0.3.0, glossaire 0.12.0 ; Q40 (la Tambre).*
 
 ## O — Outillage et dette (tâches indépendantes)
 
