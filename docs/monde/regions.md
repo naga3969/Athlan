@@ -1,8 +1,8 @@
 # Régions
 
-Version : 0.6.0 — 2026-12-19
+Version : 0.6.1 — 2026-12-22
 
-Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés seront détaillés avec la tâche W-2 de `ROADMAP.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
+Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés sont détaillés dans `duches.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
 
 ## L'Empire catharin
 
@@ -45,7 +45,7 @@ Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note)
 
 ### Les quatorze provinces (duchés)
 
-Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et les range en cinq groupes, la description en trois. Le détail de chacun viendra avec W-2 ; Geberg est décrit plus bas.
+Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et les range en cinq groupes, la description en trois. Le détail de chacun est dans `duches.md` (W-2) ; Geberg est décrit plus bas.
 
 | Groupe | Province | Où | Ville |
 |---|---|---|---|
