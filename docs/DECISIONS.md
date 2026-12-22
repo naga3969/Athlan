@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.53.0 — 2026-12-22
+Version : 0.54.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-067 — Histoire de l'Empire : la chronologie de la note fait foi, le passage du palais reste écarté (W-4, 2026-12-19)
+- **Pourquoi maintenant** : deux PR attendent une relecture (#53, #54) : limite atteinte (CLAUDE.md § 3), donc tâche indépendante, et la piste W est le premier choix (ROADMAP § W). W-4 ne touche aucun fichier de code et, dans la bible, seulement `histoire.md` (vide) et le glossaire ; W-2 et W-9 auraient retouché `regions.md` et `alchimie.md`, déjà changés par #53.
+- **Ce qui fait foi** : la chronologie de `notes/Empire` § Histoire (dates, empereurs, traités), complétée par les passages d'histoire des sections de chaque duché ; Q36 et Q39 pour Cathare et Garle. Les graphies sont celles du glossaire (Karnic, Barabante…), les variantes de la note y sont notées.
+- **Les empereurs restent sans nom** (« le premier empereur ») : la note n'en donne pas, et les noms du passage sur le palais sont écartés depuis Q36. Rien n'est inventé dans cette fiche : les trous et les écarts sont posés en Q42.
+- **Le secret des trois sœurs** est écrit avec les trois versions (accident, suicide, meurtre) : c'est la matière d'une grande histoire (C-5) et il faut que les dialogues sachent ce que chacun croit.
+- **Ce qui la remettrait en cause** : les réponses à Q42 (année du jeu, noms) ; une nouvelle note d'Antoine sur l'histoire.
+
 
 ## D-066 — Composants et préparations : des fiches à part, le dixième de Ȼ, la préparation dans la clé de pile (M4-5a, 2026-12-19)
 - **Pourquoi maintenant** : une seule PR en attente (#53, qui découpe M4-5) ; M4-5a est sa première étape. Le découpage de #53 est recopié tel quel dans `ROADMAP.md` pour que les deux PR se fusionnent sans heurt (D-065 est pris par #53).

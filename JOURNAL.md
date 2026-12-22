@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.53.0 — 2026-12-22
+Version : 0.54.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-19 — W-4 Histoire de l'Empire (séance planifiée, 13 h 43)
+- Fait : aucune séance en cours (dernière branche poussée à 9 h 55, avec sa PR #54) ; **deux PR en attente** (#53, #54), sans commentaire : limite atteinte, donc tâche indépendante, et la piste W d'abord. `main` vert (205 tests) ; INBOX vide ; la correction de `notes/Empire` du 18 (« au sud… monts de Talem ») est déjà traitée par #53. W-4 : `histoire.md` 0.2.0 (calendrier, cinq empereurs, Confédération des trois et secret des trois sœurs, traité de la Sambre, chronologie de −24 à 108, entrée des quatorze provinces, ce qui en reste) ; glossaire 0.12.0 (traités, Valerm, Processions de l'Unification) ; D-067 ; Q42.
+- Appris / piégeux : les dates des empereurs de la note sont cohérentes entre elles (âges, filiation, empereur à 9 ans en 108) : le quatrième est le petit-fils du troisième. #53 a pris D-065 et Q40, #54 D-066 et Q41 : d'où D-067 et Q42. Les trois PR touchent `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md`, `SOMMAIRE.md` et le glossaire (#53 : version 0.12.0 aussi) : après la fusion des autres, fusionner `main` dans la branche, garder toutes les lignes et remonter la version du glossaire. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : selon les fusions, la suite de M4-5 (M4-5b, la trousse, découpée par #53) après #54 ; si deux PR attendent encore, W-2 (les 13 autres duchés, après #53, qui change `regions.md`) ou W-9 (ingrédients des composants orphelins).
 
 ## 2026-12-19 — M4-5a Composants et préparations (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 19 à 1 h 24, avec sa PR #53) ; une PR en attente (#53, sans commentaire), sous la limite de deux ; `main` vert (205 tests) ; INBOX vide. M4-5a, première étape du découpage de #53 (recopié à l'identique dans `ROADMAP.md`) : 46 fiches de composants (`game/alchimie/`, `AlchemyDB`), champ `composants` des parties cueillies, concentration × qualité au dixième, pâte / teinture / extrait à composants dans la clé de pile, « ? » pour l'inconnu, savoir `Alchemy` sauvegardé, glyphes Ȼ et ·, `--know-comp` ; 5 tests (210) ; D-066 (D-065 est pris par #53) ; Q41.
