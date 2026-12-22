@@ -1,12 +1,12 @@
 # Cathare, capitale de l'Empire
 
-Version : 0.2.0 — 2026-12-18
+Version : 0.2.1 — 2026-12-19
 
 Source de toute la fiche : `notes/Empire` (§ La capitale, § Le palais impérial de Cathare, et, pour la fondation, § Histoire de la création de l'empire). Les contradictions entre ces passages ont été tranchées par Antoine (Q36, 2026-12-17).
 
 ## Situation
 
-Un petit territoire **à cheval sur la Sambre**, à la **confluence de l'Erlont et de la Sambre**, entre les duchés de **Molen**, de **Corante** et d'**Aren**, qui n'appartient à aucun d'eux d'après la note ; la description d'Antoine du 2026-12-17 la met **en Corante** (`regions.md` § Les quatorze provinces, Q39). Hors de la ville, le territoire sert surtout à de nombreux fermiers qui nourrissent la capitale.
+Un petit territoire **à cheval sur la Sambre**, à la **confluence de l'Erlont et de la Sambre**, entre les duchés de **Molen**, de **Corante** et d'**Aren**, qui n'appartient à aucun d'eux : la ville et ses alentours étaient en Corante, et sont devenus à la fondation de la capitale un **territoire administratif indépendant de tout duché**, toujours rattaché à l'Empire (Antoine, Q39, 2026-12-18). Corante a dû prendre Garle pour capitale (`regions.md` § Les quatorze provinces). Hors de la ville, le territoire sert surtout à de nombreux fermiers qui nourrissent la capitale.
 
 ## Deux villes en une
 
