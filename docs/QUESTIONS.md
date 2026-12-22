@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.29.0 — 2026-12-19
+Version : 0.30.0 — 2026-12-22
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -10,32 +10,11 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Les préparations montrent en clair les composants connus, les autres en « ? » (M4-5a). J'ai mis **aucun composant connu au départ** : c'est l'analyse, à la table de l'Aberu (M4-5d), qui les fera découvrir. Mais le héros reconnaît déjà l'arnica et le millepertuis, « cueillis en route » : sait-il aussi ce qu'il y a dedans (Arnide, Meloune, Pertuisine) ? Ou est-il un pur débutant en alchimie ?
 *Bloque : rien (une ligne à changer, `Alchemy`).*
 
-### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
-En structurant ton tableau (`docs/monde/alchimie.md` § Les composants) :
-- **Les éléments** (feu, eau, air, terre, lumière, « obs », ombre) : à quoi servent-ils ? Je propose qu'ils règlent les **réactions** entre composants (deux composants réagissent selon leurs éléments ; Lumini et Obscuranti, les catalyseurs, déclenchent celles de leur élément : `docs/mecaniques/alchimiste.md` § 7). Et « obs » (Obscuranti, Phillipenne) est-il la même chose que « ombre » (Rasbau) : l'obscurité ?
-Pour l'instant cela ne sert a rien j'avais plusieurs piste mais je ne suis pas encore sur de moi 
-
-- **Les seuils** : quand un composant franchit un seuil plus haut, l'effet d'avant **disparaît**-il (le Débrumel à Ȼ 0,7 rend paranoïaque, mais aiguise-t-il encore la mémoire ?) ou **s'ajoute**-t-il ? J'ai retenu « le plus haut seuil remplace les autres, sauf quand tu répètes l'effet » (Ignias).
-le plus haut seuil remplace ceux de en desssus mais il faudrais une mecanique pour pouvoir cumuler je n'ai pas encore cette mecanique.
-  
-- **Indurnette** (le grand livre) ou **Indurenette** (le tableau) ? indurnette
-*Bloque : rien pour M4-5 (les premières préparations n'ont pas besoin des réactions) ; les réactions en dépendent.*
-
-### Q39 — La description de l'Empire et la note : cinq écarts
-Ta description (réponse à Q35) fait foi ; je l'ai reportée dans `docs/monde/regions.md`. Cinq points la font diverger de `notes/Empire` ou de ta carte :
-- **Cathare** : la note en fait un petit territoire qui n'appartient à aucun duché ; la description la met **en Corante**. Laquelle ?
-oui historiquement la petit region appartenant a Corante a la fondation de la captiale la ville et un petit territoir alentour sont devenu un territoir administratif independant de tout ducher (mais toujours ratacher a l'empire bien sur) 
-- **Garle** : la note en fait la capitale de Corante ; la description la met **en Aren**, et la carte l'entoure d'une petite frontière à elle. Est-ce une ville libre, ou une ville d'Aren ?
-je pense que tu li mal la carte Garle est bien la capitale de Corante elle ce trouve sur le litoral de la mer esquisienne pret de la frontiere d'Aren il est vrais mais bien dans corante.
-
-- **Graphies** entre la description et la carte : **Lambrie** ou **Lambire** ; **Hauden** ou **Haudon** ; **Mondrach** ou **Montarch** (je lis mal le crayon). J'ai pris la description.
-Lambrie/haudon/mondrache
-- **Sur la carte** : je lis **Melbour** au nord-ouest, au-delà d'Ulten, et **Ragte** en Aren, au bord de la Sambre. C'est bien ça ? Qu'est-ce que c'est ?
-C'est Nebour : une ville d'une petit royaute coincer entre la mer et les montagne il possede la fameuse touré de nebour et les vallé et la cole permettant un passage vers les autre contré. le pays et petit mais par sa zone strategique il est important et sous menace de l'empire.
-Ragte est une ville de l'empire du duché d'aren le dernier avant de rentre en tambre (territoir au sud) c'est une ville fluvial relativement tranquille 
-- **Les monts de Talem** (la note, au sud) : on les oublie, ou est-ce un autre nom du massif du Sud ?
-*Bloque : rien tant qu'on ne dessine pas ces lieux.*
-Le mont de Talemn sont les montagne au sud de arene de l'autre coté ce trouve lee cité etats (un regroupement de cité et leur territoir)
+### Q40 — La Tambre et les montagnes du sud
+Tu écris (Q39) que Ragte est la dernière ville d'Aren « avant de rentrer en Tambre (territoire au sud) », et que les monts de Talem sont au sud d'Aren, avec les cités-États de l'autre côté. Je l'ai reporté tel quel dans `docs/monde/regions.md` § Territoire.
+- La **Tambre** : est-ce le territoire des **cités-États**, une contrée à part (un royaume, une terre sans maître), ou une partie de l'Empire ?
+- Les **monts de Talem** et le **massif du Sud** (ta description : une chaîne qui traverse Aren d'ouest en est) : deux chaînes différentes, ou la même ?
+*Bloque : rien tant qu'on ne dessine pas le sud de l'Empire.*
 
 ### Q10 — Cases vides de VISION
 § 14 « Durée de jeu visée », § 15 « Inspirations » et § 16 « À quoi on saura que c'est réussi » sont vides. Rien ne presse, mais deux inspirations sont déjà connues : *Kingdom Two Crowns* (le rendu des arbres et de la lumière) et *La Guilde 2* (l'artisanat et le commerce). Tu peux les recopier dans § 15 avec ce que tu en prends, et y ajouter les autres.
@@ -44,6 +23,14 @@ Le mont de Talemn sont les montagne au sud de arene de l'autre coté ce trouve l
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q39 — La description de l'Empire et la note : cinq écarts
+Réponse (dans QUESTIONS.md, 2026-12-18) : Cathare : « historiquement la petite région appartenait à Corante ; à la fondation de la capitale, la ville et un petit territoire alentour sont devenus un territoire administratif indépendant de tout duché (mais toujours rattaché à l'Empire bien sûr) » ; Garle : « tu lis mal la carte : Garle est bien la capitale de Corante, elle se trouve sur le littoral de la mer Esquissien, près de la frontière d'Aren, mais bien dans Corante » ; graphies : « Lambrie / Haudon / Mondrache » ; la carte : « c'est Nebour : une ville d'une petite royauté coincée entre la mer et les montagnes ; elle possède la fameuse tour de Nebour, et les vallées et le col permettent un passage vers les autres contrées ; le pays est petit mais, par sa zone stratégique, il est important, et sous menace de l'Empire » ; « Ragte est une ville de l'Empire, du duché d'Aren, la dernière avant de rentrer en Tambre (territoire au sud) ; c'est une ville fluviale relativement tranquille » ; « les monts de Talem sont les montagnes au sud d'Aren ; de l'autre côté se trouvent les cités-États (un regroupement de cités et leur territoire) ».
+→ `docs/monde/regions.md` 0.6.0 (§ Territoire : au sud, Nebour, Ragte ; § Les quatorze provinces : Garle capitale de Corante, Cathare hors duché, Haudon, Mondrache), `docs/monde/villes/cathare.md` 0.2.1, glossaire 0.12.0 (Nebour, cités-États, Tambre ; Melbour retiré). La Tambre et les deux chaînes du sud → Q40.
+
+### Q38 — Le tableau des composants : éléments, catalyseurs, seuils
+Réponse (dans QUESTIONS.md, 2026-12-18) : les éléments : « pour l'instant cela ne sert à rien ; j'avais plusieurs pistes mais je ne suis pas encore sûr de moi » ; les seuils : « le plus haut seuil remplace ceux d'en dessous, mais il faudrait une mécanique pour pouvoir cumuler ; je n'ai pas encore cette mécanique » ; « Indurnette ».
+→ `docs/monde/alchimie.md` 0.3.1 et `docs/mecaniques/alchimiste.md` 0.3.0 (le plus haut seuil remplace ; l'élément reste au tableau sans règle ; les réactions par les éléments et les catalyseurs sont en attente, hors de M4-5) ; glossaire (Indurnette). En suspens, sans question nouvelle : le rôle des éléments, « obs. » et « ombre », la mécanique de cumul.
 
 ### Q37 — Croyances : les dieux
 Réponse (dans QUESTIONS.md, 2026-12-17) : « non, on ne connaît pas le nom du dieu protecteur. Effectivement le domaine de l'Ancien a été fermé (le domaine est une dimension propre à chaque dieu). À Crest-Ogel, on est plus proche du dieu Suma, dieu des monts, ainsi que Catiar (il faut que je te donne plus d'infos sur les dieux). »

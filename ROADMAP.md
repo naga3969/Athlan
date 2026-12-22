@@ -309,6 +309,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
 - [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches ; mettre à jour `SOMMAIRE.md`.
   *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
+- [x] W-12 **Réponses du 2026-12-18** (Q38, Q39) : éléments et seuils des composants, Indurnette ; Cathare, Garle, graphies (Lambrie, Haudon, Mondrache), Nebour, Ragte, monts de Talem → `alchimie.md`, `alchimiste.md`, `regions.md`, `cathare.md`, glossaire.
+  *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
+  *Fait (PR claude/w12-reponses-decoupage-alchimie) : Q38 et Q39 reportées ; `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Mondrache, Lambrie, Haudon, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md` (éléments sans usage pour l'instant, plus haut seuil qui remplace, Indurnette), `alchimiste.md` 0.3.0, glossaire 0.12.0 ; Q40 (la Tambre).*
 
 ## O — Outillage et dette (tâches indépendantes)
 

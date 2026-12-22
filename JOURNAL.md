@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.52.0 — 2026-12-19
+Version : 0.53.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -8,6 +8,11 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 19 à 1 h 24, avec sa PR #53) ; une PR en attente (#53, sans commentaire), sous la limite de deux ; `main` vert (205 tests) ; INBOX vide. M4-5a, première étape du découpage de #53 (recopié à l'identique dans `ROADMAP.md`) : 46 fiches de composants (`game/alchimie/`, `AlchemyDB`), champ `composants` des parties cueillies, concentration × qualité au dixième, pâte / teinture / extrait à composants dans la clé de pile, « ? » pour l'inconnu, savoir `Alchemy` sauvegardé, glyphes Ȼ et ·, `--know-comp` ; 5 tests (210) ; D-066 (D-065 est pris par #53) ; Q41.
 - Appris / piégeux : un lambda GDScript capture les variables locales **par valeur** : une fonction `finish` en lambda qui lit `cur` voit l'ancien dictionnaire après `cur = {…}` ; passer par une fonction statique. Calculer les concentrations en entiers (centièmes × pour cent), sinon 0,85 × 10 peut tomber à 8. La clé d'une préparation passe dans `--give` (pas de virgule dedans : séparateur `+`). Après la fusion de #53 : conflits attendus sur `ROADMAP.md` (ligne M4-5a), `JOURNAL.md`, `DECISIONS.md`, `QUESTIONS.md` ; garder les deux côtés.
 - Prochaine étape : M4-5b (la trousse : piler, macérer, décanter, mélanger, diluer ; `Alchemy.make_prep` est prêt), après la fusion de #53.
+
+## 2026-12-19 — W-12 Réponses du 18 décembre, découpage de M4-5 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 18 à 1 h 29, PR #52 fusionnée) ; aucune PR en attente ; `main` vert (205 tests) ; INBOX vide ; Antoine a répondu à Q38 et Q39 sous les questions et corrigé `notes/Empire` (« au sud elle est bordée par les monts de Talem »). Réponses reportées : `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Lambrie, Haudon, Mondrache, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md`, `alchimiste.md` 0.3.0 (le plus haut seuil remplace ; éléments en attente), glossaire 0.12.0 ; M4-5 découpée en M4-5a à M4-5e ; D-065 ; Q40 (la Tambre, les deux chaînes du sud).
+- Appris / piégeux : les graphies d'Antoine dans sa réponse (Haudon, Mondrache) diffèrent de sa propre description (Hauden, Mondrach) : la réponse la plus récente fait foi. « arene » dans sa réponse = Aren. Séance de documentation : pas de capture (aucun rendu ne change).
+- Prochaine étape : M4-5a (composants et préparations), et M4-5b (la trousse) dans le même lot si la première finit tôt.
 
 ## 2026-12-18 — W-7 Réponses du 17 décembre et tableau des composants, W-8 Sommaire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 17 à 9 h 45, PR #51 fusionnée) ; aucune PR en attente ; `main` vert (205 tests). Antoine a répondu à Q32 à Q37 sous les questions, déposé `notes/Alchimie - Tableau des composant.xlsx` (43 composants) et `notes/CarteEmpire.jpg`, et demandé dans l'INBOX un sommaire et des séances de documentation : retours d'Antoine d'abord, avant M4-5 (qui dépend de Q33). Grand livre (composants, seuils, éléments), fiche alchimiste 0.2.0 (validée), Empire (description et carte), Cathare, croyances (Suma, Catiar), glossaire (≈ 125 noms), `docs/SOMMAIRE.md`, CLAUDE.md 0.6.0, règle des séances de documentation, W-9 à W-11 ; D-064 ; Q38, Q39.
