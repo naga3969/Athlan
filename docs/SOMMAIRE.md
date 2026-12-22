@@ -65,5 +65,5 @@ Fiches de métier **à faire** (C-7a) : pêcheur, bûcheron, mineur, cuisinier, 
 
 - `game/maps/` : cartes en texte et leur légende ; `game/dialogues/`, `game/quetes/`, `game/objets/`, `game/plantes/`, `game/alchimie/` (composants), `game/pnj/` : contenus en texte, chacun avec son `LISEZMOI.md`.
 - `game/scripts/`, `game/autoload/` : le code ; `game/tests/test_*.gd` : les tests.
-- `tools/assetgen/` : le générateur d'assets et `palette.json` ; `tools/check.sh`, `tools/capture.sh`, `tools/carte.sh` (CLAUDE.md § 6).
+- `tools/assetgen/` : le générateur d'assets et `palette.json` ; `tools/check.sh`, `tools/capture.sh`, `tools/carte.sh`, `tools/numeros.py` (CLAUDE.md § 6).
 - `docs/captures/<branche>/` : les captures jointes aux PR ; `docs/apercu_*.png` : planches des assets.

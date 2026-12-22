@@ -4,6 +4,11 @@ Version : 0.56.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
+## D-070 — Numéros libres lus dans les branches ouvertes ; le doublon D-013 devient « D-013 bis » (O-3, 2026-12-22)
+- **Pourquoi maintenant** : cinq PR attendent une relecture (#53 à #57, sans commentaire) : au-delà de deux, seule une tâche indépendante est permise (CLAUDE.md § 3). Les tâches W qui restent ne le sont pas : W-10 attend les notes d'Antoine sur les dieux, W-11 (rangement) relirait des fiches que trois des PR ouvertes changent. Une tâche d'outillage, qui ne touche à aucune fiche de ces PR, ne fait pas grossir la pile à relire.
+- **Le besoin** : chaque PR prend des numéros de décision et de question qui n'arrivent sur `main` qu'à la fusion ; la séance du 2026-12-20 a dû les chercher à la main dans quatre branches (JOURNAL). `tools/numeros.py` lit `main` et chaque branche `claude/*` qui a des commits absents de `main`, et donne les numéros ajoutés par chacune, les doublons et le prochain numéro libre. Il ne lit que git (rien sur le réseau hors `git fetch`) : il ne sait pas si une branche a une PR, il signale seulement celles modifiées il y a moins de deux heures (étape 0).
+- **Doublon trouvé** : D-013 était pris deux fois sur `main` (l'eau, puis les personnages, deux séances du 5 décembre). Rien d'autre ne cite D-013 ; la plus récente devient **D-013 bis** plutôt que de renuméroter tout ce qui suit. L'outil compte « bis » à part.
+- **Remis en cause si** Antoine fusionne assez vite pour que les numéros ne se croisent plus, ou si on préfère des numéros réservés dans la ROADMAP au moment de réserver la branche.
 ## D-069 — Les treize duchés dans une fiche à part, `duches.md`, sans rien inventer (W-2, 2026-12-20)
 - **Pourquoi maintenant** : quatre PR attendent une relecture (#53 à #56), sans commentaire d'Antoine ; il faut une tâche indépendante, et une tâche W est le premier choix (D-064). W-2 ne dépend d'aucune PR ouverte : il structure `notes/Empire` § 1 à 14, qui est sur `main`.
 - **Une fiche à part** (`docs/monde/duches.md`) plutôt que treize sections de plus dans `regions.md` : `regions.md` aurait doublé (≈ 12 Ko de plus), et #53 le modifie déjà ; une fiche neuve évite les conflits. Geberg reste dans `regions.md`, où les cartes de M1 le citent ; W-11 pourra le déplacer.
@@ -366,7 +371,7 @@ Un bâtiment est décrit en une ligne (`tools/assetgen/buildings.py`) : emprise 
 La carte réserve les cases de l'emprise (`MapData.is_occupied`) et refuse un bâtiment hors carte, sur l'eau, sur une falaise, chevauchant un autre bâtiment ou un objet.
 Fenêtres éclairées : deux lumières par fenêtre du rez-de-chaussée (lueur serrée sur la vitre, débord large sur le sol), une à l'étage, dans le groupe `lamps`. Une vitre « allumée » par un calque non éclairé n'est pas possible simplement : le `CanvasModulate` de la nuit l'assombrirait aussi.
 
-## D-013 — Personnages construits par membres, en 16 × 32 (2026-12-05)
+## D-013 bis — Personnages construits par membres, en 16 × 32 (2026-12-05)
 Après la réponse d'Antoine à Q3, les personnages passent de 12 × 22 à 16 × 32 px (case de 24 × 36). Plutôt que des grilles de lettres dessinées à la main (ingérables à cette taille et pour 4 temps de marche), le générateur pose des pièces (capsules, ellipses, trapèzes) aux points d'une pose, puis les modèle comme les décors. La vue de droite est le miroir des pièces de la vue de gauche, fait avant le modelé pour que la lumière reste en haut à gauche. Le nombre d'images de marche est lu dans le manifeste (`frames`). À revoir si on veut des personnages retouchés à la main : on pourrait alors partir des PNG générés.
 
 ## D-013 — L'eau dessinée par le shader du sol (2026-12-05)
