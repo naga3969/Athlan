@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.55.0 — 2026-12-22
+Version : 0.56.0 — 2026-12-22
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-20 — W-2 Les quatorze duchés (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 20 à 1 h 25, avec sa PR #56) ; **quatre PR en attente** (#53 à #56), sans commentaire ; `main` vert (205 tests) ; INBOX vide ; les réponses d'Antoine à Q38 et Q39 (sur `main` le 18 au soir) sont reprises par #53. Tâche indépendante, une W d'abord (D-064) : W-2. `docs/monde/duches.md` (13 duchés), glossaire (11 noms), `regions.md`, `README.md`, `SOMMAIRE.md` ; D-069 ; Q44. Séance de documentation : pas de capture.
+- Appris / piégeux : les PR ouvertes prennent déjà D-065 à D-068 et Q40 à Q43 : regarder les numéros dans les branches ouvertes avant d'en prendre un. #53 change des graphies (Mondrache, Lambrie, Haudon) et la place de Garle et de Cathare : `duches.md` suit les réponses de Q39 (sur `main`), pas encore reportées dans `regions.md`. #55 ajoute aussi des noms au glossaire (Processions de l'Unification, Valerm) : je ne les ai pas ajoutés, pour éviter les doublons à la fusion. La carte, réduite à 1600 px, suffit pour situer les baies et les collines.
+- Prochaine étape : attendre les relectures ; à la fusion des quatre PR, conflits attendus seulement sur les lignes de version et les tableaux de pilotage. Puis M4-5b (suite de l'alchimie) ou, si les PR attendent encore, W-11 (rangement) ou une fiche de métier C-7a (pêcheur).
 
 ## 2026-12-20 — W-9 Ingrédients des composants orphelins (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 19 à 13 h 50, avec sa PR #55) ; **trois PR en attente** (#53, #54, #55), sans commentaire ; les réponses d'Antoine à Q38 et Q39 (sur `main` le 18 au soir) sont déjà appliquées par #53 ; INBOX vide ; `main` vert (205 tests). Plus de deux PR : tâche indépendante, une tâche W d'abord (D-064) ; W-2 et W-11 dépendent de #53 et #55, d'où W-9. `docs/monde/ingredients-proposes.md` (33 ingrédients proposés, tableau des 30 composants), `alchimie.md`, glossaire, sommaire ; D-068 ; Q43.

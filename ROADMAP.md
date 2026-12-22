@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.58.0 — 2026-12-22
+Version : 0.59.0 — 2026-12-22
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -288,8 +288,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 
 - [x] W-1 **Empire, vue d'ensemble** : organisation, rangs de noblesse, langue, capitale et palais → `regions.md`, `villes/cathare.md`, glossaire.
   *Fait (PR claude/w1-empire) : `regions.md` § L'Empire catharin (territoire, voisins, tableau des 14 duchés et capitales, organisation, rangs de noblesse ; la langue est vide dans la note) ; `villes/cathare.md` (deux villes, quartiers, îles, trois sœurs, palais en trois enceintes ; points douteux à ne pas prendre pour base) ; 42 noms au glossaire ; Q35, Q36.*
-- [ ] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
+- [x] W-2 **Les 14 duchés** : une section par duché dans `regions.md` (géographie, architecture, artisanat, tensions), Geberg est déjà posé (M1-0) ; compléter les 13 autres.
   *La situation, le relief et la ville de chacun sont posés par W-7 (description d'Antoine) ; reste le détail de `notes/Empire` § 1 à 14.*
+  *Fait (PR claude/w2-duches) : `docs/monde/duches.md` (les 13 duchés en trois groupes : situation, ville, architecture, ressources et artisanat, climat, société, tensions, entrée dans l'Empire ; rien d'inventé) ; Geberg reste dans `regions.md` ; 11 noms au glossaire (fêtes, assemblées, baies de Sinane et de Maltareccia, massif du Ventèr) ; D-069 ; Q44.*
 - [x] W-3 **Croyances** → `peuples.md` (ou une fiche `croyances.md`).
   *Fait (PR claude/w1-empire) : `croyances.md` (les cinq régions de croyance, l'Ancien, le Protecteur, Geberg) ; Q37.*
 - [x] W-4 **Histoire de l'empire** → `histoire.md` (chronologie datée).

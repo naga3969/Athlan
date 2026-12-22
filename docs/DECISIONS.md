@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.55.0 — 2026-12-22
+Version : 0.56.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-069 — Les treize duchés dans une fiche à part, `duches.md`, sans rien inventer (W-2, 2026-12-20)
+- **Pourquoi maintenant** : quatre PR attendent une relecture (#53 à #56), sans commentaire d'Antoine ; il faut une tâche indépendante, et une tâche W est le premier choix (D-064). W-2 ne dépend d'aucune PR ouverte : il structure `notes/Empire` § 1 à 14, qui est sur `main`.
+- **Une fiche à part** (`docs/monde/duches.md`) plutôt que treize sections de plus dans `regions.md` : `regions.md` aurait doublé (≈ 12 Ko de plus), et #53 le modifie déjà ; une fiche neuve évite les conflits. Geberg reste dans `regions.md`, où les cartes de M1 le citent ; W-11 pourra le déplacer.
+- **Structurer seulement** : chaque section reprend la note (situation, ville, architecture, ressources et artisanat, climat, société, tensions, entrée dans l'Empire), condensée ; rien d'inventé, aucun *(proposé)*. Les renvois « 2 » de la note (restes d'un copier-coller) sont ignorés.
+- **Graphies** : celles du glossaire, réponses à Q39 comprises (Mondrache, Lambrie, Haudon), même si #53 ne les a pas encore reportées partout ; Garle capitale de Corante et Cathare hors de tout duché, comme Antoine l'a répondu (Q39).
+- **Écarts** : le golfe de Solten et la « ria de Lyra », le massif du Ventèr, le « cœur politique » (Atyre ou Corante) → Q44 ; l'entrée de Karane dans le traité est déjà en Q42 (#55).
+- **Remis en cause si** Antoine préfère une section par duché dans `regions.md`, ou veut des fiches par duché (`duches/<nom>.md`) quand elles grossiront.
 
 ## D-068 — Des ingrédients pour les composants orphelins : une fiche à part, Geberg d'abord, des noms vrais (W-9, 2026-12-20)
 - **Pourquoi maintenant** : trois PR attendent une relecture (#53, #54, #55) ; plus de deux, donc tâche indépendante, et une tâche W est le premier choix (D-064). W-2 (les duchés) et W-11 (rangement) dépendent des corrections de #53 et de l'histoire de #55 ; W-9 ne dépend que du tableau des composants, déjà sur `main`. D-065 à D-067 sont pris par les PR en attente.

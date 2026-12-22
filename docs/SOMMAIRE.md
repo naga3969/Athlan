@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.2.0 — 2026-12-22
+Version : 0.2.1 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,7 +12,7 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-066, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-069, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
@@ -37,7 +37,8 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 
 | Fichier | Contenu | État | Source |
 |---|---|---|---|
-| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39) ; la Tambre : Q40 ; les 13 autres provinces : **à faire** (W-2) | `notes/Empire`, description et carte (Q35, Q39) |
+| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39) ; la Tambre : Q40 | `notes/Empire`, description et carte (Q35, Q39) |
+| `duches.md` | les 13 autres duchés : situation, ville, architecture, artisanat, climat, société, tensions, entrée dans l'Empire | canon (structuré, rien d'inventé) ; écarts en Q44 | `notes/Empire` § 1 à 14, Q39 |
 | `villes/cathare.md` | la capitale : deux villes, quartiers, trois îles, trois sœurs, le palais (inspiration seulement) | canon | `notes/Empire` |
 | `croyances.md` | cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar | canon, **incomplet** (Antoine annonce la suite, W-10) | `notes/Empire`, Q37 |
 | `histoire.md` | calendrier (an 0 = traité de la Sambre), les cinq empereurs, la Confédération des trois et le secret des trois sœurs, chronologie de −24 à 108, l'entrée de chaque province, ce qui en reste au temps du jeu | canon ; points ouverts en Q42 | `notes/Empire` § Histoire et sections des duchés |
@@ -48,7 +49,7 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | `ingredients-proposes.md` | une source pour chacun des 30 composants orphelins : 33 ingrédients (30 de Geberg, 3 importés), milieu, saison, rareté, parties en Ȼ, métier, où les poser autour de l'Aberu | *proposé* tout entier (W-9, Q43) ; ce qui est validé passera dans `alchimie.md` | tableau des composants, Q31 c |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
-**Ce qui reste dans `notes/Empire` sans être structuré** : le détail des 13 autres duchés (§ 1 à 14 de la note, sauf Geberg : architecture, artisanat, tensions → W-2) ; rien d'autre (l'histoire est dans `histoire.md`, W-4).
+**Ce qui reste dans `notes/Empire` sans être structuré** : plus rien (duchés : W-2 ; histoire : W-4) ; les écarts sont en questions (Q42, Q44).
 
 ## 4. Les mécaniques
 
