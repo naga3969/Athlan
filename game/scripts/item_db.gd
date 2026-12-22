@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name ItemDB
 extends RefCounted
 ## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
@@ -15,15 +15,17 @@ extends RefCounted
 ##
 ## M3-2 : `emplacement` (main, autre_main, tete, corps, pieds, sac) ; un sac porte en plus
 ## `accepte` (le type qu'il prend), `contenance` (kg) et `compte` (fraction du poids comptée : 1/2).
+## M4-5a : `composants : maillilis 0,5 · alcyne 0,25` (concentrations du grand livre, en Ȼ) →
+## `components` ({id du composant: centièmes de Ȼ}) ; la catégorie `preparations` (pâte, teinture…).
 
 const FOLDER := "res://objets"
 ## Catégories, dans l'ordre des onglets de l'inventaire ; une par fichier.
-const CATEGORIES := ["outils", "armes", "vetements", "nourriture", "ingredients", "matieres", "objets", "quete"]
+const CATEGORIES := ["outils", "armes", "vetements", "nourriture", "ingredients", "preparations", "matieres", "objets", "quete"]
 const CATEGORY_NAMES := {
 	"outils": "Outils", "armes": "Armes", "vetements": "Vêtements", "nourriture": "Nourriture",
-	"ingredients": "Ingrédients", "matieres": "Matières", "objets": "Objets", "quete": "Quête",
+	"ingredients": "Ingrédients", "preparations": "Préparations", "matieres": "Matières", "objets": "Objets", "quete": "Quête",
 }
-const FIELDS := ["nom", "poids", "valeur", "types", "emplacement", "accepte", "contenance", "compte"]
+const FIELDS := ["nom", "poids", "valeur", "types", "emplacement", "accepte", "contenance", "compte", "composants"]
 ## Emplacements d'équipement (M3-2) ; « sac » = l'un des emplacements de sac de l'inventaire.
 const SLOTS := ["main", "autre_main", "tete", "corps", "pieds", "sac"]
 const SLOT_NAMES := {
@@ -74,6 +76,9 @@ static func load_all(force := false) -> void:
 				_errors.append("%s ligne %d : objet « %s » déjà défini dans %s ligne %d" % [f, it["line"], it["id"], other["file"], other["line"]])
 				continue
 			_items[it["id"]] = it
+			for c: String in it["components"]:
+				if not AlchemyDB.has(c):
+					_errors.append("%s ligne %d : composant inconnu « %s » (game/alchimie/composants.txt)" % [f, it["line"], c])
 
 
 static func errors() -> PackedStringArray:
@@ -163,7 +168,7 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 				_finish(cur, items, errors, where)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "category": category, "file": where, "line": n, "name": "", "weight_g": -1,
-				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "slot": "", "bag": {},
+				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "slot": "", "bag": {}, "components": {},
 				"_fields": {}}
 			if not _id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [where, n, id])
@@ -228,6 +233,15 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 					else:
 						var cdec := cm.get_string(2).rpad(3, "0") if not cm.get_string(2).is_empty() else "000"
 						cur["bag"]["capacity_g"] = int(cm.get_string(1)) * 1000 + int(cdec)
+				"composants":
+					for part in val.replace(";", "·").split("·", false):
+						var bits := part.strip_edges().split(" ", false)
+						var hu := AlchemyDB.parse_hundredths(bits[1]) if bits.size() == 2 else -1
+						if hu <= 0 or not _id_re.search(bits[0]):
+							errors.append("%s ligne %d : composant illisible « %s » (« varbulle 1 · phillipenne 0,25 »)" % [where, n, part.strip_edges()])
+							cur["_bad"] = true
+						else:
+							cur["components"][bits[0]] = hu
 				"compte":
 					var fm := _frac_re.search(val)
 					if fm == null or int(fm.get_string(2)) == 0 or int(fm.get_string(1)) > int(fm.get_string(2)):
