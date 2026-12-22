@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.55.0 — 2026-12-22
+Version : 0.56.0 — 2026-12-22
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -11,6 +11,14 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Graphies** : celles du glossaire, réponses à Q39 comprises (Mondrache, Lambrie, Haudon), même si #53 ne les a pas encore reportées partout ; Garle capitale de Corante et Cathare hors de tout duché, comme Antoine l'a répondu (Q39).
 - **Écarts** : le golfe de Solten et la « ria de Lyra », le massif du Ventèr, le « cœur politique » (Atyre ou Corante) → Q44 ; l'entrée de Karane dans le traité est déjà en Q42 (#55).
 - **Remis en cause si** Antoine préfère une section par duché dans `regions.md`, ou veut des fiches par duché (`duches/<nom>.md`) quand elles grossiront.
+
+## D-068 — Des ingrédients pour les composants orphelins : une fiche à part, Geberg d'abord, des noms vrais (W-9, 2026-12-20)
+- **Pourquoi maintenant** : trois PR attendent une relecture (#53, #54, #55) ; plus de deux, donc tâche indépendante, et une tâche W est le premier choix (D-064). W-2 (les duchés) et W-11 (rangement) dépendent des corrections de #53 et de l'histoire de #55 ; W-9 ne dépend que du tableau des composants, déjà sur `main`. D-065 à D-067 sont pris par les PR en attente.
+- **Une fiche à part**, `docs/monde/ingredients-proposes.md`, tout entière *(proposée)*, plutôt que trente fiches de plus dans le grand livre : Antoine valide ou barre au même endroit, ce qu'il valide passe dans `alchimie.md`, et la PR ne touche presque pas les lignes que #53 et #54 modifient.
+- **Geberg d'abord** (30 ingrédients sur 33, dont 22 qu'on peut poser autour de l'Aberu), trois importés seulement ; **des noms vrais** quand une plante vraie convient (comme l'arnica), des noms inventés pour l'importé et le merveilleux ; l'élément du composant guide la sorte d'ingrédient (résine pour le feu, plume pour l'air…), sans règle de jeu (Q38).
+- **Concentrations crues sous le premier seuil** (il faut préparer pour obtenir l'effet), très basses pour ce qui tue (acide Deratique Ȼ 0,15) ; quelques parties à deux composants pour que décanter et distiller servent.
+- **Les noms d'Antoine encore vides** (hellebord, papouilles, grès d'Épard, plume d'alcyon) reçoivent des composants : c'est la façon la plus économe de remplir les trous, mais c'est à lui de dire oui (Q43).
+- **Remis en cause si** Antoine préfère des noms tout inventés, veut d'autres régions que Geberg, ou refuse des sources animales vivantes (grenouille jardinier).
 
 ## D-067 — Histoire de l'Empire : la chronologie de la note fait foi, le passage du palais reste écarté (W-4, 2026-12-19)
 - **Pourquoi maintenant** : deux PR attendent une relecture (#53, #54) : limite atteinte (CLAUDE.md § 3), donc tâche indépendante, et la piste W est le premier choix (ROADMAP § W). W-4 ne touche aucun fichier de code et, dans la bible, seulement `histoire.md` (vide) et le glossaire ; W-2 et W-9 auraient retouché `regions.md` et `alchimie.md`, déjà changés par #53.

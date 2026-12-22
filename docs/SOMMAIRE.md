@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.1.4 — 2026-12-22
+Version : 0.2.1 — 2026-12-22
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -46,6 +46,7 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | `monnaie.md` | piastre, denier, liard, ob, tournoi | canon | Q21, Q22 |
 | `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve | canon ; 3 composants et 3 plantes *proposés* ; 30 composants **sans ingrédient** (W-9) ; éléments sans usage pour l'instant (Q38) | `notes/alchemie`, tableau des composants |
 | `glossaire.md` | orthographe de référence (≈ 125 noms) | canon, graphies provisoires signalées | toutes |
+| `ingredients-proposes.md` | une source pour chacun des 30 composants orphelins : 33 ingrédients (30 de Geberg, 3 importés), milieu, saison, rareté, parties en Ȼ, métier, où les poser autour de l'Aberu | *proposé* tout entier (W-9, Q43) ; ce qui est validé passera dans `alchimie.md` | tableau des composants, Q31 c |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
 **Ce qui reste dans `notes/Empire` sans être structuré** : plus rien (duchés : W-2 ; histoire : W-4) ; les écarts sont en questions (Q42, Q44).

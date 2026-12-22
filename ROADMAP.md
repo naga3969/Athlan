@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.58.0 — 2026-12-22
+Version : 0.59.0 — 2026-12-22
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -306,8 +306,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [x] W-8 **Sommaire de la documentation** (INBOX du 2026-12-17) : `docs/SOMMAIRE.md`, et des séances de documentation prévues dans la ROADMAP.
   *Fin : un sommaire par question et par fichier, avec l'état de chaque document ; lu en début de séance (CLAUDE.md § 2) ; règle des séances de documentation écrite ci-dessus.*
   *Fait (même PR) : `docs/SOMMAIRE.md` ; CLAUDE.md 0.6.0 (§ 1 et § 2 : lire le sommaire ; § 3 : séances de documentation) ; règle ci-dessus ; W-9 à W-11 ; D-064.*
-- [ ] W-9 **Invention : des ingrédients pour les composants orphelins** *(séance d'invention)* : 30 composants du tableau n'ont aucun ingrédient (`alchimie.md` § Où on les trouve). Proposer pour chacun une plante, un champignon, une roche ou une partie d'animal, d'abord ceux de Geberg (milieu, saison, rareté, parties, Ȼ), en tenant compte de l'élément ; tout *(proposé)*.
+- [x] W-9 **Invention : des ingrédients pour les composants orphelins** *(séance d'invention)* : 30 composants du tableau n'ont aucun ingrédient (`alchimie.md` § Où on les trouve). Proposer pour chacun une plante, un champignon, une roche ou une partie d'animal, d'abord ceux de Geberg (milieu, saison, rareté, parties, Ȼ), en tenant compte de l'élément ; tout *(proposé)*.
   *Fin : chaque composant a au moins une source proposée ; les ingrédients de Geberg sont distingués des importés ; questions s'il le faut.*
+  *Fait (PR claude/w9-ingredients-orphelins) : `docs/monde/ingredients-proposes.md` 0.1.0, tout *(proposé)* : 33 ingrédients (19 plantes, 2 champignons, 3 roches, 6 bêtes ou produits animaux de Geberg ; 3 importés), chacun avec milieu, saison, rareté, parties en Ȼ ; tableau des 30 composants (source, région, métier, où le poser autour de l'Aberu) ; composants donnés à l'hellebord, aux papouilles, au grès d'Épard, à la plume d'alcyon ; `alchimie.md` 0.4.0, glossaire (30 composants, 4 noms) ; D-068 ; Q43.*
 - [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
 - [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches (renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; la construction de la capitale, que `cathare.md` met « dans l'année qui a suivi la fondation », à reprendre d'après `histoire.md` et Q42) ; mettre à jour `SOMMAIRE.md`.
   *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
