@@ -324,7 +324,7 @@ Un bâtiment est décrit en une ligne (`tools/assetgen/buildings.py`) : emprise 
 La carte réserve les cases de l'emprise (`MapData.is_occupied`) et refuse un bâtiment hors carte, sur l'eau, sur une falaise, chevauchant un autre bâtiment ou un objet.
 Fenêtres éclairées : deux lumières par fenêtre du rez-de-chaussée (lueur serrée sur la vitre, débord large sur le sol), une à l'étage, dans le groupe `lamps`. Une vitre « allumée » par un calque non éclairé n'est pas possible simplement : le `CanvasModulate` de la nuit l'assombrirait aussi.
 
-## D-013 — Personnages construits par membres, en 16 × 32 (2026-12-05)
+## D-013 bis — Personnages construits par membres, en 16 × 32 (2026-12-05)
 Après la réponse d'Antoine à Q3, les personnages passent de 12 × 22 à 16 × 32 px (case de 24 × 36). Plutôt que des grilles de lettres dessinées à la main (ingérables à cette taille et pour 4 temps de marche), le générateur pose des pièces (capsules, ellipses, trapèzes) aux points d'une pose, puis les modèle comme les décors. La vue de droite est le miroir des pièces de la vue de gauche, fait avant le modelé pour que la lumière reste en haut à gauche. Le nombre d'images de marche est lu dans le manifeste (`frames`). À revoir si on veut des personnages retouchés à la main : on pourrait alors partir des PNG générés.
 
 ## D-013 — L'eau dessinée par le shader du sol (2026-12-05)
