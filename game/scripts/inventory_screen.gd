@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -449,10 +449,14 @@ func _draw_list(ci: CanvasItem) -> void:
 			continue
 		var right := o.x + LIST_W - 2
 		var state := ItemState.short_label(id)  # M4-3 : palier et fraîcheur, en sourdine
+		if state.is_empty():
+			state = Alchemy.short_label(id)  # M4-5a : composants d'une préparation
 		if not state.is_empty():
 			var sx := tx + UiStyle.text_width(item_name) + 5
-			if sx + UiStyle.text_width(state) > right - 80:
+			if sx + UiStyle.text_width(state) > right - 80 and ItemState.has_state(id):
 				state = ItemState.tier_name(int(ItemState.parse(id)["quality"]))
+			while sx + UiStyle.text_width(state) > right - 80 and state.contains(" · "):
+				state = state.substr(0, state.rfind(" · ")) + "…"  # trop long : la fin tombe
 			if sx + UiStyle.text_width(state) <= right - 80:
 				UiStyle.draw_text(ci, Vector2(sx, base), state, UiStyle.color("dim"))
 		var wtxt := ItemDB.format_weight(inventory.stack_counted_g(id, int(row["count"]), str(row["where"])))
@@ -498,6 +502,7 @@ func _draw_detail(ci: CanvasItem) -> void:
 	facts.append("Poids : " + ItemDB.format_weight(int(it["weight_g"])))
 	var row := rows[selected]
 	facts.append_array(ItemState.detail_lines(id, inventory.is_herb_bag(str(row.get("where", "")))))
+	facts.append_array(Alchemy.detail_lines(id))  # M4-5a
 	if str(row.get("where", "")) != "":
 		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
 		facts.append("Rangé dans : %s (compte %s)" % [String(bag["name"]).to_lower(), _fraction(bag["bag"])])

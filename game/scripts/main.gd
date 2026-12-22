@@ -1,4 +1,4 @@
-# version 0.26.0
+# version 0.27.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -31,6 +31,8 @@ extends Node2D
 ## --interact : un dialogue capturé peut en dépendre.
 ## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal=herbier ouvre l'herbier,
 ## --journal-row=2 y choisit la page (1 = la première).
+## --know-comp=varbulle,meloune : le héros connaît ces composants (M4-5a). Une préparation se donne
+## par sa clé (« --give=pate#varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -436,6 +438,10 @@ func _handle_capture_args(args: Dictionary) -> void:
 			if not PlantDB.has(sp):
 				push_error("--know : plante « %s » inconnue" % sp)
 			Botany.learn(sp, "maitre")
+	if args.has("know-comp"):  # M4-5a : composants déjà connus
+		for c in str(args["know-comp"]).split(",", false):
+			if not Alchemy.learn(c, "maitre") and not Alchemy.is_known(c):
+				push_error("--know-comp : composant « %s » inconnu" % c)
 	if args.has("give"):  # M3-8 : objets mis dans le sac avant la capture (« fer_a_cheval,pomme »)
 		for id in str(args["give"]).split(",", false):
 			if Inventory.hero().add(id, 1) != 1:
