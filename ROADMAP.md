@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.59.0 — 2026-12-22
+Version : 0.60.0 — 2026-12-23
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -315,6 +315,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
 - [x] W-12 **Réponses du 2026-12-18** (Q38, Q39) : éléments et seuils des composants, Indurnette ; Cathare, Garle, graphies (Lambrie, Haudon, Mondrache), Nebour, Ragte, monts de Talem → `alchimie.md`, `alchimiste.md`, `regions.md`, `cathare.md`, glossaire.
   *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
   *Fait (PR claude/w12-reponses-decoupage-alchimie) : Q38 et Q39 reportées ; `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Mondrache, Lambrie, Haudon, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md` (éléments sans usage pour l'instant, plus haut seuil qui remplace, Indurnette), `alchimiste.md` 0.3.0, glossaire 0.12.0 ; Q40 (la Tambre).*
+
+- [ ] W-13 **Réponses du 2026-12-22** (Q40, Q41, Q43, Q44) *(en cours)* : la Tambre et les monts de Talem ; le héros débutant en alchimie, qui apprend les composants en travaillant les ingrédients ; les ingrédients inventés de W-9 ; la ria de Lyra, le massif du Ventèr, Corante et Atyre → `regions.md`, `duches.md`, `alchimie.md`, `ingredients-proposes.md`, `alchimiste.md`, glossaire.
+  *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; ce qui reste flou en question.*
 
 ## O — Outillage et dette (tâches indépendantes)
 
