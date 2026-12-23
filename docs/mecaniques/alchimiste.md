@@ -1,6 +1,6 @@
-# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18)
+# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22)
 
-Version : 0.3.0 — 2026-12-19
+Version : 0.4.0 — 2026-12-23
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -10,6 +10,7 @@ Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botani
 - on **reconnaît** d'abord la plante, **ensuite** on connaît ses composants, et **reconnaître consomme l'ingrédient** (Q31 a) ;
 - **tous les composants agissent** : il faut donc travailler les ingrédients, sinon il y a des effets secondaires ; on **extrait** les composants par **décantation** ou **distillation**, qui sépare le composant le plus concentré des autres ; puis on **mélange**, sachant que **certains composants réagissent entre eux pour en former d'autres** ; le but du métier est d'avoir plusieurs actions possibles sur les ingrédients, pour faire une vraie recette à appliquer (Q33 a) ;
 - les **poisons s'accumulent** (Q33 b) ;
+- le héros est un **pur débutant** en alchimie : il ne connaît aucun composant au départ, « puis il apprend les composants de chaque ingrédient au fur et à mesure qu'il travaille sur les ingrédients » (Q41, 2026-12-22) ;
 - **analyser coûte** l'ingrédient ; et certains effets **ne se voient pas** quand on essaie sur soi (Q33 c) ;
 - chaque composant a des **seuils** de concentration à partir desquels ses effets apparaissent, et un **élément** (tableau du 2026-12-17) ;
 - **le plus haut seuil remplace ceux d'en dessous** ; il faudrait une mécanique pour pouvoir **cumuler**, qu'Antoine n'a pas encore (Q38) ;
@@ -58,7 +59,9 @@ Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 
 
 La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (botaniste, `botanique.md` § 3), **ensuite** connaître **ses composants** (alchimiste), enfin **leurs effets** à chaque seuil.
 
-- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant *(proposé)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près.
+- **Au départ, rien** : le héros reconnaît l'arnica et le millepertuis de son paquetage (botanique), mais n'en connaît aucun composant (Q41).
+- **Apprendre en travaillant** (Q41) : chaque geste (§ 2) fait sur une partie **déjà reconnue** est aussi une petite leçon *(proposé, les chiffres et la forme)* : un jet d'Alchimie + Intelligence − difficulté du composant − 2 ; une réussite révèle le composant le plus concentré de cette partie qu'on ignore encore, **sans** sa concentration exacte (« de la Varbulle, beaucoup »). Rien n'est consommé de plus que le geste lui-même. On apprend ainsi les composants des plantes qu'on travaille souvent, au fil des préparations, sans passer par la table.
+- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant *(proposé)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près. C'est la voie **sûre et précise** ; travailler l'ingrédient est la voie **lente et gratuite**.
 - **Un composant connu l'est partout** : découvrir la Meloune dans la bruyère la fait apparaître en clair dans le miel rouge. De même qu'une plante reconnue l'est sur toutes les cartes.
 - **Les effets** d'un composant se découvrent seuil par seuil : en **essayant sur soi**, risqué, et qui ne montre que les effets **visibles** (Q33 c : la Phillipenne ne se sent pas avant des heures, la Suterne n'agit que sur la magie, l'Albina ne rougit qu'au contact d'un poison) ; par un **livre** ; ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*. Ce qu'un essai sur soi n'a pas montré reste « ? » dans le grimoire.
 - **Le grimoire** est un onglet du carnet (avec le journal et l'herbier, touche J), à la première personne (Q26) : les composants connus, où on les trouve, leurs effets par seuil, les réactions découvertes, et les **préparations réussies** qu'on peut refaire d'un clic à la table si on a les ingrédients (« Refaire : pâte de bruyère »). Il n'y a pas de liste de recettes donnée d'avance : c'est le joueur qui les trouve, et une recette est une **suite de gestes** (Q33 a : « je prends l'ingrédient, je fais une distillation… puis je fais mon mélange »).

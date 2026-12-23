@@ -1,6 +1,6 @@
 # Bible du monde
 
-Version : 0.7.0 — 2026-12-22
+Version : 0.8.0 — 2026-12-23
 
 Version structurée de l'univers d'Athlan, construite à partir des notes d'Antoine (`notes/`). Vue d'ensemble de toute la documentation, avec l'état de chaque fiche : `docs/SOMMAIRE.md`.
 
@@ -21,8 +21,7 @@ Version structurée de l'univers d'Athlan, construite à partir des notes d'Anto
 | `croyances.md` | Les cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar |
 | `histoire.md` | Chronologie et grands événements |
 | `monnaie.md` | Les pièces de l'Empire et leur valeur |
-| `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants ; les 43 composants, leurs éléments et leurs seuils |
-| `ingredients-proposes.md` | *(proposé)* Des ingrédients pour les 30 composants qui n'en avaient pas (séance d'invention W-9), en attente de validation |
+| `alchimie.md` | Le grand livre des ingrédients : plantes, champignons, roches, produits animaux et leurs composants (dont les 33 inventés en W-9, validés en Q43) ; les 43 composants, leurs éléments et leurs seuils, et où on les trouve |
 | `glossaire.md` | Noms propres, orthographe de référence |
 
 ## Carte d'ensemble

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name Alchemy
 extends RefCounted
 ## Composants et préparations (M4-5a, `docs/mecaniques/alchimiste.md` § 1 et § 4, D-066).
@@ -11,7 +11,8 @@ extends RefCounted
 ##   concentré (« pate#varbulle=10+phillipenne=3 » : Varbulle Ȼ 1, Phillipenne Ȼ 0,3). Deux
 ##   préparations identiques ont la même clé, donc s'empilent ; une pile = des doses.
 ## - Le **savoir** : les composants connus, une fois pour toutes et partout (fiche § 4). Au départ,
-##   aucun *(proposé)* ; l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
+##   aucun : le héros est un pur débutant (Antoine, Q41) ; travailler les ingrédients (gestes,
+##   M4-5b), l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
 ##   Dans le sac, un composant connu s'écrit en clair, les autres en « ? ».
 ## Comme Botany, cet état vit hors de la scène et la sauvegarde l'écrit.
 

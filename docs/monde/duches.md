@@ -1,6 +1,6 @@
 # Les duchés de l'Empire
 
-Version : 0.1.0 — 2026-12-20
+Version : 0.2.0 — 2026-12-23
 
 Une section par duché, sauf Geberg, la zone de départ, décrite dans `regions.md` § Geberg. La situation générale de l'Empire (mers, relief, fleuves, tableau des quatorze provinces) est dans `regions.md` § L'Empire catharin ; la capitale, qui n'appartient à aucun duché, dans `villes/cathare.md` ; les cultes, dans `croyances.md` ; les guerres et les traités, dans `histoire.md`.
 
@@ -14,7 +14,7 @@ Une section par duché, sauf Geberg, la zone de départ, décrite dans `regions.
 
 ### Ulten
 
-**Situation.** À l'extrême nord-ouest, entre l'océan Sempitique, le golfe de Solten (la « ria de Lyra » de la note, Q44) et la chaîne du Nord (les Moyard). Au-delà, sur la côte, la petite royauté de Nebour (`regions.md`).
+**Situation.** À l'extrême nord-ouest, entre l'océan Sempitique, le golfe de Solten (la « ria de Lyra » de la note, le même bras de mer, Q44) et la chaîne du Nord (les Moyard). Au-delà, sur la côte, la petite royauté de Nebour (`regions.md`).
 **Ville.** **Solten**, perchée sur des falaises battues par les vents, domine le golfe : tours de pierre grise, toits d'ardoise bleutée.
 **Architecture.** Faite pour le climat : maisons trapues aux murs épais, toits très inclinés pour la neige, fenêtres étroites aux volets sculptés de motifs marins. Villages côtiers autour de petits ports abrités.
 **Ressources et artisanat.** Pêche, construction de navires sur la côte ; mines dans la montagne. Les **forgerons d'Ulten** trempent leurs lames à l'eau de mer : des lames aux reflets bleutés, d'une résistance exceptionnelle. Ulten fournit à l'Empire des métaux et des produits de la mer.
@@ -34,7 +34,7 @@ Source : `notes/Empire` § 3. Harris, § Histoire.
 
 ### Laxe
 
-**Situation.** Au sud du golfe de Solten, face à Ulten : une péninsule à la vaste façade sur l'océan Sempitique, isolée du reste de l'Empire par le **massif du Ventèr** (« et non Ventr », dit la note ; sans doute les collines de Harris, Q44), d'où son orientation maritime.
+**Situation.** Au sud du golfe de Solten, face à Ulten : une péninsule à la vaste façade sur l'océan Sempitique, isolée du reste de l'Empire par le **massif du Ventèr** (« et non Ventr », dit la note), c'est-à-dire les collines de Harris (« c'est le nom du massif », Q44), d'où son orientation maritime.
 **Ville.** **Epicour**, aux maisons à façades colorées, sur une presqu'île qui protège un port naturel profond.
 **Architecture.** Grandes demeures d'armateurs en pierre claire, aux larges baies vitrées tournées vers la mer ; dans les marais, modestes maisons sur **pilotis**.
 **Ressources et artisanat.** Les **chantiers navals d'Epicour** font les meilleurs vaisseaux de l'Empire (bois et cordage) ; les **tisseurs laxiens** (lin, chanvre) font les voiles et les cordages les plus résistants du continent.
@@ -81,7 +81,7 @@ Source : `notes/Empire` § 9. Brakbourg, § Histoire.
 
 ### Atyre
 
-**Situation.** Une plaine au centre de l'Empire, entre Hensten et la Sambre, au réseau fluvial dense. La note l'appelle « le cœur politique et culturel de l'Empire » (Q44).
+**Situation.** Une plaine au centre de l'Empire, entre Hensten et la Sambre, au réseau fluvial dense. Le **centre culturel et artistique** de l'Empire (la note : « le cœur politique et culturel ») ; face à Corante, centre du pouvoir, Atyre peut former **une sorte de contre-pouvoir**, et leur rapport est complexe (Antoine, Q44).
 **Ville.** **Arenteral** (« Arenterol » dans la note), aux palais majestueux et aux larges avenues.
 **Architecture.** Le **modèle de l'Empire** : bâtiments monumentaux en **pierre blanche**, colonnades, **dômes** couverts d'or ou de cuivre patiné. La ville est découpée en quartiers nets : villas patriciennes sur les collines, immeubles de location de plusieurs étages dans les quartiers populaires.
 **Ressources et artisanat.** Le luxe et les arts : **joailliers** de la cour, **verriers** (vitraux, miroirs sans égaux), **relieurs** et **enlumineurs**, **parfumeurs** aux essences de tout l'Empire.
@@ -116,7 +116,7 @@ Source : `notes/Empire` § 10. Molen, § Histoire.
 
 ### Corante
 
-**Situation.** La Sambre longe son flanc ouest ; un **étroit corridor** jusqu'à la mer Esquissien, jalousement gardé. Au bord de la Sambre, cœur politique de l'Empire d'après la description d'Antoine (Q44) ; un des trois duchés fondateurs et le **berceau du premier empereur**.
+**Situation.** La Sambre longe son flanc ouest ; un **étroit corridor** jusqu'à la mer Esquissien, jalousement gardé. Au bord de la Sambre, **centre du pouvoir impérial, administratif et politique** (Antoine, Q44), face à Atyre, centre culturel et artistique qui peut lui faire contre-pouvoir ; un des trois duchés fondateurs et le **berceau du premier empereur**.
 **Ville.** **Garle**, sur le littoral de la mer Esquissien, près de la frontière d'Aren, au croisement de grandes routes commerciales (Q39). C'est la deuxième ville du duché devenue capitale quand Cathare a été cédée à l'Empire. Une architecture éclectique : **tours élancées à toits coniques** de style occidental, bâtiments à colonnades d'influence atyrienne, et, dans les quartiers marchands, des constructions modulaires pratiques.
 **Ressources et artisanat.** **Vins** des coteaux, à la **robe ambrée** ; **souffleurs de verre** de toutes traditions ; **faïence fine** aux décors multicolores ; **tisserands** aux motifs étrangers.
 **Le corridor.** Né d'âpres négociations à la fondation de l'Empire : une force (commerce maritime florissant) et une faiblesse (difficile à défendre). D'où la **diplomatie active** de la noblesse corantienne, qui cherche sans cesse des alliances.

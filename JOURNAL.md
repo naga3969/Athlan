@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.56.0 — 2026-12-22
+Version : 0.57.0 — 2026-12-23
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-23 — W-13 Réponses du 2026-12-22 (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 22 à 13 h 38, PR fusionnées) ; **aucune PR en attente** (#53 à #58 fusionnées le 22) ; `main` vert (210 tests) ; INBOX vide ; Antoine a répondu dans `QUESTIONS.md` à Q40, Q41, Q43, Q44 : retour d'Antoine d'abord. Q43 : les 33 ingrédients de W-9 entrent au grand livre (`alchimie.md` 0.5.0), `ingredients-proposes.md` retiré ; Q41 : pur débutant qui apprend en travaillant (`alchimiste.md` 0.4.0, M4-5b) ; Q40 et Q44 : `regions.md`, `duches.md`, `histoire.md`, glossaire. D-071 ; Q45. Séance de documentation : pas de capture (un commentaire de code seulement).
+- Appris / piégeux : « je le valide au détail » peut se lire « validé, un par un » ou « je validerai un à un » : j'ai pris la première lecture et posé la question (Q45) plutôt que de bloquer. La réponse Q40 (rien au sud des monts de Talem n'est à l'Empire) rend douteuse la place de Haudon, au bout de la péninsule : en question. Déplacer des sections entre fiches se fait sûrement par script (découper aux titres `###`), en vérifiant qu'il ne reste aucun « proposé » dans ce qui est validé.
+- Prochaine étape : M4-5b (la trousse et les gestes, avec la leçon de Q41), sur `main` dès cette PR fusionnée ; poser l'airelle autour de l'Aberu pour M4-5c.
 
 ## 2026-12-22 — O-3 Numéros libres (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 20 à 9 h 50, avec sa PR #57) ; **cinq PR en attente** (#53 à #57), sans commentaire ni relecture ; `main` vert (205 tests) ; INBOX vide ; rien de neuf dans `notes/` ni dans `QUESTIONS.md` depuis le 18 au soir (repris par #53). Tâche indépendante : W-10 attend les notes d'Antoine, W-11 relirait des fiches changées par trois PR ouvertes ; O-3 à la place, pour ne pas ajouter de contenu à relire. `tools/numeros.py` ; D-013 bis ; CLAUDE.md 0.7.0 ; D-070. Pas de capture (aucun rendu ne change).
