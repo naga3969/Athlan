@@ -1,47 +1,16 @@
 # Questions ouvertes
 
-Version : 0.33.0 — 2026-12-22
+Version : 0.34.0 — 2026-12-23
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q44 — Les duchés : trois points de géographie
-En structurant les treize duchés de ta note (`docs/monde/duches.md`, W-2) :
-- La **ria de Lyra** (la note : Ulten et Laxe se font face de part et d'autre) est-elle le **golfe de Solten** de ta description ? Sur ta carte, c'est le même bras de mer ; je l'appelle golfe de Solten.
-Oui c'est le nom de la baie ou de la ria
-
-- Le **massif du Ventèr** (la note : il isole Laxe, et ses neiges font déborder les rivières du Tyrol) est-il les **collines de Harris** de ta description (le petit massif autour de Hirs sur la carte) ?
-Oui c'est le nom du massif
-
-- **Le cœur politique** : la note le dit d'**Atyre** (« cœur politique et culturel de l'Empire », la mode, la bureaucratie) ; ta description le dit de **Corante**. Les deux (Corante le pouvoir, Atyre la cour et la culture) ?
-*Bloque : rien tant qu'on ne dessine ni ne visite ces duchés (M11).*
-Non c'est plus complex que cela Corante est bien la captiale le centre du pouvoir imperial, administratif et politique. alors que atyre est le centre culturel et artistique elle peut former une sorte de contre pouvoir complex face a corante
-
-### Q43 — Les ingrédients inventés pour les trente composants orphelins
-La séance d'invention W-9 propose trente-trois ingrédients, au moins un par composant qui n'en avait pas (`docs/monde/ingredients-proposes.md`, tableau en tête) : surtout des plantes, champignons, roches et bêtes de Geberg aux noms vrais (airelle, serpolet, ortie, prêle, coprin, fourmis rousses…), et trois importés (plume d'alcyon, kalfé, ambre gris).
-- Tu les valides **en bloc**, ou tu barres ceux qui ne te vont pas (je les retire ou les remplace) ?
-  --> je le valide au detail
-- J'ai donné des composants à tes noms encore vides : l'**hellebord** (Tacitine, acide Salemique, Lumini), les **papouilles** (Elaman : l'eau de leurs feuilles est toujours claire), le **grès d'Épard** (Féruline), la **plume d'alcyon** (Caeli). Ça te va ?
-  --> oui je te les valide au detail 
-- La **grenouille jardinier** comme source (on recueille son mucus collant sans la tuer) : oui ou non ?
-  --> oui
-- Où est **Épard** (province, montagne, village) ?
-  --> je sais pas encore
-*Bloque : rien. Les ingrédients ne seront posés sur la carte ou dessinés qu'une fois validés ; M4-5 n'en a pas besoin (l'airelle donnerait la Virelle de M4-5c).*
-
-### Q41 — Le héros connaît-il déjà des composants ?
-Les préparations montrent en clair les composants connus, les autres en « ? » (M4-5a). J'ai mis **aucun composant connu au départ** : c'est l'analyse, à la table de l'Aberu (M4-5d), qui les fera découvrir. Mais le héros reconnaît déjà l'arnica et le millepertuis, « cueillis en route » : sait-il aussi ce qu'il y a dedans (Arnide, Meloune, Pertuisine) ? Ou est-il un pur débutant en alchimie ?
-*Bloque : rien (une ligne à changer, `Alchemy`).*
-pur debutant puis il aprende les compossant de chaque ingredient au fur et a mesure qu'il travaille sur les ingredient
-
-### Q40 — La Tambre et les montagnes du sud
-Tu écris (Q39) que Ragte est la dernière ville d'Aren « avant de rentrer en Tambre (territoire au sud) », et que les monts de Talem sont au sud d'Aren, avec les cités-États de l'autre côté. Je l'ai reporté tel quel dans `docs/monde/regions.md` § Territoire.
-- La **Tambre** : est-ce le territoire des **cités-États**, une contrée à part (un royaume, une terre sans maître), ou une partie de l'Empire ?
---> tambre est un territoire des cité etats il est hors de l'empire 
-- Les **monts de Talem** et le **massif du Sud** (ta description : une chaîne qui traverse Aren d'ouest en est) : deux chaînes différentes, ou la même ?
-  --> oui c'est les meme, ce qu'il ya au sud des monts de Talem est hors de l'empire ce sont les territoir des cité etats
-*Bloque : rien tant qu'on ne dessine pas le sud de l'Empire.*
+### Q45 — Le sud d'Aren, et ma lecture de « au détail »
+Deux suites de tes réponses du 22 :
+- **Le sud de la péninsule d'Aren.** Tu dis (Q40) que les monts de Talem sont le massif du Sud, et que ce qui est au sud est hors de l'Empire. Or ta description dit que ce massif « traverse Aren d'ouest en est et coupe en deux la grande péninsule du sud-est ». J'en conclus que **la moitié sud de la péninsule est aux cités-États** (la Tambre, entre autres), et qu'Aren s'arrête aux monts. Mais alors, la **presqu'île en crochet** qui protège la **baie de Haudon** (la capitale d'Aren), au bout de la côte d'Aren sur la mer Esquissien : est-elle au nord des monts (donc en Aren), ou faut-il placer Haudon ailleurs ?
+- **« Je le valide au détail »** (Q43) : je l'ai lu comme « je les valide tous, un par un » ; les trente-trois ingrédients sont donc passés au grand livre (`docs/monde/alchimie.md`) comme canon. Si tu voulais dire que tu les valideras **un à un plus tard**, dis-le : je les remets à part, en *(proposé)*, en une séance.
+*Bloque : rien (le sud n'est pas dessiné avant M11 ; aucun ingrédient de W-9 n'est encore posé sur une carte).*
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
@@ -60,6 +29,22 @@ En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q44 — Les duchés : trois points de géographie
+Réponse (dans QUESTIONS.md, 2026-12-22) : la ria de Lyra et le golfe de Solten : « oui, c'est le nom de la baie ou de la ria » ; le massif du Ventèr et les collines de Harris : « oui, c'est le nom du massif » ; le cœur politique : « non, c'est plus complexe que cela : Corante est bien la capitale, le centre du pouvoir impérial, administratif et politique, alors qu'Atyre est le centre culturel et artistique ; elle peut former une sorte de contre-pouvoir complexe face à Corante ».
+→ `docs/monde/regions.md` 0.7.0 (golfe de Solten dit aussi ria de Lyra ; collines de Harris, ou massif du Ventèr ; tableau et écarts tranchés : Corante et Atyre), `duches.md` 0.2.0 (Ulten, Laxe, Atyre, Corante), `histoire.md` 0.2.1 (Atyre), glossaire 0.16.0 (ria de Lyra, Ventèr, Corante, Atyre). « La capitale » : la ville capitale reste Cathare, hors duché (Q39) ; Corante est le siège du pouvoir.
+
+### Q43 — Les ingrédients inventés pour les trente composants orphelins
+Réponse (dans QUESTIONS.md, 2026-12-22) : « je le valide au détail » ; les composants donnés à l'hellebord, aux papouilles, au grès d'Épard, à la plume d'alcyon : « oui, je te les valide au détail » ; la grenouille jardinier : « oui » ; Épard : « je sais pas encore ».
+→ les trente-trois ingrédients de W-9 sont **validés** et rangés dans `docs/monde/alchimie.md` 0.5.0 (flore, champignons, roches et minéraux, faune ; tableau des trente composants § Où on les trouve ; la règle suivie pour inventer, § Comment lire une fiche) ; `ingredients-proposes.md` retiré ; glossaire (sources des composants, étoile d'argent, grenouille jardinier, kalfé, truite de verre sans *(proposé)*). Épard reste à situer (`alchimie.md` § Ce qui reste à savoir). Ma lecture de « au détail » → Q45.
+
+### Q41 — Le héros connaît-il déjà des composants ?
+Réponse (dans QUESTIONS.md, 2026-12-22) : « pur débutant, puis il apprend les composants de chaque ingrédient au fur et à mesure qu'il travaille sur les ingrédients ».
+→ `docs/mecaniques/alchimiste.md` 0.4.0 (§ Ce qu'Antoine a dit ; § 4 : aucun composant au départ, **apprendre en travaillant** : chaque geste sur une partie reconnue peut révéler un composant, *(proposé)* pour les chiffres) ; `game/scripts/alchemy.gd` (commentaire) ; `ROADMAP.md` M4-5b (critère de fin).
+
+### Q40 — La Tambre et les montagnes du sud
+Réponse (dans QUESTIONS.md, 2026-12-22) : « la Tambre est un territoire des cités-États, il est hors de l'Empire » ; les monts de Talem et le massif du Sud : « oui, ce sont les mêmes ; ce qu'il y a au sud des monts de Talem est hors de l'Empire, ce sont les territoires des cités-États ».
+→ `docs/monde/regions.md` 0.7.0 (§ Le relief, § Au sud, voisins, tableau d'Aren, écarts tranchés), `histoire.md` 0.2.1 (les mercenaires de la Tambre, an 92), glossaire (Tambre, monts de Talem, massif du Sud, cités-États). Le sud de la péninsule et Haudon → Q45.
 
 ### Q39 — La description de l'Empire et la note : cinq écarts
 Réponse (dans QUESTIONS.md, 2026-12-18) : Cathare : « historiquement la petite région appartenait à Corante ; à la fondation de la capitale, la ville et un petit territoire alentour sont devenus un territoire administratif indépendant de tout duché (mais toujours rattaché à l'Empire bien sûr) » ; Garle : « tu lis mal la carte : Garle est bien la capitale de Corante, elle se trouve sur le littoral de la mer Esquissien, près de la frontière d'Aren, mais bien dans Corante » ; graphies : « Lambrie / Haudon / Mondrache » ; la carte : « c'est Nebour : une ville d'une petite royauté coincée entre la mer et les montagnes ; elle possède la fameuse tour de Nebour, et les vallées et le col permettent un passage vers les autres contrées ; le pays est petit mais, par sa zone stratégique, il est important, et sous menace de l'Empire » ; « Ragte est une ville de l'Empire, du duché d'Aren, la dernière avant de rentrer en Tambre (territoire au sud) ; c'est une ville fluviale relativement tranquille » ; « les monts de Talem sont les montagnes au sud d'Aren ; de l'autre côté se trouvent les cités-États (un regroupement de cités et leur territoire) ».

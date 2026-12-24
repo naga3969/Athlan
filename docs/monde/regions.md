@@ -1,6 +1,6 @@
 # Régions
 
-Version : 0.6.1 — 2026-12-22
+Version : 0.7.0 — 2026-12-23
 
 Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés sont détaillés dans `duches.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
 
@@ -20,8 +20,8 @@ Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note)
 
 **Le relief.**
 - La **chaîne du Nord** est la colonne vertébrale du continent. Ses contreforts s'avancent sur des centaines de kilomètres dans les provinces du nord : Geberg, le haut Brakbourg, le nord de Molen et de Corante, les confins de Barabante. Ce sont des **pays de piémont, rudes et boisés, où naissent tous les grands fleuves** de l'Empire.
-- Les **collines de Harris** forment un petit massif isolé à l'ouest, autour de Hirs ; le Quitton y naît.
-- Le **massif du Sud** est une chaîne secondaire qui traverse Aren d'ouest en est et coupe en deux la grande péninsule du sud-est.
+- Les **collines de Harris**, ou **massif du Ventèr** (c'est le nom du massif, Q44), forment un petit massif isolé à l'ouest, autour de Hirs ; le Quitton y naît. Il isole Laxe du reste de l'Empire, et ses neiges font déborder au printemps les rivières du Tyrol (`duches.md`).
+- Le **massif du Sud**, ou **monts de Talem** (les deux noms d'une même chaîne, Q40), est une chaîne secondaire qui traverse la grande péninsule du sud-est d'ouest en est et la coupe en deux. C'est la **frontière sud** de l'Empire : ce qui est au-delà n'en fait plus partie (§ Au sud).
 - Entre ces reliefs, de **vastes plaines et vallées**, surtout au centre (Hensten, Atyre, Corante, nord d'Aren) : le **cœur agricole** et le plus peuplé de l'Empire.
 
 **Les fleuves.** Tous descendent de la chaîne du Nord, et presque tous coulent vers le sud-ouest.
@@ -32,13 +32,13 @@ Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note)
 - Le **Madour** marque la frontière nord-est avec la **Lande de Berry** ; il finit par des **chutes** près de son embouchure, sur la mer Esquissien.
 
 **Côtes et mers.**
-- Sur l'océan Sempitique, la côte ouest est très découpée. Le **golfe de Solten** s'enfonce profondément entre Ulten et Harris, avec un îlot à son entrée. La **péninsule de Laxe** s'avance vers le large, avec le port d'**Epicour** sur sa façade.
+- Sur l'océan Sempitique, la côte ouest est très découpée. Le **golfe de Solten**, que la note appelle aussi **ria de Lyra** (le même bras de mer, Q44), s'enfonce profondément entre Ulten et Harris, avec un îlot à son entrée ; Ulten et Laxe se font face de part et d'autre. La **péninsule de Laxe** s'avance vers le large, avec le port d'**Epicour** sur sa façade.
 - Sur La Trève, trois avancées de terre se suivent : la **péninsule du Tyrol** au sud-ouest, celle d'**Arfois** au centre et la **grande péninsule d'Aren** au sud-est. La Sambre se jette dans la baie entre les deux dernières.
 - Sur la mer Esquissien, la côte d'Aren finit par une **presqu'île en crochet** qui protège la **baie de Haudon**. La côte remonte ensuite vers le nord par Garle (en Corante, au bout de son corridor) et Karane jusqu'à l'embouchure du Madour.
 
-**Au sud** : les **monts de Talem** bordent Aren au sud ; de l'autre côté se trouvent les **cités-États**, « un regroupement de cités et leur territoire » (Antoine, Q39). La note met aussi La Trève au sud de l'Empire. Au sud d'Aren s'étend la **Tambre**, un territoire où l'on entre en quittant Ragte (Q39) ; son lien avec les cités-États et avec le massif du Sud n'est pas dit (Q40).
+**Au sud** : les **monts de Talem** (le massif du Sud, Q40) bordent Aren au sud ; « ce qu'il y a au sud des monts de Talem est **hors de l'Empire** : ce sont les territoires des **cités-États** » (Antoine, Q40), « un regroupement de cités et leur territoire » (Q39). La **Tambre** est l'un de ces territoires des cités-États, **hors de l'Empire** : on y entre en quittant Ragte (Q39, Q40). La note met aussi La Trève au sud de l'Empire.
 
-**Voisins nommés** : la **Lande de Berry** (au nord-est, au-delà du Madour) ; les **Moyard** (au nord, un peuple dont les croyances et les légendes débordent sur Geberg et Brakbourg) ; le **royaume de Ruthen** (frontalier de Barabante et de Karane) ; des **royaumes du Nord** ; des **cités-États** (dont la culture est proche de celle d'Arfois) ; et, hors de l'Empire, le continent de **Kalifa** (`notes/alchemie`).
+**Voisins nommés** : la **Lande de Berry** (au nord-est, au-delà du Madour) ; les **Moyard** (au nord, un peuple dont les croyances et les légendes débordent sur Geberg et Brakbourg) ; le **royaume de Ruthen** (frontalier de Barabante et de Karane) ; des **royaumes du Nord** ; des **cités-États** au sud, au-delà des monts de Talem, dont la **Tambre** (leur culture est proche de celle d'Arfois) ; et, hors de l'Empire, le continent de **Kalifa** (`notes/alchemie`).
 **Deux lieux de la carte** (Antoine, Q39) :
 - **Nebour**, au nord-ouest, sur la côte, au-delà d'Ulten : la ville d'une **petite royauté** coincée entre la mer et les montagnes, hors de l'Empire. Elle a la fameuse **tour de Nebour**, et ses vallées et son col ouvrent un passage vers les autres contrées. Le pays est petit, mais sa position stratégique le rend important, et il vit **sous la menace de l'Empire**. (Le nom du royaume n'est pas dit.)
 - **Ragte**, en Aren, au bord de la Sambre : une **ville fluviale** relativement tranquille, la dernière du duché avant d'entrer en Tambre, au sud.
@@ -56,11 +56,11 @@ Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et l
 | **Le Centre** | **Geberg** (zone de départ) | piémont montagneux entre la Lyra et le Lys | Hauss |
 | | Hensten | plaine de la rive est du Lys | Lambrie |
 | | Brakbourg | grande province entre le Lys et l'Erlont, adossée aux montagnes | Valmon |
-| | Atyre | plaine entre Hensten et la Sambre | Arenteral |
+| | Atyre | plaine entre Hensten et la Sambre ; centre culturel et artistique, contre-pouvoir face à Corante (Q44) | Arenteral |
 | | Arfois | péninsule méridionale entre le Lys et la Sambre | Colchaux |
 | **L'Est** | Molen | petite province entre l'Erlont et la Sambre | Jordu |
-| | Corante | cœur politique de l'Empire, au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien | Garle, sur la côte, près de la frontière d'Aren |
-| | Aren | la plus vaste, au sud-est, coupée par le massif du Sud | Haudon ; Ragte sur la Sambre |
+| | Corante | centre du pouvoir impérial, administratif et politique (Q44), au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien | Garle, sur la côte, près de la frontière d'Aren |
+| | Aren | la plus vaste, au sud-est, jusqu'aux monts de Talem (le massif du Sud) | Haudon ; Ragte sur la Sambre |
 | *(hors duché)* | **Cathare** | territoire impérial à la confluence de l'Erlont et de la Sambre, pris jadis à Corante | **Cathare**, la capitale |
 | | Barabante | nord-est, le long du Madour | Herbatie |
 | | Karane | côte est | Karnic |
@@ -69,7 +69,9 @@ Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et l
 - **Graphies** : Tyrol (note : Tyrole), Barabante (Barabanthe), mer Esquissien (Esquissienne), **Mondrache** (note : Mondarche ; description : Mondrach), **Lambrie** (note et carte : Lambire), Arenteral (Arenterol), Valmon (Valmont), Jordu (Joredu), **Haudon** (note : Hautdon ; description : Hauden), Karnic (Karpic).
 - **Cathare** : historiquement en Corante ; à la fondation de la capitale, la ville et un petit territoire alentour sont devenus un **territoire administratif indépendant de tout duché**, toujours rattaché à l'Empire. La note avait raison.
 - **Garle** est bien la **capitale de Corante** (depuis que Cathare lui a été prise) : sur le littoral de la mer Esquissien, près de la frontière d'Aren, mais en Corante (le corridor de la note). La description avait été mal lue.
-- **Les monts de Talem** sont les montagnes au sud d'Aren, avant les cités-États (§ Territoire, « Au sud »).
+- **Les monts de Talem** sont les montagnes au sud d'Aren, avant les cités-États (§ Territoire, « Au sud ») ; ce sont les mêmes que le massif du Sud de la description, et la Tambre, au-delà, est aux cités-États (Q40, 2026-12-22).
+- **Corante et Atyre** (Q44, 2026-12-22) : « c'est plus complexe » que deux cœurs qui se partagent les rôles. **Corante** est le **centre du pouvoir impérial, administratif et politique** ; **Atyre** est le **centre culturel et artistique**, et peut former **une sorte de contre-pouvoir**, complexe, face à Corante (`duches.md`).
+- **Le golfe de Solten** est la **ria de Lyra** de la note, et les **collines de Harris** sont le **massif du Ventèr** (Q44) : deux noms pour un même lieu, gardés tous deux.
 - **Harris** : la note le disait « au sud de Geberg » ; la carte le met au sud-ouest, entre le golfe et le Lys : pas de contradiction.
 
 ### Organisation
