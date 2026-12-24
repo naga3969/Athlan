@@ -10,12 +10,16 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 Ta réponse à Q41 (« il apprend les composants au fur et à mesure qu'il travaille ») est codée dans la trousse (M4-5b) avec la formule *proposée* de la fiche : un jet sous 30 − 10 × (difficulté du composant + 2). À 30 en Alchimie, cela fait **10 %** pour la Meloune (difficulté 0) et **0 %** pour tout le reste : la Varbulle (difficulté 3) ne s'apprendrait jamais en travaillant. J'ai mis un **plancher de 5 %** par geste.
 - Ça te va (5 %, un jet par geste, même sur toute une pile) ? Ou tu préfères une leçon plus facile (par exemple 30 − 10 × difficulté, sans le malus de 2 : Meloune 30 %, Varbulle 5 % avec le plancher) ?
 *Bloque : rien (deux nombres dans `AlchemyKit`).*
+c'est sont les pourcentage de réussite ou d'apprentissage cela ma parait bien pour l'apprentissage mais bas pour de la resusite ca fais baucoup de perte de composant non ?
 
 ### Q45 — Le sud d'Aren, et ma lecture de « au détail »
 Deux suites de tes réponses du 22 :
 - **Le sud de la péninsule d'Aren.** Tu dis (Q40) que les monts de Talem sont le massif du Sud, et que ce qui est au sud est hors de l'Empire. Or ta description dit que ce massif « traverse Aren d'ouest en est et coupe en deux la grande péninsule du sud-est ». J'en conclus que **la moitié sud de la péninsule est aux cités-États** (la Tambre, entre autres), et qu'Aren s'arrête aux monts. Mais alors, la **presqu'île en crochet** qui protège la **baie de Haudon** (la capitale d'Aren), au bout de la côte d'Aren sur la mer Esquissien : est-elle au nord des monts (donc en Aren), ou faut-il placer Haudon ailleurs ?
+Le nord de la peninsule est a l'empire c'est la ou est Haudon en revanche le nord n'est pas a l'empires ainsi que l'ile au bout de la peninsule. la presqu'il commence au sud des monts de talemn
 - **« Je le valide au détail »** (Q43) : je l'ai lu comme « je les valide tous, un par un » ; les trente-trois ingrédients sont donc passés au grand livre (`docs/monde/alchimie.md`) comme canon. Si tu voulais dire que tu les valideras **un à un plus tard**, dis-le : je les remets à part, en *(proposé)*, en une séance.
 *Bloque : rien (le sud n'est pas dessiné avant M11 ; aucun ingrédient de W-9 n'est encore posé sur une carte).*
+
+je les est pas encore relu mais laisse les dans le grand livres j'apporterais le smodification au fure et a mesure 
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
