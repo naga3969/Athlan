@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name PauseMenu
 extends CanvasLayer
 ## Menu Échap (M3-5, MECANIQUES § Sauvegarde, DA § Interface) : le temps s'arrête, le héros ne
@@ -253,7 +253,7 @@ func _may_open() -> bool:
 	var hero = main.get("hero")
 	if hero == null or not is_instance_valid(hero):
 		return false
-	for k in ["inventory_screen", "container_screen"]:
+	for k in ["inventory_screen", "container_screen", "alchemy_screen"]:
 		var s = main.get(k)
 		if s != null and is_instance_valid(s) and s.is_open:
 			return false

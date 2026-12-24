@@ -1,8 +1,23 @@
 # Journal des décisions
 
-Version : 0.56.0 — 2026-12-22
+Version : 0.57.0 — 2026-12-24
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-072 — La trousse : une fenêtre à trois colonnes, des gestes qui arrondissent vers le bas, une nuit pour toute une pile (M4-5b, 2026-12-24)
+- **Pourquoi maintenant** : une seule PR attend une relecture (#59, documentation) ; M4-5b est la première tâche non faite du jalon en cours et ne dépend pas de #59 (elle ne touche ni la bible ni la fiche alchimiste). D-071 est pris par #59.
+- **Ouvrir la trousse depuis le sac** (E Ouvrir), plutôt qu'une touche de plus : la trousse est un objet, on la sort quand on veut ; le sac se ferme et la fenêtre s'ouvre à sa place. La fenêtre suit la fiche § 2 (ingrédients à gauche, geste au milieu, résultat à droite) et dit aussi ce que le geste **consomme** et le temps qu'il **prend**, avant qu'on le fasse.
+- **Précisions *(proposées)* que la fiche laissait ouvertes** :
+  - **décanter** : l'extrait prend le plus concentré ×0,6 et un quart de chacun des autres ; la teinture du reste garde les autres à leur concentration (« le reste garde le sien ») ; rien ne se fait à égalité, ni avec un seul composant (on ne ferait que perdre) ;
+  - **mélanger** : une dose de chaque donne deux doses à la moyenne ; une pâte avec un liquide reste une pâte, deux extraits un extrait, sinon une teinture ; pas de réactions (Q38) ;
+  - **diluer** : les liquides seulement (une pâte ne se dilue pas) ;
+  - **arrondi** au dixième le plus proche, la moitié vers le bas : ce qui tombe sous Ȼ 0,1 disparaît ; une fiole où il ne reste rien est vidée, pour que diluer sans fin ne donne pas des doses sans fin ;
+  - **toute une pile** (R) : piler, mélanger et diluer prennent leur temps dose par dose ; macérer et décanter une seule nuit, les fioles reposent côte à côte (sans quoi quatre racines macérées coûteraient quatre jours) ;
+  - l'**eau** et les **fioles vides** ne se comptent pas encore (rien ne les vend ni ne les donne) ;
+  - pas de **sac à potions** : la ROADMAP le citait, il n'existe pas ; la trousse va dans le sac principal (1,5 kg).
+- **Le temps** passe à l'horloge d'un coup (comme la cueillette) ; les plantes du sac vieillissent aussitôt (`age_to`), une partie fraîche peut donc flétrir pendant une macération.
+- **Hors de cette tâche** : apprendre un composant en travaillant (réponse d'Antoine à Q41) est écrit par la PR #59, pas encore fusionnée : il s'ajoutera à `AlchemyKit.perform` après sa fusion.
+- **Remis en cause si** Antoine veut compter les fioles, préfère qu'une pâte puisse se diluer, ou qu'une nuit de macération par fiole.
 
 ## D-070 — Numéros libres lus dans les branches ouvertes ; le doublon D-013 devient « D-013 bis » (O-3, 2026-12-22)
 - **Pourquoi maintenant** : cinq PR attendent une relecture (#53 à #57, sans commentaire) : au-delà de deux, seule une tâche indépendante est permise (CLAUDE.md § 3). Les tâches W qui restent ne le sont pas : W-10 attend les notes d'Antoine sur les dieux, W-11 (rangement) relirait des fiches que trois des PR ouvertes changent. Une tâche d'outillage, qui ne touche à aucune fiche de ces PR, ne fait pas grossir la pile à relire.

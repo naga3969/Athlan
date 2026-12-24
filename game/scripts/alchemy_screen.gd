@@ -1,0 +1,527 @@
+# version 0.1.0
+class_name AlchemyScreen
+extends CanvasLayer
+## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072). Elle
+## s'ouvre par E Ouvrir sur la trousse, dans le sac ; Échap ou Tab la ferment. Comme le sac, elle
+## arrête le temps du monde et le héros ; un geste, lui, fait passer d'un coup le temps qu'il prend.
+##
+##   ┌ Trousse d'alchimiste ─────────────────────────────────────────────────┐
+##   │ Ingrédients et préparations │ Geste      │ Donne                       │
+##   │ liste (icône, nom, état, ×n)│ ▸ Piler     │ icône, nom ×n              │
+##   │                             │   Macérer   │ composants (« ? » inconnus)│
+##   │                             │   …         │ Prend : 10 min             │
+##   │ message                         E Faire   R Toute la pile   Échap Fermer │
+##   └───────────────────────────────────────────────────────────────────────┘
+##
+## Haut / bas : ingrédient ; gauche / droite : geste ; E : faire le geste sur une dose ; R : sur
+## toute la pile. Mélanger : E pose la première préparation (« Avec quoi ? »), on en choisit une
+## seconde, E mélange ; Échap repose la première. Souris : clic sur une ligne, un geste, une action.
+## La règle des gestes est dans `AlchemyKit`.
+
+signal opened
+signal closed
+
+const PANEL := Rect2(70, 34, 500, 292)
+const PAD := 8
+const HEAD_Y := 22
+const LIST_TOP := 40
+const ROW_H := 18
+const LIST_W := 214
+const GEST_X := 234
+const GEST_W := 82
+const OUT_X := 330
+const FOOTER_H := 20
+const MESSAGE_TIME := 3.0
+
+var hero: Hero
+var day_night: DayNight
+var inventory: Inventory
+var is_open := false
+## Lignes : {key, count}, une par pile (tous sacs confondus).
+var rows: Array[Dictionary] = []
+var selected := 0
+var scroll := 0
+var gesture := 0
+## Première préparation posée pour Mélanger ("" : aucune).
+var pinned := ""
+var message := ""
+var _message_left := 0.0
+var canvas: Control
+var _veil: ColorRect
+var _action_rects: Dictionary = {}
+
+
+func setup(p_hero: Hero, dn: DayNight) -> void:
+	hero = p_hero
+	day_night = dn
+
+
+func _ready() -> void:
+	name = "AlchemyScreen"
+	layer = 8
+	_veil = ColorRect.new()
+	_veil.color = Color(UiStyle.color("shadow"), 0.55)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_veil)
+	canvas = Control.new()
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.draw.connect(_draw_screen)
+	add_child(canvas)
+	visible = false
+
+
+# --- Ouvrir, fermer --------------------------------------------------------------------------
+
+func open() -> void:
+	if is_open:
+		return
+	inventory = Inventory.hero()
+	inventory.age_to(Plants.now())
+	is_open = true
+	visible = true
+	if hero:
+		hero.frozen = true
+	if day_night:
+		day_night.paused = true
+	message = ""
+	pinned = ""
+	_fill_rows()
+	opened.emit()
+
+
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	visible = false
+	if hero:
+		hero.frozen = false
+	if day_night:
+		day_night.paused = false
+		day_night.apply_lights()
+	closed.emit()
+
+
+# --- Lignes, choix ---------------------------------------------------------------------------
+
+func _fill_rows() -> void:
+	var keep := selected_key()
+	rows.clear()
+	var at := {}
+	for e: Dictionary in inventory.entries():
+		var k: String = e["id"]
+		if not AlchemyKit.is_workable(k):
+			continue
+		if at.has(k):
+			rows[at[k]]["count"] = int(rows[at[k]]["count"]) + int(e["count"])
+		else:
+			at[k] = rows.size()
+			rows.append({"key": k, "count": int(e["count"])})
+	if not keep.is_empty() and at.has(keep):
+		selected = at[keep]
+	selected = clampi(selected, 0, maxi(0, rows.size() - 1))
+	if not pinned.is_empty() and not at.has(pinned):
+		pinned = ""
+	_keep_visible()
+	canvas.queue_redraw()
+
+
+func selected_key() -> String:
+	if rows.is_empty() or selected >= rows.size():
+		return ""
+	return str(rows[selected]["key"])
+
+
+func gesture_id() -> String:
+	return AlchemyKit.GESTURES[gesture]
+
+
+func visible_rows() -> int:
+	return int((PANEL.size.y - LIST_TOP - FOOTER_H - 4) / ROW_H)
+
+
+func _keep_visible() -> void:
+	var n := visible_rows()
+	if selected < scroll:
+		scroll = selected
+	elif selected >= scroll + n:
+		scroll = selected - n + 1
+	scroll = clampi(scroll, 0, maxi(0, rows.size() - n))
+
+
+func move_selection(d: int) -> void:
+	if rows.is_empty():
+		return
+	selected = clampi(selected + d, 0, rows.size() - 1)
+	_keep_visible()
+	canvas.queue_redraw()
+
+
+func set_gesture(i: int) -> void:
+	gesture = posmod(i, AlchemyKit.GESTURES.size())
+	if gesture_id() != AlchemyKit.MIX:
+		pinned = ""
+	canvas.queue_redraw()
+
+
+## Choisit le geste par son identifiant (`AlchemyKit.POUND`…) ; faux s'il n'existe pas.
+func choose_gesture(g: String) -> bool:
+	var i := AlchemyKit.GESTURES.find(g)
+	if i < 0:
+		return false
+	set_gesture(i)
+	return true
+
+
+## Choisit la ligne de la pile `key` ; faux si elle n'est pas dans la liste.
+func select_key(key: String) -> bool:
+	for i in rows.size():
+		if rows[i]["key"] == key:
+			selected = i
+			_keep_visible()
+			canvas.queue_redraw()
+			return true
+	return false
+
+
+## Les deux préparations du geste : (a, b). Pour Mélanger, a est la préparation posée.
+func operands() -> Array:
+	var key := selected_key()
+	if gesture_id() == AlchemyKit.MIX:
+		if pinned.is_empty():
+			return [key, ""]
+		return [pinned, key]
+	return [key, ""]
+
+
+## Nombre de doses que R traiterait : toute la pile (pour Mélanger, la plus petite des deux).
+func pile_count() -> int:
+	var ab := operands()
+	var n := inventory.count(ab[0]) if not str(ab[0]).is_empty() else 0
+	if not str(ab[1]).is_empty():
+		n = mini(n, inventory.count(ab[1]))
+	return maxi(n, 1)
+
+
+func current_preview(n := 1) -> Dictionary:
+	var ab := operands()
+	return AlchemyKit.preview(gesture_id(), ab[0], ab[1], n)
+
+
+# --- Faire ----------------------------------------------------------------------------------
+
+## E (all = false) ou R (all = true). Mélanger sans préparation posée : E la pose.
+func do_gesture(all := false) -> void:
+	var key := selected_key()
+	if key.is_empty():
+		return
+	if gesture_id() == AlchemyKit.MIX and pinned.is_empty():
+		if not Alchemy.is_prep(key):
+			_say("On ne mélange que des préparations.")
+			return
+		pinned = key
+		_say("Avec quoi ? Choisis la seconde préparation.")
+		return
+	var n := pile_count() if all else 1
+	var ab := operands()
+	var res := AlchemyKit.perform(inventory, gesture_id(), ab[0], ab[1], n)
+	if not res["ok"]:
+		_say(res["why"])
+		return
+	for u: Dictionary in res["use"]:
+		ExchangeNotice.announce({"gain": false, "id": u["key"], "n": int(u["n"]), "piastres": 0})
+	var made: PackedStringArray = []
+	for o: Dictionary in res["out"]:
+		if Alchemy.components_of(o["key"]).is_empty():
+			continue
+		ExchangeNotice.announce({"gain": true, "id": o["key"], "n": int(o["n"]), "piastres": 0})
+		made.append(("%d × " % int(o["n"]) if int(o["n"]) > 1 else "") + ItemDB.name_of(o["key"]).to_lower())
+	inventory.age_to(Plants.now())  # le temps a passé : les plantes fraîches ont pu flétrir
+	pinned = ""
+	var said := "J'obtiens : %s." % ", ".join(made) if not made.is_empty() else "Il ne reste rien de bon."
+	_say("%s (%s)" % [said, AlchemyKit.format_hours(float(res["hours"]))])
+	_fill_rows()
+	if res["out"].size() > 0:
+		select_key(str(res["out"][0]["key"]))  # on suit ce qu'on vient de faire
+	if day_night:
+		day_night.apply_lights()
+
+
+func _say(text: String) -> void:
+	message = text
+	_message_left = MESSAGE_TIME if not text.is_empty() else 0.0
+	canvas.queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if _message_left > 0.0:
+		_message_left -= delta
+		if _message_left <= 0.0:
+			message = ""
+			canvas.queue_redraw()
+
+
+# --- Entrées --------------------------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		return
+	get_viewport().set_input_as_handled()
+	if event is InputEventMouseButton and event.pressed:
+		_click(event)
+		return
+	if not event.is_pressed() or event.is_echo() and not _repeatable(event):
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if not pinned.is_empty():
+			pinned = ""
+			_say("")
+		else:
+			close()
+	elif event.is_action_pressed("inventory"):
+		close()
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
+		set_gesture(gesture - 1)
+	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+		set_gesture(gesture + 1)
+	elif event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
+		move_selection(-1)
+	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
+		move_selection(1)
+	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		do_gesture(false)
+	elif event.is_action_pressed("take_all"):
+		do_gesture(true)
+
+
+func _repeatable(event: InputEvent) -> bool:
+	return event.is_action("move_up") or event.is_action("move_down") or event.is_action("ui_up") or event.is_action("ui_down")
+
+
+func _click(event: InputEventMouseButton) -> void:
+	var p: Vector2 = event.position
+	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		move_selection(-1)
+		return
+	if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		move_selection(1)
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	for k: String in _action_rects:
+		if (_action_rects[k] as Rect2).has_point(p):
+			match k:
+				"one":
+					do_gesture(false)
+				"all":
+					do_gesture(true)
+				"close":
+					close()
+			return
+	var list := Rect2(PANEL.position + Vector2(PAD, LIST_TOP), Vector2(LIST_W, visible_rows() * ROW_H))
+	if list.has_point(p):
+		var i := scroll + int((p.y - list.position.y) / ROW_H)
+		if i < rows.size():
+			selected = i
+			canvas.queue_redraw()
+		return
+	var gl := Rect2(PANEL.position + Vector2(GEST_X, LIST_TOP), Vector2(GEST_W, AlchemyKit.GESTURES.size() * ROW_H))
+	if gl.has_point(p):
+		set_gesture(int((p.y - gl.position.y) / ROW_H))
+		return
+	if not PANEL.has_point(p):
+		close()
+
+
+# --- Dessin ---------------------------------------------------------------------------------
+
+func _draw_screen() -> void:
+	if inventory == null:
+		return
+	var ci := canvas
+	var o := PANEL.position
+	var asc := UiStyle.ascent()
+	var dim := UiStyle.color("dim")
+	ci.draw_style_box(UiStyle.panel(), PANEL)
+	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), ItemDB.name_of(AlchemyKit.KIT_ID), UiStyle.color("accent"))
+	UiStyle.draw_text(ci, Vector2(o.x + PAD, o.y + HEAD_Y + asc - 1), "Ingrédients et préparations", dim)
+	UiStyle.draw_text(ci, Vector2(o.x + GEST_X, o.y + HEAD_Y + asc - 1), "Geste", dim)
+	UiStyle.draw_text(ci, Vector2(o.x + OUT_X, o.y + HEAD_Y + asc - 1), "Donne", dim)
+	_hline(ci, o.y + LIST_TOP - 4)
+	_hline(ci, o.y + PANEL.size.y - FOOTER_H)
+	var col_h := PANEL.size.y - LIST_TOP - FOOTER_H + 3
+	ci.draw_rect(Rect2(o.x + GEST_X - 10, o.y + LIST_TOP - 3, 1, col_h), UiStyle.color("shadow"))
+	ci.draw_rect(Rect2(o.x + OUT_X - 8, o.y + LIST_TOP - 3, 1, col_h), UiStyle.color("shadow"))
+	_draw_list(ci)
+	_draw_gestures(ci)
+	_draw_result(ci)
+	_draw_footer(ci)
+
+
+func _hline(ci: CanvasItem, y: float) -> void:
+	ci.draw_rect(Rect2(PANEL.position.x + 4, y, PANEL.size.x - 8, 1), UiStyle.color("shadow"))
+
+
+func _draw_list(ci: CanvasItem) -> void:
+	var o := PANEL.position + Vector2(PAD, LIST_TOP)
+	var asc := UiStyle.ascent()
+	if rows.is_empty():
+		for i in 2:
+			var t: String = ["Rien à travailler :", "il me faut des plantes cueillies."][i]
+			UiStyle.draw_text(ci, o + Vector2(10, 4 + asc + i * UiStyle.line_height()), t, UiStyle.color("dim"))
+		return
+	for k in visible_rows():
+		var i := scroll + k
+		if i >= rows.size():
+			break
+		var key := str(rows[i]["key"])
+		var y := o.y + k * ROW_H
+		var on := i == selected
+		if on:
+			_draw_marker(ci, Vector2(o.x, y + 6))
+		var ix := o.x + 6
+		var tex := ItemDB.icon(key)
+		if tex:
+			ci.draw_texture(tex, Vector2(ix, y + 1))
+		var tx := ix + 20
+		var base := y + 4 + asc - 1
+		var right := o.x + LIST_W - 2
+		var ctxt := "×%d" % int(rows[i]["count"]) if int(rows[i]["count"]) > 1 else ""
+		var limit := right - UiStyle.text_width(ctxt) - 4
+		var label := ItemDB.name_of(key)
+		var col := UiStyle.color("accent" if on else "text")
+		if key == pinned:
+			col = UiStyle.color("accent")
+			label = "1. " + label
+		label = _fit(label, limit - tx)
+		UiStyle.draw_text(ci, Vector2(tx, base), label, col)
+		var state := ItemState.short_label(key)
+		if state.is_empty():
+			state = Alchemy.short_label(key)
+		var sx := tx + UiStyle.text_width(label) + 5
+		if not state.is_empty() and sx < limit - 12:
+			UiStyle.draw_text(ci, Vector2(sx, base), _fit(state, limit - sx), UiStyle.color("dim"))
+		if not ctxt.is_empty():
+			UiStyle.draw_text(ci, Vector2(right - UiStyle.text_width(ctxt) + 1, base), ctxt, UiStyle.color("text"))
+	if rows.size() > visible_rows():
+		var more := "%d / %d" % [selected + 1, rows.size()]
+		UiStyle.draw_text(ci, Vector2(o.x + LIST_W - UiStyle.text_width(more), PANEL.end.y - FOOTER_H - 2), more, UiStyle.color("dim"))
+
+
+## `text` coupé (« … ») pour tenir dans `w` pixels.
+func _fit(text: String, w: float) -> String:
+	if UiStyle.text_width(text) <= w:
+		return text
+	var t := text
+	while t.length() > 1 and UiStyle.text_width(t + "…") > w:
+		t = t.substr(0, t.length() - 1)
+	return t.strip_edges() + "…"
+
+
+func _draw_gestures(ci: CanvasItem) -> void:
+	var o := PANEL.position + Vector2(GEST_X, LIST_TOP)
+	var asc := UiStyle.ascent()
+	var ab := operands()
+	for i in AlchemyKit.GESTURES.size():
+		var g: String = AlchemyKit.GESTURES[i]
+		var y := o.y + i * ROW_H
+		var on := i == gesture
+		var ok: bool = AlchemyKit.preview(g, ab[0] if on else selected_key(), ab[1] if on else "", 1)["ok"]
+		if g == AlchemyKit.MIX and not on:
+			ok = Alchemy.is_prep(selected_key())
+		elif g == AlchemyKit.MIX and pinned.is_empty():
+			ok = Alchemy.is_prep(selected_key())
+		if on:
+			_draw_marker(ci, Vector2(o.x - 2, y + 6))
+		var col := UiStyle.color("accent") if on else (UiStyle.color("text") if ok else UiStyle.color("dim"))
+		UiStyle.draw_text(ci, Vector2(o.x + 6, y + 4 + asc - 1), AlchemyKit.NAMES[g], col)
+
+
+func _draw_result(ci: CanvasItem) -> void:
+	var o := PANEL.position + Vector2(OUT_X, LIST_TOP)
+	var w := PANEL.end.x - PAD - o.x
+	var asc := UiStyle.ascent()
+	var lh := UiStyle.line_height()
+	var y := o.y
+	if gesture_id() == AlchemyKit.MIX and not pinned.is_empty():
+		UiStyle.draw_text(ci, Vector2(o.x, y + asc), _fit("1. " + ItemDB.name_of(pinned) + ", avec :", w), UiStyle.color("dim"))
+		y += lh + 2
+	if gesture_id() == AlchemyKit.MIX and pinned.is_empty():
+		var t := "E : prendre cette préparation, puis en choisir une seconde."
+		if not Alchemy.is_prep(selected_key()):
+			t = "On ne mélange que des préparations."
+		for l in UiStyle.wrap(t, w):
+			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("dim"))
+			y += lh
+		return
+	var res := current_preview(1)
+	if not res["ok"]:
+		for l in UiStyle.wrap(str(res["why"]), w):
+			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("dim"))
+			y += lh
+		return
+	for out: Dictionary in res["out"]:
+		var key: String = out["key"]
+		var comps := Alchemy.components_of(key)
+		if comps.is_empty():
+			continue
+		var tex := ItemDB.icon(key)
+		if tex:
+			ci.draw_texture(tex, Vector2(o.x, y))
+		var title := ItemDB.name_of(key) + (" ×%d" % int(out["n"]) if int(out["n"]) > 1 else "")
+		UiStyle.draw_text(ci, Vector2(o.x + 20, y + 4 + asc - 1), title, UiStyle.color("accent"))
+		y += ROW_H
+		for l in UiStyle.wrap(Alchemy.describe(comps), w):
+			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("text"))
+			y += lh
+		y += 4
+	UiStyle.draw_text(ci, Vector2(o.x, y + asc), "Prend : " + AlchemyKit.format_hours(float(res["hours"])), UiStyle.color("dim"))
+	y += lh
+	var use := "Consomme : "
+	var parts: PackedStringArray = []
+	for u: Dictionary in res["use"]:
+		parts.append(ItemDB.name_of(u["key"]).to_lower())
+	for l in UiStyle.wrap(use + ", ".join(parts), w):
+		UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("dim"))
+		y += lh
+
+
+func _draw_footer(ci: CanvasItem) -> void:
+	_action_rects.clear()
+	var y := PANEL.end.y - FOOTER_H + 4
+	var x := PANEL.position.x + PAD
+	var right := PANEL.end.x - PAD
+	# Fermer, puis R et E, de droite à gauche
+	var items: Array = [["close", "Échap", "Fermer"]]
+	var res := current_preview(1)
+	var can := bool(res["ok"]) or (gesture_id() == AlchemyKit.MIX and pinned.is_empty() and Alchemy.is_prep(selected_key()))
+	if bool(res["ok"]) and pile_count() > 1:
+		items.append(["all", "R", "Toute la pile (%d)" % pile_count()])
+	if can:
+		items.append(["one", "E", "Prendre" if gesture_id() == AlchemyKit.MIX and pinned.is_empty() else AlchemyKit.NAMES[gesture_id()]])
+	var min_x := right
+	for it: Array in items:
+		var label: String = it[2]
+		var lw := UiStyle.text_width(label)
+		var tw := float(UiStyle.key_texture().get_width())
+		var kw := tw if it[1].length() <= 1 else maxf(tw, UiStyle.text_width(it[1]) + 3.0)
+		var lx := right - lw
+		UiStyle.draw_text(ci, Vector2(lx, y + 9), label, UiStyle.color("dim" if it[0] == "close" else "text"))
+		var kx := lx - kw - 3
+		UiStyle.draw_key_label(ci, Vector2(kx, y), it[1])
+		_action_rects[it[0]] = Rect2(kx - 2, y - 2, right - kx + 4, 15)
+		right = kx - 12
+		min_x = kx
+	if not message.is_empty():
+		UiStyle.draw_text(ci, Vector2(x, y + 9), _fit(message, min_x - 12 - x), UiStyle.color("dim"))
+
+
+func _draw_marker(ci: CanvasItem, p: Vector2) -> void:
+	for pass_i in 2:
+		var col := UiStyle.color("shadow") if pass_i == 0 else UiStyle.color("accent")
+		var q := p + (Vector2(0, 1) if pass_i == 0 else Vector2.ZERO)
+		ci.draw_rect(Rect2(q, Vector2(1, 5)), col)
+		ci.draw_rect(Rect2(q + Vector2(1, 1), Vector2(1, 3)), col)
+		ci.draw_rect(Rect2(q + Vector2(2, 2), Vector2(1, 1)), col)

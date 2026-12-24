@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -19,11 +19,15 @@ extends CanvasLayer
 ## héros (la scène principale s'en charge).
 ## M4-3 : une plante cueillie montre son palier et sa fraîcheur à côté du nom (« bonne »,
 ## « belle, sèche ») ; le détail dit quand elle flétrira.
+## M4-5b : E Ouvrir sur la trousse d'alchimiste ferme le sac et demande la fenêtre d'alchimie
+## (signal `kit_requested`, que la scène principale relie à `AlchemyScreen`).
 
 signal opened
 signal closed
 ## Un exemplaire de l'objet vient d'être jeté (M3-3) : à poser au sol.
 signal dropped(id: String)
+## E Ouvrir sur la trousse (M4-5b) : le sac se ferme, la fenêtre d'alchimie doit s'ouvrir.
+signal kit_requested
 
 const PANEL := Rect2(70, 34, 500, 292)
 const PAD := 8
@@ -201,6 +205,8 @@ func primary_verb() -> String:
 		return "Ôter"
 	if Botany.is_unknown_item(id):
 		return "Examiner"
+	if ItemState.base(id) == AlchemyKit.KIT_ID:
+		return "Ouvrir"
 	if inventory.can_use(id):
 		return "Manger"
 	if ItemDB.item(id).get("slot", "") != "":
@@ -227,6 +233,10 @@ func do_primary() -> void:
 			_say(res["text"])
 			if res["ok"]:
 				Botany.announce(src["species"])
+		"Ouvrir":
+			close()
+			kit_requested.emit()
+			return
 		"Ôter":
 			if inventory.unequip(str(rows[selected]["slot"])):
 				_say("%s rangé dans le sac." % ItemDB.name_of(id))
@@ -316,9 +326,10 @@ func _may_open() -> bool:
 		var inter = main.get("interaction")
 		if inter != null and is_instance_valid(inter) and inter.showing != null:
 			return false
-		var cs = main.get("container_screen")
-		if cs != null and is_instance_valid(cs) and cs.is_open:
-			return false
+		for k in ["container_screen", "alchemy_screen"]:
+			var cs = main.get(k)
+			if cs != null and is_instance_valid(cs) and cs.is_open:
+				return false
 	return true
 
 

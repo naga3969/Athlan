@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 class_name QuestJournal
 extends CanvasLayer
 ## Journal des quêtes (M3-6, MECANIQUES § Quêtes, DA § Interface) : J l'ouvre et le ferme, Échap
@@ -352,7 +352,7 @@ func _may_open() -> bool:
 	var inter = main.get("interaction")
 	if inter != null and is_instance_valid(inter) and inter.showing != null:
 		return false
-	for k in ["inventory_screen", "container_screen", "pause_menu"]:
+	for k in ["inventory_screen", "container_screen", "alchemy_screen", "pause_menu"]:
 		var s = main.get(k)
 		if s != null and is_instance_valid(s) and s.is_open:
 			return false

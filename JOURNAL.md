@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.56.0 — 2026-12-22
+Version : 0.57.0 — 2026-12-24
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-24 — M4-5b La trousse (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.
+- Appris / piégeux : GDScript ne devine pas le type d'un élément pris dans un tableau littéral (`var t := [..][i]` refuse de compiler) : typer (`var t: String`). Une erreur de compilation dans un script relié à `main.gd` fait échouer presque tous les tests en cascade : chercher la première « Parse Error ». Les clés de pile d'une plante sont normalisées (`@35:f0`) : la fenêtre travaille sur les clés, jamais sur l'identifiant seul. `rm -rf` dans le dossier des captures est refusé en mode auto : `capture.sh` écrase de toute façon les images.
+- Prochaine étape : M4-5c (boire et appliquer, seuils, Varbulle de nuit) ; après la fusion de #59, ajouter « apprendre en travaillant » aux gestes.
 
 ## 2026-12-22 — O-3 Numéros libres (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 20 à 9 h 50, avec sa PR #57) ; **cinq PR en attente** (#53 à #57), sans commentaire ni relecture ; `main` vert (205 tests) ; INBOX vide ; rien de neuf dans `notes/` ni dans `QUESTIONS.md` depuis le 18 au soir (repris par #53). Tâche indépendante : W-10 attend les notes d'Antoine, W-11 relirait des fiches changées par trois PR ouvertes ; O-3 à la place, pour ne pas ajouter de contenu à relire. `tools/numeros.py` ; D-013 bis ; CLAUDE.md 0.7.0 ; D-070. Pas de capture (aucun rendu ne change).

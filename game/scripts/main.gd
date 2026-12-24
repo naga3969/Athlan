@@ -1,4 +1,4 @@
-# version 0.27.0
+# version 0.28.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -33,6 +33,9 @@ extends Node2D
 ## --journal-row=2 y choisit la page (1 = la première).
 ## --know-comp=varbulle,meloune : le héros connaît ces composants (M4-5a). Une préparation se donne
 ## par sa clé (« --give=pate#varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
+## --kit ouvre la fenêtre de la trousse d'alchimiste (M4-5b) ; --kit-row=2 y choisit la ligne (1 = la
+## première), --kit-gesture=macerer le geste, --kit-pin=3 pose la préparation de cette ligne pour
+## Mélanger, --kit-do fait le geste (E) avant la capture.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -60,6 +63,8 @@ var interaction: Interaction
 var inventory_screen: InventoryScreen
 ## Fenêtre du coffre (M3-3).
 var container_screen: ContainerScreen
+## Fenêtre de la trousse d'alchimiste (M4-5b), ouverte depuis le sac.
+var alchemy_screen: AlchemyScreen
 ## PNJ qui suivent leur emploi du temps sur cette carte (M2-7).
 var town: TownLife
 ## Intérieur (M2-5) : dessin du plancher et des murs, à la place du sol, de l'eau et des falaises.
@@ -221,6 +226,10 @@ func load_map(m: MapData) -> void:
 	container_screen.setup(hero, day_night)
 	add_child(container_screen)
 	interaction.container_requested.connect(container_screen.open_for)
+	alchemy_screen = AlchemyScreen.new()
+	alchemy_screen.setup(hero, day_night)
+	add_child(alchemy_screen)
+	inventory_screen.kit_requested.connect(alchemy_screen.open)
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
@@ -502,6 +511,22 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
+	if args.has("kit"):  # M4-5b : la fenêtre de la trousse
+		await get_tree().process_frame
+		alchemy_screen.open()
+		if args.has("kit-pin"):
+			alchemy_screen.choose_gesture(AlchemyKit.MIX)
+			alchemy_screen.move_selection(int(args["kit-pin"]) - 1)
+			alchemy_screen.do_gesture()
+			alchemy_screen.selected = 0
+		if args.has("kit-gesture") and not alchemy_screen.choose_gesture(str(args["kit-gesture"])):
+			push_error("--kit-gesture : geste inconnu « %s » (%s)" % [args["kit-gesture"], ", ".join(AlchemyKit.GESTURES)])
+		if args.has("kit-row"):
+			alchemy_screen.selected = 0
+			alchemy_screen.move_selection(int(args["kit-row"]) - 1)
+		if args.has("kit-do"):
+			alchemy_screen.do_gesture()
+		alchemy_screen.canvas.queue_redraw()
 	if not args.has("notice") and interaction.notice != null:
 		interaction.notice.lines.clear()
 		interaction.notice.canvas.queue_redraw()  # déjà dessinées si des images ont passé (--interact)
