@@ -1,6 +1,6 @@
 # Histoire de l'Empire
 
-Version : 0.2.0 — 2026-12-19
+Version : 0.2.1 — 2026-12-23
 
 Source de toute la fiche, sauf mention contraire : `notes/Empire` (§ Histoire de l'empire, et les passages d'histoire des sections de chaque duché). Réponses d'Antoine reprises : Q36 (les îles de Cathare), Q39 (Cathare hors duché, Garle capitale de Corante). La règle du canon est dans `docs/monde/README.md` ; les noms suivent le glossaire (Karnic, Barabante, Tyrol, Haudon…), même quand la note en écrit d'autres.
 
@@ -87,7 +87,7 @@ Le **palais** est construit aux abords nord de la ville ; Cathare était alors j
 | **84** | Le troisième empereur **reprend les campagnes militaires** : **guerre contre le Tyrol**. | § Histoire |
 | 86 | **Laxe** entre en guerre aux côtés du Tyrol. | § Histoire |
 | 88 | **Ulten** la rejoint. | § Histoire |
-| **92** | L'Empire demande l'aide des **mercenaires de la Tambre**. **Mort de l'unique fils héritier** de l'empereur : le petit-fils devient l'héritier. | § Histoire |
+| **92** | L'Empire demande l'aide des **mercenaires de la Tambre** (un territoire des cités-États, hors de l'Empire, Q40). **Mort de l'unique fils héritier** de l'empereur : le petit-fils devient l'héritier. | § Histoire |
 | **96** | **Capitulation du Tyrol** ; sur le conseil (et sous la pression) des autres duchés, il entre dans le traité de la Sambre-Lys. | § Histoire |
 | **97** | **Mort du troisième empereur** (76 ans) ; son petit-fils lui succède. | § Histoire |
 | 99 | Naissance du futur cinquième empereur. | § Histoire (empereurs) |
@@ -106,7 +106,7 @@ Le **palais** est construit aux abords nord de la ville ; Cathare était alors j
 | **Karane** | 2 – 8, puis après 45 | conquise (siège de Karnic), soulevée en 43-45, intégrée de force | méfiance de l'Empire envers son « orientalisation » |
 | **Barabante** | 3 – 8, puis après 45 | soumise, révolutionnaire en 36-45 | « duché rebelle » qui donne aussi les plus loyaux officiers de l'Empire |
 | **Arfois** | an 5 | alliance matrimoniale | autonomie culturelle, peu de ferveur religieuse |
-| **Atyre** | 10 – 13, puis 31 | marche impériale, puis confédération de Brakbourg | devenue le cœur politique et culturel de l'Empire ; son architecture est le modèle impérial |
+| **Atyre** | 10 – 13, puis 31 | marche impériale, puis confédération de Brakbourg | devenue le centre culturel et artistique de l'Empire, une sorte de contre-pouvoir face à Corante (Q44) ; son architecture est le modèle impérial |
 | **Hensten** | 10 – 13, puis 31 | marche impériale, puis confédération de Brakbourg | identité effacée par Atyre ; ses vieilles familles craignent une annexion |
 | **Brakbourg** | 31 | après dix-neuf ans de guerre, une paix négociée | statut spécial, privilèges commerciaux et juridiques, Assemblées des Eaux |
 | **Geberg** | 58 | traité de la Lys, sans guerre | traditions anciennes préservées ; l'administration impériale a du mal à s'y faire obéir |

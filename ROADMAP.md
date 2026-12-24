@@ -317,6 +317,10 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
   *Fait (PR claude/w12-reponses-decoupage-alchimie) : Q38 et Q39 reportées ; `regions.md` 0.6.0 (Cathare hors duché, Garle capitale de Corante, Mondrache, Lambrie, Haudon, Nebour, Ragte, monts de Talem, cités-États, Tambre), `cathare.md`, `alchimie.md` (éléments sans usage pour l'instant, plus haut seuil qui remplace, Indurnette), `alchimiste.md` 0.3.0, glossaire 0.12.0 ; Q40 (la Tambre).*
 
+- [x] W-13 **Réponses du 2026-12-22** (Q40, Q41, Q43, Q44) : la Tambre et les monts de Talem ; le héros débutant en alchimie, qui apprend les composants en travaillant les ingrédients ; les ingrédients inventés de W-9 ; la ria de Lyra, le massif du Ventèr, Corante et Atyre → `regions.md`, `duches.md`, `alchimie.md`, `ingredients-proposes.md`, `alchimiste.md`, glossaire.
+  *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; ce qui reste flou en question.*
+  *Fait (PR claude/w13-reponses-q40-q44) : Q40, Q41, Q43, Q44 reportées ; `alchimie.md` 0.5.0 (les 33 ingrédients de W-9 validés et rangés à leur place, tableau des 30 composants, règle pour inventer) ; `ingredients-proposes.md` retiré ; `alchimiste.md` 0.4.0 (pur débutant, apprendre en travaillant, *(proposé)* pour les chiffres) ; `regions.md` 0.7.0 (monts de Talem = massif du Sud, frontière sud ; la Tambre aux cités-États ; ria de Lyra, massif du Ventèr ; Corante et Atyre), `duches.md` 0.2.0, `histoire.md` 0.2.1, glossaire 0.16.0 ; M4-5b et M4-5c précisées ; D-071 ; Q45.*
+
 ## O — Outillage et dette (tâches indépendantes)
 
 Petites tâches sans lien avec les PR en attente : on les prend quand plus de deux PR attendent une relecture (CLAUDE.md § 3).

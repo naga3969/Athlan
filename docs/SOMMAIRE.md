@@ -37,16 +37,15 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 
 | Fichier | Contenu | État | Source |
 |---|---|---|---|
-| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39) ; la Tambre : Q40 | `notes/Empire`, description et carte (Q35, Q39) |
-| `duches.md` | les 13 autres duchés : situation, ville, architecture, artisanat, climat, société, tensions, entrée dans l'Empire | canon (structuré, rien d'inventé) ; écarts en Q44 | `notes/Empire` § 1 à 14, Q39 |
+| `regions.md` | l'Empire : territoire (mers, relief, fleuves, côtes, le sud), voisins (dont Nebour), les 14 provinces et leur ville, le territoire de Cathare, organisation, rangs de noblesse ; **Geberg** en détail | canon (écarts tranchés, Q39, Q40, Q44) ; le sud de la péninsule d'Aren : Q45 | `notes/Empire`, description et carte (Q35, Q39) |
+| `duches.md` | les 13 autres duchés : situation, ville, architecture, artisanat, climat, société, tensions, entrée dans l'Empire | canon (structuré, rien d'inventé ; écarts tranchés, Q44) | `notes/Empire` § 1 à 14, Q39 |
 | `villes/cathare.md` | la capitale : deux villes, quartiers, trois îles, trois sœurs, le palais (inspiration seulement) | canon | `notes/Empire` |
 | `croyances.md` | cinq régions de croyance ; l'Ancien, le Protecteur, Suma, Catiar | canon, **incomplet** (Antoine annonce la suite, W-10) | `notes/Empire`, Q37 |
 | `histoire.md` | calendrier (an 0 = traité de la Sambre), les cinq empereurs, la Confédération des trois et le secret des trois sœurs, chronologie de −24 à 108, l'entrée de chaque province, ce qui en reste au temps du jeu | canon ; points ouverts en Q42 | `notes/Empire` § Histoire et sections des duchés |
 | `peuples.md` | cultures, apparence, langues | **à faire** (vide) | — |
 | `monnaie.md` | piastre, denier, liard, ob, tournoi | canon | Q21, Q22 |
-| `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve | canon ; 3 composants et 3 plantes *proposés* ; 30 composants **sans ingrédient** (W-9) ; éléments sans usage pour l'instant (Q38) | `notes/alchemie`, tableau des composants |
+| `alchimie.md` | le grand livre : ingrédients (flore, champignons, roches et minéraux, faune), leurs composants en Ȼ ; les **43 composants** (élément, usage, seuils, effets) ; où on les trouve, chacun ayant au moins un ingrédient ; la règle pour inventer un ingrédient | canon, dont les 33 ingrédients inventés en W-9 (validés, Q43 ; ma lecture de « au détail » : Q45) ; 3 composants et 3 plantes encore *proposés* ; Épard à situer ; éléments sans usage pour l'instant (Q38) | `notes/alchemie`, tableau des composants, W-9 et Q43 |
 | `glossaire.md` | orthographe de référence (≈ 125 noms) | canon, graphies provisoires signalées | toutes |
-| `ingredients-proposes.md` | une source pour chacun des 30 composants orphelins : 33 ingrédients (30 de Geberg, 3 importés), milieu, saison, rareté, parties en Ȼ, métier, où les poser autour de l'Aberu | *proposé* tout entier (W-9, Q43) ; ce qui est validé passera dans `alchimie.md` | tableau des composants, Q31 c |
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
 **Ce qui reste dans `notes/Empire` sans être structuré** : plus rien (duchés : W-2 ; histoire : W-4) ; les écarts sont en questions (Q42, Q44).
