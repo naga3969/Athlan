@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.3.1
 class_name MiniMap
 extends CanvasLayer
 ## Mini-carte et grande carte (M3-7, DA § Interface « Mini-carte »).
@@ -308,7 +308,7 @@ func _may_open() -> bool:
 	var inter = main.get("interaction")
 	if inter != null and is_instance_valid(inter) and inter.showing != null:
 		return false
-	for k in ["inventory_screen", "container_screen", "pause_menu", "journal"]:
+	for k in ["inventory_screen", "container_screen", "alchemy_screen", "pause_menu", "journal"]:
 		var s = main.get(k)
 		if s != null and is_instance_valid(s) and s.is_open:
 			return false

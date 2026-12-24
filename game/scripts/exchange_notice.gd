@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.4.1
 class_name ExchangeNotice
 extends CanvasLayer
 ## Petite notification des échanges (M3-4) : « + Pain de seigle », « – 1 ◎ », en haut à gauche,
@@ -21,7 +21,7 @@ const MAX_LINES := 4
 const MARGIN := 6
 const LINE_H := 20
 ## Écrans pleins de `Main` qui retiennent la pile (passe de DA de M3).
-const SCREENS := ["inventory_screen", "container_screen", "journal", "mini_map", "pause_menu"]
+const SCREENS := ["inventory_screen", "container_screen", "alchemy_screen", "journal", "mini_map", "pause_menu"]
 
 ## Notification en jeu (celle d'`Interaction`), pour `announce` ; null hors du jeu.
 static var current: ExchangeNotice

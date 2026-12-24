@@ -1,10 +1,15 @@
 # Questions ouvertes
 
-Version : 0.34.0 — 2026-12-23
+Version : 0.35.0 — 2026-12-24
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q46 — Apprendre en travaillant : la chance est trop basse
+Ta réponse à Q41 (« il apprend les composants au fur et à mesure qu'il travaille ») est codée dans la trousse (M4-5b) avec la formule *proposée* de la fiche : un jet sous 30 − 10 × (difficulté du composant + 2). À 30 en Alchimie, cela fait **10 %** pour la Meloune (difficulté 0) et **0 %** pour tout le reste : la Varbulle (difficulté 3) ne s'apprendrait jamais en travaillant. J'ai mis un **plancher de 5 %** par geste.
+- Ça te va (5 %, un jet par geste, même sur toute une pile) ? Ou tu préfères une leçon plus facile (par exemple 30 − 10 × difficulté, sans le malus de 2 : Meloune 30 %, Varbulle 5 % avec le plancher) ?
+*Bloque : rien (deux nombres dans `AlchemyKit`).*
 
 ### Q45 — Le sud d'Aren, et ma lecture de « au détail »
 Deux suites de tes réponses du 22 :

@@ -1,8 +1,23 @@
 # Journal des décisions
 
-Version : 0.57.0 — 2026-12-23
+Version : 0.58.0 — 2026-12-24
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-072 — La trousse : une fenêtre à trois colonnes, des gestes qui arrondissent vers le bas, une nuit pour toute une pile (M4-5b, 2026-12-24)
+- **Pourquoi maintenant** : une seule PR attendait une relecture (#59, documentation, fusionnée depuis) ; M4-5b est la première tâche non faite du jalon en cours. D-071 était pris par #59.
+- **Ouvrir la trousse depuis le sac** (E Ouvrir), plutôt qu'une touche de plus : la trousse est un objet, on la sort quand on veut ; le sac se ferme et la fenêtre s'ouvre à sa place. La fenêtre suit la fiche § 2 (ingrédients à gauche, geste au milieu, résultat à droite) et dit aussi ce que le geste **consomme** et le temps qu'il **prend**, avant qu'on le fasse.
+- **Précisions *(proposées)* que la fiche laissait ouvertes** :
+  - **décanter** : l'extrait prend le plus concentré ×0,6 et un quart de chacun des autres ; la teinture du reste garde les autres à leur concentration (« le reste garde le sien ») ; rien ne se fait à égalité, ni avec un seul composant (on ne ferait que perdre) ;
+  - **mélanger** : une dose de chaque donne deux doses à la moyenne ; une pâte avec un liquide reste une pâte, deux extraits un extrait, sinon une teinture ; pas de réactions (Q38) ;
+  - **diluer** : les liquides seulement (une pâte ne se dilue pas) ;
+  - **arrondi** au dixième le plus proche, la moitié vers le bas : ce qui tombe sous Ȼ 0,1 disparaît ; une fiole où il ne reste rien est vidée, pour que diluer sans fin ne donne pas des doses sans fin ;
+  - **toute une pile** (R) : piler, mélanger et diluer prennent leur temps dose par dose ; macérer et décanter une seule nuit, les fioles reposent côte à côte (sans quoi quatre racines macérées coûteraient quatre jours) ;
+  - l'**eau** et les **fioles vides** ne se comptent pas encore (rien ne les vend ni ne les donne) ;
+  - pas de **sac à potions** : la ROADMAP le citait, il n'existe pas ; la trousse va dans le sac principal (1,5 kg).
+- **Le temps** passe à l'horloge d'un coup (comme la cueillette) ; les plantes du sac vieillissent aussitôt (`age_to`), une partie fraîche peut donc flétrir pendant une macération.
+- **Apprendre en travaillant** (Q41, D-071, ajouté après la fusion de #59) : un jet par geste, même sur toute une pile, seulement sur une partie cueillie **reconnue** (pas sur une préparation). La formule de la fiche (30 − 10 × (difficulté + 2)) donne 0 % à tout composant de difficulté 1 ou plus : la Varbulle (3) serait impossible à apprendre ainsi, ce qui contredit « il apprend au fur et à mesure ». J'ai mis un **plancher de 5 %** *(proposé)* et posé la question (Q46). Le message de la fenêtre dit le composant appris (« J'y reconnais : Varbulle »).
+- **Remis en cause si** Antoine veut compter les fioles, préfère qu'une pâte puisse se diluer, ou qu'une nuit de macération par fiole.
 
 ## D-071 — Les ingrédients de W-9 entrent au grand livre ; apprendre en travaillant, une leçon à chaque geste (W-13, 2026-12-23)
 - **Pourquoi maintenant** : aucune PR en attente, et Antoine a répondu à Q40, Q41, Q43 et Q44 sur `main` le 22 au soir : un retour d'Antoine passe avant toute tâche (CLAUDE.md § 2, étape 3).

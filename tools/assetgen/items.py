@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.6.0
+"""assetgen.items — version 0.7.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -589,6 +589,21 @@ ICONS = {
         "....[[[[",
         "",
         "",
+    ],
+    # --- trousse d'alchimiste (M4-5b) : mortier de pierre, pilon, fiole
+    "trousse": [
+        "........wd",
+        ".......wd",
+        "......wd....t",
+        ".....wd.....T",
+        "....wd.....888",
+        ".11wd1111...8",
+        "1222222221.8U8",
+        "1233333321.8u8",
+        ".12333321..8u8",
+        ".12222221..8u8",
+        "..122221...888",
+        "..111111",
     ],
     "houlette": [
         "..........ss",

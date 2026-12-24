@@ -1,8 +1,14 @@
 # Journal des séances
 
-Version : 0.57.0 — 2026-12-23
+Version : 0.58.0 — 2026-12-24
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-24 — M4-5b La trousse (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.
+- Appris / piégeux : GDScript ne devine pas le type d'un élément pris dans un tableau littéral (`var t := [..][i]` refuse de compiler) : typer (`var t: String`). Une erreur de compilation dans un script relié à `main.gd` fait échouer presque tous les tests en cascade : chercher la première « Parse Error ». Les clés de pile d'une plante sont normalisées (`@35:f0`) : la fenêtre travaille sur les clés, jamais sur l'identifiant seul. `rm -rf` dans le dossier des captures est refusé en mode auto : `capture.sh` écrase de toute façon les images.
+- Suite le même jour : #59 fusionnée → conflits résolus (lignes de version, M4-5b, tableaux) et **apprendre en travaillant** ajouté aux gestes, comme le critère de M4-5b le demande désormais ; la formule de la fiche rend la Varbulle impossible à apprendre à 30 : plancher de 5 % *(proposé)*, Q46. 218 tests.
+- Prochaine étape : M4-5c (boire et appliquer, seuils, Varbulle de nuit).
 
 ## 2026-12-23 — W-13 Réponses du 2026-12-22 (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 22 à 13 h 38, PR fusionnées) ; **aucune PR en attente** (#53 à #58 fusionnées le 22) ; `main` vert (210 tests) ; INBOX vide ; Antoine a répondu dans `QUESTIONS.md` à Q40, Q41, Q43, Q44 : retour d'Antoine d'abord. Q43 : les 33 ingrédients de W-9 entrent au grand livre (`alchimie.md` 0.5.0), `ingredients-proposes.md` retiré ; Q41 : pur débutant qui apprend en travaillant (`alchimiste.md` 0.4.0, M4-5b) ; Q40 et Q44 : `regions.md`, `duches.md`, `histoire.md`, glossaire. D-071 ; Q45. Séance de documentation : pas de capture (un commentaire de code seulement).

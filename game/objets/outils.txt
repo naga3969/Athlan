@@ -1,4 +1,4 @@
-# Outils — objets de départ (M3-1), houlette (M4-1). Noms, poids, valeurs et descriptions proposés.
+# Outils — objets de départ (M3-1), houlette (M4-1), trousse d'alchimiste (M4-5b). Noms, poids, valeurs et descriptions proposés.
 # Format : LISEZMOI.md
 
 == faucille
@@ -48,3 +48,10 @@ valeur : 4 deniers
 types : outil
 emplacement : main
 Une petite bêche de botaniste, à lame étroite et creuse, pour lever une racine sans la briser.
+
+== trousse
+nom : Trousse d'alchimiste
+poids : 1,5
+valeur : 2 liards
+types : outil, alchimie
+Un rouleau de cuir qui tient un petit mortier de pierre, son pilon et une demi-douzaine de fioles bouchées de cire. De quoi piler, macérer et décanter en chemin.

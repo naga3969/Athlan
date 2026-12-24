@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.33.1 — 2026-12-23
+Version : 0.34.0 — 2026-12-24
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -30,6 +30,7 @@ Version : 0.33.1 — 2026-12-23
 | Cartes | fichiers texte à deux calques | `scripts/map_data.gd` | `test_carte.gd` |
 | Eau | mare et ruisseau infranchissables à pied ; roseaux et galets traversables | `scripts/water_body.gd`, `shaders/ground.gdshader` | `test_monde.gd`, `test_carte.gd` |
 | Alchimie : composants et préparations | 46 fiches de composants (`game/alchimie/composants.txt` : nom, élément, usage, difficulté d'analyse, seuils en Ȼ ; format dans son `LISEZMOI.md`), tirées du tableau d'Antoine ; champ `composants` des fiches d'objets (les parties cueillies, concentrations du grand livre) ; concentration d'une partie = grand livre × qualité (×0,5 à ×1,5), au dixième de Ȼ ; **préparations** (pâte, teinture, extrait, onglet Préparations) à composants dans la clé de pile (`pate#varbulle=9+phillipenne=2`), qui s'empilent quand elles sont égales ; dans le sac, composants **connus** en clair, les autres en « ? », rien pour une plante pas encore reconnue ; savoir alchimique global (aucun composant connu au départ : le héros est un pur débutant, Q41 ; fait `composant:<id>`), sauvegardé ; option de capture `--know-comp` (D-066). Les gestes, user, la table et le grimoire viennent en M4-5b à M4-5e | `scripts/alchemy.gd`, `scripts/alchemy_db.gd`, `scripts/item_db.gd`, `scripts/item_state.gd`, `scripts/inventory_screen.gd` | `test_preparations.gd` |
+| Alchimie : la trousse | **trousse d'alchimiste** (mortier, pilon, fioles ; outil, au départ dans le sac *(proposé)*) ; dans le sac, **E Ouvrir** ouvre sa fenêtre (ingrédients et préparations à gauche, geste au milieu, ce qu'il donne à droite, composants inconnus en « ? » ; héros figé, temps du monde arrêté) ; **piler** (partie → pâte, sans perte, 10 min), **macérer** (partie → teinture ×0,8, 8 h), **décanter** (teinture → extrait du plus concentré ×0,6 mêlé d'un quart des autres, et teinture du reste ; rien à égalité ; 8 h), **mélanger** (une dose de deux préparations → deux doses à la moyenne, 5 min ; pas de réactions), **diluer** (teinture ou extrait → deux doses à la moitié, 5 min) ; arrondi au dixième, la moitié vers le bas ; E une dose, R toute la pile (macérer et décanter : une seule nuit pour toutes les fioles) ; le temps passe d'un coup à l'horloge ; notifications « + / – » ; **apprendre en travaillant** (Q41) : un geste sur une partie reconnue peut faire connaître le composant le plus concentré encore inconnu (un jet par geste, au moins 5 %, Q46) (D-072) | `scripts/alchemy_kit.gd`, `scripts/alchemy_screen.gd`, `scripts/inventory_screen.gd` | `test_trousse.gd` |
 
 ## Validées
 
@@ -52,7 +53,7 @@ Les fiches de métier sont longues : chacune a son fichier (D-056).
 | Métier | Fiche | État |
 |---|---|---|
 | Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître et herbier (M4-2) ; qualité, fraîcheur et séchoir à herbes (M4-3, PR claude/m4-qualite-fraicheur) ; à venir : plantes rares (M4-4) |
-| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | **validée** (fusion de la PR #45 ; réponses à Q33 et seuils du tableau des composants le 2026-12-17 ; Q38 le 2026-12-18 : le plus haut seuil remplace, les éléments attendent) ; à coder en M4-5a à M4-5e ; ingrédients et composants : `docs/monde/alchimie.md` |
+| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | **validée** (fusion de la PR #45 ; réponses à Q33 et seuils du tableau des composants le 2026-12-17 ; Q38 le 2026-12-18 : le plus haut seuil remplace, les éléments attendent) ; M4-5a et M4-5b codées, M4-5c à M4-5e à coder ; ingrédients et composants : `docs/monde/alchimie.md` |
 | Pêcheur, cuisinier, chasseur, forgeron, mineur… | — | à rédiger (C-7a) |
 
 ### Vie du coin de monde (M2) *(proposé en M2-0, à valider par la fusion de la PR)*
