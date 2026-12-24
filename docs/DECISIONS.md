@@ -1,11 +1,11 @@
 # Journal des décisions
 
-Version : 0.57.0 — 2026-12-24
+Version : 0.58.0 — 2026-12-24
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
 ## D-072 — La trousse : une fenêtre à trois colonnes, des gestes qui arrondissent vers le bas, une nuit pour toute une pile (M4-5b, 2026-12-24)
-- **Pourquoi maintenant** : une seule PR attend une relecture (#59, documentation) ; M4-5b est la première tâche non faite du jalon en cours et ne dépend pas de #59 (elle ne touche ni la bible ni la fiche alchimiste). D-071 est pris par #59.
+- **Pourquoi maintenant** : une seule PR attendait une relecture (#59, documentation, fusionnée depuis) ; M4-5b est la première tâche non faite du jalon en cours. D-071 était pris par #59.
 - **Ouvrir la trousse depuis le sac** (E Ouvrir), plutôt qu'une touche de plus : la trousse est un objet, on la sort quand on veut ; le sac se ferme et la fenêtre s'ouvre à sa place. La fenêtre suit la fiche § 2 (ingrédients à gauche, geste au milieu, résultat à droite) et dit aussi ce que le geste **consomme** et le temps qu'il **prend**, avant qu'on le fasse.
 - **Précisions *(proposées)* que la fiche laissait ouvertes** :
   - **décanter** : l'extrait prend le plus concentré ×0,6 et un quart de chacun des autres ; la teinture du reste garde les autres à leur concentration (« le reste garde le sien ») ; rien ne se fait à égalité, ni avec un seul composant (on ne ferait que perdre) ;
@@ -16,8 +16,15 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
   - l'**eau** et les **fioles vides** ne se comptent pas encore (rien ne les vend ni ne les donne) ;
   - pas de **sac à potions** : la ROADMAP le citait, il n'existe pas ; la trousse va dans le sac principal (1,5 kg).
 - **Le temps** passe à l'horloge d'un coup (comme la cueillette) ; les plantes du sac vieillissent aussitôt (`age_to`), une partie fraîche peut donc flétrir pendant une macération.
-- **Hors de cette tâche** : apprendre un composant en travaillant (réponse d'Antoine à Q41) est écrit par la PR #59, pas encore fusionnée : il s'ajoutera à `AlchemyKit.perform` après sa fusion.
+- **Apprendre en travaillant** (Q41, D-071, ajouté après la fusion de #59) : un jet par geste, même sur toute une pile, seulement sur une partie cueillie **reconnue** (pas sur une préparation). La formule de la fiche (30 − 10 × (difficulté + 2)) donne 0 % à tout composant de difficulté 1 ou plus : la Varbulle (3) serait impossible à apprendre ainsi, ce qui contredit « il apprend au fur et à mesure ». J'ai mis un **plancher de 5 %** *(proposé)* et posé la question (Q46). Le message de la fenêtre dit le composant appris (« J'y reconnais : Varbulle »).
 - **Remis en cause si** Antoine veut compter les fioles, préfère qu'une pâte puisse se diluer, ou qu'une nuit de macération par fiole.
+
+## D-071 — Les ingrédients de W-9 entrent au grand livre ; apprendre en travaillant, une leçon à chaque geste (W-13, 2026-12-23)
+- **Pourquoi maintenant** : aucune PR en attente, et Antoine a répondu à Q40, Q41, Q43 et Q44 sur `main` le 22 au soir : un retour d'Antoine passe avant toute tâche (CLAUDE.md § 2, étape 3).
+- **Q43, « je le valide au détail »** : lu comme « validés, un par un ». Les trente-trois ingrédients passent dans `alchimie.md`, chacun à sa place (flore, champignons, roches et minéraux, faune ; le kalfé en flore, l'ambre gris en faune, importés), plutôt que de garder une fiche à part : une seule source pour les ingrédients, comme le prévoyait D-068. `ingredients-proposes.md` est retiré ; sa méthode (pays d'abord, noms vrais, élément, seuil cru) est gardée dans `alchimie.md` § Comment lire une fiche, pour les prochaines inventions ; ce que M4 en tire va dans la ROADMAP (M4-5c). L'autre lecture possible (« je validerai un à un ») est posée en Q45 : la remettre à part prend une séance.
+- **Q41, apprendre en travaillant** : chaque geste sur une partie reconnue est aussi un jet (Alchimie + Intelligence − difficulté − 2) qui peut révéler le composant le plus concentré encore inconnu, **sans** sa concentration exacte. L'analyse reste la voie sûre et précise (et coûteuse : elle consomme l'exemplaire). Ainsi la réponse d'Antoine est tenue sans rendre la table inutile. Les chiffres sont *(proposés)* et se règlent en une ligne ; codé avec les gestes, en M4-5b.
+- **Q40 et Q44** : les deux noms d'un même lieu sont gardés (golfe de Solten et ria de Lyra, collines de Harris et massif du Ventèr, massif du Sud et monts de Talem) : la note et la description d'Antoine les emploient tous. Corante (le pouvoir) et Atyre (la culture, contre-pouvoir) sont écrits tels qu'Antoine les dit, sans inventer la forme de leur rivalité.
+- **Remis en cause si** Antoine répond à Q45 qu'il voulait valider plus tard, ou préfère que l'on n'apprenne les composants qu'à la table.
 
 ## D-070 — Numéros libres lus dans les branches ouvertes ; le doublon D-013 devient « D-013 bis » (O-3, 2026-12-22)
 - **Pourquoi maintenant** : cinq PR attendent une relecture (#53 à #57, sans commentaire) : au-delà de deux, seule une tâche indépendante est permise (CLAUDE.md § 3). Les tâches W qui restent ne le sont pas : W-10 attend les notes d'Antoine sur les dieux, W-11 (rangement) relirait des fiches que trois des PR ouvertes changent. Une tâche d'outillage, qui ne touche à aucune fiche de ces PR, ne fait pas grossir la pile à relire.

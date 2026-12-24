@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name AlchemyKit
 extends RefCounted
 ## La trousse d'alchimiste et ses gestes (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072).
@@ -21,6 +21,13 @@ extends RefCounted
 ## diluer prennent leur temps pour chaque dose ; macérer et décanter, une seule nuit pour toutes
 ## les fioles, qui reposent côte à côte *(proposé)*. L'eau (pour macérer, diluer) et les fioles
 ## vides ne se comptent pas encore *(proposé)*.
+##
+## **Apprendre en travaillant** (Antoine, Q41 ; fiche § 4) : un geste fait sur une partie **déjà
+## reconnue** (piler, macérer) est aussi une petite leçon : jet de 1 à 100 sous Alchimie (30) +
+## Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % *(proposé : sans ce
+## plancher, tout composant de difficulté 1 ou plus serait impossible à apprendre à 30, Q46)* ; une réussite fait connaître
+## le composant le plus concentré de cette partie qu'on ignorait encore. Un jet par geste, même
+## sur toute une pile *(proposé)*.
 ##
 ## Ici, rien que la règle : `preview` dit ce qu'un geste donnerait (ou pourquoi il ne se fait
 ## pas), `perform` le fait dans un inventaire et fait passer le temps. La fenêtre est
@@ -47,6 +54,13 @@ const DECANT_REST_PCT := 25
 const DILUTE_PCT := 50
 
 const LIQUIDS := ["teinture", "extrait"]
+## Apprendre en travaillant (fiche § 4) : compétence et caractéristique en attendant C-1, et le
+## malus de la leçon (en points de difficulté).
+const SKILL := 30
+const INTELLIGENCE := 0
+const LESSON_MALUS := 2
+## Chance minimale d'une leçon, en pour cent (Q46).
+const LESSON_MIN := 5
 
 
 ## Le héros a-t-il une trousse (dans un sac ou en main) ?
@@ -196,7 +210,28 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1) -> Di
 			continue  # une fiole où il ne reste rien : on la vide
 		inv.add(key, int(o["n"]))
 	pass_time(float(res["hours"]))
+	res["learnt"] = ""
+	var c := lesson_component(a)
+	if not c.is_empty() and Botany.roll() <= lesson_chance(c) and Alchemy.learn(c, "geste"):
+		res["learnt"] = c
 	return res
+
+
+## Composant qu'un geste sur `a` peut apprendre : le plus concentré qu'on ignore d'une partie
+## déjà reconnue ; "" pour une préparation, une plante inconnue ou une partie tout apprise.
+static func lesson_component(a: String) -> String:
+	if not is_raw(a) or Botany.is_unknown_item(a):
+		return ""
+	for c: String in Alchemy.sorted_ids(Alchemy.components_of(a)):
+		if not Alchemy.is_known(c):
+			return c
+	return ""
+
+
+## Chance, en pour cent, d'apprendre `c` en travaillant.
+static func lesson_chance(c: String) -> int:
+	var d := int(AlchemyDB.component(c).get("difficulty", 0))
+	return clampi(SKILL + INTELLIGENCE - 10 * (d + LESSON_MALUS), LESSON_MIN, 100)
 
 
 ## Fait passer `h` heures de jeu : l'horloge de la carte, ou l'heure des tests.

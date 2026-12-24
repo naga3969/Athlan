@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## La trousse d'alchimiste (M4-5b, docs/mecaniques/alchimiste.md § 2, D-072) : piler, macérer,
 ## décanter, mélanger, diluer ; le temps qui passe ; la fenêtre ouverte depuis le sac.
@@ -24,6 +24,7 @@ func _reset() -> void:
 	HerbRack.clear()
 	Botany.reset()
 	Alchemy.reset()
+	Botany.forced_roll = -1
 	Inventory.reset_hero()
 
 
@@ -141,6 +142,33 @@ func test_diluer() -> void:
 	check_eq(inv.count("extrait"), 0, "il n'en reste rien : la fiole est vidée")
 	check_eq(AlchemyKit.format_hours(1.0 / 6.0), "10 min", "dix minutes")
 	check_eq(AlchemyKit.format_hours(8.0), "8 h", "huit heures")
+	_reset()
+
+
+func test_apprendre_en_travaillant() -> void:
+	_reset()
+	var inv := Inventory.hero()
+	inv.add(_root(), 4)
+	check_eq(AlchemyKit.lesson_component(_root()), "", "plante inconnue : rien à apprendre")
+	Botany.learn("belladone")
+	check_eq(AlchemyKit.lesson_component(_root()), "varbulle", "reconnue : le plus concentré qu'on ignore")
+	check_eq(AlchemyKit.lesson_chance("meloune"), 10, "Meloune (difficulté 0) : 30 − 20")
+	check_eq(AlchemyKit.lesson_chance("varbulle"), 5, "Varbulle (difficulté 3) : le plancher de 5 %")
+	Botany.forced_roll = 100
+	var res := AlchemyKit.perform(inv, AlchemyKit.POUND, _root())
+	check(res["ok"] and res["learnt"] == "", "jet raté : on pile sans rien apprendre")
+	check(not Alchemy.is_known("varbulle"), "la Varbulle reste inconnue")
+	Botany.forced_roll = 1
+	res = AlchemyKit.perform(inv, AlchemyKit.POUND, _root())
+	check_eq(res["learnt"], "varbulle", "jet réussi : la Varbulle est apprise")
+	check(Alchemy.is_known("varbulle"), "et connue partout")
+	res = AlchemyKit.perform(inv, AlchemyKit.MACERATE, _root(), "", 2)
+	check_eq(res["learnt"], "phillipenne", "un seul jet pour la pile : le suivant, la Phillipenne")
+	check_eq(AlchemyKit.lesson_component(_root()), "", "tout est connu")
+	var t := Alchemy.make_prep("teinture", {"meloune": 5})
+	inv.add(t, 1)
+	check_eq(AlchemyKit.perform(inv, AlchemyKit.DILUTE, t)["learnt"], "", "une préparation n'apprend rien")
+	check(not Alchemy.is_known("meloune"), "la Meloune reste à apprendre")
 	_reset()
 
 

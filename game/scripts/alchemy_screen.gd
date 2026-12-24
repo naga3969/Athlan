@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name AlchemyScreen
 extends CanvasLayer
 ## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072). Elle
@@ -241,6 +241,8 @@ func do_gesture(all := false) -> void:
 	inventory.age_to(Plants.now())  # le temps a passé : les plantes fraîches ont pu flétrir
 	pinned = ""
 	var said := "J'obtiens : %s." % ", ".join(made) if not made.is_empty() else "Il ne reste rien de bon."
+	if not str(res.get("learnt", "")).is_empty():
+		said += " J'y reconnais : %s." % AlchemyDB.name_of(res["learnt"])  # Q41 : apprendre en travaillant
 	_say("%s (%s)" % [said, AlchemyKit.format_hours(float(res["hours"]))])
 	_fill_rows()
 	if res["out"].size() > 0:
