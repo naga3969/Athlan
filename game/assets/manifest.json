@@ -1458,6 +1458,33 @@
       "open_normal": "res://assets/props/plant_bruyere_open_n.png",
       "open_top": 17
     },
+    "plant_airelle": {
+      "texture": "res://assets/props/plant_airelle.png",
+      "normal": "res://assets/props/plant_airelle_n.png",
+      "size": [
+        22,
+        24
+      ],
+      "pivot": [
+        11,
+        21
+      ],
+      "footprint": [
+        -6,
+        -3,
+        12,
+        4
+      ],
+      "light": null,
+      "solid": false,
+      "sway": 0.3,
+      "flat": false,
+      "shelter": false,
+      "top": 13,
+      "open_texture": "res://assets/props/plant_airelle_open.png",
+      "open_normal": "res://assets/props/plant_airelle_open_n.png",
+      "open_top": 13
+    },
     "plant_belladone": {
       "texture": "res://assets/props/plant_belladone.png",
       "normal": "res://assets/props/plant_belladone_n.png",
@@ -2748,6 +2775,7 @@
     "belladone_racine": "res://assets/items/belladone_racine.png",
     "aubepine_fleur": "res://assets/items/aubepine_fleur.png",
     "aubepine_feuille": "res://assets/items/aubepine_feuille.png",
+    "airelle_baie": "res://assets/items/airelle_baie.png",
     "aubepine_fruit": "res://assets/items/aubepine_fruit.png",
     "pied_de_veuf": "res://assets/items/pied_de_veuf.png",
     "trousse": "res://assets/items/trousse.png",

@@ -1,6 +1,6 @@
-# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22)
+# Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22 ; réponse à Q46 le 2026-12-24)
 
-Version : 0.4.0 — 2026-12-23
+Version : 0.5.0 — 2026-12-25
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -10,6 +10,7 @@ Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botani
 - on **reconnaît** d'abord la plante, **ensuite** on connaît ses composants, et **reconnaître consomme l'ingrédient** (Q31 a) ;
 - **tous les composants agissent** : il faut donc travailler les ingrédients, sinon il y a des effets secondaires ; on **extrait** les composants par **décantation** ou **distillation**, qui sépare le composant le plus concentré des autres ; puis on **mélange**, sachant que **certains composants réagissent entre eux pour en former d'autres** ; le but du métier est d'avoir plusieurs actions possibles sur les ingrédients, pour faire une vraie recette à appliquer (Q33 a) ;
 - les **poisons s'accumulent** (Q33 b) ;
+- les chances d'**apprendre en travaillant** (5 % au moins par geste) lui vont : ce ne sont que des chances d'apprendre, le geste réussit toujours (Q46, 2026-12-24) ;
 - le héros est un **pur débutant** en alchimie : il ne connaît aucun composant au départ, « puis il apprend les composants de chaque ingrédient au fur et à mesure qu'il travaille sur les ingrédients » (Q41, 2026-12-22) ;
 - **analyser coûte** l'ingrédient ; et certains effets **ne se voient pas** quand on essaie sur soi (Q33 c) ;
 - chaque composant a des **seuils** de concentration à partir desquels ses effets apparaissent, et un **élément** (tableau du 2026-12-17) ;
@@ -52,7 +53,8 @@ Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 
 - **Boire** (potion, teinture) : chaque composant agit **par la bouche**.
 - **Appliquer** (pâte, onguent) : sur soi (une plaie, la paupière) ; les composants agissent **par la peau**, sans passer par le ventre : la pâte de belladone fait voir la nuit sans empoisonner (canon : « réduit en pâte et appliqué sur la paupière »).
 - **Enduire** une lame ou une flèche (poisons, plus tard avec le combat, C-4) : agit **par le sang**. L'Epharimine du pied de veuf tue « par ingestion ou au contact du sang » : c'est la même voie.
-- **Durée** : une heure de jeu par dose *(proposé)*, sauf quand le tableau en donne une (Virelle : une heure ; Epharimine : arrêt du cœur au bout de 30 minutes ; Phillipenne : mort deux à trois jours après, premiers signes au bout de 4 à 6 heures).
+- **Codé en M4-5c** (D-073) : E Boire (teinture, extrait) ou E Appliquer (pâte) dans le sac, une dose ; **par la peau, les poisons n'entrent pas** *(proposé)* ; ce qu'on ressent s'annonce (le texte du seuil, sans nommer le composant) ; la charge et les effets en cours s'écrivent sous la mini-carte.
+- **Durée** : une heure de jeu par dose *(proposé ; une heure de jeu passe en une minute : Q47)*, sauf quand le tableau en donne une (Virelle : une heure ; Epharimine : arrêt du cœur au bout de 30 minutes ; Phillipenne : mort deux à trois jours après, premiers signes au bout de 4 à 6 heures).
 - **Les poisons s'accumulent** (Q33 b) : pour un composant toxique, chaque prise ajoute **concentration × doses** à une charge qui baisse de 1 par heure de jeu *(proposé)* ; au-delà d'un seuil, c'est la mort (rattrapable : la mort n'est pas définitive, VISION § 12). La Belara purge une partie de la charge (« les poisons de niv. 1 ingérés depuis peu »). C'est ce qui rend vrai le canon de la belladone : « vingt suffisent à tuer un homme » (20 fruits × Phillipenne Ȼ 1 = seuil 20) ; « assez concentré, quelques gouttes peuvent suffire ». Quand un poison a un seuil de mort propre (Acide Deratique : Ȼ 0,5), c'est lui qui compte.
 
 ## 4. Connaître : l'analyse et le grimoire
@@ -60,7 +62,7 @@ Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 
 La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (botaniste, `botanique.md` § 3), **ensuite** connaître **ses composants** (alchimiste), enfin **leurs effets** à chaque seuil.
 
 - **Au départ, rien** : le héros reconnaît l'arnica et le millepertuis de son paquetage (botanique), mais n'en connaît aucun composant (Q41).
-- **Apprendre en travaillant** (Q41) : chaque geste (§ 2) fait sur une partie **déjà reconnue** est aussi une petite leçon *(proposé, les chiffres et la forme)* : un jet d'Alchimie + Intelligence − difficulté du composant − 2 ; une réussite révèle le composant le plus concentré de cette partie qu'on ignore encore, **sans** sa concentration exacte (« de la Varbulle, beaucoup »). Rien n'est consommé de plus que le geste lui-même. On apprend ainsi les composants des plantes qu'on travaille souvent, au fil des préparations, sans passer par la table.
+- **Apprendre en travaillant** (Q41) : chaque geste (§ 2) fait sur une partie **déjà reconnue** est aussi une petite leçon *(proposé, les chiffres et la forme)* : un jet d'Alchimie + Intelligence − difficulté du composant − 2 ; au moins 5 % (validé, Q46 : ce n'est que la chance d'apprendre, le geste réussit toujours) ; une réussite révèle le composant le plus concentré de cette partie qu'on ignore encore, **sans** sa concentration exacte (« de la Varbulle, beaucoup »). Rien n'est consommé de plus que le geste lui-même. On apprend ainsi les composants des plantes qu'on travaille souvent, au fil des préparations, sans passer par la table.
 - **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant *(proposé)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près. C'est la voie **sûre et précise** ; travailler l'ingrédient est la voie **lente et gratuite**.
 - **Un composant connu l'est partout** : découvrir la Meloune dans la bruyère la fait apparaître en clair dans le miel rouge. De même qu'une plante reconnue l'est sur toutes les cartes.
 - **Les effets** d'un composant se découvrent seuil par seuil : en **essayant sur soi**, risqué, et qui ne montre que les effets **visibles** (Q33 c : la Phillipenne ne se sent pas avant des heures, la Suterne n'agit que sur la magie, l'Albina ne rougit qu'au contact d'un poison) ; par un **livre** ; ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*. Ce qu'un essai sur soi n'a pas montré reste « ? » dans le grimoire.
@@ -75,7 +77,7 @@ La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (
 - **Les composants inventés** (Arnide, Amérine, Pertuisine) gardent leurs effets proposés de la première version de la fiche : Arnide (appliquée : calme coups et foulures dès Ȼ 0,5 ; bue à Ȼ 1 : maux de ventre) ; Amérine (Ȼ 1 : tonique, moins de fatigue) ; Pertuisine (Ȼ 0,5 : apaise l'esprit, nuit réparatrice).
 - **Les effets proposés pour les composants du grand livre** dans la première version (Phillipenne qui calme, Soladune qui réchauffe, Malerne qui fortifie le cœur, Lumel qui luit…) sont **retirés** : le tableau d'Antoine les remplace.
 
-**Le corps** : tant qu'il n'y a ni santé ni blessures (C-4) ni magie, M4 ne joue que les effets qui ont déjà un sens en jeu : voir dans le noir (Varbulle : la nuit existe) ; dormir (Soladune : le temps passe) ; la fatigue (Ignias, Virelle, Amérine : vitesse de marche) ; la chance (Maillilis : relancer le prochain jet raté, et la botanique a déjà des jets) ; la charge toxique (affichée, et la mort lente de la Phillipenne attend C-4). Les autres s'écrivent dans le grimoire et attendent leur système.
+**Le corps** : tant qu'il n'y a ni santé ni blessures (C-4) ni magie, M4 ne joue que les effets qui ont déjà un sens en jeu : voir dans le noir (Varbulle : la nuit s'éclaircit en gris bleuté) ; dormir (Soladune : on dort 8 heures *(proposé)*) ; la fatigue (Ignias, Virelle, Amérine : le pas est plus léger, ×1,15 *(proposé)*) ; la chance (Maillilis : relancer une fois le prochain jet raté, examiner une plante ou apprendre en travaillant ; elle se garde jusqu'à ce qu'elle serve *(proposé)*) ; la charge toxique (affichée, et la mort lente de la Phillipenne attend C-4). Les autres s'écrivent dans le grimoire et attendent leur système.
 
 ## 6. La compétence Alchimie
 

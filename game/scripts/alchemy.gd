@@ -1,4 +1,4 @@
-# version 0.1.1
+# version 0.2.0
 class_name Alchemy
 extends RefCounted
 ## Composants et préparations (M4-5a, `docs/mecaniques/alchimiste.md` § 1 et § 4, D-066).
@@ -14,6 +14,8 @@ extends RefCounted
 ##   aucun : le héros est un pur débutant (Antoine, Q41) ; travailler les ingrédients (gestes,
 ##   M4-5b), l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
 ##   Dans le sac, un composant connu s'écrit en clair, les autres en « ? ».
+## - Les **effets ressentis** (M4-5c) : pour chaque composant, le plus haut seuil dont on a senti
+##   l'effet en usant d'une préparation (`Body`) ; le grimoire (M4-5e) les lira.
 ## Comme Botany, cet état vit hors de la scène et la sauvegarde l'écrit.
 
 const PREP_SEP := "#"
@@ -24,12 +26,15 @@ const QUALITY_FACTOR_MIN_PCT := 50
 
 ## Composant → comment on l'a connu ("analyse", "livre", "maitre", "essai").
 static var _known: Dictionary = {}
+## Composant → indice du plus haut seuil dont on a ressenti l'effet (M4-5c).
+static var _seen: Dictionary = {}
 ## Augmente à chaque composant appris : les écrans peuvent s'en servir pour se relire.
 static var version := 0
 
 
 static func reset() -> void:
 	_known.clear()
+	_seen.clear()
 	version += 1
 
 
@@ -50,6 +55,20 @@ static func learn(comp: String, how := "analyse") -> bool:
 	version += 1
 	Facts.remember("composant:" + comp)  # les dialogues et les quêtes peuvent le lire
 	return true
+
+
+## Note qu'on a ressenti l'effet du seuil `lvl` de `comp`. Rend vrai si c'est nouveau.
+static func see_effect(comp: String, lvl: int) -> bool:
+	if not AlchemyDB.has(comp) or lvl < 0 or int(_seen.get(comp, -1)) >= lvl:
+		return false
+	_seen[comp] = lvl
+	version += 1
+	return true
+
+
+## Plus haut seuil ressenti de `comp`, ou -1.
+static func seen_level(comp: String) -> int:
+	return int(_seen.get(comp, -1))
 
 
 ## Multiplicateur de concentration d'une qualité de 0 à 100, en pour cent (50 à 150).
@@ -149,16 +168,22 @@ static func detail_lines(key: String) -> PackedStringArray:
 
 
 static func to_dict() -> Dictionary:
-	return {"known": _known.duplicate()}
+	return {"known": _known.duplicate(), "seen": _seen.duplicate()}
 
 
 ## Relit l'état écrit par `to_dict()`. Une sauvegarde plus ancienne (sans alchimie) : on ne connaît
 ## aucun composant. Ce qui est mal écrit ou n'existe plus est laissé de côté.
 static func from_dict(d) -> void:
 	_known.clear()
+	_seen.clear()
 	version += 1
 	if not d is Dictionary:
 		return
+	var sn = d.get("seen", {})
+	if sn is Dictionary:
+		for c in sn:
+			if AlchemyDB.has(str(c)):
+				_seen[str(c)] = int(sn[c])
 	var k = d.get("known", {})
 	if k is Dictionary:
 		for c in k:

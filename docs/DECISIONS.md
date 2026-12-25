@@ -1,8 +1,20 @@
 # Journal des décisions
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-25
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-073 — User d'une préparation : la peau arrête les poisons, une heure par dose, l'état du corps sous la mini-carte (M4-5c, 2026-12-25)
+- **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q45 et Q46 sur `main` le 24 (retours d'abord, reportés dans la même PR) ; M4-5c est la première tâche non faite du jalon. Les deux se tiennent : Q46 règle la leçon des gestes, M4-5c fait enfin user de ce que les gestes donnent.
+- **Q46** : Antoine trouve 5 % « bien pour l'apprentissage, bas pour la réussite ». Ce n'est que la chance d'**apprendre** : un geste de la trousse réussit toujours, rien n'est perdu à la leçon ratée. Formule et plancher gardés, validés.
+- **Q45** : « le nord n'est pas à l'Empire », dans la phrase qui donne le nord à l'Empire, est lu « le sud ». La presqu'île en crochet commence au sud des monts : elle est hors de l'Empire, Haudon (au fond de la baie) dedans. Les ingrédients de W-9 restent au grand livre ; Antoine les retouchera.
+- **Boire et appliquer**, depuis le sac (E), une dose : teinture et extrait se boivent, la pâte s'applique. **Par la peau, les poisons n'entrent pas** *(proposé)* : c'est la seule lecture qui tient le canon de la belladone (la pâte sur la paupière fait voir la nuit sans empoisonner) ; « poison » est lu dans l'usage du composant (Phillipenne, Epharimine). Le sang (lames, plaies) attend C-4.
+- **Seuils** : le plus haut atteint (Q38) ; sous le premier, rien. **Durée** : une heure par dose, comme la fiche ; une nouvelle dose repart pour une heure. Une heure de jeu passe en une minute : c'est court, d'où Q47.
+- **Effets joués** *(proposés)* : Varbulle, la nuit tire vers un gris bleuté (×0,75 de l'obscurité), jamais le jour ; Soladune, on s'endort 8 heures (une nuit) ; la fatigue (Ignias, Virelle, Amérine), faute de fatigue, le pas : ×1,15 ; Maillilis, une relance du prochain jet raté (examiner une plante, apprendre en travaillant ; pas le repérage, qui tire à chaque pas), gardée jusqu'à ce qu'elle serve. Les poisons ne se sentent pas (Q33 c) et vont à la **charge toxique**, Ȼ 1 de moins par heure ; rien n'en meurt avant C-4.
+- **Ce qu'on ressent** s'annonce au coin de l'écran, sac fermé, comme une quête (trois lignes) : le texte du seuil, sans nommer le composant. Chaque effet ressenti est gardé (`Alchemy`, le plus haut seuil) pour le grimoire (M4-5e).
+- **L'état du corps** (yeux de nuit, pas léger, chance, charge toxique) s'écrit sous la mini-carte, sur une planche (sur la roche claire, sans planche, il ne se lisait pas) *(proposé, DA § Interface)*.
+- **L'airelle** pousse dans le pré au débouché de la gorge, avec la bruyère : le plateau, son milieu, n'est pas franchissable. Ses baies (Virelle Ȼ 0,5) restent sous le seuil de Ȼ 1 même cueillies au mieux (×1,5) : il faudra **réduire** (M4-5d). Les autres ingrédients « communs et utiles » de la ROADMAP (serpolet, menthe…) restent pour une prochaine séance : chacun demande un dessin.
+- **Remis en cause si** Antoine veut des effets plus longs (Q47), que la pâte laisse passer un peu de poison, ou un vrai système de fatigue.
 
 ## D-072 — La trousse : une fenêtre à trois colonnes, des gestes qui arrondissent vers le bas, une nuit pour toute une pile (M4-5b, 2026-12-24)
 - **Pourquoi maintenant** : une seule PR attendait une relecture (#59, documentation, fusionnée depuis) ; M4-5b est la première tâche non faite du jalon en cours. D-071 était pris par #59.
