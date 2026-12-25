@@ -1,4 +1,4 @@
-# version 0.7.0
+# version 0.8.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -26,6 +26,8 @@ signal opened
 signal closed
 ## Un exemplaire de l'objet vient d'être jeté (M3-3) : à poser au sol.
 signal dropped(id: String)
+## E Boire (teinture, extrait) ou Appliquer (pâte) sur une préparation (M4-5c, `Body`) : une dose ;
+## le sac se ferme et ce qu'on ressent s'annonce au coin de l'écran.
 ## E Ouvrir sur la trousse (M4-5b) : le sac se ferme, la fenêtre d'alchimie doit s'ouvrir.
 signal kit_requested
 
@@ -207,6 +209,8 @@ func primary_verb() -> String:
 		return "Examiner"
 	if ItemState.base(id) == AlchemyKit.KIT_ID:
 		return "Ouvrir"
+	if not Body.verb(id).is_empty():
+		return Body.verb(id)
 	if inventory.can_use(id):
 		return "Manger"
 	if ItemDB.item(id).get("slot", "") != "":
@@ -233,6 +237,16 @@ func do_primary() -> void:
 			_say(res["text"])
 			if res["ok"]:
 				Botany.announce(src["species"])
+		"Boire", "Appliquer":
+			var res := Body.use(inventory, id)
+			if not res["ok"]:
+				_say(res["text"])
+				return
+			close()  # ce qu'on ressent s'annonce au coin de l'écran, sur le jeu
+			Body.announce(res)
+			if day_night:
+				day_night.set_hour(day_night.hour)  # Varbulle : la nuit s'éclaircit tout de suite
+			return
 		"Ouvrir":
 			close()
 			kit_requested.emit()

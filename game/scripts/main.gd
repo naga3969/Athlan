@@ -1,4 +1,4 @@
-# version 0.28.0
+# version 0.29.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -36,6 +36,8 @@ extends Node2D
 ## --kit ouvre la fenêtre de la trousse d'alchimiste (M4-5b) ; --kit-row=2 y choisit la ligne (1 = la
 ## première), --kit-gesture=macerer le geste, --kit-pin=3 pose la préparation de cette ligne pour
 ## Mélanger, --kit-do fait le geste (E) avant la capture.
+## --use=pate#varbulle=12 boit ou applique ces préparations (M4-5c), après --give, avant la capture :
+## la nuit de la Varbulle, l'état du corps sous la mini-carte ; avec --notice, l'annonce de ce qu'on ressent.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -455,6 +457,13 @@ func _handle_capture_args(args: Dictionary) -> void:
 		for id in str(args["give"]).split(",", false):
 			if Inventory.hero().add(id, 1) != 1:
 				push_error("--give : « %s » refusé" % id)
+	if args.has("use"):  # M4-5c : user d'une préparation (après --give)
+		for id in str(args["use"]).split(",", false):
+			var used := Body.use(Inventory.hero(), id)
+			if not used["ok"]:
+				push_error("--use : « %s » : %s" % [id, used["text"]])
+			Body.announce(used)
+		day_night.set_hour(day_night.hour)
 	if args.has("spot"):  # M4-4 : plantes rares déjà repérées (après --give : les gants comptent)
 		for n in get_tree().get_nodes_in_group("plants"):
 			Plants.spot(n.plant_key)

@@ -1,4 +1,4 @@
-"""assetgen.plants — version 0.3.0
+"""assetgen.plants — version 0.4.0
 
 Plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1) : un dessin **au sol**, à
 l'échelle du décor (Q24 : pas l'icône d'inventaire), en deux états qui ont la même toile et le
@@ -13,6 +13,8 @@ comme le reste : chaque feuille, fleur ou baie est claire en haut à gauche, som
 M4-4 : l'**aubépine** est un petit arbre (≈ 3,5 m, un peu plus de deux personnages), dessiné
 comme les feuillus (`trees.py`) : tronc tordu, couronne en touffes, fleurs blanches en bouquets
 et premiers fruits rouges ; cueillie, il ne reste que le feuillage. Elle bloque au tronc.
+M4-5c : l'**airelle**, petit arbrisseau bas et touffu, feuilles ovales vert sombre et luisantes,
+grappes de baies rouges ; cueillie, il ne reste que les feuilles.
 Les espèces sont celles du grand livre que la fiche botaniste pose autour de l'Aberu, plus les trois
 plantes du paquetage de départ. Dessins *(proposés)*.
 
@@ -178,6 +180,35 @@ def _bruyere(cut):
 @prop("plant_bruyere", pivot=PIVOT, footprint=FOOT, solid=False, sway=0.4, opened=lambda: _bruyere(True))
 def bruyere():
     return _bruyere(False)
+
+
+# --- Airelle : arbrisseau bas et touffu, petites feuilles luisantes, baies rouges (M4-5c) ------
+
+def _airelle(cut):
+    c = Canvas(W, H)
+    _shadow(c, 8, 2.3)
+    cx, base = PIVOT
+    for i in range(7):
+        x = cx - 6 + hash2(i, 1, 91) * 12
+        _line(c, x, base - 1, x + (x - cx) * 0.15, base - 4 - hash2(i, 2, 91) * 3, hx("plant_stem"), -0.15, 1.3)
+    for i in range(26):
+        a = hash2(i, 3, 91)
+        x = cx - 7 + a * 14
+        y = base - 2 - hash2(i, 4, 91) * (6 - abs(x - cx) * 0.35)
+        _leaf(c, x, y, 1.7, 1.2, 0.05 - hash2(i, 5, 91) * 0.2, light="leaf_3", dark="leaf_1")
+    if not cut:
+        bunches = [(-4, -5), (1, -7), (4, -4), (-1, -3), (6, -6), (-6, -3)]
+        for j, (dx, dy) in enumerate(bunches):
+            for k, (ox, oy) in enumerate([(0, 0), (1, 0), (0, 1), (1, 1)][: 3 + (j % 2)]):
+                x, y = cx + dx + ox, base + dy + oy
+                lt = k == 0
+                _px(c, x, y, hx("plant_haw_light" if lt else "plant_haw"), 0.2 if lt else -0.15, 2.3)
+    return _finish(c)
+
+
+@prop("plant_airelle", pivot=PIVOT, footprint=FOOT, solid=False, sway=0.3, opened=lambda: _airelle(True))
+def airelle():
+    return _airelle(False)
 
 
 # --- Belladone : haute (1,5 à 2 m), feuilles larges, clochettes pourpres et baies noires -------

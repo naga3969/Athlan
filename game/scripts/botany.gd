@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Botany
 extends RefCounted
 ## Ce que le héros sait des plantes (M4-2, `docs/mecaniques/botanique.md` § 3) : les espèces
@@ -133,6 +133,14 @@ static func roll() -> int:
 	return forced_roll if forced_roll >= 1 else randi_range(1, 100)
 
 
+## Un jet sous `chance` (en pour cent) ; raté, il se relance une fois si le héros a de la chance
+## (Maillilis, M4-5c : `Body`), qui est alors usée.
+static func check(chance: int) -> bool:
+	if roll() <= chance:
+		return true
+	return Body.spend_luck() and roll() <= chance
+
+
 ## Note une cueillette de `sp`. Rend le texte à annoncer si, à force, on vient de la reconnaître.
 static func note_harvest(sp: String) -> String:
 	_harvests[sp] = harvests(sp) + 1
@@ -148,7 +156,7 @@ static func examine(item_id: String, inv: Inventory) -> Dictionary:
 		return {"ok": false, "text": ""}
 	var sp: String = PlantDB.species_of_item(item_id)["species"]
 	inv.remove(item_id, 1)
-	if roll() <= chance(sp):
+	if check(chance(sp)):
 		learn(sp, "examen")
 		return {"ok": true, "text": "Je la froisse et la goûte : c'est %s !" % _with_article(sp)}
 	return {"ok": false, "text": "Je l'ai abîmée à l'examiner, sans la reconnaître."}

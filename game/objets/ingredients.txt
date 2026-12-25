@@ -116,3 +116,11 @@ valeur : 2 deniers
 types : plante
 composants : phillipenne 0,5 · malerne 0,25
 Les fruits de l'aubépine : de petites baies rouges et farineuses, les premières de l'été.
+
+== airelle_baie
+nom : Baies d'airelle
+poids : 0,02
+valeur : 2 piastres
+types : plante
+composants : virelle 0,5
+Une poignée de petites baies rouges, acides, cueillies sur un arbrisseau des sous-bois de montagne. Les chasseurs disent qu'elles font repartir les jambes.
