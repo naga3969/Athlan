@@ -1,11 +1,12 @@
-# auberge_salle — version 0.2.0
+# auberge_salle — version 0.3.0
 # Intérieur de l'auberge de l'Aberu : salle commune (M2-5, M2-6) et cuisine de l'aile en L (M2-6).
 # Une case dehors = une case dedans (DA.md § Échelle) : la salle fait 11 × 6 cases comme l'auberge,
 # la cuisine 4 × 4 comme son aile ; elle est sous la gauche de la salle, comme dehors, et l'on y
 # descend par un passage percé dans son mur du fond. Légende : voir game/maps/LEGENDE.md (§ Intérieurs).
 # Salle : escalier et vaisselier derrière le comptoir à gauche (l'office), cheminée au fond, deux
 # tables et leurs bancs ; fenêtres au fond et sur la cour. Cuisine : grande cheminée (Q17), table
-# de travail, réserves ; sa porte donne sur la cour, devant l'aile.
+# de travail, réserves, et la table d'alchimiste prêtée par l'aubergiste, contre le mur de devant
+# (M4-5d, à la place de la caisse) ; sa porte donne sur la cour, devant l'aile.
 [terrain]
 XXXXXXXXXXXXX
 XXXXXFXXXXXFX
@@ -36,7 +37,7 @@ XFXXXXXXXXXXX
 ..w..........
 .............
 .v...........
-.C..B........
+.O..B........
 .............
 [portes]
 # « x,y : carte x,y » : case de la porte, carte de destination, case de la porte d'arrivée.

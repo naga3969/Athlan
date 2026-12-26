@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-26
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-26 — M4-5d La table d'alchimiste (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 25 à 1 h 33, avec sa PR #61) ; **une PR en attente** (#61, M4-5c, sans commentaire), qui reprend déjà les réponses d'Antoine du 24 (Q45, Q46) ; INBOX vide ; `main` vert (218 tests). M4-5d ne dépend pas de M4-5c : partie de `main`. Table d'alchimiste (asset `alchemy_table`, lettre `O`, cuisine de l'Aberu) ; interaction `alchemy` → `AlchemyScreen.open_table` ; réduire, distiller, analyser dans `AlchemyKit` ; 5 tests (223) ; D-074 ; Q48.
+- Appris / piégeux : toutes les minuscules des cartes sont prises : la table a une majuscule (`O`). `test_on_circule` exige qu'on atteigne la case devant la grande cheminée (2,11) et la servante épluche à 3,12 : dans une cuisine de 4 × 4, poser un meuble se vérifie d'abord contre les horaires des PNJ (`game/pnj/*.txt`). La police n'a pas de « % » : écrire « 30 sur 100 ». À la fusion avec #61 : `AlchemyKit.perform` appelle `Botany.roll()` pour l'analyse, que #61 remplace par `Botany.check()` (relance de Maillilis) pour la leçon ; faire de même pour l'analyse.
+- Prochaine étape : M4-5e (le grimoire), une fois #61 relue ; sinon une tâche indépendante.
 
 ## 2026-12-24 — M4-5b La trousse (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.

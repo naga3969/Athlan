@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.9.0
 class_name Interaction
 extends CanvasLayer
 ## Interagir (M2-2, MECANIQUES § Interagir) : choisit la cible du héros, affiche l'invite
@@ -29,11 +29,16 @@ extends CanvasLayer
 ## Choix sans dialogue (M4-1, cueillir une plante) : une entrée `interact` qui porte `choices`
 ## (liste de libellés) les montre sous son texte ; la réponse retenue est passée à la cible
 ## (`on_choose(i)`), qui rend le texte à montrer ensuite, ou "" pour fermer la boîte.
+##
+## Table d'alchimiste (M4-5d) : une entrée `interact` qui porte `alchemy` n'ouvre pas de boîte mais
+## émet `alchemy_requested` : la scène principale ouvre la fenêtre de la table.
 
 signal opened(target: Node2D)
 signal closed
 ## Une cible contenant (coffre) a été activée (M3-3).
 signal container_requested(target: Node2D)
+## Une table d'alchimiste a été activée (M4-5d).
+signal alchemy_requested(target: Node2D)
 
 const DIALOGUE_DIR := "res://dialogues/"
 
@@ -150,6 +155,9 @@ func activate(node: Node2D = null) -> void:
 		return
 	if d.get("container", false):
 		container_requested.emit(t)
+		return
+	if d.get("alchemy", false):
+		alchemy_requested.emit(t)
 		return
 	if d.get("silent", false):
 		return

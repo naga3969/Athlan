@@ -1,4 +1,4 @@
-# Légende des cartes — version 0.25.0
+# Légende des cartes — version 0.26.0
 
 Cartes : `auberge.txt` (carte par défaut, chargée au lancement : l'auberge de l'Aberu et ses abords, M1-7, l'entrée du village de Crest-Ogel à l'est, M1-8, et le grand lac à l'ouest avec la cabane du pêcheur, M2-3b) `auberge_salle.txt` (intérieur de l'auberge, M2-5 et M2-6 : salle commune meublée et cuisine de l'aile en L) et `bac_a_sable.txt` (carte de test des éléments isolés). Pour en voir une en entier : `tools/carte.sh <image.png> res://maps/<carte>.txt [phase]`.
 
@@ -129,6 +129,7 @@ Mobilier (M2-6), dans le calque `[objets]` : un meuble de 3 cases est centré su
 | `z` | banc de la salle | 2 cases, calé sur les tables : un `z` au-dessus et un au-dessous d'un `t`, mêmes colonnes |
 | `d` | vaisselier | adossé, 2 cases ; s'examine (E) |
 | `S` | escalier vers l'étage | adossé, 2 cases ; s'examine (E) (l'étage viendra plus tard) |
+| `O` | table d'alchimiste (M4-5d) | 2 cases ; alambic sur son réchaud (braises allumées jour et nuit), mortier, fioles ; E Travailler ouvre la fenêtre de la table (gestes de la trousse, plus réduire, distiller, analyser). Toutes les minuscules étant prises, c'est une majuscule |
 
 Dans un intérieur, on peut aussi poser les tonneaux `B` et les caisses `C` de dehors. Deux pièces d'une même carte communiquent par un **passage** : une colonne de `_` percée dans le mur du fond de la pièce du bas (ses jambages sont dessinés).
 

@@ -1,4 +1,4 @@
-# version 0.28.0
+# version 0.29.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -35,7 +35,8 @@ extends Node2D
 ## par sa clé (« --give=pate#varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
 ## --kit ouvre la fenêtre de la trousse d'alchimiste (M4-5b) ; --kit-row=2 y choisit la ligne (1 = la
 ## première), --kit-gesture=macerer le geste, --kit-pin=3 pose la préparation de cette ligne pour
-## Mélanger, --kit-do fait le geste (E) avant la capture.
+## Mélanger, --kit-do fait le geste (E) avant la capture. --kit-table ouvre la même fenêtre à la table
+## d'alchimiste (M4-5d), avec ses trois gestes de plus.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -230,6 +231,7 @@ func load_map(m: MapData) -> void:
 	alchemy_screen.setup(hero, day_night)
 	add_child(alchemy_screen)
 	inventory_screen.kit_requested.connect(alchemy_screen.open)
+	interaction.alchemy_requested.connect(func(_t: Node2D) -> void: alchemy_screen.open_table())  # M4-5d
 	debug_menu = DebugMenu.new()
 	debug_menu.setup(self)
 	add_child(debug_menu)
@@ -511,16 +513,19 @@ func _handle_capture_args(args: Dictionary) -> void:
 			inventory_screen.inventory.purse = maxi(Money.parse(args["purse"]), 0)
 		inventory_screen.purse_hover = args.has("purse-hover")
 		inventory_screen.canvas.queue_redraw()
-	if args.has("kit"):  # M4-5b : la fenêtre de la trousse
+	if args.has("kit") or args.has("kit-table"):  # M4-5b : la fenêtre de la trousse ; M4-5d : la table
 		await get_tree().process_frame
-		alchemy_screen.open()
+		if args.has("kit-table"):
+			alchemy_screen.open_table()
+		else:
+			alchemy_screen.open()
 		if args.has("kit-pin"):
 			alchemy_screen.choose_gesture(AlchemyKit.MIX)
 			alchemy_screen.move_selection(int(args["kit-pin"]) - 1)
 			alchemy_screen.do_gesture()
 			alchemy_screen.selected = 0
 		if args.has("kit-gesture") and not alchemy_screen.choose_gesture(str(args["kit-gesture"])):
-			push_error("--kit-gesture : geste inconnu « %s » (%s)" % [args["kit-gesture"], ", ".join(AlchemyKit.GESTURES)])
+			push_error("--kit-gesture : geste inconnu « %s » (%s)" % [args["kit-gesture"], ", ".join(alchemy_screen.gesture_list())])
 		if args.has("kit-row"):
 			alchemy_screen.selected = 0
 			alchemy_screen.move_selection(int(args["kit-row"]) - 1)

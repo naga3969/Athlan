@@ -1,4 +1,4 @@
-"""assetgen.furniture — version 0.1.0
+"""assetgen.furniture — version 0.2.0
 
 Mobilier des intérieurs (M2-6) : la salle commune et la cuisine de l'auberge de l'Aberu.
 - `hearth` : cheminée de la salle, adossée au mur du fond (3 cases), feu qui brûle jour et nuit ;
@@ -8,7 +8,9 @@ Mobilier des intérieurs (M2-6) : la salle commune et la cuisine de l'auberge de
 - `table` et `kitchen_table` : table sur tréteaux (2 cases), couverts ou victuailles ;
 - `dresser` : vaisselier adossé au mur du fond (2 cases), écuelles, pichets et bouteilles ;
 - `stairs` : escalier droit qui monte vers les chambres, le long du mur du fond (2 cases) ;
-- `inn_bench` : le banc de la cour (courtyard.py), calé sur les tables (2 cases).
+- `inn_bench` : le banc de la cour (courtyard.py), calé sur les tables (2 cases) ;
+- `alchemy_table` : table d'alchimiste de la cuisine (2 cases, M4-5d) : alambic de cuivre sur son
+  réchaud de braises, fiole qui recueille le distillat, mortier et pilon, fioles de couleur.
 
 Même convention que props.py : pivot = point de contact au sol (tri en profondeur), emprise
 relative au pivot. Un meuble de 3 cases est centré sur sa case ; un meuble de 2 cases occupe
@@ -306,6 +308,67 @@ def stairs():
     beam(c, rect(c, 0, WALL_H - 20, 3, 19), "y", 1370, light=0.25)
     c.paint(rect(c, 0, WALL_H - 21, 3, 1), lit(hx("wood_light"), _full(c, 0.3)), 4.0)
     beam(c, line_mask(c, 1.5, WALL_H - 20, 1.5, 7, 1.6), "y", 1371, light=0.1)
+    return c
+
+
+# --- Table d'alchimiste (M4-5d) ---------------------------------------------------------------
+
+ALCH_H = 38        # plus haute qu'une table : l'alambic dépasse du plateau
+ALCH_LIGHT = {"color": "#ff9446", "energy": 0.45, "range": 44, "always": True, "flicker": 0.18,
+              "offset": [15, -14]}
+
+
+@prop("alchemy_table", pivot=(8, ALCH_H - 3), footprint=(-6, -10, 28, 11), light=ALCH_LIGHT)
+def alchemy_table():
+    """Table d'alchimiste prêtée par l'aubergiste, dans sa cuisine : plateau de
+    planches tachées, réchaud de fer et ses braises, alambic de cuivre (cucurbite, chapiteau, bec
+    qui descend vers une fiole de verre), mortier de pierre et son pilon, deux fioles de couleur."""
+    c = Canvas(32, ALCH_H)
+    dy = ALCH_H - 26          # même table que celle de la cuisine, descendue de dy
+    c.paint(rect(c, 5, 21 + dy, 27, 4), hx("drop_shadow"), alpha=0.33)
+    for lx in (6, 24):
+        c.paint(line_mask(c, lx - 2, 15 + dy, lx + 2, 23 + dy, 1.3) | line_mask(c, lx + 2, 15 + dy, lx - 2, 23 + dy, 1.3),
+                ramp_pick(ramp("timber", 5), _full(c, -0.45 + (lx < 16) * 0.2), c.x, c.y, 0.5), 2.0)
+    beam(c, rect(c, 6, 19 + dy, 19, 2), "x", 1410, light=-0.45)
+    top = rect(c, 1, 7 + dy, 30, 7)
+    _plank_top(c, top, 1411)
+    # taches et brûlures sur le plateau
+    stain = top & (noise(c.x * 0.7, c.y * 0.9, 1412, 2.0) > 0.68)
+    c.paint(stain, lit(mix(hx("wood_dark"), hx("soot"), 0.4), _full(c, -0.1)), 4.1)
+    c.paint(rect(c, 1, 7 + dy, 30, 1), lit(hx("wood_light"), _full(c, 0.25)), 4.2)
+    c.paint(rect(c, 1, 14 + dy, 30, 2), ramp_pick(ramp("timber", 5), _full(c, -0.4), c.x, c.y, 0.5), 3.4)
+    c.paint(rect(c, 30, 8 + dy, 1, 8), lit(hx("timber_0"), _full(c, -0.3)), 3.4)
+    ty = 12 + dy              # là où les objets posent sur le plateau
+    # réchaud de fer, braises qui rougeoient par la grille
+    c.paint(rect(c, 18, ty - 5, 11, 5), lit(hx("iron"), np.where(c.x < 20, 0.25, -0.15) - (c.y == ty - 1) * 0.2), 5.0)
+    grill = rect(c, 19, ty - 4, 9, 2) & (c.x % 2 == 0)
+    c.paint(grill, ramp_pick(ramp("ember", 4), (hash2(c.x, c.y, 1413) - 0.2) * 1.4, c.x, c.y, 0.8), 5.2)
+    # cucurbite de cuivre sur le réchaud, chapiteau au-dessus
+    cx = 23.5
+    pot = _ellipse(c, cx, ty - 9, 4.6, 4.2)
+    lp = 0.5 - (c.x + 0.5 - cx) / 4.6 * 0.7 - (c.y - (ty - 9)) * 0.08
+    c.paint(pot, lit(hx("item_bronze"), quant(lp, c.x, c.y, 4)), 6.0)
+    c.paint(rect(c, int(cx) - 1, ty - 15, 3, 3), lit(hx("item_bronze_dark"), np.where(c.x < cx, 0.1, -0.3)), 6.0)   # col
+    cap = _ellipse(c, cx, ty - 17, 3.4, 2.6)
+    c.paint(cap, lit(hx("item_bronze"), quant(0.4 - (c.x + 0.5 - cx) / 3.4 * 0.7, c.x, c.y, 3)), 6.4)
+    c.paint(rect(c, int(cx) - 2, ty - 19, 2, 1), lit(hx("item_brass_light"), _full(c, 0.4)), 6.6)          # reflet
+    # bec du chapiteau qui descend vers la fiole de recette, à gauche
+    beak = line_mask(c, cx - 3, ty - 17, 13.5, ty - 9, 1.0)
+    c.paint(beak, lit(hx("item_bronze_dark"), _full(c, 0.15)), 6.2)
+    flask = _ellipse(c, 12.5, ty - 3, 3.0, 2.8) | rect(c, 12, ty - 9, 2, 5)
+    c.paint(flask, lit(hx("glass_sky"), np.where(c.x < 12, 0.35, -0.15)), 5.5)
+    c.paint(_ellipse(c, 12.5, ty - 2.2, 2.4, 1.6) & (c.y >= ty - 3), lit(hx("plant_heather"), _full(c, 0.1)), 5.6)  # distillat
+    # mortier de pierre et pilon, à gauche
+    mort = _ellipse(c, 5.5, ty - 2, 3.6, 2.6) & (c.y >= ty - 3)
+    c.paint(mort, lit(hx("stone_b"), np.where(c.x < 5, 0.3, -0.25)), 5.2)
+    c.paint(rect(c, 2, ty - 4, 8, 1), lit(hx("stone_a"), _full(c, 0.3)), 5.3)
+    c.paint(line_mask(c, 6, ty - 4, 8.5, ty - 9, 1.0), lit(hx("wood_light"), _full(c, 0.1)), 5.6)
+    # deux petites fioles bouchées
+    for k, (fx, col) in enumerate(((16, "moss"), (29, "plant_bell_purple"))):
+        body = rect(c, fx - 1, ty - 4, 2 + (k == 0), 4)
+        c.paint(body, lit(hx(col), np.where(c.x == fx - 1, 0.35, -0.15)), 5.4)
+        c.paint(rect(c, fx - 1, ty - 6, 1 + (k == 0), 2), lit(hx("glass_sky"), _full(c, 0.2)), 5.4)
+        c.paint(rect(c, fx - 1, ty - 7, 1 + (k == 0), 1), lit(hx("wood_a"), _full(c, 0.0)), 5.5)
     return c
 
 

@@ -1,10 +1,16 @@
 # Questions ouvertes
 
-Version : 0.35.0 — 2026-12-24
+Version : 0.36.0 — 2026-12-26
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q48 — La table d'alchimiste : la chance d'analyser
+L'analyse (M4-5d) **use** l'exemplaire, réussie ou non. Avec la règle de la fiche (Alchimie 30 − 10 × difficulté), presque tous les composants (difficulté 3) auraient **0 %** de chance : j'ai ajouté **+30 pour les instruments** de la table, entre 10 et 95 : **60 sur 100** pour la Meloune, **30** pour la Varbulle et la plupart des autres, **10** pour le Lumel et l'Indurnette. Réduire et distiller, eux, **réussissent toujours** (pas de fiole brûlée pour l'instant).
+- Ça te va ? Ou une analyse plus sûre (par exemple 80 pour la plupart, puisqu'elle coûte l'ingrédient) ?
+- J'ai mis la table **contre le mur de devant**, à la place de la caisse, et non contre la cheminée comme le disait la fiche : la cuisine fait 4 × 4 cases, et devant la cheminée elle aurait pris la place de la servante. D'accord ?
+*Bloque : rien (deux nombres dans `AlchemyKit`, une lettre dans la carte).*
 
 ### Q46 — Apprendre en travaillant : la chance est trop basse
 Ta réponse à Q41 (« il apprend les composants au fur et à mesure qu'il travaille ») est codée dans la trousse (M4-5b) avec la formule *proposée* de la fiche : un jet sous 30 − 10 × (difficulté du composant + 2). À 30 en Alchimie, cela fait **10 %** pour la Meloune (difficulté 0) et **0 %** pour tout le reste : la Varbulle (difficulté 3) ne s'apprendrait jamais en travaillant. J'ai mis un **plancher de 5 %** par geste.
