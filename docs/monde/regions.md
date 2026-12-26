@@ -1,8 +1,8 @@
 # Régions
 
-Version : 0.7.0 — 2026-12-23
+Version : 0.7.1 — 2026-12-26
 
-Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés sont détaillés dans `duches.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md`.
+Se remplit à partir de `notes/` (voir `docs/monde/README.md` pour la règle du canon). Les 13 autres duchés sont détaillés dans `duches.md` ; la capitale a sa fiche, `villes/cathare.md` ; les croyances, `croyances.md` ; la fondation de l'Empire, ses guerres et l'entrée de chaque province, `histoire.md`.
 
 ## L'Empire catharin
 
@@ -45,7 +45,7 @@ Au **nord**, la **grande chaîne du Nord** (les montagnes **Moyard** de la note)
 
 ### Les quatorze provinces (duchés)
 
-Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et les range en cinq groupes, la description en trois. Le détail de chacun est dans `duches.md` (W-2) ; Geberg est décrit plus bas.
+Description d'Antoine (réponse à Q35) ; la description dit « provinces », la note « duchés » (et parfois « royaumes ») : les mots sont synonymes, puisque chaque province est gouvernée par un duc (§ Organisation). La description les range en trois groupes ; la note, en quatre (Nord-Ouest ; Centre-Nord ; Sud et Centre ; Est) ; les **cinq régions de croyance** de la note sont un autre découpage (`croyances.md`). Le détail de chacun est dans `duches.md` (W-2) ; Geberg est décrit plus bas.
 
 | Groupe | Province | Où | Ville |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Description d'Antoine (réponse à Q35) ; la note les appelle « duchés » et l
 ### Organisation
 
 L'empereur dirige l'Empire ; chacun des quatorze duchés (que la note appelle aussi « royaumes ») est gouverné par un **duc**, dont l'importance est capitale. Les ducs ont un pouvoir très fort, sur l'Empire comme sur l'empereur : **à la majorité, ils peuvent imposer leur volonté sur certaines actions de l'empereur** ; ils contrôlent de très grands territoires et ont des forces militaires équivalentes à celles de puissants pays.
-L'Empire a été unifié en partie par la force, en partie par des jeux d'alliance : cette organisation est propice aux **guerres de pouvoir au sein même de l'Empire**. (La fondation et les guerres d'unification sont la matière de W-4, `histoire.md`.)
+L'Empire a été unifié en partie par la force, en partie par des jeux d'alliance : cette organisation est propice aux **guerres de pouvoir au sein même de l'Empire**. (La fondation, les guerres d'unification et l'entrée de chaque province : `histoire.md`.)
 
 ### Rangs de noblesse
 
@@ -106,7 +106,7 @@ La note a un titre « Langue » encore vide : rien à structurer pour l'instant.
 
 **Situation.** Piémont montagneux entre la Lyra (à l'ouest, vers Ulten) et le Lys (à l'est, vers Brakbourg et Hensten), au nord de Harris, au pied de la chaîne du Nord (les montagnes Moyard) ; le Lys naît à sa limite, entre Geberg et Brakbourg. Terre « de mystères et de beauté sauvage ». Capitale : **Hauss**, bâtie autour d'un lac réputé pour ses propriétés curatives.
 **Le coin du jeu.** Près d'un petit village de Geberg : une région au pied des montagnes, fleurie, avec des cours d'eau d'une rare pureté. L'auberge est le point de départ ; le village commence à l'est.
-Région **montagneuse avec de nombreux lacs**, façon Alpes. L'auberge s'appelle **l'auberge de l'Aberu** ; le village, **Crest-Ogel** (graphies à confirmer, Q7).
+Région **montagneuse avec de nombreux lacs**, façon Alpes. L'auberge s'appelle **l'auberge de l'Aberu** ; le village, **Crest-Ogel** (graphies retenues, Q7 ; `glossaire.md`).
 Sources : `notes/Empire` (§ 5. Geberg), `INBOX.md` (2026-12-05, dont la réponse à Q6).
 
 **Architecture (sert de base à M1).**
@@ -117,6 +117,8 @@ Sources : `notes/Empire` (§ 5. Geberg), `INBOX.md` (2026-12-05, dont la répons
 **Nature et ressources.** Bois de pin et de mélèze ; lacs et sources sacrés ; minéraux des montagnes Moyard.
 
 **Artisanat.** Herboristes et alchimistes (remèdes recherchés dans tout l'Empire) ; sculpteurs sur pin et mélèze (œuvres aux vertus prétendument protectrices) ; potiers à la céramique **bleu-vert** caractéristique (glaçures aux minéraux des Moyard, propriétés conservatrices).
+
+**Entrée dans l'Empire.** En l'an 58, par le **traité de la Lys**, sans guerre, avec Harris (`histoire.md`).
 
 **Climat.** Montagnard et rude, hivers longs : les communautés reculées sont isolées plusieurs mois, ce qui a préservé des traditions anciennes et complique l'administration impériale.
 

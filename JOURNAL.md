@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-26
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-26 — W-11 Rangement de la bible (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 26 à 1 h 30, avec sa PR #62) ; **deux PR en attente** (#61, #62), sans commentaire : limite atteinte, donc tâche indépendante, une W d'abord ; les réponses d'Antoine du 24 (Q41/Q46, Q45) sont déjà reprises par #61 ; INBOX vide ; `main` vert (218 tests). W-11 : relu `docs/monde/` en entier ; « province » = « duché » (`README.md` § Vocabulaire) ; la note a quatre groupes de duchés, pas cinq (`regions.md`) ; renvois vers `histoire.md` ; construction de Cathare alignée ; glossaire (Barabante, ordre, Aren, trois noms) ; D-075. Séance de documentation : pas de capture (aucun rendu ne change).
+- Appris / piégeux : pour trouver les graphies écartées, une liste tirée des parenthèses du glossaire et un `grep -i` sur `docs/` et `game/` suffisent ; les noms absents du glossaire se cherchent par script (mots à majuscule non trouvés), il en sort surtout des débuts de phrase. Git met en conflit deux changements sur des **lignes voisines** : j'ai laissé intactes les lignes de `docs/monde/` que #61 change, mais la ligne Barabante du glossaire touche la ligne « baie de Haudon » de #61, et les lignes de version (`regions.md`, glossaire, `SOMMAIRE.md`, `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`) entreront en conflit : garder les deux côtés, la version la plus haute.
+- Prochaine étape : attendre les relectures (#61, #62, et celle-ci) ; si rien n'est relu, terminer la prochaine séance par un résumé plutôt qu'ajouter une PR. Ensuite M4-5e (le grimoire), après #62.
 
 ## 2026-12-24 — M4-5b La trousse (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.
