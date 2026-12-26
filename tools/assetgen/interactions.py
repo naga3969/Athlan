@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.8.0
+"""assetgen.interactions — version 0.9.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -58,6 +58,12 @@ PROPS = {
     "kitchen_hearth": {
         "verb": "Examiner",
         "text": "La grande cheminée de la cuisine. Le chaudron mijote sur la crémaillère, et la gueule du four à pain garde la chaleur jusqu'au matin.",
+    },
+    "alchemy_table": {
+        "verb": "Travailler",
+        "name": "Table d'alchimiste",
+        "alchemy": True,
+        "text": "La table d'alchimiste que l'aubergiste me prête, au fond de sa cuisine.",
     },
     "counter": {
         "verb": "Examiner",

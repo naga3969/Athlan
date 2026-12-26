@@ -1,6 +1,6 @@
 # Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22)
 
-Version : 0.4.0 — 2026-12-23
+Version : 0.5.0 — 2026-12-26
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -42,7 +42,7 @@ L'alchimiste **sépare** puis **assemble** : la racine de belladone donne à la 
 
 - **Décanter ou distiller** (Q33 a) : les deux séparent le composant le plus concentré des autres. *(Proposé :)* décanter se fait partout, sans feu, mais sépare mal ; distiller demande l'atelier et sépare net. Quand deux composants sont à égalité, aucun ne se sépare : il faut d'abord réduire ou diluer autrement (ex. le fruit de belladone, Phillipenne Ȼ 1 et Varbulle Ȼ 1).
 - **La trousse** (mortier, pilon, fioles vides) se porte dans le sac à potions : on pile, macère et décante en voyage, au camp, à l'auberge.
-- **L'atelier** (table d'alchimiste : feu, alambic, cornue) est un lieu ; on y réduit, distille, analyse. Le premier est **dans la cuisine de l'Aberu**, contre la grande cheminée, prêté par l'aubergiste *(proposé)* ; plus tard on en achète un (C-7b, M10). L'herboriste de Hauss en a un meilleur.
+- **L'atelier** (table d'alchimiste : feu, alambic, cornue) est un lieu ; on y réduit, distille, analyse. Le premier est **dans la cuisine de l'Aberu**, prêté par l'aubergiste *(proposé)* : contre le mur de devant, à deux cases de la grande cheminée, avec son propre réchaud (la cuisine est trop petite pour le mettre devant le feu, D-074, Q48) ; plus tard on en achète un (C-7b, M10). L'herboriste de Hauss en a un meilleur.
 - Le geste se fait par une petite fenêtre « Table d'alchimiste » : on pose les ingrédients ou les fioles à gauche, on choisit le geste, on voit à droite la préparation obtenue (composants **connus** en clair, les autres en « ? »). Le temps passe ensuite d'un coup, comme pour la cueillette.
 
 Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 0,25) → macérer : 4 doses (Varbulle Ȼ 0,8, Phillipenne Ȼ 0,2) → distiller : 4 doses de Varbulle Ȼ 0,6 (bon alchimiste), sans Phillipenne → réduire : 2 doses de Varbulle Ȼ 1,1. Ou, sans atelier : piler une racine et s'en mettre sur la paupière (la Varbulle fait voir la nuit), avec un peu de Phillipenne qui passe si on s'y prend mal.
@@ -61,7 +61,7 @@ La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (
 
 - **Au départ, rien** : le héros reconnaît l'arnica et le millepertuis de son paquetage (botanique), mais n'en connaît aucun composant (Q41).
 - **Apprendre en travaillant** (Q41) : chaque geste (§ 2) fait sur une partie **déjà reconnue** est aussi une petite leçon *(proposé, les chiffres et la forme)* : un jet d'Alchimie + Intelligence − difficulté du composant − 2 ; une réussite révèle le composant le plus concentré de cette partie qu'on ignore encore, **sans** sa concentration exacte (« de la Varbulle, beaucoup »). Rien n'est consommé de plus que le geste lui-même. On apprend ainsi les composants des plantes qu'on travaille souvent, au fil des préparations, sans passer par la table.
-- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence − difficulté du composant *(proposé)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près. C'est la voie **sûre et précise** ; travailler l'ingrédient est la voie **lente et gratuite**.
+- **Analyser** (à l'atelier) un ingrédient **déjà reconnu** : jet d'Alchimie + Intelligence + 30 (les instruments de la table) − 10 × difficulté du composant, entre 10 et 95 sur 100 *(proposé, D-074, Q48 : sans le bonus, presque tout serait à 0 % à 30)* ; l'analyse **consomme** l'exemplaire, réussie ou non (Q31 a, Q33 c). Une réussite révèle **un** composant de cette partie (le plus concentré parmi ceux qu'on ignore), avec sa concentration au dixième près. C'est la voie **sûre et précise** ; travailler l'ingrédient est la voie **lente et gratuite**.
 - **Un composant connu l'est partout** : découvrir la Meloune dans la bruyère la fait apparaître en clair dans le miel rouge. De même qu'une plante reconnue l'est sur toutes les cartes.
 - **Les effets** d'un composant se découvrent seuil par seuil : en **essayant sur soi**, risqué, et qui ne montre que les effets **visibles** (Q33 c : la Phillipenne ne se sent pas avant des heures, la Suterne n'agit que sur la magie, l'Albina ne rougit qu'au contact d'un poison) ; par un **livre** ; ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*. Ce qu'un essai sur soi n'a pas montré reste « ? » dans le grimoire.
 - **Le grimoire** est un onglet du carnet (avec le journal et l'herbier, touche J), à la première personne (Q26) : les composants connus, où on les trouve, leurs effets par seuil, les réactions découvertes, et les **préparations réussies** qu'on peut refaire d'un clic à la table si on a les ingrédients (« Refaire : pâte de bruyère »). Il n'y a pas de liste de recettes donnée d'avance : c'est le joueur qui les trouve, et une recette est une **suite de gestes** (Q33 a : « je prends l'ingrédient, je fais une distillation… puis je fais mon mélange »).
@@ -80,9 +80,9 @@ La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (
 ## 6. La compétence Alchimie
 
 Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous compétence + caractéristique − 10 × difficulté) *(proposé)* :
-- **analyser** : Alchimie + **Intelligence** ; difficulté de 0 (Meloune, la plus commune) à 5 (Lumel, Indurnette) ;
-- **distiller** : le rendement (×0,5 à ×0,9) suit Alchimie + Intelligence ;
-- **réduire** : la perte (10 % à 5 %) suit Alchimie + **Dextérité** ; un échec brûle la fiole ;
+- **analyser** : Alchimie + **Intelligence** (+30 à la table) ; difficulté de 0 (Meloune, la plus commune) à 5 (Lumel, Indurnette) ;
+- **distiller** : le rendement (×0,5 à ×0,9) suit Alchimie + Intelligence (30 + compétence + Intelligence, en pour cent : ×0,6 à 30, *proposé*) ;
+- **réduire** : la perte (10 % à 5 %) suit Alchimie + **Dextérité** ; un échec brûle la fiole (pas avant C-1 : en M4, réduire et distiller réussissent toujours, D-074) ;
 - **juger** une préparation inconnue (achetée, trouvée) : Alchimie + **Perception**, sans la consommer, révèle ses composants **déjà connus**.
 - On progresse en pratiquant (chaque geste réussi), en analysant, en lisant, auprès d'un maître ; sans niveaux (VISION § 7). Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0, comme pour la botanique.
 

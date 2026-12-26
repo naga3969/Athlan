@@ -1,8 +1,18 @@
 # Journal des décisions
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-26
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-074 — La table d'alchimiste : la fenêtre de la trousse avec trois gestes de plus, une analyse à 30 sur 100 pour la Varbulle (M4-5d, 2026-12-26)
+- **Pourquoi maintenant** : une seule PR attendait une relecture (#61, M4-5c, sans commentaire) ; M4-5d ne dépend pas de M4-5c (on réduit, distille et analyse sans boire ni appliquer) : elle part de `main`. D-073 et Q47 sont pris par #61.
+- **Une seule fenêtre** : la table ouvre la fenêtre de la trousse (`AlchemyScreen.open_table`), titrée « Table d'alchimiste », avec les cinq gestes de la trousse, un filet, puis réduire, distiller, analyser. Pas besoin de la trousse à la table : elle a son mortier et ses fioles *(proposé)*. Une interaction `alchemy` (comme `container` pour les coffres) ouvre la fenêtre au lieu d'une boîte de texte.
+- **Où** : la fiche disait « contre la grande cheminée » ; la cuisine fait 4 × 4 cases et la servante épluche ses légumes à la table de travail (11 h, 3,12). La table d'alchimiste prend la place de la caisse, contre le mur de devant, à deux cases du feu ; elle a son propre réchaud de braises (une petite lumière qui vacille, allumée jour et nuit). Rien ne bouche le passage (test `test_on_circule`).
+- **Chiffres *(proposés)*, la fiche donnant les bornes** :
+  - **réduire** : ×2 puis 10 % de perte à 30 (5 % à 80 et plus, Alchimie + Dextérité) ; une heure par dose obtenue ; pas d'échec qui brûle la fiole tant que C-1 n'est pas là (Antoine trouve déjà qu'on perd beaucoup, Q46) ;
+  - **distiller** : rendement 30 + Alchimie + Intelligence, entre ×0,5 et ×0,9, soit ×0,6 à 30 ; deux heures par dose ; un extrait se distille aussi (il garde un quart des autres après décantation) ; rien ne se fait avec un seul composant ou à égalité, comme décanter ;
+  - **analyser** : jet sous Alchimie + Intelligence + **30** (les instruments) − 10 × difficulté, entre 10 et 95 : 60 pour la Meloune, 30 pour la plupart (difficulté 3), 10 pour le Lumel. Sans ce bonus, la règle de C-1 donnerait 0 % pour presque tous les composants à 30, et la voie « sûre et précise » de la fiche serait pire qu'apprendre en travaillant. Une heure ; un exemplaire à la fois (R ne fait rien de plus) ; rien d'usé si la plante n'est pas reconnue ou si l'on connaît déjà tous ses composants. → Q48.
+- **Remettrait en cause** : la réponse à Q48 ; C-1 (compétences et caractéristiques réelles) ; une table qu'on achète (C-7b, M10), qui pourrait donner un autre bonus.
 
 ## D-072 — La trousse : une fenêtre à trois colonnes, des gestes qui arrondissent vers le bas, une nuit pour toute une pile (M4-5b, 2026-12-24)
 - **Pourquoi maintenant** : une seule PR attendait une relecture (#59, documentation, fusionnée depuis) ; M4-5b est la première tâche non faite du jalon en cours. D-071 était pris par #59.

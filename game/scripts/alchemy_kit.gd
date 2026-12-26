@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name AlchemyKit
 extends RefCounted
 ## La trousse d'alchimiste et ses gestes (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072).
@@ -29,6 +29,20 @@ extends RefCounted
 ## le composant le plus concentré de cette partie qu'on ignorait encore. Un jet par geste, même
 ## sur toute une pile *(proposé)*.
 ##
+## **À la table d'alchimiste** (M4-5d, fiche § 2 et § 4, D-074 ; la première est dans la cuisine de
+## l'Aberu, décor `alchemy_table`) : feu, alambic et cornue ajoutent trois gestes à ceux de la trousse, qui
+## s'y font aussi sans elle (la table a son mortier et ses fioles *(proposé)*) :
+## - **réduire** deux doses d'une teinture ou d'un extrait → une dose, ×2 puis 10 % de perte (5 %
+##   pour un bon alchimiste ; Alchimie + Dextérité) : ×1,8 à 30 (une heure par dose obtenue) ;
+## - **distiller** une teinture ou un extrait → un **extrait** du seul composant le plus concentré,
+##   ×0,5 à ×0,9 selon Alchimie + Intelligence (30 + compétence + Intelligence, en pour cent : ×0,6
+##   à 30), le reste part en résidu ; à égalité, rien ne se sépare (deux heures par dose) ;
+## - **analyser** une partie déjà reconnue : l'exemplaire est **consommé**, réussi ou non ; jet sous
+##   Alchimie + Intelligence + 30 (les instruments de la table) − 10 × difficulté, entre 10 et 95 %
+##   *(proposé)* ; une réussite fait connaître le plus concentré des composants qu'on ignore
+##   (une heure). Rien à apprendre (tout est connu, plante pas reconnue) : on ne gâche rien.
+## Pas d'échec qui brûle la fiole tant que C-1 n'est pas là *(proposé)*.
+##
 ## Ici, rien que la règle : `preview` dit ce qu'un geste donnerait (ou pourquoi il ne se fait
 ## pas), `perform` le fait dans un inventaire et fait passer le temps. La fenêtre est
 ## `AlchemyScreen`.
@@ -40,11 +54,17 @@ const MACERATE := "macerer"
 const DECANT := "decanter"
 const MIX := "melanger"
 const DILUTE := "diluer"
-## Ordre de la fenêtre.
+const REDUCE := "reduire"
+const DISTILL := "distiller"
+const ANALYZE := "analyser"
+## Ordre de la fenêtre : les gestes de la trousse, puis ceux de la table (M4-5d).
 const GESTURES := [POUND, MACERATE, DECANT, MIX, DILUTE]
-const NAMES := {POUND: "Piler", MACERATE: "Macérer", DECANT: "Décanter", MIX: "Mélanger", DILUTE: "Diluer"}
-## Temps d'un geste, en heures de jeu (fiche § 2).
-const HOURS := {POUND: 1.0 / 6.0, MACERATE: 8.0, DECANT: 8.0, MIX: 1.0 / 12.0, DILUTE: 1.0 / 12.0}
+const TABLE_GESTURES := [REDUCE, DISTILL, ANALYZE]
+const NAMES := {POUND: "Piler", MACERATE: "Macérer", DECANT: "Décanter", MIX: "Mélanger", DILUTE: "Diluer",
+	REDUCE: "Réduire", DISTILL: "Distiller", ANALYZE: "Analyser"}
+## Temps d'un geste, en heures de jeu (fiche § 2) ; l'analyse : une heure *(proposé)*.
+const HOURS := {POUND: 1.0 / 6.0, MACERATE: 8.0, DECANT: 8.0, MIX: 1.0 / 12.0, DILUTE: 1.0 / 12.0,
+	REDUCE: 1.0, DISTILL: 2.0, ANALYZE: 1.0}
 ## Gestes dont le temps ne se multiplie pas par le nombre de doses : les fioles reposent ensemble.
 const PARALLEL := [MACERATE, DECANT]
 ## Facteurs, en pour cent (fiche § 2).
@@ -61,6 +81,42 @@ const INTELLIGENCE := 0
 const LESSON_MALUS := 2
 ## Chance minimale d'une leçon, en pour cent (Q46).
 const LESSON_MIN := 5
+## Table d'alchimiste (M4-5d) : Dextérité en attendant C-1 ; perte de la réduction, en pour cent,
+## pour un débutant et pour un bon alchimiste (fiche § 2) ; rendement de la distillation.
+const DEXTERITY := 0
+const REDUCE_LOSS_MAX := 10
+const REDUCE_LOSS_MIN := 5
+const DISTILL_MIN := 50
+const DISTILL_MAX := 90
+## Analyse : ce que les instruments de la table ajoutent au jet, et ses bornes *(proposé)*.
+const ANALYZE_BONUS := 30
+const ANALYZE_MIN := 10
+const ANALYZE_MAX := 95
+
+
+## Les gestes qu'on peut faire : ceux de la trousse, et à la table ceux de la table en plus.
+static func gestures(at_table := false) -> Array:
+	return GESTURES + TABLE_GESTURES if at_table else GESTURES.duplicate()
+
+
+static func is_table_gesture(g: String) -> bool:
+	return TABLE_GESTURES.has(g)
+
+
+## Perte de la réduction, en pour cent : 10 % à 30 (Alchimie + Dextérité), 5 % à 80 et plus.
+static func reduce_loss_pct() -> int:
+	return clampi(REDUCE_LOSS_MAX - (SKILL + DEXTERITY - 30) / 10, REDUCE_LOSS_MIN, REDUCE_LOSS_MAX)
+
+
+## Rendement de la distillation, en pour cent : 30 + Alchimie + Intelligence, de 50 à 90.
+static func distill_pct() -> int:
+	return clampi(30 + SKILL + INTELLIGENCE, DISTILL_MIN, DISTILL_MAX)
+
+
+## Chance, en pour cent, que l'analyse révèle `c`.
+static func analyze_chance(c: String) -> int:
+	var d := int(AlchemyDB.component(c).get("difficulty", 0))
+	return clampi(SKILL + INTELLIGENCE + ANALYZE_BONUS - 10 * d, ANALYZE_MIN, ANALYZE_MAX)
 
 
 ## Le héros a-t-il une trousse (dans un sac ou en main) ?
@@ -164,11 +220,46 @@ static func preview(g: String, a: String, b := "", n := 1) -> Dictionary:
 				return res
 			_add(res["out"], Alchemy.make_prep(type, scaled(ca, DILUTE_PCT)), 2 * n)
 			_add(res["use"], a, n)
+		REDUCE:
+			if not LIQUIDS.has(type):
+				res["why"] = "On ne réduit qu'une teinture ou un extrait."
+				return res
+			# ×2 puis la perte : deux doses en donnent une
+			_add(res["out"], Alchemy.make_prep(type, scaled(ca, 2 * (100 - reduce_loss_pct()))), n)
+			_add(res["use"], a, 2 * n)
+		DISTILL:
+			if not LIQUIDS.has(type):
+				res["why"] = "On ne distille qu'une teinture ou un extrait."
+				return res
+			var ids := Alchemy.sorted_ids(ca)
+			if ids.size() < 2:
+				res["why"] = "Il n'y a qu'un composant : rien à séparer."
+				return res
+			if int(ca[ids[0]]) == int(ca[ids[1]]):
+				res["why"] = "Les deux plus forts sont à égalité : rien ne se sépare."
+				return res
+			_add(res["out"], Alchemy.make_prep("extrait", {ids[0]: scale(int(ca[ids[0]]), distill_pct())}), n)
+			_add(res["use"], a, n)
+		ANALYZE:
+			if not is_raw(a):
+				res["why"] = "On n'analyse qu'une plante cueillie."
+				return res
+			if Botany.is_unknown_item(a):
+				res["why"] = "Il faudrait d'abord savoir quelle plante c'est."
+				return res
+			var c := lesson_component(a)
+			if c.is_empty():
+				res["why"] = "Je connais déjà tout ce qu'elle contient."
+				return res
+			n = 1  # une analyse à la fois : on regarde le résultat avant d'en gâcher une autre
+			res["chance"] = analyze_chance(c)
+			_add(res["use"], a, 1)
 		_:
 			res["why"] = "Geste inconnu."
 			return res
 	res["ok"] = true
 	res["hours"] = float(HOURS[g]) * (1 if PARALLEL.has(g) else n)
+	res["n"] = n
 	return res
 
 
@@ -188,12 +279,17 @@ static func _add(list: Array, key: String, n: int) -> void:
 
 ## Fait le geste dans `inv` : retire ce qu'il use, ajoute ce qu'il donne, fait passer le temps.
 ## Rend le résultat de `preview`, avec ok = false (et rien de changé) si le geste ne se fait pas,
-## s'il manque la trousse ou si le sac n'a pas assez de doses.
-static func perform(inv: Inventory, g: String, a: String, b := "", n := 1) -> Dictionary:
+## s'il manque la trousse (ou la table, `at_table`) ou si le sac n'a pas assez de doses.
+## L'analyse rend aussi `learnt` (le composant révélé, "" si le jet a échoué).
+static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_table := false) -> Dictionary:
 	var res := preview(g, a, b, n)
 	if not res["ok"]:
 		return res
-	if not has_kit(inv):
+	if is_table_gesture(g) and not at_table:
+		res["ok"] = false
+		res["why"] = "Il me faudrait une table d'alchimiste."
+		return res
+	if not at_table and not has_kit(inv):
 		res["ok"] = false
 		res["why"] = "Il me faudrait ma trousse."
 		return res
@@ -211,6 +307,13 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1) -> Di
 		inv.add(key, int(o["n"]))
 	pass_time(float(res["hours"]))
 	res["learnt"] = ""
+	if g == ANALYZE:
+		var found := lesson_component(a)
+		if Botany.roll() <= int(res["chance"]) and Alchemy.learn(found, "analyse"):
+			res["learnt"] = found
+		return res
+	if is_table_gesture(g):
+		return res  # réduire et distiller travaillent des préparations : pas de leçon
 	var c := lesson_component(a)
 	if not c.is_empty() and Botany.roll() <= lesson_chance(c) and Alchemy.learn(c, "geste"):
 		res["learnt"] = c
