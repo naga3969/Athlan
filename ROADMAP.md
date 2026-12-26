@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.61.0 — 2026-12-24
+Version : 0.62.0 — 2026-12-26
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -311,7 +311,7 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *Fin : chaque composant a au moins une source proposée ; les ingrédients de Geberg sont distingués des importés ; questions s'il le faut.*
   *Fait (PR claude/w9-ingredients-orphelins) : `docs/monde/ingredients-proposes.md` 0.1.0, tout *(proposé)* : 33 ingrédients (19 plantes, 2 champignons, 3 roches, 6 bêtes ou produits animaux de Geberg ; 3 importés), chacun avec milieu, saison, rareté, parties en Ȼ ; tableau des 30 composants (source, région, métier, où le poser autour de l'Aberu) ; composants donnés à l'hellebord, aux papouilles, au grès d'Épard, à la plume d'alcyon ; `alchimie.md` 0.4.0, glossaire (30 composants, 4 noms) ; D-068 ; Q43.*
 - [ ] W-10 **Les dieux** *(séance de documentation, quand Antoine aura déposé ses notes)* : Antoine annonce d'autres informations sur les dieux (Q37) ; `croyances.md` : chaque dieu, son domaine, ses prêtres, ses lieux ; la chapelle de Crest-Ogel (M7, Suma).
-- [ ] W-11 **Rangement de la bible** *(séance de rangement)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches (renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; la construction de la capitale, que `cathare.md` met « dans l'année qui a suivi la fondation », à reprendre d'après `histoire.md` et Q42) ; mettre à jour `SOMMAIRE.md`.
+- [ ] W-11 **Rangement de la bible** *(séance de rangement ; **en cours**, branche `claude/w11-rangement-bible`)* : relire `docs/monde/` d'un bout à l'autre ; doublons et contradictions entre fiches ; ce qui est obsolète depuis la description de l'Empire (« duché » ou « province », les cinq groupes de la note) ; liens entre fiches (renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; la construction de la capitale, que `cathare.md` met « dans l'année qui a suivi la fondation », à reprendre d'après `histoire.md` et Q42) ; mettre à jour `SOMMAIRE.md`.
   *Fin : aucune graphie hors glossaire ; chaque contradiction tranchée ou en question ; sommaire à jour.*
 - [x] W-12 **Réponses du 2026-12-18** (Q38, Q39) : éléments et seuils des composants, Indurnette ; Cathare, Garle, graphies (Lambrie, Haudon, Mondrache), Nebour, Ragte, monts de Talem → `alchimie.md`, `alchimiste.md`, `regions.md`, `cathare.md`, glossaire.
   *Fin : chaque réponse reportée dans `QUESTIONS.md` § Répondues avec sa destination ; plus aucune graphie écartée dans `docs/` hors mention « ancienne graphie » ; ce qui reste flou en question.*
