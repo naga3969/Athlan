@@ -1,6 +1,6 @@
 # Cathare, capitale de l'Empire
 
-Version : 0.2.1 — 2026-12-19
+Version : 0.2.2 — 2026-12-26
 
 Source de toute la fiche : `notes/Empire` (§ La capitale, § Le palais impérial de Cathare, et, pour la fondation, § Histoire de la création de l'empire). Les contradictions entre ces passages ont été tranchées par Antoine (Q36, 2026-12-17).
 
@@ -30,16 +30,16 @@ Antoine a tranché (Q36) : sur les trois îles, par ordre de taille décroissant
 
 **Rive gauche (l'ancienne Cathare)**
 - **Quartier des marchands**, au bord de la Sambre : riche, bourdonnant de vie, avec de nombreux marchés spécialisés, de la nourriture aux bijoux en passant par les épices.
-- **Le palais impérial**, plus au nord en longeant la rive : il occupe près d'un quart de l'ancienne Cathare (sans compter Melay). Il fut bâti aux abords nord de la ville quand Cathare était encore jeune.
+- **Le palais impérial**, plus au nord en longeant la rive : il occupe près d'un quart de l'ancienne Cathare (sans compter Melay). Il fut bâti aux abords nord de la ville quand Cathare était encore jeune, à partir de l'an 1, et achevé entre l'an 5 et l'an 10 (`histoire.md` § Bâtir la capitale).
 - Au sud, dans l'enceinte des murs : **une grande forêt bordée de temples**.
 
 ## Les trois sœurs
 
-Les trois sœurs du premier empereur ont bâti la capitale dans l'année qui a suivi la fondation, et ont donné leur nom aux îles :
+Les trois sœurs du premier empereur ont bâti la capitale à partir de l'an 1, l'année qui a suivi la fondation (la note dit « 1 an » : en l'an 1, ou en un an, Q42) ; les îles ont reçu leur nom entre l'an 5 et l'an 10, à la fin de la construction du palais (`histoire.md` § Bâtir la capitale) :
 - **Ombline**, régente de Molen ;
 - **Falaine**, économe et négociante très respectée, qui a lié Aren à Corante par la finance ;
 - **Astaire** (son nom n'apparaît qu'à propos du bastion), versée dans les arts martiaux, qui a grossi et modernisé l'armée de Corante.
-Leur rôle dans la fondation de l'Empire relève de `histoire.md` (W-4).
+Leur rôle dans la fondation de l'Empire, et le secret qui l'entoure (la mort du duc de Molen), est dans `histoire.md` § Avant l'Empire.
 
 ## Le palais impérial
 

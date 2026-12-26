@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.3.1 — 2026-12-24
+Version : 0.4.0 — 2026-12-26
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -49,6 +49,8 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
 **Ce qui reste dans `notes/Empire` sans être structuré** : plus rien (duchés : W-2 ; histoire : W-4) ; les écarts sont en questions (Q42, Q44).
+
+**Rangement** : la bible a été relue d'un bout à l'autre le 2026-12-26 (W-11, D-075) : vocabulaire (« province » = « duché ») et groupes dans `docs/monde/README.md` § Vocabulaire ; renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; glossaire relu (graphies, ordre alphabétique). Prochain rangement : après M5, ou au plus tard dix séances après celle-ci.
 
 ## 4. Les mécaniques
 

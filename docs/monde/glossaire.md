@@ -1,8 +1,8 @@
 # Glossaire
 
-Version : 0.16.0 — 2026-12-23
+Version : 0.17.0 — 2026-12-26
 
-Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
+Orthographe de référence des noms propres, dans l'ordre alphabétique. Se complète au fil des tâches W (voir `ROADMAP.md`) ; relu au rangement W-11 (2026-12-26). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
 | Nom | Nature | Source |
 |---|---|---|
@@ -17,7 +17,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Ancien (l') | dieu dont le culte domine le Centre-Nord (dont Geberg) ; disparu depuis plus d'un siècle, son domaine a été fermé (Q37) | `notes/Empire` § Croyance, `QUESTIONS.md` (Q37) |
 | Archistite | composant ; source : miel de montagne (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Areltan | composant ; source : étoile d'argent (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
-| Aren | province du sud-est, la plus vaste, coupée par le massif du Sud, bordée au sud par les monts de Talem ; villes Haudon et Ragte ; adjectif : arenois | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
+| Aren | province du sud-est, la plus vaste, bordée au sud par les monts de Talem (le massif du Sud, Q40), qui coupent sa péninsule ; villes Haudon et Ragte ; adjectif : arenois | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
 | Arenteral | ville d'Atyre (« Arenterol » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Arfois | province du Centre, péninsule méridionale entre le Lys et la Sambre, sur la mer de La Trève ; ville Colchaux ; adjectif : arfoisien | `notes/Empire` |
 | Arnide | composant *(proposé)* (arnica) | `docs/monde/alchimie.md` |
@@ -27,7 +27,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | aubépine | arbre très fragile et rare ; source du Lumel | `notes/alchemie` |
 | Aurisalt | composant ; source : sel blond (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | baie de Haudon | baie de la côte est d'Aren, protégée par une presqu'île en crochet | `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
-| Barabante | province du nord-est, le long du Madour, épicentre du culte du Protecteur ; ville Herbatie (« Barabanthe », « barbante » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
+| Barabante | province du nord-est, le long du Madour, épicentre du culte du Protecteur ; ville Herbatie ; adjectif : barabantais (« Barabanthe », « barbante », « barabanthien » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Baremis | composant ; source : truite de verre (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Belara | composant (miel rouge) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | belladone | plante toxique des lisières humides | `notes/alchemie` |
@@ -40,10 +40,11 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Catiar | divinité priée à Crest-Ogel, avec Suma (Q37) | `QUESTIONS.md` (Q37) |
 | Cérémonies de la Pierre | passage à l'âge adulte en Aren : chaque jeune taille le bloc de sa future sépulture (`duches.md`) | `notes/Empire` § 11 |
 | chaîne du Nord | la grande chaîne au nord de l'Empire, colonne vertébrale du continent (les montagnes Moyard) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| cités-États | regroupement de cités et de leur territoire, hors de l'Empire, au sud d'Aren, de l'autre côté des monts de Talem ; la Tambre est l'un de leurs territoires (Q40) ; culture proche de celle d'Arfois | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Cholome | composant ; source : soufre jaune (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
+| cités-États | regroupement de cités et de leur territoire, hors de l'Empire, au sud d'Aren, de l'autre côté des monts de Talem ; la Tambre est l'un de leurs territoires (Q40) ; culture proche de celle d'Arfois | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Cladone | composant ; source : cladonie des rennes (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Colchaux | capitale d'Arfois | `notes/Empire` |
+| confédération de Brakbourg | la paix de l'an 31, qui donne à Brakbourg, Hensten et Atyre une indépendance étendue et fait du traité de la Sambre le « grand traité de la Sambre » (`histoire.md`) | `notes/Empire` § Histoire, § Brakbourg |
 | Confédération des trois | l'union de Corante, Molen et Aren avant le traité de la Sambre, d'où est né l'Empire (`histoire.md`) | `notes/Empire` § Histoire, § 9. Molen |
 | Conseils des Anciens Arbres | à Molen, assemblées des communautés forestières dans des clairières sacrées (`duches.md`) | `notes/Empire` § 10 |
 | Corante | province de l'Est, centre du pouvoir impérial, administratif et politique (Q44), au bord de la Sambre, avec un étroit corridor jusqu'à la mer Esquissien ; berceau du premier empereur ; capitale Garle depuis que Cathare lui a été prise (Q39) ; adjectif : corantien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
@@ -67,9 +68,9 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Garle | capitale de Corante, sur le littoral de la mer Esquissien, près de la frontière d'Aren | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Geberg | province de l'Empire, piémont entre la Lyra et le Lys ; zone de départ ; ville Hauss ; adjectif : gebergeois | `notes/Empire` § 5, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Grand Bal des Constellations | bal d'Atyre au solstice d'hiver, sommet de la saison mondaine (`duches.md`) | `notes/Empire` § 7 |
+| grand traité de la Sambre | le traité de la Sambre élargi en l'an 31 à Brakbourg, Hensten et Atyre (confédération de Brakbourg) ; devient le traité de la Sambre-Lys en 58 | `notes/Empire` § Histoire |
 | grenouille jardinier | grenouille en symbiose avec les papouilles ; son mucus donne de la Viscidite | `notes/alchemie`, `docs/monde/alchimie.md` (W-9, validé Q43) |
 | grès d'Épard | roche, d'Épard | `notes/alchemie`, `QUESTIONS.md` (Q29) |
-| grand traité de la Sambre | le traité de la Sambre élargi en l'an 31 à Brakbourg, Hensten et Atyre (confédération de Brakbourg) ; devient le traité de la Sambre-Lys en 58 | `notes/Empire` § Histoire |
 | Griffe pourpre (la) | l'élite de la Garde impériale (« la griffe Pourpres » dans la note, Q36) | `notes/Empire` § Le palais |
 | Harris | province de l'Ouest, pays de collines entre le golfe de Solten et le Lys ; ville Hirs ; adjectif : harrissien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Harris (collines de) | petit massif isolé à l'ouest, autour de Hirs, où naît le Quitton ; son nom de massif : **massif du Ventèr** (Q44) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
@@ -77,7 +78,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Hauss | capitale de Geberg, au bord d'un lac aux propriétés curatives | `notes/Empire` § 5 |
 | hellebord | plante, sans description ; nom d'Antoine, inspiré de l'hellébore (Q32) | `notes/alchemie`, `QUESTIONS.md` (Q32) |
 | Hensten | province du Centre, plaine de la rive est du Lys, vignobles ; ville Lambrie (« hensen » une fois dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Herbatie | capitale de Barabanthe | `notes/Empire` |
+| Herbatie | capitale de Barabante ; ses académies militaires forment l'élite des officiers de l'Empire | `notes/Empire` |
 | Hirs | capitale de Harris | `notes/Empire` |
 | Ignias | composant (lupin flamboyant) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Indurnette | composant (lupin flamboyant), explosif (« Indurenette » dans le tableau des composants ; graphie confirmée, Q38) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
@@ -107,8 +108,9 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Molen | petite province de l'Est, entre l'Erlont et la Sambre, forêts ; ville Jordu (« molan » une fois dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Mondrache | ville du Tyrol (« Mondarche » dans la note, « Mondrach » dans la description) | `notes/Empire`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Moyard | la chaîne du Nord, frontière nord de l'Empire ; aussi un peuple et ses traditions | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| ob | pièce d'or, 16 liards ; un salaire de paysan ; pluriel « obs » | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
+| Muses (académie des) | l'école des Muses, bâtie par Ombline sur la plus petite île de Cathare (`villes/cathare.md`) | `notes/Empire` § La capitale, § Histoire |
 | Nebour | ville d'une petite royauté hors de l'Empire, au nord-ouest, au-delà d'Ulten, entre la mer et les montagnes ; la tour de Nebour ; ses vallées et son col ouvrent un passage vers d'autres contrées ; sous la menace de l'Empire (« Melbour » : mauvaise lecture de la carte) | `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
+| ob | pièce d'or, 16 liards ; un salaire de paysan ; pluriel « obs » | `QUESTIONS.md` (Q21, Q22, 2026-12-07) |
 | Obscuranti | composant ; source : coprin encreur (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Ombline | une des trois sœurs du premier empereur, régente de Molen ; donne son nom à la plus petite île de Cathare | `notes/Empire` § Histoire |
 | papouilles | plante à feuilles en bassins, en symbiose avec la grenouille « jardinier » | `notes/alchemie` |
@@ -123,9 +125,10 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Ragte | ville fluviale d'Aren, sur la Sambre, tranquille ; la dernière avant la Tambre | `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Rasbau | composant ; source : brou de noix (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | ria de Lyra | nom que la note donne au golfe de Solten (Q44) | `notes/Empire` § 1, `QUESTIONS.md` (Q44, 2026-12-22) |
-| Ruthen | royaume voisin, frontalier de Barabanthe et de Karane | `notes/Empire` § Croyance |
+| Ruthen | royaume voisin, frontalier de Barabante et de Karane | `notes/Empire` § Croyance |
 | Sambre | fleuve, l'artère commerciale de l'Empire : longe Corante, reçoit l'Erlont à Cathare, puis va vers le sud-ouest (≈ 700 km) jusqu'à la baie entre Arfois et Aren ; a donné son nom au traité de la Sambre (fondation de l'Empire, an 0) ; féminin | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Sambre (traité de la) | traité de fondation de l'Empire, signé en l'an 0 par Corante, Molen et Aren après trois ans de négociation ; élargi en « grand traité de la Sambre » (31), puis « traité de la Sambre-Lys » (58) | `notes/Empire` § Histoire |
+| Sambre-Lys (traité de la) | le traité de l'Empire depuis l'an 58, quand Geberg et Harris y entrent par le traité de la Lys ; le Tyrol y entre en 96, Laxe et Ulten n'y sont pas (`histoire.md`) | `notes/Empire` § Histoire |
 | Sempitique (océan) | océan à l'ouest de l'Empire (« sepitique » une fois dans la note) | `notes/Empire` |
 | Sermocepte | composant ; source : genévrier (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Silliane | composant ; source : fleur de tilleul (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
@@ -144,8 +147,8 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | truite de verre | petite truite translucide des torrents de Geberg ; ses écailles donnent le Baremis | `docs/monde/alchimie.md` (W-9, validé Q43) |
 | Tyrol | province de l'Ouest, tout le sud-ouest sous le Quitton, terres fertiles ; ville Mondrache (« Tyrole », « tyrl » dans la note) ; adjectif : tyrolien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Ulten | province du nord-ouest, ouverte sur le golfe de Solten ; ville Solten ; adjectif : ultènois | `notes/Empire` |
-| Valherbe | composant ; source : prêle des torrents (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Valerm | ville du centre de Karane, près de la frontière de Barabante, où les armées impériales se rejoignent pendant la conquête | `notes/Empire` § Histoire |
+| Valherbe | composant ; source : prêle des torrents (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Valmon | ville de Brakbourg (« Valmont » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Varbulle | composant (belladone) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
 | Veillées des Semailles | fêtes du Tyrol, avec les Fêtes des Moissons (`duches.md`) | `notes/Empire` § 4 |
