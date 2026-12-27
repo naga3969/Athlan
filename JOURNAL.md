@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-27
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-27 — O-4 Fuites à la sortie des tests (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 26 à 9 h 50, avec sa PR #63) ; **trois PR en attente** (#61, #62, #63), sans commentaire ni relecture ; les réponses d'Antoine du 24 (Q45, Q46, sous les questions) sont reprises par #61 ; INBOX vide ; `main` vert (218 tests). Plus de deux PR : tâche indépendante ; W-10 attend des notes, W-11 est dans #63 : O-4 (nouvelle). La cible factice non libérée de `test_interaction` ; `check.sh` 0.4.0 échoue sur toute fuite ; D-076. Pas de capture (aucun rendu ne change).
+- Appris / piégeux : un objet créé en argument d'appel (`pick(…, [FakeTarget.new(…)])`) n'a pas de nom pour être libéré ; Godot ne le dit qu'à la sortie, sans échec. Trouver le coupable : lancer chaque fichier seul (`run_tests.gd -- <fichier>`), puis chaque test, puis `--verbose` (« Leaked instance » et les StringName orphelins nomment la classe).
+- Prochaine étape : attendre les relectures (quatre PR). M4-5c à M4-5e après #61 et #62 ; si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR.
 
 ## 2026-12-24 — M4-5b La trousse (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.
