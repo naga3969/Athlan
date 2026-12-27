@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.61.0 — 2026-12-24
+Version : 0.62.0 — 2026-12-27
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -334,6 +334,8 @@ Petites tâches sans lien avec les PR en attente : on les prend quand plus de de
 - [x] O-3 **Numéros libres** : un outil qui lit `main` et les branches `claude/*` non fusionnées et donne le prochain numéro libre de décision (D-…) et de question (Q…), les numéros pris par chaque branche, et les doublons (un même numéro pris par deux branches). Piège relevé au JOURNAL du 2026-12-20 : avec quatre PR ouvertes, D-065 à D-068 et Q40 à Q43 étaient déjà pris sans être sur `main`.
   *Fin : `tools/numeros.py` donne les bons numéros sur l'état actuel du dépôt (cinq PR ouvertes) ; un doublon fabriqué est signalé ; CLAUDE.md dit quand l'employer.*
   *Fait (PR claude/o3-numeros-libres) : `tools/numeros.py` (D-065 à D-069 et Q40 à Q44 retrouvés dans les cinq PR, prochains libres D-071 et Q45) ; doublon fabriqué (D-069 sur une branche d'essai locale) signalé, code 1 ; doublon réel D-013 sur `main` renommé D-013 bis ; CLAUDE.md 0.7.0 (§ 2 étape 9, § 6) ; D-070.*
+- [ ] O-4 **Fuites à la sortie des tests** *(en cours, claude/o4-fuites-tests)* : `tools/check.sh` finit sur « 1 RID of type "CanvasItem" was leaked » et « 3 ObjectDB instances were leaked at exit » ; trouver le test qui laisse des nœuds non libérés, le corriger, et faire échouer `check.sh` sur toute fuite pour qu'une nouvelle se voie tout de suite.
+  *Fin : `tools/check.sh` complet sans avertissement de fuite ; une fuite fabriquée fait échouer `check.sh` en nommant le problème.*
 
 ## Plus tard (non planifié)
 
