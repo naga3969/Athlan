@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 class_name DayNight
 extends CanvasModulate
 ## Heure du jour : teinte ambiante + soleil directionnel + lampes.
@@ -37,6 +37,10 @@ const LANTERN_OFF := 6.0
 ## Ambiance d'un intérieur en plein jour et en pleine nuit (M2-6).
 const INDOOR_DAY := Color(0.6, 0.56, 0.52)
 const INDOOR_NIGHT := Color(0.08, 0.08, 0.13)
+## Varbulle (M4-5c, `Body`) : la nuit tire vers cette teinte, d'autant plus qu'il fait noir, sans
+## jamais redevenir le jour (un gris bleuté, les yeux « voient dans le noir ») *(proposé)*.
+const NIGHT_SIGHT := Color(0.6, 0.66, 0.74)
+const NIGHT_SIGHT_MIX := 0.75
 
 var phase := 0
 var hour := 12.0
@@ -125,6 +129,8 @@ func set_hour(h: float) -> void:
 	if indoor:
 		color = INDOOR_NIGHT.lerp(INDOOR_DAY, daylight)
 		_apply_windows(sun_color)
+	if Body.sees_in_dark():
+		color = color.lerp(NIGHT_SIGHT, (1.0 - daylight) * NIGHT_SIGHT_MIX)
 	var lamps := hour >= LAMPS_ON or hour < LAMPS_OFF
 	var lantern := hour >= LANTERN_ON or hour < LANTERN_OFF
 	# Le temps tourne à chaque image : on ne reparcourt les lampes que si elles changent.

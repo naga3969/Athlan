@@ -1,6 +1,6 @@
 # Journal des séances
 
-Version : 0.59.0 — 2026-12-26
+Version : 0.60.0 — 2026-12-28
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
@@ -8,6 +8,12 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 25 à 1 h 33, avec sa PR #61) ; **une PR en attente** (#61, M4-5c, sans commentaire), qui reprend déjà les réponses d'Antoine du 24 (Q45, Q46) ; INBOX vide ; `main` vert (218 tests). M4-5d ne dépend pas de M4-5c : partie de `main`. Table d'alchimiste (asset `alchemy_table`, lettre `O`, cuisine de l'Aberu) ; interaction `alchemy` → `AlchemyScreen.open_table` ; réduire, distiller, analyser dans `AlchemyKit` ; 5 tests (223) ; D-074 ; Q48.
 - Appris / piégeux : toutes les minuscules des cartes sont prises : la table a une majuscule (`O`). `test_on_circule` exige qu'on atteigne la case devant la grande cheminée (2,11) et la servante épluche à 3,12 : dans une cuisine de 4 × 4, poser un meuble se vérifie d'abord contre les horaires des PNJ (`game/pnj/*.txt`). La police n'a pas de « % » : écrire « 30 sur 100 ». À la fusion avec #61 : `AlchemyKit.perform` appelle `Botany.roll()` pour l'analyse, que #61 remplace par `Botany.check()` (relance de Maillilis) pour la leçon ; faire de même pour l'analyse.
 - Prochaine étape : M4-5e (le grimoire), une fois #61 relue ; sinon une tâche indépendante.
+- Suite le 28 : #61 fusionnée → conflits résolus (lignes de version, tableaux, M4-5c/M4-5d) ; l'analyse passe par `Botany.check` (relance de Maillilis), comme la leçon.
+
+## 2026-12-25 — M4-5c User d'une préparation, et réponses du 24 (séance planifiée)
+- Fait : aucune séance en cours, **aucune PR en attente** (#60 fusionnée) ; `main` vert (218 tests) ; INBOX vide ; Antoine a répondu à Q45 et Q46 dans `QUESTIONS.md` le 24 : reportées d'abord (W-14 : la presqu'île en crochet et l'île hors de l'Empire, Haudon dedans ; les ingrédients de W-9 restent ; 5 % n'est qu'une chance d'apprendre). Puis M4-5c : `Body`, E Boire / E Appliquer, seuils, une heure par dose, Varbulle (nuit éclaircie), Soladune (8 h), pas léger, Maillilis (`Botany.check`), charge toxique, état du corps sous la mini-carte, effets ressentis gardés pour le grimoire ; l'airelle (fiche, dessin, icône, trois pieds dans le pré de la gorge) ; 8 tests (226) ; D-073 ; Q47.
+- Appris / piégeux : en capture, les annonces sont effacées avant la photo sauf avec `--notice` (j'ai cru à un bug d'ordre de création). Un texte d'interface posé sur la roche claire ne se lit pas : une petite planche (`UiStyle.panel()` en style de Label, `grow_horizontal` vers la gauche) règle ça sans calculer de largeur. Une heure de jeu = une minute réelle : toute durée « en heures de jeu » est très courte à jouer (Q47).
+- Prochaine étape : M4-5d (la table d'alchimiste : réduire, distiller, analyser) ; c'est elle qui rendra l'airelle utile (Virelle Ȼ 0,5 sous le seuil de Ȼ 1).
 
 ## 2026-12-24 — M4-5b La trousse (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.

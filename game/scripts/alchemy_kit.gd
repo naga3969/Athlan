@@ -24,8 +24,8 @@ extends RefCounted
 ##
 ## **Apprendre en travaillant** (Antoine, Q41 ; fiche § 4) : un geste fait sur une partie **déjà
 ## reconnue** (piler, macérer) est aussi une petite leçon : jet de 1 à 100 sous Alchimie (30) +
-## Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % *(proposé : sans ce
-## plancher, tout composant de difficulté 1 ou plus serait impossible à apprendre à 30, Q46)* ; une réussite fait connaître
+## Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % (plancher validé par
+## Antoine, Q46 : c'est la chance d'**apprendre**, le geste, lui, réussit toujours) ; une réussite fait connaître
 ## le composant le plus concentré de cette partie qu'on ignorait encore. Un jet par geste, même
 ## sur toute une pile *(proposé)*.
 ##
@@ -309,13 +309,13 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 	res["learnt"] = ""
 	if g == ANALYZE:
 		var found := lesson_component(a)
-		if Botany.roll() <= int(res["chance"]) and Alchemy.learn(found, "analyse"):
+		if Botany.check(int(res["chance"])) and Alchemy.learn(found, "analyse"):
 			res["learnt"] = found
 		return res
 	if is_table_gesture(g):
 		return res  # réduire et distiller travaillent des préparations : pas de leçon
 	var c := lesson_component(a)
-	if not c.is_empty() and Botany.roll() <= lesson_chance(c) and Alchemy.learn(c, "geste"):
+	if not c.is_empty() and Botany.check(lesson_chance(c)) and Alchemy.learn(c, "geste"):
 		res["learnt"] = c
 	return res
 

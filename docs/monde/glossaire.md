@@ -1,6 +1,6 @@
 # Glossaire
 
-Version : 0.16.0 — 2026-12-23
+Version : 0.16.1 — 2026-12-25
 
 Orthographe de référence des noms propres. Se complète au fil des tâches W (voir `ROADMAP.md`). Quand les notes hésitent entre deux graphies, la question est posée dans `docs/QUESTIONS.md` et la graphie retenue ici est provisoire.
 
@@ -26,7 +26,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Atyre | province du Centre, plaine entre Hensten et la Sambre ; centre culturel et artistique, contre-pouvoir face à Corante (Q44) ; ville Arenteral ; adjectif : atyrien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | aubépine | arbre très fragile et rare ; source du Lumel | `notes/alchemie` |
 | Aurisalt | composant ; source : sel blond (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
-| baie de Haudon | baie de la côte est d'Aren, protégée par une presqu'île en crochet | `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18) |
+| baie de Haudon | baie de la côte est d'Aren, protégée par une presqu'île en crochet, qui commence au sud des monts de Talem et n'est pas à l'Empire (Q45) | `QUESTIONS.md` (Q35, description, 2026-12-17), `QUESTIONS.md` (Q39, 2026-12-18 ; Q45, 2026-12-24) |
 | Barabante | province du nord-est, le long du Madour, épicentre du culte du Protecteur ; ville Herbatie (« Barabanthe », « barbante » dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Baremis | composant ; source : truite de verre (`alchimie.md`, W-9, Q43) | `notes/Alchimie - Tableau des composant.xlsx` |
 | Belara | composant (miel rouge) | `notes/alchemie`, `notes/Alchimie - Tableau des composant.xlsx` |
@@ -73,7 +73,7 @@ Orthographe de référence des noms propres. Se complète au fil des tâches W (
 | Griffe pourpre (la) | l'élite de la Garde impériale (« la griffe Pourpres » dans la note, Q36) | `notes/Empire` § Le palais |
 | Harris | province de l'Ouest, pays de collines entre le golfe de Solten et le Lys ; ville Hirs ; adjectif : harrissien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Harris (collines de) | petit massif isolé à l'ouest, autour de Hirs, où naît le Quitton ; son nom de massif : **massif du Ventèr** (Q44) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Haudon | ville d'Aren, sur la baie de Haudon (« Hautdon » dans la note, « Hauden » dans la description) | `notes/Empire`, `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
+| Haudon | ville d'Aren, sur la baie de Haudon, dans le nord de la péninsule (Q45) (« Hautdon » dans la note, « Hauden » dans la description) | `notes/Empire`, `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Hauss | capitale de Geberg, au bord d'un lac aux propriétés curatives | `notes/Empire` § 5 |
 | hellebord | plante, sans description ; nom d'Antoine, inspiré de l'hellébore (Q32) | `notes/alchemie`, `QUESTIONS.md` (Q32) |
 | Hensten | province du Centre, plaine de la rive est du Lys, vignobles ; ville Lambrie (« hensen » une fois dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
