@@ -1,6 +1,6 @@
 # Histoire de l'Empire
 
-Version : 0.2.1 — 2026-12-23
+Version : 0.2.2 — 2026-12-26
 
 Source de toute la fiche, sauf mention contraire : `notes/Empire` (§ Histoire de l'empire, et les passages d'histoire des sections de chaque duché). Réponses d'Antoine reprises : Q36 (les îles de Cathare), Q39 (Cathare hors duché, Garle capitale de Corante). La règle du canon est dans `docs/monde/README.md` ; les noms suivent le glossaire (Karnic, Barabante, Tyrol, Haudon…), même quand la note en écrit d'autres.
 
@@ -131,7 +131,7 @@ Rien n'est tranché ici ; les points qui peuvent compter sont demandés en **Q42
 - **Les noms des empereurs** et de leur dynastie ne sont pas dits. (Le passage sur le palais nomme Eleonor II, Théodoric le Conciliateur et Maximilien Ier, mais Antoine l'a écarté : Q36, `villes/cathare.md`.)
 - **La régence de 108** : « sa mère et ses sœurs » ; les sœurs d'un enfant de 9 ans seraient bien jeunes : sans doute les sœurs de la mère, ou la mère et les sœurs du défunt (la grand-mère et les tantes de l'enfant).
 - **L'entrée de Karane** : la chronologie la met dans le « grand traité de la Sambre » (après 45), la section Karane dans le « traité de la Sambre-Lys », qui n'existe qu'à partir de 58.
-- **La construction de la capitale** : « 1 an » peut dire « en l'an 1 » ou « en un an » ; la fin du palais est placée après l'an 5. `villes/cathare.md` dit « dans l'année qui a suivi la fondation » : à reprendre au rangement (W-11).
+- **La construction de la capitale** : « 1 an » peut dire « en l'an 1 » ou « en un an » ; la fin du palais est placée après l'an 5. `villes/cathare.md` suit cette lecture depuis le rangement (W-11) : à partir de l'an 1, le palais achevé et les îles baptisées entre l'an 5 et l'an 10.
 - **La guerre de Karane** : la note dit qu'elle « ne durait que [?] ans » (le chiffre manque), et que Corante et Aren marchaient sur « sa capitale molen » : c'est **Karnic**, la capitale de Karane, que la suite assiège (la note écrit Karpik, Krapic et Karpic ; la description d'Antoine dit Karnic, qui fait foi).
 - **Ulten** : sa section place le remplacement de la lignée ducale avec la soumission (105), la chronologie installe les nouveaux ducs en 107 ; on lit : reddition en 105, nouveaux ducs en 107.
 - **Le passage sur le palais** (« quinze siècles d'histoire », verrière de quatre siècles) contredit cette chronologie : écarté (Q36).

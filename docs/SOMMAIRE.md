@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.3.2 — 2026-12-25
+Version : 0.4.1 — 2026-12-28
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,7 +12,7 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-073, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-075 ; D-074 vient avec la PR #62, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
@@ -49,6 +49,8 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | Carte d'ensemble | dessin d'Antoine au crayon | canon | `notes/CarteEmpire.jpg` |
 
 **Ce qui reste dans `notes/Empire` sans être structuré** : plus rien (duchés : W-2 ; histoire : W-4) ; les écarts sont en questions (Q42, Q44).
+
+**Rangement** : la bible a été relue d'un bout à l'autre le 2026-12-26 (W-11, D-075) : vocabulaire (« province » = « duché ») et groupes dans `docs/monde/README.md` § Vocabulaire ; renvois vers `histoire.md` depuis `regions.md`, `villes/cathare.md` et `croyances.md` ; glossaire relu (graphies, ordre alphabétique). Prochain rangement : après M5, ou au plus tard dix séances après celle-ci.
 
 ## 4. Les mécaniques
 

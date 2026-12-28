@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.59.0 — 2026-12-25
+Version : 0.60.0 — 2026-12-28
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-26 — W-11 Rangement de la bible (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 26 à 1 h 30, avec sa PR #62) ; **deux PR en attente** (#61, #62), sans commentaire : limite atteinte, donc tâche indépendante, une W d'abord ; les réponses d'Antoine du 24 (Q41/Q46, Q45) sont déjà reprises par #61 ; INBOX vide ; `main` vert (218 tests). W-11 : relu `docs/monde/` en entier ; « province » = « duché » (`README.md` § Vocabulaire) ; la note a quatre groupes de duchés, pas cinq (`regions.md`) ; renvois vers `histoire.md` ; construction de Cathare alignée ; glossaire (Barabante, ordre, Aren, trois noms) ; D-075. Séance de documentation : pas de capture (aucun rendu ne change).
+- Appris / piégeux : pour trouver les graphies écartées, une liste tirée des parenthèses du glossaire et un `grep -i` sur `docs/` et `game/` suffisent ; les noms absents du glossaire se cherchent par script (mots à majuscule non trouvés), il en sort surtout des débuts de phrase. Git met en conflit deux changements sur des **lignes voisines** : j'ai laissé intactes les lignes de `docs/monde/` que #61 change, mais la ligne Barabante du glossaire touche la ligne « baie de Haudon » de #61, et les lignes de version (`regions.md`, glossaire, `SOMMAIRE.md`, `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`) entreront en conflit : garder les deux côtés, la version la plus haute.
+- Prochaine étape : attendre les relectures (#61, #62, et celle-ci) ; si rien n'est relu, terminer la prochaine séance par un résumé plutôt qu'ajouter une PR. Ensuite M4-5e (le grimoire), après #62.
 
 ## 2026-12-25 — M4-5c User d'une préparation, et réponses du 24 (séance planifiée)
 - Fait : aucune séance en cours, **aucune PR en attente** (#60 fusionnée) ; `main` vert (218 tests) ; INBOX vide ; Antoine a répondu à Q45 et Q46 dans `QUESTIONS.md` le 24 : reportées d'abord (W-14 : la presqu'île en crochet et l'île hors de l'Empire, Haudon dedans ; les ingrédients de W-9 restent ; 5 % n'est qu'une chance d'apprendre). Puis M4-5c : `Body`, E Boire / E Appliquer, seuils, une heure par dose, Varbulle (nuit éclaircie), Soladune (8 h), pas léger, Maillilis (`Botany.check`), charge toxique, état du corps sous la mini-carte, effets ressentis gardés pour le grimoire ; l'airelle (fiche, dessin, icône, trois pieds dans le pré de la gorge) ; 8 tests (226) ; D-073 ; Q47.

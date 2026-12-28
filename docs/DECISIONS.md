@@ -1,8 +1,19 @@
 # Journal des décisions
 
-Version : 0.59.0 — 2026-12-25
+Version : 0.60.0 — 2026-12-28
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-075 — Rangement de la bible : « province » et « duché » synonymes, Geberg reste dans `regions.md` (W-11, 2026-12-26)
+- **Pourquoi maintenant** : deux PR attendent une relecture (#61, #62, sans commentaire) : la limite est atteinte, donc une tâche indépendante, et la piste W d'abord (D-064). Aucun rangement de la bible depuis la règle du 17 décembre (une dizaine de séances) : W-11 était due. Elle ne touche ni au code ni aux fiches de mécanique que changent #61 et #62 ; dans `docs/monde/`, j'ai laissé les lignes que #61 modifie (Haudon, la péninsule d'Aren, `alchimie.md`).
+- **« Province » ou « duché »** : les deux restent, comme synonymes (la description d'Antoine dit « provinces », la note « duchés », chaque province a son duc). Les remplacer partout effacerait la voix de l'une ou de l'autre source sans rien gagner. Règle écrite dans `docs/monde/README.md` § Vocabulaire.
+- **Les groupes** : `regions.md` disait que la note range les duchés en cinq groupes ; elle en a quatre (Nord-Ouest ; Centre-Nord ; Sud et Centre ; Est), les cinq sont les régions de croyance. Corrigé, et `croyances.md` dit que son découpage n'est pas celui des trois groupes de la description.
+- **Geberg reste dans `regions.md` § Geberg** (`duches.md` proposait de l'y déplacer au rangement) : c'est la zone de départ, les cartes de M1 et trois fiches y renvoient ; on y ajoute seulement son entrée dans l'Empire (an 58).
+- **La construction de la capitale** : `villes/cathare.md` suit maintenant `histoire.md` (à partir de l'an 1 ; le palais achevé et les îles baptisées entre l'an 5 et l'an 10) ; la lecture de « 1 an » reste en Q42.
+- **Adjectif de Barabante** : « barabantais », que `histoire.md` employait déjà, déduit de la graphie retenue (Barabante, Q39) ; « Barabanthien » de la note n'est plus rappelé qu'entre parenthèses.
+- **Glossaire** : deux définitions qui écrivaient encore « Barabanthe » ; cinq entrées hors de l'ordre alphabétique ; Aren décrite comme « coupée par le massif du Sud, bordée par les monts de Talem » alors que c'est la même chaîne (Q40) ; trois noms ajoutés (confédération de Brakbourg, académie des Muses, traité de la Sambre-Lys).
+- **Vérifié par script** : aucune graphie écartée hors mention entre guillemets ou parenthèses, dans `docs/` et les contenus du jeu (`game/dialogues`, `quetes`, `objets`, `plantes`, `alchimie`, `pnj`).
+- **Remis en cause si** Antoine préfère un seul mot (province ou duché) partout, ou veut Geberg dans `duches.md` avec les autres.
 
 ## D-073 — User d'une préparation : la peau arrête les poisons, une heure par dose, l'état du corps sous la mini-carte (M4-5c, 2026-12-25)
 - **Pourquoi maintenant** : aucune PR en attente ; Antoine a répondu à Q45 et Q46 sur `main` le 24 (retours d'abord, reportés dans la même PR) ; M4-5c est la première tâche non faite du jalon. Les deux se tiennent : Q46 règle la leçon des gestes, M4-5c fait enfin user de ce que les gestes donnent.
