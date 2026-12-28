@@ -1,6 +1,6 @@
 # Les duchés de l'Empire
 
-Version : 0.2.0 — 2026-12-23
+Version : 0.2.1 — 2026-12-26
 
 Une section par duché, sauf Geberg, la zone de départ, décrite dans `regions.md` § Geberg. La situation générale de l'Empire (mers, relief, fleuves, tableau des quatorze provinces) est dans `regions.md` § L'Empire catharin ; la capitale, qui n'appartient à aucun duché, dans `villes/cathare.md` ; les cultes, dans `croyances.md` ; les guerres et les traités, dans `histoire.md`.
 
@@ -141,7 +141,7 @@ Source : `notes/Empire` § 11. Aren, § Histoire ; Q39.
 **Ville.** **Herbatie**, aux imposants **temples-forteresses**.
 **Architecture.** Robuste et symbolique : maisons-forteresses aux murs épais ornés de **symboles protecteurs**, toits plats qui servent de postes de guet. Dans chaque bourg, les **temples du Protecteur** et leurs **tours jumelles**.
 **Ressources et artisanat.** Les **forges barabanthiennes** font les meilleures armes de l'Empire ; **céramiques rituelles** du culte du Protecteur ; **tisserands** de la laine des troupeaux de montagne, aux **motifs géométriques** chargés de sens.
-**Société.** Disciplinée, travailleuse, fière ; excellente aux arts martiaux. Une hiérarchie fondée sur le **mérite martial et religieux**, qui permet en principe de s'élever mais impose un conformisme étouffant. Épicentre du culte du **Protecteur**, dont l'ordre défend parfois des positions qui contredisent la tolérance impériale (`croyances.md`). Les **académies militaires d'Herbatie** forment l'élite des officiers de l'Empire ; le **serment d'un Barabanthien** est tenu pour inviolable.
+**Société.** Disciplinée, travailleuse, fière ; excellente aux arts martiaux. Une hiérarchie fondée sur le **mérite martial et religieux**, qui permet en principe de s'élever mais impose un conformisme étouffant. Épicentre du culte du **Protecteur**, dont l'ordre défend parfois des positions qui contredisent la tolérance impériale (`croyances.md`). Les **académies militaires d'Herbatie** forment l'élite des officiers de l'Empire ; le **serment d'un Barabantais** (« Barabanthien » dans la note) est tenu pour inviolable.
 **Tensions.** Plusieurs rébellions, dont la **révolution de 36 à 45** (révolte paysanne, soutenue en secret par les seigneurs). Farouchement indépendant, mais d'une fidélité absolue une fois convaincu : un allié précieux, jamais tout à fait prévisible.
 **Histoire.** Soumis dans la guerre des ans 2 à 8, où il avait accueilli le duc de Karane en fuite (`histoire.md`).
 Source : `notes/Empire` § 13. Barabanthe, § Croyance, § Histoire.
@@ -160,6 +160,6 @@ Source : `notes/Empire` § 14. Karane, § Histoire.
 
 ## Ce qui reste à faire
 
-- **Geberg** reste dans `regions.md` (il sert de base aux cartes de M1) ; quand la bible sera rangée (W-11), on pourra le déplacer ici.
+- **Geberg** reste dans `regions.md` § Geberg : c'est la zone de départ, sur laquelle s'appuient les cartes de M1 et les renvois des autres fiches ; tranché au rangement (W-11, D-075).
 - **Les peuples** (apparence, costume, langue de chaque duché) : la note n'en dit rien de plus que ce qui est ci-dessus ; `peuples.md` reste vide.
 - **Les villes** autres que la capitale n'ont qu'un paragraphe ; une fiche `villes/<ville>.md` viendra quand le jeu ira y voyager (M11).
