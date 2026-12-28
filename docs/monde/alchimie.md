@@ -1,9 +1,9 @@
 # Le grand livre des ingrédients
 
-Version : 0.5.0 — 2026-12-23
+Version : 0.5.1 — 2026-12-25
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ou a été validé par Antoine ; ce que j'en déduis ou ajoute sans validation est marqué *(proposé)*.
-Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17) ; les **trente-trois ingrédients inventés en W-9** (séance d'invention du 2026-12-20, `ingredients-proposes.md`, fiche retirée depuis), **validés par Antoine** (Q43, 2026-12-22) et rangés ici à leur place : de l'euphorbe des pierriers au gui en flore, le kalfé (importé) ; la vesse-de-loup et le coprin encreur ; le grès d'Épard, le soufre jaune, le sel blond ; l'ambre gris (importé), les fourmis rousses, le ver luisant, la truite de verre, le cerf, la grenouille jardinier, le miel de montagne ; et les composants donnés à l'hellebord, aux papouilles et à la plume d'alcyon.
+Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17) ; les **trente-trois ingrédients inventés en W-9** (séance d'invention du 2026-12-20, `ingredients-proposes.md`, fiche retirée depuis), **validés par Antoine** (Q43, 2026-12-22) et rangés ici à leur place ; Antoine ne les a **pas encore tous relus** et les retouchera au fur et à mesure (Q45, 2026-12-24 : « laisse-les dans le grand livre ») : de l'euphorbe des pierriers au gui en flore, le kalfé (importé) ; la vesse-de-loup et le coprin encreur ; le grès d'Épard, le soufre jaune, le sel blond ; l'ambre gris (importé), les fourmis rousses, le ver luisant, la truite de verre, le cerf, la grenouille jardinier, le miel de montagne ; et les composants donnés à l'hellebord, aux papouilles et à la plume d'alcyon.
 
 ## Comment lire une fiche
 

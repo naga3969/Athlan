@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.7.0
+"""assetgen.items — version 0.8.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -557,6 +557,20 @@ ICONS = {
         ".....v",
         "....v",
         "",
+    ],
+    "airelle_baie": [
+        "",
+        "",
+        ".....gG",
+        "....gGGv",
+        "......G",
+        ".?!..G.?!",
+        "?!!!.G?!!!",
+        "!!!!G.!!!!",
+        ".!!.?!..!!",
+        "...?!!!",
+        "...!!!!",
+        "....!!",
     ],
     "aubepine_fruit": [
         "",
