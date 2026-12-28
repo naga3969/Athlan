@@ -102,3 +102,13 @@ milieu : régions tempérées et montagneuses, très rare
 herbier : Un petit arbre tordu, épineux, seul au-dessus de la gorge. À la fin du printemps il se
 herbier : couvre de bouquets blancs, et les premiers fruits rougissent déjà. Si fragile qu'on n'en
 herbier : voit presque plus ; les alchimistes paient ses fleurs au poids de l'argent.
+
+== airelle
+nom : Airelle
+dessin : plant_airelle
+fruit : airelle_baie
+aspect : baies rouges
+difficulte : 1
+milieu : sous-bois de conifères, landes d'altitude
+herbier : Un petit arbrisseau bas et touffu, aux feuilles luisantes, chargé de baies rouges et acides.
+herbier : Les chasseurs en emportent une poignée : les jambes repartent.

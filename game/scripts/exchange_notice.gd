@@ -1,4 +1,4 @@
-# version 0.4.1
+# version 0.5.0
 class_name ExchangeNotice
 extends CanvasLayer
 ## Petite notification des échanges (M3-4) : « + Pain de seigle », « – 1 ◎ », en haut à gauche,
@@ -54,12 +54,13 @@ static func announce(change: Dictionary) -> void:
 
 
 ## Annonce de quête (M3-6) : `head` en accent ou en sourdine (« Nouvelle quête », « Quête
-## réussie »), suivi du titre ; `body` (le texte de l'étape) en dessous, coupé à QUEST_LINES lignes.
-func push_quest(head: String, title: String, body := "", tone := "accent") -> void:
+## réussie »), suivi du titre ; `body` (le texte de l'étape) en dessous, coupé à `max_lines` lignes
+## (QUEST_LINES ; 3 pour ce qu'on ressent en usant d'une préparation, M4-5c).
+func push_quest(head: String, title: String, body := "", tone := "accent", max_lines := QUEST_LINES) -> void:
 	var wrapped := UiStyle.wrap(body, QUEST_W) if not body.is_empty() else PackedStringArray()
-	if wrapped.size() > QUEST_LINES:
-		wrapped = wrapped.slice(0, QUEST_LINES)
-		wrapped[QUEST_LINES - 1] = wrapped[QUEST_LINES - 1].trim_suffix(".") + "…"
+	if wrapped.size() > max_lines:
+		wrapped = wrapped.slice(0, max_lines)
+		wrapped[max_lines - 1] = wrapped[max_lines - 1].trim_suffix(".") + "…"
 	lines.append({"change": {"quest": true, "head": head, "title": title, "body": wrapped, "tone": tone},
 		"left": QUEST_TIME})
 	while lines.size() > MAX_LINES:

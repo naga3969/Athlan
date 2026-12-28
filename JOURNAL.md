@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.58.0 — 2026-12-24
+Version : 0.59.0 — 2026-12-25
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-25 — M4-5c User d'une préparation, et réponses du 24 (séance planifiée)
+- Fait : aucune séance en cours, **aucune PR en attente** (#60 fusionnée) ; `main` vert (218 tests) ; INBOX vide ; Antoine a répondu à Q45 et Q46 dans `QUESTIONS.md` le 24 : reportées d'abord (W-14 : la presqu'île en crochet et l'île hors de l'Empire, Haudon dedans ; les ingrédients de W-9 restent ; 5 % n'est qu'une chance d'apprendre). Puis M4-5c : `Body`, E Boire / E Appliquer, seuils, une heure par dose, Varbulle (nuit éclaircie), Soladune (8 h), pas léger, Maillilis (`Botany.check`), charge toxique, état du corps sous la mini-carte, effets ressentis gardés pour le grimoire ; l'airelle (fiche, dessin, icône, trois pieds dans le pré de la gorge) ; 8 tests (226) ; D-073 ; Q47.
+- Appris / piégeux : en capture, les annonces sont effacées avant la photo sauf avec `--notice` (j'ai cru à un bug d'ordre de création). Un texte d'interface posé sur la roche claire ne se lit pas : une petite planche (`UiStyle.panel()` en style de Label, `grow_horizontal` vers la gauche) règle ça sans calculer de largeur. Une heure de jeu = une minute réelle : toute durée « en heures de jeu » est très courte à jouer (Q47).
+- Prochaine étape : M4-5d (la table d'alchimiste : réduire, distiller, analyser) ; c'est elle qui rendra l'airelle utile (Virelle Ȼ 0,5 sous le seuil de Ȼ 1).
 
 ## 2026-12-24 — M4-5b La trousse (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 23 à 1 h 25, avec sa PR #59) ; **une PR en attente** (#59, sans commentaire) ; les réponses d'Antoine du 22 (Q40, Q41, Q43, Q44) sont reprises par #59 ; INBOX vide ; `main` vert (210 tests). Tâche du jalon : M4-5b. Trousse d'alchimiste (objet, icône, paquetage de départ), `AlchemyKit` (piler, macérer, décanter, mélanger, diluer), fenêtre `AlchemyScreen` ouverte par E Ouvrir dans le sac, options de capture `--kit…` ; 7 tests (217) ; D-072.
