@@ -1,4 +1,4 @@
-# version 0.20.0
+# version 0.21.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -71,6 +71,8 @@ const OBJECT_CHARS := {
 	"z": "inn_bench", "d": "dresser", "S": "stairs",
 	# séchoir à herbes (M4-3)
 	"y": "herb_rack",
+	# table d'alchimiste (M4-5d) : toutes les minuscules sont prises
+	"O": "alchemy_table",
 }
 const NPC_CHARS := {"N": "innkeeper"}
 ## Bâtiments (M1-4) : la lettre marque la case d'ancrage, au milieu du bas de la façade

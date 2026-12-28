@@ -817,6 +817,46 @@
         "text": "L'escalier monte aux chambres. Les marches craquent au moindre pas : personne ne monte sans que l'aubergiste le sache."
       }
     },
+    "alchemy_table": {
+      "texture": "res://assets/props/alchemy_table.png",
+      "normal": "res://assets/props/alchemy_table_n.png",
+      "size": [
+        32,
+        38
+      ],
+      "pivot": [
+        8,
+        35
+      ],
+      "footprint": [
+        -6,
+        -10,
+        28,
+        11
+      ],
+      "light": {
+        "color": "#ff9446",
+        "energy": 0.45,
+        "range": 44,
+        "always": true,
+        "flicker": 0.18,
+        "offset": [
+          15,
+          -14
+        ]
+      },
+      "solid": true,
+      "sway": 0.0,
+      "flat": false,
+      "shelter": false,
+      "top": 4,
+      "interact": {
+        "verb": "Travailler",
+        "name": "Table d'alchimiste",
+        "alchemy": true,
+        "text": "La table d'alchimiste que l'aubergiste me prête, au fond de sa cuisine."
+      }
+    },
     "inn_bench": {
       "texture": "res://assets/props/inn_bench.png",
       "normal": "res://assets/props/inn_bench_n.png",
