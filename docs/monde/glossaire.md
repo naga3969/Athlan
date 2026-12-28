@@ -74,7 +74,7 @@ Orthographe de référence des noms propres, dans l'ordre alphabétique. Se comp
 | Griffe pourpre (la) | l'élite de la Garde impériale (« la griffe Pourpres » dans la note, Q36) | `notes/Empire` § Le palais |
 | Harris | province de l'Ouest, pays de collines entre le golfe de Solten et le Lys ; ville Hirs ; adjectif : harrissien | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
 | Harris (collines de) | petit massif isolé à l'ouest, autour de Hirs, où naît le Quitton ; son nom de massif : **massif du Ventèr** (Q44) | `QUESTIONS.md` (Q35, description, 2026-12-17) |
-| Haudon | ville d'Aren, sur la baie de Haudon (« Hautdon » dans la note, « Hauden » dans la description) | `notes/Empire`, `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
+| Haudon | ville d'Aren, sur la baie de Haudon, dans le nord de la péninsule (Q45) (« Hautdon » dans la note, « Hauden » dans la description) | `notes/Empire`, `notes/CarteEmpire.jpg`, `QUESTIONS.md` (Q39, 2026-12-18) |
 | Hauss | capitale de Geberg, au bord d'un lac aux propriétés curatives | `notes/Empire` § 5 |
 | hellebord | plante, sans description ; nom d'Antoine, inspiré de l'hellébore (Q32) | `notes/alchemie`, `QUESTIONS.md` (Q32) |
 | Hensten | province du Centre, plaine de la rive est du Lys, vignobles ; ville Lambrie (« hensen » une fois dans la note) | `notes/Empire`, `QUESTIONS.md` (Q35, description, 2026-12-17) |
