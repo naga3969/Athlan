@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.63.0 — 2026-12-28
+Version : 0.64.0 — 2026-12-29
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -245,7 +245,7 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [x] M4-5d **La table d'alchimiste de l'Aberu** : dessinée dans la cuisine, contre la grande cheminée, prêtée par l'aubergiste *(proposé)* ; **réduire**, **distiller** (rendement selon la compétence, 30 en attendant C-1), **analyser** (jet, consomme l'exemplaire, révèle un composant ; savoir global).
     *Fin : tests (réduire, distiller, analyse qui use et révèle le plus concentré inconnu) ; captures de la cuisine et de la table.*
     *Fait (PR claude/m4-table-alchimiste) : table d'alchimiste dessinée (alambic de cuivre sur son réchaud de braises allumé jour et nuit, fiole, mortier, fioles ; lettre `O`), dans la cuisine contre le mur de devant, à la place de la caisse (la place devant le feu est celle de la servante) ; E Travailler ouvre la fenêtre de la trousse titrée « Table d'alchimiste », sans trousse, avec **réduire** (×2 − 10 %), **distiller** (le plus concentré seul, ×0,6), **analyser** (use l'exemplaire, 30 + 30 − 10 × difficulté sur 100, révèle le plus concentré inconnu avec sa concentration) ; « Consomme : 2 × teinture » ; `--kit-table` ; 5 tests (223) ; D-074 ; Q48. Reste pour plus tard : la fiole brûlée d'un échec (C-1) ; une table à soi (M10).*
-  - [ ] M4-5e **Le grimoire** : onglet du carnet (J) à la première personne : composants connus, où on les trouve, effets découverts par seuil (« ? » sinon), préparations réussies avec **Refaire** à la table.
+  - [ ] M4-5e **Le grimoire** *(en cours, claude/m4-grimoire)* : onglet du carnet (J) à la première personne : composants connus, où on les trouve, effets découverts par seuil (« ? » sinon), préparations réussies avec **Refaire** à la table.
     *Fin : tests (une préparation réussie s'inscrit, Refaire rejoue les gestes) ; capture de l'onglet.*
 - [ ] M4-6 **Pêche** (après la fiche pêcheur de C-7a) : lancer chargé, ferrer, ramener (`MECANIQUES.md` § Idées « Pêche »), espèces du lac.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
