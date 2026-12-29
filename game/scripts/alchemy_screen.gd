@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name AlchemyScreen
 extends CanvasLayer
 ## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072). Elle
@@ -21,6 +21,9 @@ extends CanvasLayer
 ## À la **table d'alchimiste** (M4-5d, `open_table`) : la même fenêtre, titrée « Table
 ## d'alchimiste », avec trois gestes de plus (Réduire, Distiller, Analyser) ; la trousse n'y est pas
 ## nécessaire. Analyser montre la chance de réussite et ce que l'analyse consomme.
+##
+## M4-5e : à la table, une dernière ligne, **Refaire** : la liste de gauche montre alors les
+## préparations réussies du grimoire ; E refait la recette choisie d'un coup (`AlchemyKit.redo`).
 
 signal opened
 signal closed
@@ -127,6 +130,14 @@ func close() -> void:
 func _fill_rows() -> void:
 	var keep := selected_key()
 	rows.clear()
+	if redo_mode():
+		var recs := Alchemy.recipes()
+		for i in recs.size():
+			rows.append({"key": "", "recipe": i, "count": 1})
+		selected = clampi(selected, 0, maxi(0, rows.size() - 1))
+		_keep_visible()
+		canvas.queue_redraw()
+		return
 	var at := {}
 	for e: Dictionary in inventory.entries():
 		var k: String = e["id"]
@@ -152,8 +163,23 @@ func selected_key() -> String:
 	return str(rows[selected]["key"])
 
 
+## Indice de la recette choisie (mode Refaire), ou -1.
+func selected_recipe() -> int:
+	if not redo_mode() or rows.is_empty() or selected >= rows.size():
+		return -1
+	return int(rows[selected].get("recipe", -1))
+
+
 func gesture_list() -> Array:
-	return AlchemyKit.gestures(at_table)
+	var list := AlchemyKit.gestures(at_table)
+	if at_table:
+		list.append(AlchemyKit.REDO)
+	return list
+
+
+## La ligne Refaire est choisie (à la table) : la liste montre les recettes du grimoire.
+func redo_mode() -> bool:
+	return gesture < gesture_list().size() and gesture_id() == AlchemyKit.REDO
 
 
 func gesture_id() -> String:
@@ -182,9 +208,14 @@ func move_selection(d: int) -> void:
 
 
 func set_gesture(i: int) -> void:
+	var was_redo := redo_mode()
 	gesture = posmod(i, gesture_list().size())
 	if gesture_id() != AlchemyKit.MIX:
 		pinned = ""
+	if was_redo != redo_mode():
+		selected = 0
+		scroll = 0
+		_fill_rows()
 	canvas.queue_redraw()
 
 
@@ -220,6 +251,8 @@ func operands() -> Array:
 
 ## Nombre de doses que R traiterait : toute la pile (pour Mélanger, la plus petite des deux).
 func pile_count() -> int:
+	if redo_mode():
+		return 1
 	var ab := operands()
 	var n := inventory.count(ab[0]) if not str(ab[0]).is_empty() else 0
 	if not str(ab[1]).is_empty():
@@ -232,14 +265,63 @@ func pile_count() -> int:
 
 
 func current_preview(n := 1) -> Dictionary:
+	if redo_mode():
+		return redo_preview()
 	var ab := operands()
 	return AlchemyKit.preview(gesture_id(), ab[0], ab[1], n)
 
 
+## Ce que Refaire demanderait pour la recette choisie, à la façon de `AlchemyKit.preview` :
+## {ok, why, out: [la dernière préparation faite ainsi], use: [les plantes du sac], hours}.
+func redo_preview() -> Dictionary:
+	var res := {"ok": false, "why": "", "out": [], "use": [], "hours": 0.0}
+	var ri := selected_recipe()
+	var recs := Alchemy.recipes()
+	if ri < 0 or ri >= recs.size():
+		res["why"] = "Mon grimoire n'a encore aucune préparation réussie."
+		return res
+	var plan := AlchemyKit.redo_plan(inventory, recs[ri]["node"])
+	res["hours"] = plan["hours"]
+	if not plan["ok"]:
+		res["why"] = plan["why"]
+		return res
+	res["ok"] = true
+	res["out"].append({"key": str(recs[ri]["key"]), "n": 1})
+	for id: String in plan["need"]:
+		res["use"].append({"key": str(plan["pick"][id]), "n": int(plan["need"][id])})
+	return res
+
+
 # --- Faire ----------------------------------------------------------------------------------
+
+## Refait la recette choisie (M4-5e).
+func do_redo() -> void:
+	var ri := selected_recipe()
+	if ri < 0:
+		return
+	var before := redo_preview()
+	var res := AlchemyKit.redo(inventory, Alchemy.recipes()[ri]["node"])
+	inventory.age_to(Plants.now())
+	if not res["ok"]:
+		_say(str(res["why"]))
+		return
+	for u: Dictionary in before["use"]:
+		ExchangeNotice.announce({"gain": false, "id": u["key"], "n": int(u["n"]), "piastres": 0})
+	ExchangeNotice.announce({"gain": true, "id": res["key"], "n": int(res["n"]), "piastres": 0})
+	var said := "J'obtiens : %s%s." % ["%d × " % int(res["n"]) if int(res["n"]) > 1 else "", ItemDB.name_of(res["key"]).to_lower()]
+	for c: String in res["learnt"]:
+		said += " J'y reconnais : %s." % AlchemyDB.name_of(c)
+	_say("%s (%s)" % [said, AlchemyKit.format_hours(float(res["hours"]))])
+	_fill_rows()
+	if day_night:
+		day_night.apply_lights()
+
 
 ## E (all = false) ou R (all = true). Mélanger sans préparation posée : E la pose.
 func do_gesture(all := false) -> void:
+	if redo_mode():
+		do_redo()
+		return
 	var key := selected_key()
 	if key.is_empty():
 		return
@@ -375,9 +457,16 @@ func _click(event: InputEventMouseButton) -> void:
 			selected = i
 			canvas.queue_redraw()
 		return
-	var gl := Rect2(PANEL.position + Vector2(GEST_X, LIST_TOP), Vector2(GEST_W, gesture_list().size() * ROW_H))
+	var gl := Rect2(PANEL.position + Vector2(GEST_X, LIST_TOP), Vector2(GEST_W, gesture_list().size() * ROW_H + 12))
 	if gl.has_point(p):
-		set_gesture(int((p.y - gl.position.y) / ROW_H))
+		var gy := p.y - gl.position.y
+		var gi := 0
+		for i in gesture_list().size():  # les filets décalent les gestes de la table et Refaire
+			var g: String = gesture_list()[i]
+			var top := i * ROW_H + (4 if AlchemyKit.is_table_gesture(g) else 0) + (8 if g == AlchemyKit.REDO else 0)
+			if gy >= top:
+				gi = i
+		set_gesture(gi)
 		return
 	if not PANEL.has_point(p):
 		close()
@@ -395,7 +484,8 @@ func _draw_screen() -> void:
 	ci.draw_style_box(UiStyle.panel(), PANEL)
 	var title := TABLE_TITLE if at_table else ItemDB.name_of(AlchemyKit.KIT_ID)
 	UiStyle.draw_text(ci, o + Vector2(PAD, 4 + asc), title, UiStyle.color("accent"))
-	UiStyle.draw_text(ci, Vector2(o.x + PAD, o.y + HEAD_Y + asc - 1), "Ingrédients et préparations", dim)
+	var head := "Préparations de mon grimoire" if redo_mode() else "Ingrédients et préparations"
+	UiStyle.draw_text(ci, Vector2(o.x + PAD, o.y + HEAD_Y + asc - 1), head, dim)
 	UiStyle.draw_text(ci, Vector2(o.x + GEST_X, o.y + HEAD_Y + asc - 1), "Geste", dim)
 	UiStyle.draw_text(ci, Vector2(o.x + OUT_X, o.y + HEAD_Y + asc - 1), "Donne", dim)
 	_hline(ci, o.y + LIST_TOP - 4)
@@ -417,8 +507,11 @@ func _draw_list(ci: CanvasItem) -> void:
 	var o := PANEL.position + Vector2(PAD, LIST_TOP)
 	var asc := UiStyle.ascent()
 	if rows.is_empty():
+		var empty: Array = ["Rien à travailler :", "il me faut des plantes cueillies."]
+		if redo_mode():
+			empty = ["Aucune préparation réussie :", "mon grimoire est encore vide."]
 		for i in 2:
-			var t: String = ["Rien à travailler :", "il me faut des plantes cueillies."][i]
+			var t: String = empty[i]
 			UiStyle.draw_text(ci, o + Vector2(10, 4 + asc + i * UiStyle.line_height()), t, UiStyle.color("dim"))
 		return
 	for k in visible_rows():
@@ -430,6 +523,9 @@ func _draw_list(ci: CanvasItem) -> void:
 		var on := i == selected
 		if on:
 			_draw_marker(ci, Vector2(o.x, y + 6))
+		if rows[i].has("recipe"):
+			_draw_recipe_row(ci, int(rows[i]["recipe"]), Vector2(o.x + 6, y), on)
+			continue
 		var ix := o.x + 6
 		var tex := ItemDB.icon(key)
 		if tex:
@@ -459,6 +555,19 @@ func _draw_list(ci: CanvasItem) -> void:
 		UiStyle.draw_text(ci, Vector2(o.x + LIST_W - UiStyle.text_width(more), PANEL.end.y - FOOTER_H - 2), more, UiStyle.color("dim"))
 
 
+## Une recette du grimoire dans la liste : l'icône de ce qu'elle donne, son nom.
+func _draw_recipe_row(ci: CanvasItem, ri: int, p: Vector2, on: bool) -> void:
+	var recs := Alchemy.recipes()
+	if ri < 0 or ri >= recs.size():
+		return
+	var node: Dictionary = recs[ri]["node"]
+	var tex := ItemDB.icon(Alchemy.node_type(node))
+	if tex:
+		ci.draw_texture(tex, p + Vector2(0, 1))
+	var label := _fit(Alchemy.recipe_name(node), LIST_W - 30)
+	UiStyle.draw_text(ci, Vector2(p.x + 20, p.y + 4 + UiStyle.ascent() - 1), label, UiStyle.color("accent" if on else "text"))
+
+
 ## `text` coupé (« … ») pour tenir dans `w` pixels.
 func _fit(text: String, w: float) -> String:
 	if UiStyle.text_width(text) <= w:
@@ -476,9 +585,13 @@ func _draw_gestures(ci: CanvasItem) -> void:
 	var list := gesture_list()
 	for i in list.size():
 		var g: String = list[i]
-		var y := o.y + i * ROW_H + (4 if AlchemyKit.is_table_gesture(g) else 0)
+		var y := o.y + i * ROW_H + (4 if AlchemyKit.is_table_gesture(g) else 0) + (8 if g == AlchemyKit.REDO else 0)
 		var on := i == gesture
-		var ok: bool = AlchemyKit.preview(g, ab[0] if on else selected_key(), ab[1] if on else "", 1)["ok"]
+		var ok := false
+		if g == AlchemyKit.REDO:
+			ok = not Alchemy.recipes().is_empty()
+		elif not redo_mode():
+			ok = AlchemyKit.preview(g, ab[0] if on else selected_key(), ab[1] if on else "", 1)["ok"]
 		if g == AlchemyKit.MIX and not on:
 			ok = Alchemy.is_prep(selected_key())
 		elif g == AlchemyKit.MIX and pinned.is_empty():
@@ -487,7 +600,7 @@ func _draw_gestures(ci: CanvasItem) -> void:
 			_draw_marker(ci, Vector2(o.x - 2, y + 6))
 		var col := UiStyle.color("accent") if on else (UiStyle.color("text") if ok else UiStyle.color("dim"))
 		UiStyle.draw_text(ci, Vector2(o.x + 6, y + 4 + asc - 1), AlchemyKit.NAMES[g], col)
-		if g == AlchemyKit.REDUCE:  # filet entre les gestes de la trousse et ceux de la table
+		if g == AlchemyKit.REDUCE or g == AlchemyKit.REDO:  # filets : la trousse, la table, le grimoire
 			ci.draw_rect(Rect2(o.x + 4, y - 3, GEST_W - 14, 1), UiStyle.color("shadow"))
 
 
@@ -513,7 +626,17 @@ func _draw_result(ci: CanvasItem) -> void:
 		for l in UiStyle.wrap(str(res["why"]), w):
 			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("dim"))
 			y += lh
+		if redo_mode() and selected_recipe() >= 0:
+			y += 4
+			UiStyle.draw_text(ci, Vector2(o.x, y + asc), "Gestes : %d, %s" % [Alchemy.recipe_steps(Alchemy.recipes()[selected_recipe()]["node"]).size(),
+				AlchemyKit.format_hours(float(res["hours"]))], UiStyle.color("dim"))
 		return
+	if redo_mode():
+		var steps := Alchemy.recipe_steps(Alchemy.recipes()[selected_recipe()]["node"])
+		for l in UiStyle.wrap("Je refais d'un coup les %d gestes de ma recette. La dernière fois :" % steps.size(), w):
+			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("text"))
+			y += lh
+		y += 3
 	if gesture_id() == AlchemyKit.ANALYZE:
 		var lines: PackedStringArray = [
 			"J'y cherche un composant que j'ignore encore.",

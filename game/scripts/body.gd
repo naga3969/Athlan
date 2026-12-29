@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Body
 extends RefCounted
 ## Le corps du héros et ce qu'il a pris (M4-5c, `docs/mecaniques/alchimiste.md` § 3 et § 5, D-073).
@@ -101,7 +101,8 @@ static func effect_text(c: String, lvl: int) -> String:
 	return str(th[lvl]["effect"]) if lvl >= 0 and lvl < th.size() else ""
 
 
-## Prend une dose de `key` dans `inv`. Rend {ok, head, title, text, felt: [textes], slept: bool}.
+## Prend une dose de `key` dans `inv`. Rend {ok, head, title, text, felt: [textes], slept: bool,
+## recipe: bool (une recette nouvelle au grimoire, M4-5e)}.
 static func use(inv: Inventory, key: String) -> Dictionary:
 	var res := {"ok": false, "text": "", "head": "", "title": "", "felt": [], "slept": false}
 	var route := route_of(key)
@@ -138,6 +139,8 @@ static func use(inv: Inventory, key: String) -> Dictionary:
 		Alchemy.see_effect(c, lvl)
 		res["felt"].append(effect_text(c, lvl))
 	version += 1
+	# M4-5e : une préparation qui a fait son effet est réussie ; sa recette s'écrit au grimoire.
+	res["recipe"] = not res["felt"].is_empty() and Alchemy.note_success(key, res["felt"])
 	res["head"] = "Je bois" if route == DRINK else "J'applique"
 	res["title"] = ItemDB.name_of(key)
 	if res["felt"].is_empty():
@@ -145,6 +148,8 @@ static func use(inv: Inventory, key: String) -> Dictionary:
 	else:
 		var felt := " ; ".join(PackedStringArray(res["felt"]))
 		res["text"] = "Je sens : " + felt.left(1).to_lower() + felt.substr(1) + "."
+		if res["recipe"]:
+			res["text"] += " Je note la recette dans mon grimoire."
 	if sleep:
 		res["slept"] = true
 		res["text"] += " Je m'endors…"

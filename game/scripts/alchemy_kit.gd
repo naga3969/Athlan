@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name AlchemyKit
 extends RefCounted
 ## La trousse d'alchimiste et ses gestes (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072).
@@ -43,6 +43,13 @@ extends RefCounted
 ##   (une heure). Rien à apprendre (tout est connu, plante pas reconnue) : on ne gâche rien.
 ## Pas d'échec qui brûle la fiole tant que C-1 n'est pas là *(proposé)*.
 ##
+## **Refaire** (M4-5e, fiche § 4, D-077) : chaque geste note d'où vient ce qu'il donne
+## (`Alchemy.note_origin`) ; une préparation réussie s'écrit au grimoire avec sa recette, que la
+## table refait d'un coup (`redo`) : tous les gestes, dans l'ordre, avec les plantes du sac (pour
+## chacune, la pile rangée la première qui en a assez : sèche, fraîche, puis la meilleure), autant
+## de fois qu'il le faut pour une dose (réduire en demande deux) ; le temps de tous les gestes passe.
+## Rien n'est pris s'il manque une plante *(proposé)*.
+##
 ## Ici, rien que la règle : `preview` dit ce qu'un geste donnerait (ou pourquoi il ne se fait
 ## pas), `perform` le fait dans un inventaire et fait passer le temps. La fenêtre est
 ## `AlchemyScreen`.
@@ -57,11 +64,14 @@ const DILUTE := "diluer"
 const REDUCE := "reduire"
 const DISTILL := "distiller"
 const ANALYZE := "analyser"
+## Refaire une recette du grimoire, à la table (M4-5e) : ce n'est pas un geste de la règle, mais la
+## fenêtre le range avec eux.
+const REDO := "refaire"
 ## Ordre de la fenêtre : les gestes de la trousse, puis ceux de la table (M4-5d).
 const GESTURES := [POUND, MACERATE, DECANT, MIX, DILUTE]
 const TABLE_GESTURES := [REDUCE, DISTILL, ANALYZE]
 const NAMES := {POUND: "Piler", MACERATE: "Macérer", DECANT: "Décanter", MIX: "Mélanger", DILUTE: "Diluer",
-	REDUCE: "Réduire", DISTILL: "Distiller", ANALYZE: "Analyser"}
+	REDUCE: "Réduire", DISTILL: "Distiller", ANALYZE: "Analyser", REDO: "Refaire"}
 ## Temps d'un geste, en heures de jeu (fiche § 2) ; l'analyse : une heure *(proposé)*.
 const HOURS := {POUND: 1.0 / 6.0, MACERATE: 8.0, DECANT: 8.0, MIX: 1.0 / 12.0, DILUTE: 1.0 / 12.0,
 	REDUCE: 1.0, DISTILL: 2.0, ANALYZE: 1.0}
@@ -307,6 +317,7 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 		inv.add(key, int(o["n"]))
 	pass_time(float(res["hours"]))
 	res["learnt"] = ""
+	_note_origins(g, a, b, res["out"])
 	if g == ANALYZE:
 		var found := lesson_component(a)
 		if Botany.check(int(res["chance"])) and Alchemy.learn(found, "analyse"):
@@ -318,6 +329,137 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 	if not c.is_empty() and Botany.check(lesson_chance(c)) and Alchemy.learn(c, "geste"):
 		res["learnt"] = c
 	return res
+
+
+## Note la recette de chaque préparation obtenue (M4-5e), si on sait d'où viennent `a` (et `b`).
+static func _note_origins(g: String, a: String, b: String, outs: Array) -> void:
+	if g == ANALYZE:
+		return
+	var na := Alchemy.origin(a)
+	if na.is_empty():
+		return
+	var node := {"g": g, "a": na}
+	if not b.is_empty():
+		var nb := Alchemy.origin(b)
+		if nb.is_empty():
+			return
+		node["b"] = nb
+	for k in outs.size():
+		var n := node.duplicate(true)
+		if k > 0:
+			n["o"] = k
+		Alchemy.note_origin(str(outs[k]["key"]), n)
+
+
+# --- Refaire (M4-5e) -------------------------------------------------------------------------
+
+## Ce que demande la recette `node` pour `n` doses : {ok, why, need: {objet: nombre}, pick: {objet:
+## clé de pile}, hours, type}. `pick` dit quelle pile du sac servira pour chaque plante.
+static func redo_plan(inv: Inventory, node: Dictionary, n := 1) -> Dictionary:
+	var res := {"ok": false, "why": "", "need": {}, "pick": {}, "hours": 0.0, "type": Alchemy.node_type(node)}
+	node = Alchemy.clean_node(node)
+	if node.is_empty() or node.has("i"):
+		res["why"] = "Je ne sais pas refaire ça."
+		return res
+	res["hours"] = _plan(node, n, res["need"])
+	var missing: PackedStringArray = []
+	for id: String in res["need"]:
+		var k := best_stack(inv, id, int(res["need"][id]))
+		if k.is_empty():
+			missing.append("%s (%d)" % [ItemDB.name_of(id).to_lower(), int(res["need"][id])])
+		else:
+			res["pick"][id] = k
+	if not missing.is_empty():
+		res["why"] = "Il me manque : %s." % ", ".join(missing)
+		return res
+	res["ok"] = true
+	return res
+
+
+## Doses à faire d'un geste pour en avoir `n` : réduire en use deux pour une ; mélanger et diluer
+## en donnent deux pour une.
+static func _batches(g: String, n: int) -> int:
+	return (n + 1) / 2 if g == MIX or g == DILUTE else n
+
+
+## Doses de `a` que demande un geste fait `batches` fois.
+static func _input_need(g: String, batches: int) -> int:
+	return 2 * batches if g == REDUCE else batches
+
+
+## Ajoute à `need` les plantes de `node` pour `n` doses ; rend les heures de tous ses gestes.
+static func _plan(node: Dictionary, n: int, need: Dictionary) -> float:
+	if node.has("i"):
+		need[node["i"]] = int(need.get(node["i"], 0)) + n
+		return 0.0
+	var g := str(node["g"])
+	var batches := _batches(g, n)
+	var h := float(HOURS[g]) * (1 if PARALLEL.has(g) else batches)
+	h += _plan(node["a"], _input_need(g, batches), need)
+	if node.has("b"):
+		h += _plan(node["b"], batches, need)
+	return h
+
+
+## Pile de l'objet `id` qui servira : la première dans l'ordre du sac qui en a au moins `n`.
+static func best_stack(inv: Inventory, id: String, n: int) -> String:
+	var counts := {}
+	for e: Dictionary in inv.entries():
+		if ItemState.base(e["id"]) == id:
+			counts[e["id"]] = int(counts.get(e["id"], 0)) + int(e["count"])
+	for k: String in ItemState.sort_keys(counts.keys()):
+		if int(counts[k]) >= n:
+			return k
+	return ""
+
+
+## Refait la recette `node` à la table : une dose (au moins) de sa préparation. Rend {ok, why, key,
+## n, hours, learnt: [composants appris en route]}.
+static func redo(inv: Inventory, node: Dictionary) -> Dictionary:
+	var plan := redo_plan(inv, node)
+	var res := {"ok": false, "why": plan["why"], "key": "", "n": 0, "hours": 0.0, "learnt": []}
+	if not plan["ok"]:
+		return res
+	var h0 := Plants.now()
+	var made := _make(inv, Alchemy.clean_node(node), 1, plan["pick"], res)
+	res["hours"] = Plants.now() - h0
+	if made.is_empty():
+		if str(res["why"]).is_empty():
+			res["why"] = "Ça n'a pas donné la même chose."
+		return res
+	res["ok"] = true
+	res["key"] = made
+	return res
+
+
+static func _make(inv: Inventory, node: Dictionary, n: int, pick: Dictionary, res: Dictionary) -> String:
+	if node.has("i"):
+		return str(pick.get(node["i"], ""))
+	var g := str(node["g"])
+	var batches := _batches(g, n)
+	var a := _make(inv, node["a"], _input_need(g, batches), pick, res)
+	if a.is_empty():
+		return ""
+	var b := ""
+	if node.has("b"):
+		b = _make(inv, node["b"], batches, pick, res)
+		if b.is_empty():
+			return ""
+	var r := perform(inv, g, a, b, batches, true)
+	if not r["ok"]:
+		res["why"] = str(r["why"])
+		return ""
+	if not str(r.get("learnt", "")).is_empty():
+		res["learnt"].append(r["learnt"])
+	var o := int(node.get("o", 0))
+	if o >= r["out"].size():
+		return ""
+	var key := str(r["out"][o]["key"])
+	if Alchemy.components_of(key).is_empty():
+		res["why"] = "Il ne reste rien de bon."
+		return ""
+	res["n"] = int(r["out"][o]["n"])
+	return key
 
 
 ## Composant qu'un geste sur `a` peut apprendre : le plus concentré qu'on ignore d'une partie
