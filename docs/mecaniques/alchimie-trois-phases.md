@@ -109,7 +109,7 @@ Sans marque : l'effet de ton tableau, ou de ton message, mis dans la base qui lu
 | Lumel | téléporte au pied de l'arbre | — | renvoie l'objet au pied de l'arbre * |
 | Lumini | attend tes idées sur les éléments (Q38) | idem | idem |
 | Maillilis | relance un prochain jet raté | — | — |
-| Malerne | bloque la magie de qui la boit | — | l'arme coupe la magie * |
+| Malerne | bloque la magie de qui la boit | Protege en partie des attaque magique | l'arme coupe la magie * |
 | Meloune | — | soigne les plaies, évite l'infection | — |
 | Obscuranti | attend tes idées sur les éléments (Q38) | idem | idem |
 | Pertuisine * | 0,5 : nuit réparatrice * | apaise la peau * | — |
