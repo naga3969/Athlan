@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Botany
 extends RefCounted
 ## Ce que le héros sait des plantes (M4-2, `docs/mecaniques/botanique.md` § 3) : les espèces
@@ -16,6 +16,8 @@ extends RefCounted
 ## - **à force d'en cueillir** : la difficulté baisse d'un point toutes les cinq cueillettes, et
 ##   quand elle passe sous −2, on la reconnaît en la cueillant *(proposé)* ;
 ## - plus tard : un livre, un PNJ qui l'enseigne (`learn`).
+## Ce qu'on apprend d'elle ensuite (parties, lieux, composants) s'écrit au grand livre de la flore
+## (M4-11a, `Books`, `FloraBook`).
 ## Comme Plants, cet état vit hors de la scène et la sauvegarde l'écrit.
 ##
 ## M4-4 (fiche § 4) : **repérer** une plante rare, jet de Botanique + Perception − 10 × rareté
@@ -54,11 +56,17 @@ static func reset() -> void:
 	_known = _starting()
 	_harvests.clear()
 	forced_roll = -1
+	Books.reset()
 	version += 1
 
 
 static func is_known(sp: String) -> bool:
 	return _known.has(sp)
+
+
+## Comment on a reconnu `sp` (« examen », « cueillette »…), "" si on ne la connaît pas.
+static func how_known(sp: String) -> String:
+	return str(_known.get(sp, ""))
 
 
 ## Espèces reconnues, triées par nom.
@@ -162,11 +170,11 @@ static func examine(item_id: String, inv: Inventory) -> Dictionary:
 	return {"ok": false, "text": "Je l'ai abîmée à l'examiner, sans la reconnaître."}
 
 
-## Annonce une page nouvelle de l'herbier (coin de l'écran, comme une quête).
+## Annonce une page ouverte au grand livre de la flore (coin de l'écran, comme une quête).
 static func announce(sp: String) -> void:
 	var notice := ExchangeNotice.current
 	if notice != null and is_instance_valid(notice):
-		notice.push_quest("Herbier", str(PlantDB.species(sp).get("name", sp)), "Une page de plus dans mon carnet (J).")
+		notice.push_quest("Grand livre", str(PlantDB.species(sp).get("name", sp)), "Une page de plus à lire (L).")
 
 
 ## Nombre d'espèces reconnues, et d'espèces connues du jeu (« 3 plantes sur 8 »).

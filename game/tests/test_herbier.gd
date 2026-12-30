@@ -1,9 +1,9 @@
-# version 0.1.1
+# version 0.2.0
 extends TestCase
 ## Reconnaître les plantes et l'herbier (M4-2, docs/mecaniques/botanique.md § 3) : une plante
 ## jamais identifiée ne montre que son aspect ; reconnue, elle porte son nom partout, y compris ce
 ## qu'on a déjà dans le sac ; l'examen use l'exemplaire, réussi ou non ; à force d'en cueillir, on
-## la reconnaît ; la connaissance se sauvegarde ; l'onglet Herbier du carnet.
+## la reconnaît ; la connaissance se sauvegarde. Sa page : test_livres.gd.
 
 const MAIN := preload("res://scenes/main.tscn")
 # Deux muguets, l'un en (3,1), l'autre en (9,1) ; héros en (3,2).
@@ -166,30 +166,6 @@ func test_la_connaissance_se_sauvegarde() -> void:
 	SaveGame.restore_state(back)
 	check(not Botany.is_known("belladone"), "sauvegarde plus ancienne : seulement les plantes du départ")
 	check(Botany.is_known("millepertuis"), "dont le millepertuis")
-	main.queue_free()
-	await frames(2)
-	_reset()
-
-
-func test_l_onglet_herbier() -> void:
-	_reset()
-	var main := _monde()
-	await frames(3)
-	var j: QuestJournal = main.journal
-	j.open()
-	j.set_tab(QuestJournal.TABS.find("herbier"))
-	check_eq(j.rows.size(), 2, "deux pages au départ")
-	check_eq(j.selected_plant(), "arnica", "rangées par nom : l'arnica d'abord")
-	Botany.learn("belladone")
-	j.set_tab(QuestJournal.TABS.find("herbier"))
-	check_eq(j.rows.size(), 3, "une page de plus")
-	check_eq(j.selected_plant(), "arnica", "l'arnica, puis la belladone")
-	j.move_selection(1)
-	check_eq(j.selected_plant(), "belladone", "on tourne la page")
-	check_eq(j.selected_id(), "", "une page d'herbier n'est pas une quête")
-	check(not j.can_track() and j.hide_verb().is_empty(), "ni Suivre, ni Masquer")
-	await idle_frames(2)
-	j.close()
 	main.queue_free()
 	await frames(2)
 	_reset()

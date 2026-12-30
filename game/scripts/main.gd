@@ -1,4 +1,4 @@
-# version 0.30.0
+# version 0.31.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -29,8 +29,9 @@ extends Node2D
 ## --chest-row=2 choisit la ligne du coffre (1 = la première) dans la fenêtre ouverte par --interact.
 ## --give=fer_a_cheval,pomme met ces objets dans le sac (M3-8). Faits, quêtes et objets sont posés avant
 ## --interact : un dialogue capturé peut en dépendre.
-## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal=herbier ouvre l'herbier,
-## --journal-row=2 y choisit la page (1 = la première).
+## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal-row=2 choisit la ligne du carnet (1 = la première).
+## --books=belladone ouvre les grands livres (M4-11a, L) à cette page (sans valeur : la première) ;
+## --learn="flore/belladone/racine;flore/belladone/racine/varbulle:1" y sait ces lignes (« :1 » : à peu près).
 ## --know-comp=varbulle,meloune : le héros connaît ces composants (M4-5a). Une préparation se donne
 ## par sa clé (« --give=pate#varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
 ## --kit ouvre la fenêtre de la trousse d'alchimiste (M4-5b) ; --kit-row=2 y choisit la ligne (1 = la
@@ -82,6 +83,8 @@ var pause_menu: PauseMenu
 var mini_map: MiniMap
 ## Journal des quêtes (M3-6, J) ; il fait aussi avancer les quêtes en jeu.
 var journal: QuestJournal
+## Les grands livres (M4-11a, L).
+var books_screen: BooksScreen
 ## Sauvegarde automatique au passage des portes (M3-5) ; coupée pendant une capture.
 var autosave := true
 ## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
@@ -185,6 +188,7 @@ func load_map(m: MapData) -> void:
 	for c: Vector2i in m.plants:
 		var pl := Plant.new()
 		pl.setup_plant(m.plants[c], m.id, c)
+		pl.grows_at = m.place_name(c)
 		pl.position = m.cell_to_feet(c)
 		world.add_child(pl)
 	# Objets au sol (M3-3) : ceux de la carte et ceux qu'on a jetés, tels que la partie les a laissés.
@@ -246,6 +250,9 @@ func load_map(m: MapData) -> void:
 	journal = QuestJournal.new()
 	journal.setup(hero, day_night, m)
 	add_child(journal)
+	books_screen = BooksScreen.new()
+	books_screen.setup(hero, day_night)
+	add_child(books_screen)
 	# Dernier enfant : il lit les touches avant les autres écrans, et vérifie lui-même qu'aucun
 	# n'est ouvert avant d'ouvrir la grande carte.
 	mini_map = MiniMap.new()
@@ -458,6 +465,10 @@ func _handle_capture_args(args: Dictionary) -> void:
 		for c in str(args["know-comp"]).split(",", false):
 			if not Alchemy.learn(c, "maitre") and not Alchemy.is_known(c):
 				push_error("--know-comp : composant « %s » inconnu" % c)
+	if args.has("learn"):  # M4-11a : lignes des grands livres déjà sues
+		for l in str(args["learn"]).split(";", false):
+			var about := l.ends_with(":1")
+			Books.learn(l.trim_suffix(":1"), Books.ABOUT if about else Books.EXACT, "maitre")
 	if args.has("give"):  # M3-8 : objets mis dans le sac avant la capture (« fer_a_cheval,pomme »)
 		for id in str(args["give"]).split(",", false):
 			if Inventory.hero().add(id, 1) != 1:
@@ -573,6 +584,11 @@ func _handle_capture_args(args: Dictionary) -> void:
 			journal.set_tab(jt)
 		if args.has("journal-row"):
 			journal.move_selection(int(args["journal-row"]) - 1)
+	if args.has("books"):
+		await get_tree().process_frame
+		books_screen.open()
+		if not str(args["books"]).is_empty() and not books_screen.select_page(str(args["books"])):
+			push_error("--books : pas de page « %s »" % args["books"])
 	if args.has("bigmap"):
 		await get_tree().process_frame
 		mini_map.open()

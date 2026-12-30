@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name Plant
 extends Prop
 ## Une plante qu'on cueille (M4-1, `docs/mecaniques/botanique.md` § 1 et § 2), posée par la
@@ -26,6 +26,9 @@ extends Prop
 ##
 ## M4-3 : ce qu'on cueille a une **qualité** (`PlantDB.harvest_quality` : compétence, outil, jet),
 ## arrondie au palier, et part **fraîche** (`ItemState`).
+##
+## M4-11a : s'approcher d'une plante ouvre sa page au grand livre de la flore ; la cueillir y note la
+## partie prise et le lieu (`FloraBook`).
 
 ## Temps que prend une cueillette, en heures de jeu (fiche § 2 : « quelques minutes »).
 const HARVEST_HOURS := 0.25
@@ -40,6 +43,8 @@ const GLOVES := "gants"
 var species_id := ""
 var species: Dictionary = {}
 var plant_key := ""
+## Nom du lieu où elle pousse (`MapData.place_name`), pour le grand livre ; "" s'il n'en a pas.
+var grows_at := ""
 var _whole := true
 var _check_t := 0.0
 ## Parties proposées par la dernière ouverture du choix.
@@ -145,6 +150,11 @@ func _process(delta: float) -> void:
 			try_spot(Plants.hero.global_position)
 
 
+## Appelé par Interaction quand la plante est devant le héros, avec son invite (M4-11a).
+func note_seen() -> void:
+	FloraBook.note_seen(species_id)
+
+
 ## Appelé par Interaction (E ou clic) avant d'afficher quoi que ce soit : prépare la boîte (texte,
 ## choix) ou cueille tout de suite. L'entrée `interact` est modifiée sur place (Interaction la lit
 ## après cet appel).
@@ -203,6 +213,7 @@ func harvest(part: String) -> String:
 	inv.add(key, 1)
 	Plants.harvest(plant_key, part)
 	Facts.remember("cueilli:" + species_id)  # les dialogues et les quêtes peuvent le lire
+	FloraBook.note_harvest(species_id, part, grows_at)
 	var learnt := Botany.note_harvest(species_id)
 	if Plants.clock != null and is_instance_valid(Plants.clock):
 		Plants.clock.advance(HARVEST_HOURS)

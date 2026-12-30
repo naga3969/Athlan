@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Composants et préparations (M4-5a, docs/mecaniques/alchimiste.md § 1 et § 4, D-066) : fiches
 ## des composants, composants des parties cueillies selon la qualité, préparations à état qui
@@ -91,12 +91,12 @@ func test_composants_inconnus_masques() -> void:
 	check(Alchemy.learn("varbulle"), "on apprend la Varbulle")
 	check(not Alchemy.learn("varbulle"), "une seule fois")
 	check(Facts.has("composant:varbulle"), "le fait est retenu")
-	check_eq(Alchemy.short_label(a), "Varbulle Ȼ 0,9 · ?", "connue en clair, l'autre en « ? »")
-	check_eq(Alchemy.detail_lines(a), PackedStringArray(["Composants : Varbulle Ȼ 0,9 · ?"]), "le détail du sac")
+	check_eq(Alchemy.short_label(a), "Varbulle, beaucoup · ?", "connue à peu près (on ne sait pas d'où vient cette pâte), l'autre en « ? »")
+	check_eq(Alchemy.detail_lines(a), PackedStringArray(["Composants : Varbulle, beaucoup · ?"]), "le détail du sac")
 	check_eq(Alchemy.short_label("belladone_racine"), "", "une racine n'a pas de mot court de préparation")
 	check_eq(Alchemy.detail_lines("belladone_racine"), PackedStringArray(), "plante inconnue : ses composants non plus")
 	Botany.learn("belladone")
-	check_eq(Alchemy.detail_lines("belladone_racine"), PackedStringArray(["Composants : Varbulle Ȼ 0,9 · ?"]), "plante reconnue : la Varbulle connue est partout")
+	check_eq(Alchemy.detail_lines("belladone_racine"), PackedStringArray(["Composants : ? · ?"]), "plante reconnue : encore faut-il avoir travaillé sa racine (M4-11a)")
 	check_eq(Alchemy.detail_lines("pain_seigle"), PackedStringArray(), "rien pour un pain")
 	check(not Alchemy.learn("plomb"), "un composant qui n'existe pas")
 	_reset()

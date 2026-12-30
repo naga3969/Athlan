@@ -1,4 +1,4 @@
-# version 0.3.1
+# version 0.4.0
 class_name UiStyle
 extends RefCounted
 ## Matières de l'interface (DA § Interface), toutes lues dans le manifeste (`ui`) :
@@ -150,6 +150,26 @@ static func wrap(text: String, width: float) -> PackedStringArray:
 				line = word
 		lines.append(line)
 	return lines
+
+
+## Coupe un texte trop long d'un « … ».
+static func fit(text: String, width: float) -> String:
+	if text_width(text) <= width:
+		return text
+	var t := text
+	while t.length() > 1 and text_width(t + "…") > width:
+		t = t.substr(0, t.length() - 1)
+	return t.strip_edges() + "…"
+
+
+## Marque de la ligne choisie d'une liste : un petit triangle.
+static func draw_marker(ci: CanvasItem, p: Vector2) -> void:
+	for pass_i in 2:
+		var col := color("shadow") if pass_i == 0 else color("accent")
+		var q := p + (Vector2(0, 1) if pass_i == 0 else Vector2.ZERO)
+		ci.draw_rect(Rect2(q, Vector2(1, 5)), col)
+		ci.draw_rect(Rect2(q + Vector2(1, 1), Vector2(1, 3)), col)
+		ci.draw_rect(Rect2(q + Vector2(2, 2), Vector2(1, 1)), col)
 
 
 ## Applique la police pixel à un Label (horloge, menus), avec son ombre d'un pixel.

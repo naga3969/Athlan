@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## Le grimoire (M4-5e, docs/mecaniques/alchimiste.md § 4, D-077) : les gestes notent la recette de
 ## ce qu'ils donnent ; une préparation qui fait son effet s'écrit au grimoire ; la table la refait ;
@@ -135,7 +135,9 @@ func test_onglet_grimoire() -> void:
 	_paste_tried(inv)
 	text = "\n".join(j.grimoire_lines({"comp": "varbulle"}).map(func(l: Array) -> String: return str(l[1])))
 	check(text.contains("Ȼ 1 : permet aux yeux de voir dans le noir"), "senti : l'effet en clair")
-	check(text.contains("racine de belladone Ȼ 1"), "où je le trouve, au grand livre")
+	check(text.contains("racine de belladone (beaucoup)"), "où je le trouve, à peu près : je l'ai pilée")
+	check(j.component_sources("phillipenne").is_empty(), "la Phillipenne, que je ne connais pas, je ne l'y ai pas trouvée")
+	Books.learn("flore/belladone/racine/phillipenne", Books.EXACT, "analyse")
 	check(Array(j.component_sources("phillipenne")).has("racine de belladone Ȼ 0,25"), "aux centièmes quand il le faut")
 	text = "\n".join(j.grimoire_lines({"recipe": 0}).map(func(l: Array) -> String: return str(l[1])))
 	check(text.contains("1. Je pile : racine de belladone."), "la page de la recette")

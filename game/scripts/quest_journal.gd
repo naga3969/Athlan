@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name QuestJournal
 extends CanvasLayer
 ## Journal des quêtes (M3-6, MECANIQUES § Quêtes, DA § Interface) : J l'ouvre et le ferme, Échap
@@ -18,11 +18,9 @@ extends CanvasLayer
 ## Rangé par lieu puis par importance (Q26) ; pas d'abandon : on **masque** une quête qu'on ne
 ## veut pas voir pour l'instant (H), elle passe dans « Masquées » et n'est plus suivie.
 ##
-## M4-2 : quatrième onglet, l'**herbier** (`docs/mecaniques/botanique.md` § 3) : une page par
-## plante reconnue (dessin, nom, milieu, parties qu'on cueille, notes à la première personne), et
-## le compte « 3 plantes sur 8 ».
+## L'herbier (M4-2) est devenu le grand livre de la flore et de la faune (M4-11a, L, `BooksScreen`).
 ##
-## M4-5e : cinquième onglet, le **grimoire** (`docs/mecaniques/alchimiste.md` § 4) : les composants
+## M4-5e : quatrième onglet, le **grimoire** (`docs/mecaniques/alchimiste.md` § 4) : les composants
 ## connus (élément, comment je l'ai appris, où je le trouve, ses effets par seuil, « ? » pour ceux
 ## que je n'ai pas encore sentis), puis les préparations réussies (leurs gestes dans l'ordre, ce
 ## qu'elles font) ; on les refait à la table d'alchimiste.
@@ -40,8 +38,8 @@ const DETAIL_X := 216
 const FOOTER_H := 20
 ## Intervalle entre deux regards des quêtes sur le monde (s de jeu).
 const TICK := 0.25
-const TABS := ["en_cours", "masquees", "terminees", "herbier", "grimoire"]
-const TAB_NAMES := {"en_cours": "En cours", "masquees": "Masquées", "terminees": "Terminées", "herbier": "Herbier",
+const TABS := ["en_cours", "masquees", "terminees", "grimoire"]
+const TAB_NAMES := {"en_cours": "En cours", "masquees": "Masquées", "terminees": "Terminées",
 	"grimoire": "Grimoire"}
 ## Comment on a connu un composant, à la première personne (grimoire).
 const HOW_KNOWN := {"analyse": "en l'analysant à la table", "geste": "en travaillant une plante",
@@ -204,16 +202,6 @@ func set_tab(i: int) -> void:
 func _fill_rows() -> void:
 	var keep := selected_id()
 	rows.clear()
-	if TABS[tab] == "herbier":
-		var keep_plant := selected_plant()
-		for sp: String in Botany.known():
-			rows.append({"plant": sp})
-			if sp == keep_plant:
-				selected = rows.size() - 1
-		selected = clampi(selected, 0, maxi(0, rows.size() - 1))
-		_keep_visible()
-		canvas.queue_redraw()
-		return
 	if TABS[tab] == "grimoire":
 		_fill_grimoire()
 		return
@@ -317,13 +305,6 @@ func selected_id() -> String:
 	return str(rows[selected].get("id", ""))
 
 
-## Espèce de la page choisie dans l'herbier ("" ailleurs).
-func selected_plant() -> String:
-	if rows.is_empty() or selected >= rows.size():
-		return ""
-	return str(rows[selected].get("plant", ""))
-
-
 # --- Actions ---------------------------------------------------------------------------------
 
 func can_track() -> bool:
@@ -399,7 +380,7 @@ func _may_open() -> bool:
 	var inter = main.get("interaction")
 	if inter != null and is_instance_valid(inter) and inter.showing != null:
 		return false
-	for k in ["inventory_screen", "container_screen", "alchemy_screen", "pause_menu"]:
+	for k in ["inventory_screen", "container_screen", "alchemy_screen", "pause_menu", "books_screen"]:
 		var s = main.get(k)
 		if s != null and is_instance_valid(s) and s.is_open:
 			return false
@@ -429,7 +410,7 @@ func _click(event: InputEventMouseButton) -> void:
 	var list := Rect2(PANEL.position + Vector2(PAD, LIST_TOP), Vector2(LIST_W, visible_rows() * ROW_H))
 	if list.has_point(p):
 		var i := scroll + int((p.y - list.position.y) / ROW_H)
-		if i < rows.size() and (rows[i].has("id") or rows[i].has("plant") or rows[i].has("comp") or rows[i].has("recipe")):
+		if i < rows.size() and (rows[i].has("id") or rows[i].has("comp") or rows[i].has("recipe")):
 			selected = i
 			canvas.queue_redraw()
 		return
@@ -478,7 +459,7 @@ func _draw_list(ci: CanvasItem) -> void:
 	var asc := UiStyle.ascent()
 	if rows.is_empty():
 		var empty := {"en_cours": "Rien en cours.", "masquees": "Aucune quête masquée.", "terminees": "Rien de terminé.",
-			"herbier": "Aucune plante reconnue.", "grimoire": "Je ne connais encore aucun composant."}
+			"grimoire": "Je ne connais encore aucun composant."}
 		UiStyle.draw_text(ci, o + Vector2(6, 4 + asc), empty[TABS[tab]], UiStyle.color("dim"))
 		return
 	for k in visible_rows():
@@ -499,12 +480,6 @@ func _draw_list(ci: CanvasItem) -> void:
 				else Alchemy.recipe_name(Alchemy.recipes()[int(row["recipe"])]["node"])
 			UiStyle.draw_text(ci, Vector2(o.x + 15, base), _fit(label, LIST_W - 22), UiStyle.color("accent" if i == selected else "text"))
 			continue
-		if row.has("plant"):
-			if i == selected:
-				_draw_marker(ci, Vector2(o.x, y + 5))
-			var pname := str(PlantDB.species(row["plant"]).get("name", row["plant"]))
-			UiStyle.draw_text(ci, Vector2(o.x + 15, base), _fit(pname, LIST_W - 22), UiStyle.color("accent" if i == selected else "text"))
-			continue
 		var id: String = row["id"]
 		var q := Quests.def(id)
 		var on := i == selected
@@ -521,9 +496,6 @@ func _draw_list(ci: CanvasItem) -> void:
 
 func _draw_detail(ci: CanvasItem) -> void:
 	_action_rects.clear()
-	if TABS[tab] == "herbier":
-		_draw_page(ci)
-		return
 	if TABS[tab] == "grimoire":
 		_draw_grimoire_page(ci)
 		return
@@ -607,64 +579,11 @@ func _draw_footer(ci: CanvasItem) -> void:
 	UiStyle.draw_text(ci, Vector2(kx, y + 9), close_label, UiStyle.color("dim"))
 	var key_w := maxf(UiStyle.key_texture().get_width(), UiStyle.text_width("J") + 3.0)
 	UiStyle.draw_key_label(ci, Vector2(kx - key_w - 3, y), "J")
-	if TABS[tab] == "herbier":
-		var count := "%d plantes sur %d" % [Botany.count_known(), Botany.count_all()]
-		UiStyle.draw_text(ci, Vector2(PANEL.position.x + PAD, y + 9), count, UiStyle.color("dim"))
 	if TABS[tab] == "grimoire":
 		var count := "%d composants sur %d" % [Alchemy.known().size(), AlchemyDB.ids().size()]
 		UiStyle.draw_text(ci, Vector2(PANEL.position.x + PAD, y + 9), count, UiStyle.color("dim"))
 	if TABS[tab] == "en_cours" and Quests.tracked.is_empty() and not rows.is_empty():
 		UiStyle.draw_text(ci, Vector2(PANEL.position.x + PAD, y + 9), "Aucune quête suivie", UiStyle.color("dim"))
-
-
-## Page de l'herbier : le dessin de la plante (sur pied, à l'échelle 2), son nom, son milieu, les
-## parties qu'on en cueille, puis les notes du héros.
-func _draw_page(ci: CanvasItem) -> void:
-	var sp := selected_plant()
-	if sp.is_empty():
-		return
-	var d := PlantDB.species(sp)
-	var o := PANEL.position + Vector2(DETAIL_X, LIST_TOP)
-	var w := PANEL.size.x - DETAIL_X - PAD
-	var asc := UiStyle.ascent()
-	var lh := UiStyle.line_height()
-	var prop := AssetsDB.prop(str(d.get("drawing", "")))
-	var tx := o.x
-	var pic_bottom := o.y
-	if not prop.is_empty() and ResourceLoader.exists(str(prop["texture"])):
-		var tex: Texture2D = load(str(prop["texture"]))
-		var sz := tex.get_size() * 2.0
-		ci.draw_style_box(UiStyle.panel(), Rect2(o + Vector2(-2, -2), sz + Vector2(4, 4)))
-		ci.draw_texture_rect(tex, Rect2(o, sz), false)
-		tx += sz.x + 8
-		pic_bottom = o.y + sz.y + 2
-	var tw := o.x + w - tx
-	UiStyle.draw_text(ci, Vector2(tx, o.y + asc), _fit(str(d.get("name", sp)), tw), UiStyle.color("accent"))
-	var y := o.y + 14 + asc
-	var parts: PackedStringArray = []
-	for p: Dictionary in d.get("parts", []):
-		parts.append(String(PlantDB.PART_LABELS.get(p["part"], p["part"])).to_lower())
-	var facts: PackedStringArray = []
-	if not str(d.get("habitat", "")).is_empty():
-		facts.append("Milieu : " + str(d["habitat"]))
-	facts.append("Je cueille : " + ", ".join(parts))
-	var n := Botany.harvests(sp)
-	if n > 0:
-		facts.append("Cueillie %d fois" % n)
-	for f in facts:
-		for l in UiStyle.wrap(f, tw):
-			UiStyle.draw_text(ci, Vector2(tx, y), l, UiStyle.color("dim"))
-			y += lh
-	y = maxf(y + 4, pic_bottom + 6 + asc)
-	var bottom := PANEL.end.y - FOOTER_H - 4
-	var notes := str(d.get("herbarium", ""))
-	if not str(d.get("danger", "")).is_empty() and notes.is_empty():
-		notes = "Attention : " + str(d["danger"]) + "."
-	for l in UiStyle.wrap(notes, w):
-		if y > bottom:
-			break
-		UiStyle.draw_text(ci, Vector2(o.x, y), l, UiStyle.color("text"))
-		y += lh
 
 
 ## Page du grimoire : un composant ou une préparation réussie.
@@ -720,7 +639,7 @@ func grimoire_lines(e: Dictionary) -> Array:
 	out.append(["accent", Alchemy.recipe_name(r["node"])])
 	var comps := Alchemy.components_of(str(r["key"]))
 	if not comps.is_empty():
-		out.append(["dim", "La dernière : " + Alchemy.describe(comps)])
+		out.append(["dim", "La dernière : " + Alchemy.describe(str(r["key"]))])
 	if not (r["felt"] as Array).is_empty():
 		var f := "; ".join(PackedStringArray(r["felt"]))
 		out.append(["dim", "Ce qu'elle fait : " + f.left(1).to_lower() + f.substr(1) + "."])
@@ -733,17 +652,20 @@ func grimoire_lines(e: Dictionary) -> Array:
 	return out
 
 
-## Où je trouve le composant `c` : les objets qui en portent, sauf les plantes que je ne connais
-## pas encore, avec la concentration du grand livre (« racine de belladone Ȼ 1 »).
+## Où je trouve le composant `c` : les parties de plantes où je l'ai trouvé (M4-11a), à peu près
+## (« racine de belladone (beaucoup) ») ou exactement (« racine de belladone Ȼ 1 »).
 func component_sources(c: String) -> PackedStringArray:
 	var out: PackedStringArray = []
 	for id: String in ItemDB.ids():
-		var raw: Dictionary = ItemDB.item(id).get("components", {})
+		var raw := FloraBook.raw_components(id)
 		if not raw.has(c) or Botany.is_unknown_item(id):
 			continue
 		var h := int(raw[c])  # centièmes de Ȼ
-		var conc := Alchemy.format_tenths(h / 10) if h % 10 == 0 else "%d,%02d" % [h / 100, h % 100]
-		out.append("%s Ȼ %s" % [ItemDB.name_of(id).to_lower(), conc])
+		match Books.state_of(FloraBook.component_line(id, c)):
+			Books.EXACT:
+				out.append("%s Ȼ %s" % [ItemDB.name_of(id).to_lower(), FloraBook.format_hundredths(h)])
+			Books.ABOUT:
+				out.append("%s (%s)" % [ItemDB.name_of(id).to_lower(), Alchemy.about(roundi(h / 10.0))])
 	return out
 
 

@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name AlchemyKit
 extends RefCounted
 ## La trousse d'alchimiste et ses gestes (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072).
@@ -41,6 +41,9 @@ extends RefCounted
 ##   Alchimie + Intelligence + 30 (les instruments de la table) − 10 × difficulté, entre 10 et 95 %
 ##   *(proposé)* ; une réussite fait connaître le plus concentré des composants qu'on ignore
 ##   (une heure). Rien à apprendre (tout est connu, plante pas reconnue) : on ne gâche rien.
+## M4-11a (Q51) : l'analyse **mesure** : elle cherche le plus concentré des composants qu'on n'a pas
+## encore mesurés dans cette partie, connu ou non ; travailler une partie y fait retrouver, à peu
+## près, les composants qu'on connaît déjà (`FloraBook.note_worked`).
 ## Pas d'échec qui brûle la fiole tant que C-1 n'est pas là *(proposé)*.
 ##
 ## **Refaire** (M4-5e, fiche § 4, D-077) : chaque geste note d'où vient ce qu'il donne
@@ -257,7 +260,7 @@ static func preview(g: String, a: String, b := "", n := 1) -> Dictionary:
 			if Botany.is_unknown_item(a):
 				res["why"] = "Il faudrait d'abord savoir quelle plante c'est."
 				return res
-			var c := lesson_component(a)
+			var c := analysis_component(a)
 			if c.is_empty():
 				res["why"] = "Je connais déjà tout ce qu'elle contient."
 				return res
@@ -290,7 +293,8 @@ static func _add(list: Array, key: String, n: int) -> void:
 ## Fait le geste dans `inv` : retire ce qu'il use, ajoute ce qu'il donne, fait passer le temps.
 ## Rend le résultat de `preview`, avec ok = false (et rien de changé) si le geste ne se fait pas,
 ## s'il manque la trousse (ou la table, `at_table`) ou si le sac n'a pas assez de doses.
-## L'analyse rend aussi `learnt` (le composant révélé, "" si le jet a échoué).
+## `learnt` : le composant révélé par l'analyse ou la leçon ("" sinon) ; `noted` : ceux qu'on
+## connaissait et qu'on retrouve dans cette partie.
 static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_table := false) -> Dictionary:
 	var res := preview(g, a, b, n)
 	if not res["ok"]:
@@ -317,10 +321,13 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 		inv.add(key, int(o["n"]))
 	pass_time(float(res["hours"]))
 	res["learnt"] = ""
+	res["noted"] = []
 	_note_origins(g, a, b, res["out"])
 	if g == ANALYZE:
-		var found := lesson_component(a)
-		if Botany.check(int(res["chance"])) and Alchemy.learn(found, "analyse"):
+		var found := analysis_component(a)
+		if Botany.check(int(res["chance"])):
+			Alchemy.learn(found, "analyse")
+			Books.learn(FloraBook.component_line(a, found), Books.EXACT, "analyse")
 			res["learnt"] = found
 		return res
 	if is_table_gesture(g):
@@ -328,27 +335,30 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 	var c := lesson_component(a)
 	if not c.is_empty() and Botany.check(lesson_chance(c)) and Alchemy.learn(c, "geste"):
 		res["learnt"] = c
+	if is_raw(a):
+		res["noted"] = FloraBook.note_worked(a).filter(func(x: String) -> bool: return x != res["learnt"])
 	return res
+
+
+## Recette de la `k`-ième sortie du geste `g` sur `a` (et `b`) ; {} si on ne sait pas d'où ils viennent.
+static func out_node(g: String, a: String, b := "", k := 0) -> Dictionary:
+	var node := {"g": g, "a": Alchemy.origin(a)}
+	if g == ANALYZE or node["a"].is_empty():
+		return {}
+	if not b.is_empty():
+		node["b"] = Alchemy.origin(b)
+		if node["b"].is_empty():
+			return {}
+	if k > 0:
+		node["o"] = k
+	return node
 
 
 ## Note la recette de chaque préparation obtenue (M4-5e), si on sait d'où viennent `a` (et `b`).
 static func _note_origins(g: String, a: String, b: String, outs: Array) -> void:
-	if g == ANALYZE:
-		return
-	var na := Alchemy.origin(a)
-	if na.is_empty():
-		return
-	var node := {"g": g, "a": na}
-	if not b.is_empty():
-		var nb := Alchemy.origin(b)
-		if nb.is_empty():
-			return
-		node["b"] = nb
-	for k in outs.size():
-		var n := node.duplicate(true)
-		if k > 0:
-			n["o"] = k
-		Alchemy.note_origin(str(outs[k]["key"]), n)
+	var nodes := range(outs.size()).map(func(k: int) -> Dictionary: return out_node(g, a, b, k))
+	for k in outs.size():  # après coup : une sortie peut avoir la clé de l'entrée
+		Alchemy.note_origin(str(outs[k]["key"]), nodes[k])
 
 
 # --- Refaire (M4-5e) -------------------------------------------------------------------------
@@ -469,6 +479,17 @@ static func lesson_component(a: String) -> String:
 		return ""
 	for c: String in Alchemy.sorted_ids(Alchemy.components_of(a)):
 		if not Alchemy.is_known(c):
+			return c
+	return ""
+
+
+## Composant que l'analyse de `a` cherche : le plus concentré qu'on n'a pas encore mesuré dans cette
+## partie ; "" si la plante n'est pas reconnue ou si tout est mesuré.
+static func analysis_component(a: String) -> String:
+	if not is_raw(a) or Botany.is_unknown_item(a):
+		return ""
+	for c: String in Alchemy.sorted_ids(Alchemy.components_of(a)):
+		if Alchemy.precision(a, c) != Books.EXACT:
 			return c
 	return ""
 
