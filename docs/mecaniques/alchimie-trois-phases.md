@@ -83,7 +83,7 @@ Avec la trousse, 5 minutes : une dose d'extrait et une dose de base donnent la p
 | **Saindoux** | pâte | ×1 | ×1 | la servante, dans la cuisine de l'Aberu (4 piastres les deux) ; trois au départ |
 | **Graisse de mouton** (Antoine) | pâte | ×2 | ×0,8 | le coffre du palefrenier ; plus tard, bergers et boucher |
 | **Beurre de coco** (Antoine) | pâte | ×0,5 | ×1,3 | importé, cher : pas encore en jeu (M4-9) |
-| **Eau** | potion | ×1 | ×1 | au puits et à l'abreuvoir, gratuite (on repart avec six fioles) ; trois au départ |
+| **Eau** | potion | ×1 | ×1 | au puits et à l'abreuvoir, gratuite (on y refait le plein, jusqu'à six fioles) ; trois au départ |
 | **Vin** | potion | ×2 | ×0,8 | la servante (6 piastres les deux) |
 | **Eau-de-vie** | potion | ×0,5 | ×1,3 | la servante (1 denier les deux) |
 | **Huile de lin** | huile | ×1 | ×1 | le forgeron (8 piastres les deux) |

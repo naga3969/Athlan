@@ -8,7 +8,7 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 
 ### Q53 — L'alchimie jouable : quatre points à dire en jouant
 La refonte est en jeu (M4-12a à c). Rien ne bloque ; ta réponse change un réglage chacune :
-- **L'eau** se compte : on part avec trois fioles, on en reprend six au puits. Ça va, ou l'eau devrait être sans limite ?
+- **L'eau** se compte : on part avec trois fioles, on refait le plein au puits (jusqu'à six). Ça va, ou l'eau devrait être sans limite ?
 - **Une huile** s'enduit sur l'objet **tenu en main**. Ça va, ou tu veux choisir l'objet dans le sac ?
 - **La balance** : un ustensile de plus à acheter un jour, qui donnerait la concentration exacte d'une préparation. Bonne idée ?
 - **Le campement et le camp** : j'ai compris deux choses, un **campement** de route (un feu, on sort ses ustensiles, on repart) et **le camp**, ta « maison » qu'on améliore et qu'on déplace à un coût. C'est bien ça ?
