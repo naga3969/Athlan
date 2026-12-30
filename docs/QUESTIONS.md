@@ -14,6 +14,10 @@ J'ai repris ta mécanique telle que tu l'as décrite le 5 décembre et proposé 
 - **La compétence** élargit les marges (fenêtre de touche, tension, taille des prises) mais ne fait pas le geste : c'est surtout ton adresse qui compte. D'accord, ou tu veux qu'elle pèse plus (par exemple, qu'un débutant décroche souvent) ?
 - **Les espèces** (§ 4) : vairon, perche, gardon, truite, féra, omble chevalier, lotte (la nuit), brochet, truite de verre, et **le vieux brochet** du grand lac, unique, que racontent les pêcheurs. À garder, à changer, à compléter ?
 *Bloque : M4-6 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
+### Q49 — Le grimoire : quand une préparation est-elle « réussie » ?
+La fiche dit que le grimoire garde les **préparations réussies**, qu'on refait d'un clic à la table. J'ai choisi (M4-5e) : une préparation est réussie quand on en **use** et qu'on **sent un effet** ; sa recette (tous les gestes depuis les plantes) s'écrit alors au grimoire. Une pâte de belladone appliquée, qui fait voir la nuit, s'écrit ; une teinture trop faible, qui ne fait rien, non. Un poison, qui ne se sent pas, ne s'écrit jamais.
+- Ça te va ? Ou toute préparation faite devrait s'écrire (au risque de noyer le grimoire sous les étapes intermédiaires) ? Ou c'est toi qui choisis, en jeu, de noter une recette (« Noter au grimoire » dans le sac) ?
+*Bloque : rien (une ligne dans `Body.use`).*
 
 ### Q48 — La table d'alchimiste : la chance d'analyser
 L'analyse (M4-5d) **use** l'exemplaire, réussie ou non. Avec la règle de la fiche (Alchimie 30 − 10 × difficulté), presque tous les composants (difficulté 3) auraient **0 %** de chance : j'ai ajouté **+30 pour les instruments** de la table, entre 10 et 95 : **60 sur 100** pour la Meloune, **30** pour la Varbulle et la plupart des autres, **10** pour le Lumel et l'Indurnette. Réduire et distiller, eux, **réussissent toujours** (pas de fiole brûlée pour l'instant).

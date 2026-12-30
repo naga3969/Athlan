@@ -1,4 +1,4 @@
-# version 0.29.0
+# version 0.30.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -39,6 +39,9 @@ extends Node2D
 ## d'alchimiste (M4-5d), avec ses trois gestes de plus.
 ## --use=pate#varbulle=12 boit ou applique ces préparations (M4-5c), après --give, avant la capture :
 ## la nuit de la Varbulle, l'état du corps sous la mini-carte ; avec --notice, l'annonce de ce qu'on ressent.
+## --brew=macerer*2,reduire:airelle_baie@95:f0 (M4-5e) : fait ces gestes à la suite (à la table ; « *2 » :
+## sur deux doses) sur cet objet du sac, puis use la préparation obtenue : sa recette s'écrit au grimoire si on sent un effet.
+## Plusieurs recettes se séparent par « ; ». --journal=grimoire ouvre le grimoire.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -465,6 +468,22 @@ func _handle_capture_args(args: Dictionary) -> void:
 			if not used["ok"]:
 				push_error("--use : « %s » : %s" % [id, used["text"]])
 			Body.announce(used)
+		day_night.set_hour(day_night.hour)
+	if args.has("brew"):  # M4-5e : une recette faite et essayée (après --give)
+		Botany.forced_roll = 100  # pas de leçon au hasard pendant la mise en place
+		for brew in str(args["brew"]).split(";", false):
+			var bw := brew.split(":", true, 1)
+			var cur := bw[1] if bw.size() > 1 else ""
+			for gn in bw[0].split(",", false):
+				var g := gn.get_slice("*", 0)
+				var r := AlchemyKit.perform(Inventory.hero(), g, cur, "", maxi(1, int(gn.get_slice("*", 1))) if gn.contains("*") else 1, true)
+				if not r["ok"]:
+					push_error("--brew : %s sur « %s » : %s" % [g, cur, r["why"]])
+					break
+				cur = str(r["out"][0]["key"])
+			var used := Body.use(Inventory.hero(), cur)
+			if not used["ok"]:
+				push_error("--brew : « %s » : %s" % [cur, used["text"]])
 		day_night.set_hour(day_night.hour)
 	if args.has("spot"):  # M4-4 : plantes rares déjà repérées (après --give : les gants comptent)
 		for n in get_tree().get_nodes_in_group("plants"):
