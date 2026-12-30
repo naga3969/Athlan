@@ -1,4 +1,4 @@
-# version 0.2.1
+# version 0.2.2
 extends TestCase
 ## Interagir (M2-2) : choix de la cible, invite, boîte de texte, police pixel.
 
@@ -94,7 +94,7 @@ func test_invite_et_boite() -> void:
 	await frames(2)
 	check(it.target is Prop and it.target.prop_name == "well", "face au puits, le puits est la cible")
 	check(it.prompt.visible, "l'invite est affichée")
-	check_eq(it.prompt.verb, "Examiner", "avec le verbe du manifeste")
+	check_eq(it.prompt.verb, "Puiser", "avec le verbe du manifeste")
 	var anchor: Vector2 = main.get_viewport().get_canvas_transform() * it.target.prompt_anchor()
 	check(it.prompt.position.y + it.prompt.size.y <= anchor.y, "l'invite est au-dessus de la cible")
 	hero.sprite.direction = "down"

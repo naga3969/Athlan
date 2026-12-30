@@ -1,8 +1,24 @@
 # Journal des décisions
 
-Version : 0.63.0 — 2026-12-30
+Version : 0.64.0 — 2026-12-30
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-085 — L'effet selon la base, les gestes de l'atelier (M4-12b et M4-12c, 2026-12-30)
+- **Trois tâches dans la même PR** : sans les effets par base, la base ne changerait que des chiffres ; et garder décanter et diluer un tour de plus aurait demandé de les adapter à l'extrait pour les retirer aussitôt.
+- **Trois colonnes obligatoires** dans `composants.txt` (`potion`, `pâte`, `huile`), « rien » ou « en attente » écrits en toutes lettres : un oubli échoue au test au lieu de passer pour « ne fait rien ».
+- **Le minimum sur soi** (Antoine) : piler, presser, mélanger, mettre en base. **Macérer passe à la table**, contre la fiche (qui le mettait partout) : Antoine le fait au chaudron, sur un feu. Calciner aussi.
+- **Une huile couvre l'objet tenu en main**, une à la fois *(proposé)* : pas d'écran pour choisir l'objet, et c'est la lame qu'on tient qu'on empoisonne. Elle est notée par objet, à part de sa clé de pile : enduire ne sépare pas une pile.
+- **Au grimoire, une base sans effet reste « ? »** : écrire « rien » d'avance donnerait la réponse. Le livre d'alchimie (M4-11b) l'apprendra au joueur qui essaie.
+- **Remis en cause si** Antoine veut enduire un objet du sac, ou emporter un feu dans la trousse.
+
+## D-084 — Les bases : un objet, une clé de pile, une sauvegarde convertie (M4-12a, 2026-12-30)
+- **Une base est un objet ordinaire** (champ `base` de sa fiche : type, durée, force) : en ajouter une n'est qu'une fiche et une icône. La clé d'une préparation porte sa base (`pate#saindoux:varbulle=9`), donc deux pâtes de bases différentes ne s'empilent pas. La concentration de la clé est déjà multipliée par la force ; la durée se lit dans la base au moment d'en user.
+- **La force multiplie la concentration** (confirmé par Antoine), en un seul arrondi avec le partage en doses : 1,8 × 1,3 donne 2,3, le seuil de l'Alcyne.
+- **Une préparation finie ne se travaille plus** *(proposé)* : tout se joue sur l'extrait, et mélanger deux pâtes de bases différentes n'aurait pas de réponse simple.
+- **L'eau est un objet**, gratuit au puits et à l'abreuvoir (six fioles au plus) : comptée, elle fait du puits un lieu utile. Prix et vendeurs *(proposés)* en attendant le commerce (M4-9).
+- **Sauvegarde** : format 2. L'ancienne est convertie à la lecture (pâte → saindoux, teinture → potion à l'eau, recettes complétées par leur base, effets ressentis rangés par base) ; rien ne se perd.
+- **Remis en cause si** compter l'eau ennuie plus qu'elle n'amuse.
 
 ## D-083 — L'alchimie en trois phases : une fiche à part, rien de codé (C-10, 2026-12-30)
 - **Une fiche à part** (`alchimie-trois-phases.md`), au lieu de réécrire `alchimiste.md` : celle-ci décrit le jeu tel qu'il est et reste vraie jusqu'à M4-12. Elle sera fondue avec la nouvelle à la fin de M4-12.

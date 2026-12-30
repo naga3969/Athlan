@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk3pp7obl4ymi"
-path="res://.godot/imported/teinture.png-dc989c7495e893cd4f3248f5c3bf0c55.ctex"
+uid="uid://b1rw1x24rjep3"
+path="res://.godot/imported/saindoux.png-000fdc2293d1e60a0acb7529ee576278.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/teinture.png"
-dest_files=["res://.godot/imported/teinture.png-dc989c7495e893cd4f3248f5c3bf0c55.ctex"]
+source_file="res://assets/items/saindoux.png"
+dest_files=["res://.godot/imported/saindoux.png-000fdc2293d1e60a0acb7529ee576278.ctex"]
 
 [params]
 

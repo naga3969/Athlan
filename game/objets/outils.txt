@@ -54,4 +54,4 @@ nom : Trousse d'alchimiste
 poids : 1,5
 valeur : 2 liards
 types : outil, alchimie
-Un rouleau de cuir qui tient un petit mortier de pierre, son pilon et une demi-douzaine de fioles bouchées de cire. De quoi piler, macérer et décanter en chemin.
+Un rouleau de cuir qui tient un petit mortier de pierre, son pilon, un linge et une demi-douzaine de fioles. De quoi piler, presser et mettre en base en chemin.

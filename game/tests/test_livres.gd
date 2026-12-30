@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 extends TestCase
 ## Les grands livres (M4-11a, docs/mecaniques/grands-livres.md, D-082) : une ligne s'apprend une fois
 ## et se sauvegarde ; une ancienne sauvegarde garde ce que l'herbier et le grimoire montraient ;
@@ -108,24 +108,24 @@ func test_a_peu_pres_puis_exact() -> void:
 	Botany.learn("belladone")
 	Books.learn(ROOT)
 	check_eq(Alchemy.describe(_root()), "? · ?", "la Varbulle connue ailleurs ne se devine pas ici")
-	check_eq(Alchemy.describe("pate#varbulle=10+phillipenne=3", AlchemyKit.out_node(AlchemyKit.POUND, _root())), "? · ?",
+	check_eq(Alchemy.describe("extrait#varbulle=10+phillipenne=3", AlchemyKit.out_node(AlchemyKit.POUND, _root())), "? · ?",
 		"et l'aperçu du geste n'en dit pas plus")
 	var res := AlchemyKit.perform(inv, AlchemyKit.POUND, _root())
 	check_eq(res["noted"], ["varbulle"], "en la pilant, je l'y retrouve")
 	var paste := str(res["out"][0]["key"])
 	check_eq(Alchemy.describe(_root()), "Varbulle, beaucoup · ?", "à peu près")
-	check_eq(Alchemy.describe(paste), "Varbulle, beaucoup · ?", "dans la pâte aussi")
+	check_eq(Alchemy.describe(paste), "Varbulle, beaucoup · ?", "dans l'extrait aussi")
 	check(_body("belladone").contains("Racine (houlette) : Varbulle, beaucoup · ?"), "au livre : %s" % _body("belladone"))
 	Botany.forced_roll = 1
 	res = AlchemyKit.perform(inv, AlchemyKit.ANALYZE, _root(), "", 1, true)
 	check_eq(res["learnt"], "varbulle", "l'analyse mesure le plus concentré, même connu")
 	check_eq(Alchemy.describe(_root()), "Varbulle Ȼ 1 · ?", "exactement")
-	check_eq(Alchemy.describe(paste), "Varbulle Ȼ 1 · ?", "et la pâte qui en vient")
+	check_eq(Alchemy.describe(paste), "Varbulle Ȼ 1 · ?", "et l'extrait qui en vient")
 	res = AlchemyKit.perform(inv, AlchemyKit.ANALYZE, _root(), "", 1, true)
 	check_eq(res["learnt"], "phillipenne", "puis la Phillipenne")
 	check(_body("belladone").contains("Varbulle Ȼ 1 · Phillipenne Ȼ 0,25"), "au livre, la concentration du grand livre")
 	check(not AlchemyKit.preview(AlchemyKit.ANALYZE, _root())["ok"], "tout est mesuré")
-	check_eq(Alchemy.describe(Alchemy.make_prep("teinture", {"varbulle": 25})), "Varbulle, énormément", "venue d'ailleurs : à peu près")
+	check_eq(Alchemy.describe(Alchemy.make_prep("potion", {"varbulle": 25})), "Varbulle, énormément", "venue d'ailleurs : à peu près")
 	check_eq([1, 3, 7, 9, 19, 20].map(Alchemy.about), ["une trace", "un peu", "pas mal", "beaucoup", "beaucoup", "énormément"], "les mots")
 	_reset()
 

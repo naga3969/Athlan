@@ -1,4 +1,4 @@
-# version 0.2.1
+# version 0.3.0
 # Le forgeron (maréchal-ferrant) de Crest-Ogel (M2-8).
 # Répliques *(proposées)* par Claude (Q14 et Q17 : « le forgeron pas trop loin pour les fers ») : à
 # réécrire librement. Format : voir LISEZMOI.md dans ce dossier. Le reste est proposé.
@@ -16,6 +16,7 @@ Forgeron : Encore toi. Parle, le fer refroidit.
 == menu
 * La jument de l'Aberu a perdu un fer. [si quete:fer_jument] [si non fer_permis] -> fer
 * Vous forgez des armes ? -> armes
+* Vous auriez de l'huile pour une lame ? -> huile
 * Rien, je regardais. -> au_revoir
 
 == fer
@@ -30,6 +31,18 @@ Forgeron : Je passerai le poser ce soir, après ma chope.
 == armes
 Forgeron : Des fers, des clous, des gonds, des socs. Une hache, quand on me la demande.
 Forgeron : Les épées, c'est pour les gens des villes. Ici, on se bat surtout contre l'hiver.
+-> menu
+
+== huile
+# M4-12a : l'huile de lin, base des huiles de l'alchimie *(prix proposé)*.
+Forgeron : De l'huile de lin. Huit piastres les deux fioles. Un chiffon, une goutte, et tu frottes.
+* D'accord. [si a 8 piastres] -> huile_oui
+* Pas aujourd'hui. -> menu
+
+== huile_oui
+~ prends 8 piastres
+~ donne 2 huile_lin
+Forgeron : Hm. Et ne la bois pas.
 -> menu
 
 == au_revoir

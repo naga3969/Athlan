@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.63.0 — 2026-12-30
+Version : 0.64.0 — 2026-12-30
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-30 — M4-12a à M4-12c L'alchimie en trois phases, jouable (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (dernière branche poussée à 12 h 11, PR #68 fusionnée) ; **aucune PR en attente** ; `main` vert (245 tests). Retours d'Antoine d'abord : INBOX (force, effets, matériel, le camp) et sa correction de la fiche ; Q52 répondue. M4-12a (neuf bases, mettre en base, sauvegarde au format 2), M4-12b (effet selon la base, enduire un objet), M4-12c (distiller en deux, calciner, concentrer, presser) ; D-084, D-085 ; Q53 ; C-11 ajoutée. 252 tests.
+- Appris / piégeux : `JSON.stringify` trie les clés d'un dictionnaire : ne pas comparer leur ordre après un aller-retour. La conversion d'une ancienne sauvegarde se fait dans `SaveGame.parse` (`upgrade`), pas dans chaque `from_dict` : un seul endroit, et les classes ne connaissent que le format du jour. `usage` « détection des **poisons** » faisait de l'Albina un poison (`contains`). `interactions.py` change le manifeste : relancer `build.py`, sinon `check.sh` s'arrête à l'étape 1. En capture, `--kit-row` compte aussi l'arnica et le millepertuis du départ.
+- Prochaine étape : M4-12d (la conjonction), qui finit la refonte, puis fondre `alchimiste.md` dans la nouvelle fiche ; ensuite M4-11b ou M4-6a (pêche).
 
 ## 2026-12-30 — M4-11a Le livre de la flore, C-10 L'alchimie en trois phases, et la version web (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (dernière branche poussée à 11 h 12, PR #67 fusionnée) ; **aucune PR en attente** ; `main` vert (239 tests). Retours d'Antoine d'abord : Q51 reportée, INBOX triée (refonte de l'alchimie). **Bug de la version publiée** : ni quêtes, ni plantes, ni composants dans le paquet web (filtre d'export) ; corrigé, un test (D-081). M4-11a : grands livres (L), livre de la flore et de la faune, à peu près puis exact ; 6 tests (D-082). C-10 : fiche `alchimie-trois-phases.md`, découpée en M4-12a à d (D-083) ; Q52. 245 tests.

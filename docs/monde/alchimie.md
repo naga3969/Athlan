@@ -1,6 +1,6 @@
 # Le grand livre des ingrédients
 
-Version : 0.5.1 — 2026-12-25
+Version : 0.5.2 — 2026-12-30
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ou a été validé par Antoine ; ce que j'en déduis ou ajoute sans validation est marqué *(proposé)*.
 Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17) ; les **trente-trois ingrédients inventés en W-9** (séance d'invention du 2026-12-20, `ingredients-proposes.md`, fiche retirée depuis), **validés par Antoine** (Q43, 2026-12-22) et rangés ici à leur place ; Antoine ne les a **pas encore tous relus** et les retouchera au fur et à mesure (Q45, 2026-12-24 : « laisse-les dans le grand livre ») : de l'euphorbe des pierriers au gui en flore, le kalfé (importé) ; la vesse-de-loup et le coprin encreur ; le grès d'Épard, le soufre jaune, le sel blond ; l'ambre gris (importé), les fourmis rousses, le ver luisant, la truite de verre, le cerf, la grenouille jardinier, le miel de montagne ; et les composants donnés à l'hellebord, aux papouilles et à la plume d'alcyon.
@@ -18,7 +18,7 @@ Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composan
 2. **Un nom vrai** quand une plante vraie convient (arnica, ortie, airelle) ; un nom inventé pour l'importé ou le merveilleux (kalfé, truite de verre, étoile d'argent). Un nom qui fait écho au composant (l'airelle et la Virelle, la cladonie et la Cladone) est voulu : un joueur attentif devine.
 3. **L'élément dit la sorte d'ingrédient** : feu → résines, sèves, épices ; eau → plantes d'eau, poissons ; air → plumes, duvets, insectes, fleurs légères ; terre → racines, roches, champignons ; lumière → fleurs blanches, écorces claires, lueurs ; obscurité et ombre → encres, brous, ce qui vit la nuit. Une aide pour inventer, pas une règle de jeu (Q38).
 4. **Une partie crue reste sous le premier seuil** : il faut piler, macérer, réduire pour atteindre l'effet ; les composants dangereux sont très peu concentrés à l'état cru ; les composants à un seul effet sont le plus souvent entre Ȼ 0,25 et Ȼ 0,75, seul le rare atteint Ȼ 1.
-5. **Quelques parties mêlent deux ou trois composants**, dont un déjà connu : c'est ce qui donne un sens à décanter et distiller (`alchimiste.md`).
+5. **Quelques parties mêlent deux ou trois composants**, dont un déjà connu : c'est ce qui donne un sens à distiller et calciner (`alchimie-trois-phases.md`).
 
 ## Flore
 
@@ -399,7 +399,7 @@ Grappes de fleurs jaunes aux feuilles piquées de points clairs (texte de l'obje
 
 ## Les composants
 
-Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un début à travailler, à compléter et à adapter » (Antoine, Q32). L'orthographe est corrigée (accents, accords), les noms sont mis avec une majuscule ; « poisson » dans le tableau se lit « poison » (Belara, Albina). Les **seuils** sont ceux du tableau : à partir de cette concentration, l'effet apparaît, et **le plus haut seuil atteint remplace ceux d'en dessous** (Antoine, Q38) ; une mécanique pour cumuler les effets viendra peut-être plus tard. « Niv. » est le niveau d'un mal ou d'un soin (dégâts niv. 1, poison niv. 2) : son échelle attend le combat (C-4).
+Source : `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17), « un début à travailler, à compléter et à adapter » (Antoine, Q32). L'orthographe est corrigée (accents, accords), les noms sont mis avec une majuscule ; « poisson » dans le tableau se lit « poison » (Belara, Albina). Les **seuils** sont ceux du tableau : à partir de cette concentration, l'effet apparaît, et **le plus haut seuil atteint remplace ceux d'en dessous** (Antoine, Q38) ; une mécanique pour cumuler les effets viendra peut-être plus tard. « Niv. » est le niveau d'un mal ou d'un soin (dégâts niv. 1, poison niv. 2) : son échelle attend le combat (C-4). Ces tableaux sont ceux d'Antoine ; **en jeu, l'effet dépend aussi de la base** (potion, pâte, huile) : `docs/mecaniques/alchimie-trois-phases.md` § 4.
 
 ### Composants à seuils
 

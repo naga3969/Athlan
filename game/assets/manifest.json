@@ -265,8 +265,10 @@
       "shelter": false,
       "top": 1,
       "interact": {
-        "verb": "Examiner",
-        "text": "Un puits profond, à la margelle polie par les seaux. L'eau qu'on remonte est glacée, même en plein été."
+        "verb": "Puiser",
+        "text": "Un puits profond, à la margelle polie par les seaux. L'eau qu'on remonte est glacée, même en plein été.",
+        "fill": "eau",
+        "fill_to": 6
       }
     },
     "trough": {
@@ -293,8 +295,10 @@
       "shelter": false,
       "top": 1,
       "interact": {
-        "verb": "Examiner",
-        "text": "L'abreuvoir de pierre qui a donné son nom à l'auberge. Un filet d'eau y coule sans fin, et les chevaux du col y boivent."
+        "verb": "Puiser",
+        "text": "L'abreuvoir de pierre qui a donné son nom à l'auberge. Un filet d'eau y coule sans fin, et les chevaux du col y boivent.",
+        "fill": "eau",
+        "fill_to": 6
       }
     },
     "hay": {
@@ -2793,9 +2797,19 @@
     "lanterne": "res://assets/items/lanterne.png",
     "chandelle": "res://assets/items/chandelle.png",
     "sac_herbes": "res://assets/items/sac_herbes.png",
-    "pate": "res://assets/items/pate.png",
-    "teinture": "res://assets/items/teinture.png",
     "extrait": "res://assets/items/extrait.png",
+    "pate": "res://assets/items/pate.png",
+    "potion": "res://assets/items/potion.png",
+    "huile": "res://assets/items/huile.png",
+    "saindoux": "res://assets/items/saindoux.png",
+    "graisse_mouton": "res://assets/items/graisse_mouton.png",
+    "beurre_coco": "res://assets/items/beurre_coco.png",
+    "eau": "res://assets/items/eau.png",
+    "vin": "res://assets/items/vin.png",
+    "eau_de_vie": "res://assets/items/eau_de_vie.png",
+    "huile_lin": "res://assets/items/huile_lin.png",
+    "huile_poix": "res://assets/items/huile_poix.png",
+    "huile_noix": "res://assets/items/huile_noix.png",
     "gants": "res://assets/items/gants.png",
     "chaperon": "res://assets/items/chaperon.png",
     "couverture": "res://assets/items/couverture.png",

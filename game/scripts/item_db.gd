@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name ItemDB
 extends RefCounted
 ## Fiches d'objets (M3-1, D-045) : lecture de `game/objets/<catégorie>.txt`.
@@ -16,7 +16,9 @@ extends RefCounted
 ## M3-2 : `emplacement` (main, autre_main, tete, corps, pieds, sac) ; un sac porte en plus
 ## `accepte` (le type qu'il prend), `contenance` (kg) et `compte` (fraction du poids comptée : 1/2).
 ## M4-5a : `composants : maillilis 0,5 · alcyne 0,25` (concentrations du grand livre, en Ȼ) →
-## `components` ({id du composant: centièmes de Ȼ}) ; la catégorie `preparations` (pâte, teinture…).
+## `components` ({id du composant: centièmes de Ȼ}) ; la catégorie `preparations` (extrait, pâte…).
+## M4-12a : `base : pate · durée 2 · force 0,8` (une base d'alchimie : ce qu'elle donne, et ce qu'elle
+## fait à la durée et à la concentration) → `base` {type, duration_pct, force_pct} ({} sinon).
 
 const FOLDER := "res://objets"
 ## Catégories, dans l'ordre des onglets de l'inventaire ; une par fichier.
@@ -25,7 +27,9 @@ const CATEGORY_NAMES := {
 	"outils": "Outils", "armes": "Armes", "vetements": "Vêtements", "nourriture": "Nourriture",
 	"ingredients": "Ingrédients", "preparations": "Préparations", "matieres": "Matières", "objets": "Objets", "quete": "Quête",
 }
-const FIELDS := ["nom", "poids", "valeur", "types", "emplacement", "accepte", "contenance", "compte", "composants"]
+const FIELDS := ["nom", "poids", "valeur", "types", "emplacement", "accepte", "contenance", "compte", "composants", "base"]
+## Ce qu'une base peut donner (M4-12a).
+const BASE_TYPES := ["pate", "potion", "huile"]
 ## Emplacements d'équipement (M3-2) ; « sac » = l'un des emplacements de sac de l'inventaire.
 const SLOTS := ["main", "autre_main", "tete", "corps", "pieds", "sac"]
 const SLOT_NAMES := {
@@ -168,7 +172,7 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 				_finish(cur, items, errors, where)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "category": category, "file": where, "line": n, "name": "", "weight_g": -1,
-				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "slot": "", "bag": {}, "components": {},
+				"value": -1, "tags": PackedStringArray(), "description": "", "icon": "", "slot": "", "bag": {}, "components": {}, "base": {},
 				"_fields": {}}
 			if not _id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [where, n, id])
@@ -242,6 +246,15 @@ static func parse(text: String, category: String, file := "") -> Dictionary:
 							cur["_bad"] = true
 						else:
 							cur["components"][bits[0]] = hu
+				"base":
+					var bb := val.split("·", false)
+					var dur := AlchemyDB.parse_hundredths(bb[1].strip_edges().trim_prefix("durée ")) if bb.size() == 3 else -1
+					var force := AlchemyDB.parse_hundredths(bb[2].strip_edges().trim_prefix("force ")) if bb.size() == 3 else -1
+					if dur <= 0 or force <= 0 or not BASE_TYPES.has(bb[0].strip_edges()):
+						errors.append("%s ligne %d : base illisible « %s » (« pate · durée 2 · force 0,8 »)" % [where, n, val])
+						cur["_bad"] = true
+					else:
+						cur["base"] = {"type": bb[0].strip_edges(), "duration_pct": dur, "force_pct": force}
 				"compte":
 					var fm := _frac_re.search(val)
 					if fm == null or int(fm.get_string(2)) == 0 or int(fm.get_string(1)) > int(fm.get_string(2)):

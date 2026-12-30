@@ -1,6 +1,6 @@
 # Écrire une fiche de composant
 
-Version : 0.1.0 — 2026-12-19
+Version : 0.2.0 — 2026-12-30
 
 Les composants de l'alchimie (M4-5a, `docs/mecaniques/alchimiste.md`). Un seul fichier, `composants.txt`, recopié du grand livre (`docs/monde/alchimie.md` § Les composants, lui-même tiré du tableau d'Antoine). Les tests vérifient le fichier : une faute fait échouer `tools/check.sh` avec le numéro de la ligne.
 
@@ -12,9 +12,11 @@ nom : Belara
 élément : air
 usage : remède, antidote
 analyse : 3
-seuil : 1,7 : purge les poisons niv. 1 ingérés depuis peu
-seuil : 2,3 : purge les poisons niv. 2 ; baisse toutes les caractéristiques niv. 3
-seuil : 2,4 : purge les poisons niv. 2 ; plonge dans le coma
+potion : 1,7 : purge les poisons niv. 1 ingérés depuis peu
+potion : 2,3 : purge les poisons niv. 2 ; baisse toutes les caractéristiques niv. 3
+potion : 2,4 : purge les poisons niv. 2 ; plonge dans le coma
+pâte : 1,7 : tire le poison d'une plaie
+huile : 1,7 : lave une lame de son poison
 Utilisée en médecine contre certaines maladies et poisons…
 ```
 
@@ -25,9 +27,9 @@ Utilisée en médecine contre certaines maladies et poisons…
 | `élément : air` | `feu`, `eau`, `air`, `terre`, `lumière`, `obscurité`, `ombre` ou `aucun`. **Obligatoire.** Ne sert à rien pour l'instant (Q38). |
 | `usage : remède` | Facultatif : le mot du tableau (« sédatif », « poison par ingestion »). |
 | `analyse : 3` | Difficulté d'analyse, de 0 à 9 (fiche § 6 : 0 pour la Meloune, 5 pour le Lumel). Sans ce champ : 3. *(Proposé.)* |
-| `seuil : 1,7 : effet` | À partir de cette concentration (en Ȼ, **au dixième**), cet effet. Plusieurs lignes, **du plus bas au plus haut** ; le plus haut atteint remplace les autres (Q38). Un composant sans seuil (catalyseur) n'a encore aucun effet. |
+| `potion : 1,7 : effet` | L'effet **bu**, à partir de cette concentration (en Ȼ, **au dixième**) ; `pâte :` sur la peau, `huile :` sur un objet (M4-12b, `alchimie-trois-phases.md` § 4). Plusieurs lignes par base, **du plus bas au plus haut** ; le plus haut atteint remplace les autres (Q38). **Les trois bases sont obligatoires** : `pâte : rien` quand il n'y fait rien, `en attente` quand Antoine n'a pas encore décidé (les catalyseurs). |
 | toute autre ligne | La **description**. **Obligatoire.** |
-| `# …` | Commentaire. Un seuil à Ȼ 1 que le tableau ne donne pas est marqué `# seuil à Ȼ 1 proposé` ; un composant inventé, `# (proposé)`. |
+| `# …` | Commentaire. Un composant inventé est marqué `# (proposé)`. |
 
 ## Concentrations
 

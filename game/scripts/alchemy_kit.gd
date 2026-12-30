@@ -1,57 +1,51 @@
-# version 0.5.0
+# version 0.6.0
 class_name AlchemyKit
 extends RefCounted
-## La trousse d'alchimiste et ses gestes (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072).
+## Les gestes de l'alchimie, en trois phases (M4-12, `docs/mecaniques/alchimie-trois-phases.md`,
+## D-084, D-085 ; ils remplacent ceux de M4-5b et M4-5d).
 ##
-## La trousse (mortier, pilon, fioles) se porte dans le sac : partout, on peut
-## - **piler** une partie cueillie → une **pâte**, tous ses composants sans perte (10 min) ;
-## - **macérer** une partie cueillie → une **teinture**, tous ses composants ×0,8 (une nuit, 8 h) ;
-## - **décanter** une teinture → un **extrait** (le composant le plus concentré ×0,6, mêlé d'un
-##   quart de chacun des autres) et une teinture du **reste** (les autres, à leur concentration) ;
-##   quand les deux plus concentrés sont à égalité, rien ne se sépare (une nuit, 8 h) ;
-## - **mélanger** deux préparations, une dose de chacune → deux doses à la moyenne (5 min) ; pas
-##   encore de réactions (fiche § 7, Q38) ;
-## - **diluer** une teinture ou un extrait → deux doses à la moitié (5 min).
+## **1. Réduire** une partie cueillie en **extrait** :
+## - **piler** → 1 dose, tous les composants, sans perte (10 min) ;
+## - **presser** un fruit → 2 doses, ×0,6 (10 min) ;
+## - **macérer** → 1 dose, ×0,8, sans les **traces** (Ȼ 0,25 et moins au grand livre), qui restent dans
+##   la plante (une nuit, 8 h).
+## **2. Travailler** l'extrait :
+## - **mélanger** deux extraits, une dose de chacun → 2 doses à la moyenne (5 min) ; pas encore de
+##   conjonction (M4-12d) ;
+## - **distiller** → **deux** extraits : le composant le plus fort seul, ×0,5 à ×0,9 selon Alchimie +
+##   Intelligence (×0,6 à 30), et le reste ×0,7 ; à égalité, rien ne se sépare (2 h par dose) ;
+## - **calciner** → le même extrait sans son composant le plus fort, détruit (à égalité, les deux) ; le
+##   reste intact (30 min) ;
+## - **concentrer** deux doses → une, ×2 puis 10 % de perte, 5 % pour un bon alchimiste (1 h).
+## **3. Mettre en base** (`BIND`) : une dose d'extrait et une dose de base → 1, 2 ou 3 doses de pâte, de
+## potion ou d'huile ; la concentration est multipliée par la **force** de la base et divisée par le
+## nombre de doses (5 min). La **durée** de la base joue quand on en use (`Body.dose_hours`). Une
+## préparation finie ne se travaille plus.
+##
+## **Où** (Antoine, INBOX du 2026-12-30) : sur soi, avec la **trousse** (mortier, linge, fioles), le
+## minimum : piler, presser, mélanger, mettre en base. Ce qui demande un feu, un alambic ou un
+## creuset se fait à la **table d'alchimiste** (plus tard aussi au campement), qui fait aussi le reste.
 ##
 ## Les concentrations sont en dixièmes de Ȼ (comme `Alchemy`) ; chaque calcul arrondit au dixième
-## le plus proche, la moitié vers le bas (Ȼ 0,05 → 0) : ce qui tombe sous Ȼ 0,1 disparaît, et
-## diluer sans fin finit par ne plus rien laisser *(proposé)*.
+## le plus proche, la moitié vers le bas : ce qui tombe sous Ȼ 0,1 disparaît *(proposé)*.
 ##
-## Faire un geste sur **toute une pile** d'un coup (touche R de la fenêtre) : piler, mélanger et
-## diluer prennent leur temps pour chaque dose ; macérer et décanter, une seule nuit pour toutes
-## les fioles, qui reposent côte à côte *(proposé)*. L'eau (pour macérer, diluer) et les fioles
-## vides ne se comptent pas encore *(proposé)*.
+## Faire un geste sur **toute une pile** d'un coup (touche R de la fenêtre) : chaque dose prend son
+## temps, sauf macérer, une seule nuit pour toutes les fioles *(proposé)*.
 ##
-## **Apprendre en travaillant** (Antoine, Q41 ; fiche § 4) : un geste fait sur une partie **déjà
-## reconnue** (piler, macérer) est aussi une petite leçon : jet de 1 à 100 sous Alchimie (30) +
-## Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % (plancher validé par
-## Antoine, Q46 : c'est la chance d'**apprendre**, le geste, lui, réussit toujours) ; une réussite fait connaître
-## le composant le plus concentré de cette partie qu'on ignorait encore. Un jet par geste, même
-## sur toute une pile *(proposé)*.
+## **Apprendre en travaillant** (Antoine, Q41 ; `alchimiste.md` § 4) : un geste fait sur une partie
+## **déjà reconnue** (piler, presser, macérer) est aussi une petite leçon : jet de 1 à 100 sous
+## Alchimie (30) + Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % (Q46) ;
+## une réussite fait connaître le composant le plus concentré de cette partie qu'on ignorait encore.
+## Un jet par geste, même sur toute une pile *(proposé)*.
 ##
-## **À la table d'alchimiste** (M4-5d, fiche § 2 et § 4, D-074 ; la première est dans la cuisine de
-## l'Aberu, décor `alchemy_table`) : feu, alambic et cornue ajoutent trois gestes à ceux de la trousse, qui
-## s'y font aussi sans elle (la table a son mortier et ses fioles *(proposé)*) :
-## - **réduire** deux doses d'une teinture ou d'un extrait → une dose, ×2 puis 10 % de perte (5 %
-##   pour un bon alchimiste ; Alchimie + Dextérité) : ×1,8 à 30 (une heure par dose obtenue) ;
-## - **distiller** une teinture ou un extrait → un **extrait** du seul composant le plus concentré,
-##   ×0,5 à ×0,9 selon Alchimie + Intelligence (30 + compétence + Intelligence, en pour cent : ×0,6
-##   à 30), le reste part en résidu ; à égalité, rien ne se sépare (deux heures par dose) ;
-## - **analyser** une partie déjà reconnue : l'exemplaire est **consommé**, réussi ou non ; jet sous
-##   Alchimie + Intelligence + 30 (les instruments de la table) − 10 × difficulté, entre 10 et 95 %
-##   *(proposé)* ; une réussite fait connaître le plus concentré des composants qu'on ignore
-##   (une heure). Rien à apprendre (tout est connu, plante pas reconnue) : on ne gâche rien.
-## M4-11a (Q51) : l'analyse **mesure** : elle cherche le plus concentré des composants qu'on n'a pas
-## encore mesurés dans cette partie, connu ou non ; travailler une partie y fait retrouver, à peu
-## près, les composants qu'on connaît déjà (`FloraBook.note_worked`).
-## Pas d'échec qui brûle la fiole tant que C-1 n'est pas là *(proposé)*.
+## **Analyser** (à la table, M4-5d) une partie déjà reconnue : l'exemplaire est **consommé**, réussi ou
+## non ; jet sous Alchimie + Intelligence + 30 − 10 × difficulté, entre 10 et 95 % (Q48) ; une
+## réussite **mesure** (Q51) le plus concentré des composants qu'on n'a pas encore mesurés dans cette
+## partie (une heure). Rien à apprendre : on ne gâche rien.
 ##
-## **Refaire** (M4-5e, fiche § 4, D-077) : chaque geste note d'où vient ce qu'il donne
-## (`Alchemy.note_origin`) ; une préparation réussie s'écrit au grimoire avec sa recette, que la
-## table refait d'un coup (`redo`) : tous les gestes, dans l'ordre, avec les plantes du sac (pour
-## chacune, la pile rangée la première qui en a assez : sèche, fraîche, puis la meilleure), autant
-## de fois qu'il le faut pour une dose (réduire en demande deux) ; le temps de tous les gestes passe.
-## Rien n'est pris s'il manque une plante *(proposé)*.
+## **Refaire** (M4-5e, D-077) : chaque geste note d'où vient ce qu'il donne (`Alchemy.note_origin`) ;
+## une préparation réussie s'écrit au grimoire avec sa recette, base comprise, que la table refait
+## d'un coup (`redo`) avec les plantes et les bases du sac ; rien n'est pris s'il en manque une.
 ##
 ## Ici, rien que la règle : `preview` dit ce qu'un geste donnerait (ou pourquoi il ne se fait
 ## pas), `perform` le fait dans un inventaire et fait passer le temps. La fenêtre est
@@ -60,33 +54,39 @@ extends RefCounted
 const KIT_ID := "trousse"
 
 const POUND := "piler"
+const PRESS := "presser"
 const MACERATE := "macerer"
-const DECANT := "decanter"
 const MIX := "melanger"
-const DILUTE := "diluer"
-const REDUCE := "reduire"
 const DISTILL := "distiller"
+const CALCINE := "calciner"
+const REDUCE := "concentrer"
+const BIND := "lier"
 const ANALYZE := "analyser"
 ## Refaire une recette du grimoire, à la table (M4-5e) : ce n'est pas un geste de la règle, mais la
 ## fenêtre le range avec eux.
 const REDO := "refaire"
-## Ordre de la fenêtre : les gestes de la trousse, puis ceux de la table (M4-5d).
-const GESTURES := [POUND, MACERATE, DECANT, MIX, DILUTE]
-const TABLE_GESTURES := [REDUCE, DISTILL, ANALYZE]
-const NAMES := {POUND: "Piler", MACERATE: "Macérer", DECANT: "Décanter", MIX: "Mélanger", DILUTE: "Diluer",
-	REDUCE: "Réduire", DISTILL: "Distiller", ANALYZE: "Analyser", REDO: "Refaire"}
-## Temps d'un geste, en heures de jeu (fiche § 2) ; l'analyse : une heure *(proposé)*.
-const HOURS := {POUND: 1.0 / 6.0, MACERATE: 8.0, DECANT: 8.0, MIX: 1.0 / 12.0, DILUTE: 1.0 / 12.0,
-	REDUCE: 1.0, DISTILL: 2.0, ANALYZE: 1.0}
+## Ordre de la fenêtre : les gestes de la trousse, puis ceux de la table.
+const GESTURES := [POUND, PRESS, MIX, BIND]
+const TABLE_GESTURES := [MACERATE, DISTILL, CALCINE, REDUCE, ANALYZE]
+const NAMES := {POUND: "Piler", PRESS: "Presser", MACERATE: "Macérer", MIX: "Mélanger", DISTILL: "Distiller",
+	CALCINE: "Calciner", REDUCE: "Concentrer", BIND: "Mettre en base", ANALYZE: "Analyser", REDO: "Refaire"}
+## Gestes qui demandent un second ingrédient : un autre extrait, ou une base.
+const PAIRED := [MIX, BIND]
+## Temps d'un geste, en heures de jeu ; l'analyse : une heure *(proposé)*.
+const HOURS := {POUND: 1.0 / 6.0, PRESS: 1.0 / 6.0, MACERATE: 8.0, MIX: 1.0 / 12.0, DISTILL: 2.0,
+	CALCINE: 0.5, REDUCE: 1.0, BIND: 1.0 / 12.0, ANALYZE: 1.0}
 ## Gestes dont le temps ne se multiplie pas par le nombre de doses : les fioles reposent ensemble.
-const PARALLEL := [MACERATE, DECANT]
-## Facteurs, en pour cent (fiche § 2).
+const PARALLEL := [MACERATE]
+## Facteurs, en pour cent (fiche § 1 et § 2).
+const PRESS_PCT := 60
 const MACERATE_PCT := 80
-const DECANT_TOP_PCT := 60
-const DECANT_REST_PCT := 25
-const DILUTE_PCT := 50
+const DISTILL_REST_PCT := 70
+## Concentration du grand livre, en centièmes de Ȼ, sous laquelle un composant n'est qu'une trace :
+## macérer la laisse dans la plante.
+const TRACE := 25
+## Ce qu'on peut tirer d'une dose d'extrait en la mettant en base.
+const MAX_DOSES := 3
 
-const LIQUIDS := ["teinture", "extrait"]
 ## Apprendre en travaillant (fiche § 4) : compétence et caractéristique en attendant C-1, et le
 ## malus de la leçon (en points de difficulté).
 const SKILL := 30
@@ -145,9 +145,18 @@ static func is_raw(key: String) -> bool:
 	return not (ItemDB.item(key).get("components", {}) as Dictionary).is_empty()
 
 
-## Ce que la trousse peut travailler : une partie à composants, ou une préparation.
+## Ce qui se montre dans la fenêtre : une partie à composants, ou une préparation.
 static func is_workable(key: String) -> bool:
 	return is_raw(key) or (ItemDB.has(key) and Alchemy.is_prep(key))
+
+
+static func is_extract(key: String) -> bool:
+	return ItemDB.has(key) and ItemState.base(key) == Alchemy.EXTRACT
+
+
+## Un fruit, une baie : ce qu'on peut presser.
+static func is_juicy(key: String) -> bool:
+	return is_raw(key) and str(PlantDB.species_of_item(ItemState.base(key)).get("part", "")) == "fruit"
 
 
 ## `t` dixièmes × `pct` %, arrondi au plus proche, la moitié vers le bas.
@@ -164,59 +173,50 @@ static func scaled(comps: Dictionary, pct: int) -> Dictionary:
 	return out
 
 
-## Ce que donne le geste `g` sur une dose de `a` (et une de `b` pour mélanger) :
-## {ok, why, out: [{key, n}], use: [{key, n}], hours}. `why` dit pourquoi le geste ne se fait pas
-## (ok = false) ; `n` = nombre de doses traitées d'un coup (une pile entière : R).
-static func preview(g: String, a: String, b := "", n := 1) -> Dictionary:
+## Ce que donne le geste `g` sur une dose de `a` (et une de `b` pour mélanger ou mettre en base, dont
+## on tire `doses` doses) : {ok, why, out: [{key, n}], use: [{key, n}], hours}. `why` dit pourquoi le
+## geste ne se fait pas (ok = false) ; `n` = nombre de doses traitées d'un coup (une pile entière : R).
+static func preview(g: String, a: String, b := "", n := 1, doses := 1) -> Dictionary:
 	var res := {"ok": false, "why": "", "out": [], "use": [], "hours": 0.0}
 	if a.is_empty() or not ItemDB.has(a):
 		res["why"] = "Rien à travailler."
 		return res
 	n = maxi(1, n)
 	var ca := Alchemy.components_of(a)
-	var type := ItemState.base(a)
 	match g:
-		POUND, MACERATE:
+		POUND, PRESS, MACERATE:
 			if not is_raw(a):
-				res["why"] = "On ne %s qu'une plante cueillie." % ("pile" if g == POUND else "macère")
+				res["why"] = "On ne %s qu'une plante cueillie." % {POUND: "pile", PRESS: "presse", MACERATE: "macère"}[g]
 				return res
-			if g == POUND:
-				_add(res["out"], Alchemy.make_prep("pate", ca), n)
-			else:
-				_add(res["out"], Alchemy.make_prep("teinture", scaled(ca, MACERATE_PCT)), n)
-			_add(res["use"], a, n)
-		DECANT:
-			if type != "teinture":
-				res["why"] = "On ne décante qu'une teinture."
+			if g == PRESS and not is_juicy(a):
+				res["why"] = "On ne presse qu'un fruit ou des baies."
 				return res
-			var ids := Alchemy.sorted_ids(ca)
-			if ids.size() < 2:
-				res["why"] = "Il n'y a qu'un composant : rien à séparer."
-				return res
-			if int(ca[ids[0]]) == int(ca[ids[1]]):
-				res["why"] = "Les deux plus forts sont à égalité : rien ne se sépare."
-				return res
-			var top: String = ids[0]
-			var ext := {top: scale(int(ca[top]), DECANT_TOP_PCT)}
-			var rest := {}
-			for c: String in ids.slice(1):
-				ext[c] = scale(int(ca[c]), DECANT_REST_PCT)
-				rest[c] = int(ca[c])
-			_add(res["out"], Alchemy.make_prep("extrait", ext), n)
-			_add(res["out"], Alchemy.make_prep("teinture", rest), n)
+			var got := ca
+			if g == PRESS:
+				got = scaled(ca, PRESS_PCT)
+			elif g == MACERATE:
+				var raw: Dictionary = ItemDB.item(a)["components"]
+				got = scaled(ca, MACERATE_PCT)
+				for c: String in raw:
+					if int(raw[c]) <= TRACE:
+						got.erase(c)
+				if got.is_empty():
+					res["why"] = "Il n'en sortirait rien : elle n'a que des traces."
+					return res
+			_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, got), 2 * n if g == PRESS else n)
 			_add(res["use"], a, n)
 		MIX:
-			if not Alchemy.is_prep(a):
-				res["why"] = "On ne mélange que des préparations."
+			if not is_extract(a):
+				res["why"] = _only_extract(a, "mélange")
 				return res
 			if b.is_empty():
-				res["why"] = "Avec quoi ? Choisis une seconde préparation."
+				res["why"] = "Avec quoi ? Choisis un second extrait."
 				return res
-			if not ItemDB.has(b) or not Alchemy.is_prep(b):
-				res["why"] = "On ne mélange que des préparations."
+			if not is_extract(b):
+				res["why"] = _only_extract(b, "mélange")
 				return res
 			if a == b:
-				res["why"] = "C'est la même préparation."
+				res["why"] = "C'est le même extrait."
 				return res
 			var cb := Alchemy.components_of(b)
 			var mix := {}
@@ -224,35 +224,56 @@ static func preview(g: String, a: String, b := "", n := 1) -> Dictionary:
 				mix[c] = int(ca[c])
 			for c: String in cb:
 				mix[c] = int(mix.get(c, 0)) + int(cb[c])
-			_add(res["out"], Alchemy.make_prep(mix_type(type, ItemState.base(b)), scaled(mix, 50)), 2 * n)
+			_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, scaled(mix, 50)), 2 * n)
 			_add(res["use"], a, n)
 			_add(res["use"], b, n)
-		DILUTE:
-			if not LIQUIDS.has(type):
-				res["why"] = "On ne dilue qu'une teinture ou un extrait."
-				return res
-			_add(res["out"], Alchemy.make_prep(type, scaled(ca, DILUTE_PCT)), 2 * n)
-			_add(res["use"], a, n)
 		REDUCE:
-			if not LIQUIDS.has(type):
-				res["why"] = "On ne réduit qu'une teinture ou un extrait."
+			if not is_extract(a):
+				res["why"] = _only_extract(a, "concentre")
 				return res
 			# ×2 puis la perte : deux doses en donnent une
-			_add(res["out"], Alchemy.make_prep(type, scaled(ca, 2 * (100 - reduce_loss_pct()))), n)
+			_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, scaled(ca, 2 * (100 - reduce_loss_pct()))), n)
 			_add(res["use"], a, 2 * n)
-		DISTILL:
-			if not LIQUIDS.has(type):
-				res["why"] = "On ne distille qu'une teinture ou un extrait."
+		DISTILL, CALCINE:
+			if not is_extract(a):
+				res["why"] = _only_extract(a, "distille" if g == DISTILL else "calcine")
 				return res
 			var ids := Alchemy.sorted_ids(ca)
 			if ids.size() < 2:
-				res["why"] = "Il n'y a qu'un composant : rien à séparer."
+				res["why"] = "Il n'y a qu'un composant : %s." % ("rien à séparer" if g == DISTILL else "il ne resterait rien")
 				return res
-			if int(ca[ids[0]]) == int(ca[ids[1]]):
-				res["why"] = "Les deux plus forts sont à égalité : rien ne se sépare."
-				return res
-			_add(res["out"], Alchemy.make_prep("extrait", {ids[0]: scale(int(ca[ids[0]]), distill_pct())}), n)
+			var top := int(ca[ids[0]])
+			var rest := {}
+			for c: String in ids:
+				if int(ca[c]) < top:
+					rest[c] = int(ca[c])
+			if g == DISTILL:
+				if int(ca[ids[1]]) == top:
+					res["why"] = "Les deux plus forts sont à égalité : rien ne se sépare."
+					return res
+				_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, {ids[0]: scale(top, distill_pct())}), n)
+				_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, scaled(rest, DISTILL_REST_PCT)), n)
+			else:
+				if rest.is_empty():
+					res["why"] = "Ils sont tous à égalité : il ne resterait rien."
+					return res
+				_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, rest), n)
 			_add(res["use"], a, n)
+		BIND:
+			if not is_extract(a):
+				res["why"] = _only_extract(a, "met en base")
+				return res
+			if b.is_empty():
+				res["why"] = "Dans quoi ? Choisis une base."
+				return res
+			var info := Alchemy.base_info(b)
+			if info.is_empty():
+				res["why"] = "Ce n'est pas une base."
+				return res
+			doses = clampi(doses, 1, MAX_DOSES)
+			_add(res["out"], Alchemy.make_prep(info["type"], based(ca, int(info["force_pct"]), doses), b), doses * n)
+			_add(res["use"], a, n)
+			_add(res["use"], b, n)
 		ANALYZE:
 			if not is_raw(a):
 				res["why"] = "On n'analyse qu'une plante cueillie."
@@ -276,14 +297,22 @@ static func preview(g: String, a: String, b := "", n := 1) -> Dictionary:
 	return res
 
 
-## Type d'un mélange : une pâte reste une pâte (on y incorpore le liquide) ; deux extraits donnent
-## un extrait ; sinon une teinture *(proposé)*.
-static func mix_type(ta: String, tb: String) -> String:
-	if ta == "pate" or tb == "pate":
-		return "pate"
-	if ta == "extrait" and tb == "extrait":
-		return "extrait"
-	return "teinture"
+## Pourquoi `key` ne se travaille pas comme un extrait.
+static func _only_extract(key: String, verb: String) -> String:
+	if Alchemy.is_final(key):
+		return "C'est déjà en base : ça ne se travaille plus."
+	return "On ne %s qu'un extrait : il faut d'abord réduire la plante." % verb
+
+
+## Concentrations de `comps` mises dans une base de force `force_pct`, réparties en `doses` doses.
+## Un seul arrondi, la moitié vers le bas.
+static func based(comps: Dictionary, force_pct: int, doses: int) -> Dictionary:
+	var out := {}
+	for c: String in comps:
+		var v := (int(comps[c]) * force_pct + 50 * doses - 1) / (100 * doses)
+		if v > 0:
+			out[c] = v
+	return out
 
 
 static func _add(list: Array, key: String, n: int) -> void:
@@ -295,8 +324,8 @@ static func _add(list: Array, key: String, n: int) -> void:
 ## s'il manque la trousse (ou la table, `at_table`) ou si le sac n'a pas assez de doses.
 ## `learnt` : le composant révélé par l'analyse ou la leçon ("" sinon) ; `noted` : ceux qu'on
 ## connaissait et qu'on retrouve dans cette partie.
-static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_table := false) -> Dictionary:
-	var res := preview(g, a, b, n)
+static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_table := false, doses := 1) -> Dictionary:
+	var res := preview(g, a, b, n, doses)
 	if not res["ok"]:
 		return res
 	if is_table_gesture(g) and not at_table:
@@ -322,7 +351,7 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 	pass_time(float(res["hours"]))
 	res["learnt"] = ""
 	res["noted"] = []
-	_note_origins(g, a, b, res["out"])
+	_note_origins(g, a, b, res["out"], doses)
 	if g == ANALYZE:
 		var found := analysis_component(a)
 		if Botany.check(int(res["chance"])):
@@ -330,8 +359,6 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 			Books.learn(FloraBook.component_line(a, found), Books.EXACT, "analyse")
 			res["learnt"] = found
 		return res
-	if is_table_gesture(g):
-		return res  # réduire et distiller travaillent des préparations : pas de leçon
 	var c := lesson_component(a)
 	if not c.is_empty() and Botany.check(lesson_chance(c)) and Alchemy.learn(c, "geste"):
 		res["learnt"] = c
@@ -341,7 +368,7 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 
 
 ## Recette de la `k`-ième sortie du geste `g` sur `a` (et `b`) ; {} si on ne sait pas d'où ils viennent.
-static func out_node(g: String, a: String, b := "", k := 0) -> Dictionary:
+static func out_node(g: String, a: String, b := "", k := 0, doses := 1) -> Dictionary:
 	var node := {"g": g, "a": Alchemy.origin(a)}
 	if g == ANALYZE or node["a"].is_empty():
 		return {}
@@ -351,12 +378,14 @@ static func out_node(g: String, a: String, b := "", k := 0) -> Dictionary:
 			return {}
 	if k > 0:
 		node["o"] = k
+	if g == BIND and doses > 1:
+		node["d"] = doses
 	return node
 
 
 ## Note la recette de chaque préparation obtenue (M4-5e), si on sait d'où viennent `a` (et `b`).
-static func _note_origins(g: String, a: String, b: String, outs: Array) -> void:
-	var nodes := range(outs.size()).map(func(k: int) -> Dictionary: return out_node(g, a, b, k))
+static func _note_origins(g: String, a: String, b: String, outs: Array, doses := 1) -> void:
+	var nodes := range(outs.size()).map(func(k: int) -> Dictionary: return out_node(g, a, b, k, doses))
 	for k in outs.size():  # après coup : une sortie peut avoir la clé de l'entrée
 		Alchemy.note_origin(str(outs[k]["key"]), nodes[k])
 
@@ -386,10 +415,16 @@ static func redo_plan(inv: Inventory, node: Dictionary, n := 1) -> Dictionary:
 	return res
 
 
-## Doses à faire d'un geste pour en avoir `n` : réduire en use deux pour une ; mélanger et diluer
-## en donnent deux pour une.
-static func _batches(g: String, n: int) -> int:
-	return (n + 1) / 2 if g == MIX or g == DILUTE else n
+## Fois qu'il faut faire le geste du nœud pour en avoir `n` doses : mélanger et presser en donnent
+## deux, mettre en base autant qu'on en a tiré.
+static func _batches(node: Dictionary, n: int) -> int:
+	var each := 1
+	match str(node["g"]):
+		MIX, PRESS:
+			each = 2
+		BIND:
+			each = int(node.get("d", 1))
+	return (n + each - 1) / each
 
 
 ## Doses de `a` que demande un geste fait `batches` fois.
@@ -397,13 +432,13 @@ static func _input_need(g: String, batches: int) -> int:
 	return 2 * batches if g == REDUCE else batches
 
 
-## Ajoute à `need` les plantes de `node` pour `n` doses ; rend les heures de tous ses gestes.
+## Ajoute à `need` les plantes et les bases de `node` pour `n` doses ; rend les heures de tous ses gestes.
 static func _plan(node: Dictionary, n: int, need: Dictionary) -> float:
 	if node.has("i"):
 		need[node["i"]] = int(need.get(node["i"], 0)) + n
 		return 0.0
 	var g := str(node["g"])
-	var batches := _batches(g, n)
+	var batches := _batches(node, n)
 	var h := float(HOURS[g]) * (1 if PARALLEL.has(g) else batches)
 	h += _plan(node["a"], _input_need(g, batches), need)
 	if node.has("b"):
@@ -446,7 +481,7 @@ static func _make(inv: Inventory, node: Dictionary, n: int, pick: Dictionary, re
 	if node.has("i"):
 		return str(pick.get(node["i"], ""))
 	var g := str(node["g"])
-	var batches := _batches(g, n)
+	var batches := _batches(node, n)
 	var a := _make(inv, node["a"], _input_need(g, batches), pick, res)
 	if a.is_empty():
 		return ""
@@ -455,7 +490,7 @@ static func _make(inv: Inventory, node: Dictionary, n: int, pick: Dictionary, re
 		b = _make(inv, node["b"], batches, pick, res)
 		if b.is_empty():
 			return ""
-	var r := perform(inv, g, a, b, batches, true)
+	var r := perform(inv, g, a, b, batches, true, int(node.get("d", 1)))
 	if not r["ok"]:
 		res["why"] = str(r["why"])
 		return ""

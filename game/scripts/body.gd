@@ -1,18 +1,21 @@
-# version 0.3.0
+# version 0.4.0
 class_name Body
 extends RefCounted
-## Le corps du héros et ce qu'il a pris (M4-5c, `docs/mecaniques/alchimiste.md` § 3 et § 5, D-073).
+## Le corps du héros et ce qu'il a pris (M4-5c, `docs/mecaniques/alchimiste.md` § 5, D-073 ; M4-12,
+## `docs/mecaniques/alchimie-trois-phases.md` § 3 et § 4, D-084, D-085).
 ##
-## - **User d'une préparation** depuis le sac : on **boit** une teinture ou un extrait (les
-##   composants agissent par la bouche), on **applique** une pâte (par la peau : les poisons par
-##   ingestion ne passent pas, c'est ce qui fait voir la nuit à la pâte de belladone sans
-##   empoisonner, canon de la belladone). Une dose à la fois.
+## - **User d'une préparation** depuis le sac, une dose à la fois : on **boit** une potion, on
+##   **applique** une pâte sur la peau, on **enduit** d'huile l'objet qu'on tient en main. Un extrait
+##   ne sert pas tel quel : il lui faut une base.
+## - **L'effet dépend de la base** (M4-12b) : chaque composant a ses seuils pour chacune des trois ;
+##   parfois il ne fait rien (la Varbulle n'agit qu'en pâte, sur les yeux).
 ## - **Seuils** (Q38) : pour chaque composant, l'effet du **plus haut seuil atteint** agit ; sous le
 ##   premier seuil, rien.
-## - **Durée** : une heure de jeu par dose (fiche § 3) ; une nouvelle dose du même composant
-##   repart pour une heure et garde le plus haut seuil des deux *(proposé)*.
-##   Validée par Antoine (Q47), qui veut voir l'état en cours **et le temps restant** :
-##   `status_lines` l'écrit (M4-5f, « Yeux de nuit — 48 min »).
+## - **Durée** : une heure de jeu par dose (Q47), multipliée par la durée de la base (`dose_hours`) ;
+##   une nouvelle dose du même composant garde la fin la plus lointaine et le plus haut seuil des
+##   deux *(proposé)*. `status_lines` écrit l'état en cours et le temps restant.
+## - **Une huile** reste sur l'objet le temps de sa base ; une autre la remplace *(proposé)*. Elle se
+##   garde et s'affiche, mais n'a pas encore d'effet au combat (C-4).
 ## - Les effets qui ont déjà un sens en jeu (fiche § 5) :
 ##   **Varbulle** : voir dans le noir (la nuit s'éclaircit, `DayNight`) ;
 ##   **Soladune** : on s'endort, le temps avance de SLEEP_HOURS *(proposé)* ;
@@ -30,8 +33,13 @@ extends RefCounted
 
 const DRINK := "boire"
 const APPLY := "appliquer"
+const COAT := "enduire"
 ## Types de préparation et façon d'en user.
-const ROUTES := {"teinture": DRINK, "extrait": DRINK, "pate": APPLY}
+const ROUTES := {"potion": DRINK, "pate": APPLY, "huile": COAT}
+const VERBS := {DRINK: "Boire", APPLY: "Appliquer", COAT: "Enduire"}
+const HEADS := {DRINK: "Je bois", APPLY: "J'applique", COAT: "J'enduis"}
+## Emplacement de l'objet qu'on enduit d'huile.
+const COAT_SLOT := "main"
 const DOSE_HOURS := 1.0
 const SLEEP_HOURS := 8.0
 const FATIGUE := ["ignias", "virelle", "amerine"]
@@ -47,6 +55,8 @@ static var _active: Dictionary = {}
 ## Charge toxique, en dixièmes de Ȼ, à l'heure `_toxic_at`.
 static var _toxic := 0
 static var _toxic_at := 0.0
+## Objet (identifiant) → {key: l'huile qui le couvre, until: heure de fin}.
+static var _coats: Dictionary = {}
 ## Relances en réserve (Maillilis).
 static var _luck := 0
 ## Augmente à chaque changement : la nuit et l'affichage s'en servent pour se relire.
@@ -55,51 +65,47 @@ static var version := 0
 
 static func reset() -> void:
 	_active.clear()
+	_coats.clear()
 	_toxic = 0
 	_toxic_at = 0.0
 	_luck = 0
 	version += 1
 
 
-## « boire », « appliquer », ou "" si `key` n'est pas une préparation dont on peut user.
+## « boire », « appliquer », « enduire », ou "" si `key` n'est pas une préparation dont on peut user.
 static func route_of(key: String) -> String:
 	if not ItemDB.has(key) or not Alchemy.is_prep(key):
 		return ""
 	return str(ROUTES.get(ItemState.base(key), ""))
 
 
-## Verbe de l'action du sac : « Boire », « Appliquer », ou "".
+## Verbe de l'action du sac : « Boire », « Appliquer », « Enduire », ou "".
 static func verb(key: String) -> String:
-	match route_of(key):
-		DRINK:
-			return "Boire"
-		APPLY:
-			return "Appliquer"
-	return ""
+	return str(VERBS.get(route_of(key), ""))
+
+
+## Heures de jeu pendant lesquelles agit une dose de `key` : une heure × la durée de sa base.
+static func dose_hours(key: String) -> float:
+	return DOSE_HOURS * int(Alchemy.base_info(Alchemy.base_of(key)).get("duration_pct", 100)) / 100.0
 
 
 static func is_poison(c: String) -> bool:
-	return str(AlchemyDB.component(c).get("usage", "")).contains("poison")
+	return str(AlchemyDB.component(c).get("usage", "")).begins_with("poison")
 
 
-## Le composant `c` agit-il par cette voie ? Par la peau, les poisons n'entrent pas *(proposé :
-## l'Epharimine, « au contact du sang », attend les plaies et les lames, C-4)*.
-static func acts(c: String, route: String) -> bool:
-	return route == DRINK or not is_poison(c)
-
-
-## Indice du plus haut seuil de `c` atteint à `tenths` dixièmes de Ȼ, ou -1 (Q38).
-static func level_of(c: String, tenths: int) -> int:
+## Indice du plus haut seuil de `c` atteint à `tenths` dixièmes de Ȼ dans la base `type` ("potion",
+## "pate", "huile"), ou -1 (Q38 ; -1 aussi quand il ne fait rien dans cette base).
+static func level_of(c: String, type: String, tenths: int) -> int:
 	var lvl := -1
-	var th: Array = AlchemyDB.component(c).get("thresholds", [])
+	var th := AlchemyDB.thresholds(c, type)
 	for i in th.size():
 		if tenths >= int(th[i]["at"]):
 			lvl = i
 	return lvl
 
 
-static func effect_text(c: String, lvl: int) -> String:
-	var th: Array = AlchemyDB.component(c).get("thresholds", [])
+static func effect_text(c: String, type: String, lvl: int) -> String:
+	var th := AlchemyDB.thresholds(c, type)
 	return str(th[lvl]["effect"]) if lvl >= 0 and lvl < th.size() else ""
 
 
@@ -114,42 +120,50 @@ static func use(inv: Inventory, key: String) -> Dictionary:
 	if inv == null or inv.count(key) <= 0:
 		res["text"] = "Je n'en ai plus."
 		return res
+	var held := ItemState.base(str(inv.equipped.get(COAT_SLOT, "")))
+	if route == COAT and held.is_empty():
+		res["text"] = "Il me faut un objet en main, à enduire."
+		return res
 	inv.remove(key, 1)
 	res["ok"] = true
 	var now := Plants.now()
+	var until := now + dose_hours(key)
 	_settle_toxic(now)
+	var type := ItemState.base(key)
 	var comps := Alchemy.components_of(key)
+	if route == COAT:
+		_coats[held] = {"key": key, "until": until}
 	var sleep := false
 	for c: String in Alchemy.sorted_ids(comps):
-		if not acts(c, route):
-			continue
 		var t := int(comps[c])
-		if is_poison(c):
-			_toxic += t
-			continue  # ne se sent pas (Q33 c)
-		var lvl := level_of(c, t)
+		if is_poison(c):  # par la peau, il n'entre pas ; bu, il ne se sent pas (Q33 c) ; sur un objet, rien ne se voit
+			_toxic += t if route == DRINK else 0
+			continue
+		var lvl := level_of(c, type, t)
 		if lvl < 0:
 			continue
-		if c == SLEEP:
+		if route == COAT:
+			pass  # l'effet est sur l'objet, pas dans le corps
+		elif c == SLEEP:
 			sleep = true
 		elif c == LUCK:
 			_luck = 1
 		else:
-			var old: Dictionary = _active.get(c, {})
+			var old: Dictionary = _active[c] if is_active(c) else {}
 			_active[c] = {"level": maxi(lvl, int(old.get("level", -1))),
-				"until": maxf(now + DOSE_HOURS, float(old.get("until", 0.0)))}
-		Alchemy.see_effect(c, lvl)
-		res["felt"].append(effect_text(c, lvl))
+				"until": maxf(until, float(old.get("until", 0.0)))}
+		Alchemy.see_effect(c, type, lvl)
+		res["felt"].append(effect_text(c, type, lvl))
 	version += 1
 	# M4-5e : une préparation qui a fait son effet est réussie ; sa recette s'écrit au grimoire.
 	res["recipe"] = not res["felt"].is_empty() and Alchemy.note_success(key, res["felt"])
-	res["head"] = "Je bois" if route == DRINK else "J'applique"
-	res["title"] = ItemDB.name_of(key)
+	res["head"] = HEADS[route]
+	res["title"] = ItemDB.name_of(key if route != COAT else held)
 	if res["felt"].is_empty():
-		res["text"] = "Je ne sens rien."
+		res["text"] = "Je ne sens rien." if route != COAT else "Rien ne se voit."
 	else:
 		var felt := " ; ".join(PackedStringArray(res["felt"]))
-		res["text"] = "Je sens : " + felt.left(1).to_lower() + felt.substr(1) + "."
+		res["text"] = ("Je sens : " if route != COAT else "L'effet : ") + felt.left(1).to_lower() + felt.substr(1) + "."
 		if res["recipe"]:
 			res["text"] += " Je note la recette dans mon grimoire."
 	if sleep:
@@ -184,6 +198,22 @@ static func toxic() -> int:
 ## L'effet de `c` agit-il encore ?
 static func is_active(c: String) -> bool:
 	return _active.has(c) and Plants.now() < float(_active[c]["until"])
+
+
+## L'huile qui couvre encore l'objet `id` : {key, left (heures)} ; {} s'il n'est pas enduit.
+static func coat_of(id: String) -> Dictionary:
+	var c: Dictionary = _coats.get(ItemState.base(id), {})
+	if c.is_empty() or Plants.now() >= float(c["until"]):
+		return {}
+	return {"key": str(c["key"]), "left": float(c["until"]) - Plants.now()}
+
+
+## Lignes de détail d'un objet enduit, pour le sac.
+static func coat_lines(id: String) -> PackedStringArray:
+	var c := coat_of(id)
+	if c.is_empty():
+		return PackedStringArray()
+	return PackedStringArray(["Enduit d'huile : encore " + format_left(c["left"]), "Dans l'huile : " + Alchemy.describe(c["key"])])
 
 
 ## Heures de jeu pendant lesquelles l'effet de `c` agit encore (0 s'il n'agit pas).
@@ -248,6 +278,10 @@ static func status_lines() -> PackedStringArray:
 		out.append("Pas léger — " + format_left(longest(FATIGUE)))
 	if has_luck():
 		out.append("Chance")
+	for id: String in _coats:
+		var c := coat_of(id)
+		if not c.is_empty():
+			out.append("%s, huile — %s" % [ItemDB.name_of(id), format_left(c["left"])])
 	var tox := toxic()
 	if tox > 0:
 		out.append("Charge toxique Ȼ " + Alchemy.format_tenths(tox))
@@ -256,7 +290,7 @@ static func status_lines() -> PackedStringArray:
 
 static func to_dict() -> Dictionary:
 	_settle_toxic(Plants.now())
-	return {"active": _active.duplicate(true), "toxic": _toxic, "toxic_at": _toxic_at, "luck": _luck}
+	return {"active": _active.duplicate(true), "coats": _coats.duplicate(true), "toxic": _toxic, "toxic_at": _toxic_at, "luck": _luck}
 
 
 ## Relit l'état écrit par `to_dict()`. Une sauvegarde plus ancienne : rien n'agit.
@@ -269,6 +303,11 @@ static func from_dict(d) -> void:
 		for c in a:
 			if AlchemyDB.has(str(c)) and a[c] is Dictionary:
 				_active[str(c)] = {"level": int(a[c].get("level", 0)), "until": float(a[c].get("until", 0.0))}
+	var co = d.get("coats", {})  # M4-12b ; absent : rien n'est enduit
+	if co is Dictionary:
+		for id in co:
+			if ItemDB.has(str(id)) and co[id] is Dictionary and ItemState.base(str(co[id].get("key", ""))) == "huile":
+				_coats[str(id)] = {"key": str(co[id]["key"]), "until": float(co[id].get("until", 0.0))}
 	_toxic = maxi(0, int(d.get("toxic", 0)))
 	_toxic_at = float(d.get("toxic_at", 0.0))
 	_luck = maxi(0, int(d.get("luck", 0)))

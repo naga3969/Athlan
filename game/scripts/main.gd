@@ -1,4 +1,4 @@
-# version 0.31.0
+# version 0.32.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -33,15 +33,15 @@ extends Node2D
 ## --books=belladone ouvre les grands livres (M4-11a, L) à cette page (sans valeur : la première) ;
 ## --learn="flore/belladone/racine;flore/belladone/racine/varbulle:1" y sait ces lignes (« :1 » : à peu près).
 ## --know-comp=varbulle,meloune : le héros connaît ces composants (M4-5a). Une préparation se donne
-## par sa clé (« --give=pate#varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
+## par sa clé (« --give=pate#saindoux:varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
 ## --kit ouvre la fenêtre de la trousse d'alchimiste (M4-5b) ; --kit-row=2 y choisit la ligne (1 = la
-## première), --kit-gesture=macerer le geste, --kit-pin=3 pose la préparation de cette ligne pour
-## Mélanger, --kit-do fait le geste (E) avant la capture. --kit-table ouvre la même fenêtre à la table
-## d'alchimiste (M4-5d), avec ses trois gestes de plus.
+## première), --kit-gesture=macerer le geste, --kit-pin=3 pose l'extrait de cette ligne pour
+## Mélanger, ou pour le mettre en base (--kit-gesture=lier, --kit-doses=2) ; --kit-do fait le geste (E) avant la capture. --kit-table ouvre la même fenêtre à la table
+## d'alchimiste (M4-5d), avec les gestes de l'atelier.
 ## --use=pate#varbulle=12 boit ou applique ces préparations (M4-5c), après --give, avant la capture :
 ## la nuit de la Varbulle, l'état du corps sous la mini-carte ; avec --notice, l'annonce de ce qu'on ressent.
-## --brew=macerer*2,reduire:airelle_baie@95:f0 (M4-5e) : fait ces gestes à la suite (à la table ; « *2 » :
-## sur deux doses) sur cet objet du sac, puis use la préparation obtenue : sa recette s'écrit au grimoire si on sent un effet.
+## --brew=macerer*2,concentrer,lier=eau_de_vie:airelle_baie@95:f0 (M4-5e) : fait ces gestes à la suite (à la table ; « *2 » :
+## sur deux doses ; « =eau » : dans cette base) sur cet objet du sac, puis use la préparation obtenue : sa recette s'écrit au grimoire si on sent un effet.
 ## Plusieurs recettes se séparent par « ; ». --journal=grimoire ouvre le grimoire.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
@@ -486,8 +486,9 @@ func _handle_capture_args(args: Dictionary) -> void:
 			var bw := brew.split(":", true, 1)
 			var cur := bw[1] if bw.size() > 1 else ""
 			for gn in bw[0].split(",", false):
-				var g := gn.get_slice("*", 0)
-				var r := AlchemyKit.perform(Inventory.hero(), g, cur, "", maxi(1, int(gn.get_slice("*", 1))) if gn.contains("*") else 1, true)
+				var g := gn.get_slice("*", 0).get_slice("=", 0)
+				var into := gn.get_slice("*", 0).get_slice("=", 1) if gn.contains("=") else ""
+				var r := AlchemyKit.perform(Inventory.hero(), g, cur, into, maxi(1, int(gn.get_slice("*", 1))) if gn.contains("*") else 1, true)
 				if not r["ok"]:
 					push_error("--brew : %s sur « %s » : %s" % [g, cur, r["why"]])
 					break
@@ -559,7 +560,7 @@ func _handle_capture_args(args: Dictionary) -> void:
 		else:
 			alchemy_screen.open()
 		if args.has("kit-pin"):
-			alchemy_screen.choose_gesture(AlchemyKit.MIX)
+			alchemy_screen.choose_gesture(str(args.get("kit-gesture", AlchemyKit.MIX)))
 			alchemy_screen.move_selection(int(args["kit-pin"]) - 1)
 			alchemy_screen.do_gesture()
 			alchemy_screen.selected = 0
@@ -568,6 +569,7 @@ func _handle_capture_args(args: Dictionary) -> void:
 		if args.has("kit-row"):
 			alchemy_screen.selected = 0
 			alchemy_screen.move_selection(int(args["kit-row"]) - 1)
+		alchemy_screen.set_doses(int(args.get("kit-doses", 1)))
 		if args.has("kit-do"):
 			alchemy_screen.do_gesture()
 		alchemy_screen.canvas.queue_redraw()

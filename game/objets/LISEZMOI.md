@@ -1,6 +1,6 @@
 # Écrire une fiche d'objet
 
-Version : 0.5.0 — 2026-12-24
+Version : 0.6.0 — 2026-12-30
 
 Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et dans chaque fichier une petite fiche par objet. Les tests vérifient chaque fichier : une faute de format fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -12,8 +12,8 @@ Un fichier `.txt` par **catégorie** (le nom du fichier est la catégorie), et d
 | `armes.txt` | Armes | (plus tard) |
 | `vetements.txt` | Vêtements | chaperon |
 | `nourriture.txt` | Nourriture | pain, fromage, truite |
-| `ingredients.txt` | Ingrédients | plantes, parties d'animaux |
-| `preparations.txt` | Préparations | pâte, teinture, extrait (M4-5a) |
+| `ingredients.txt` | Ingrédients | plantes, parties d'animaux, bases de l'alchimie |
+| `preparations.txt` | Préparations | extrait, pâte, potion, huile (M4-12) |
 | `matieres.txt` | Matières | bois, cuir, laine, minerai |
 | `objets.txt` | Objets | chandelle, corde, clé, sac à herbes |
 | `quete.txt` | Quête | ne se jette pas, ne se vend pas |
@@ -43,6 +43,7 @@ Elle tient au corps toute une journée de marche.
 | `accepte : plante` | Pour un sac seulement (`emplacement : sac`), **obligatoire** : le type d'objet qu'il prend (un seul). |
 | `contenance : 3` | Pour un sac seulement, **obligatoire** : ce qu'il contient au plus, en kg de poids réel. |
 | `composants : varbulle 1 · phillipenne 0,25` | Facultatif (M4-5a). Les composants de l'objet et leur concentration en Ȼ, recopiés du grand livre (`docs/monde/alchimie.md`), séparés par `·` ou `;`. L'identifiant est celui de `game/alchimie/composants.txt` ; un composant inconnu fait échouer les tests. La qualité de cueillette multiplie ces concentrations. |
+| `base : pate · durée 2 · force 0,8` | Facultatif (M4-12a). L'objet est une **base** d'alchimie : ce qu'il donne (`pate`, `potion` ou `huile`), ce qu'il fait à la durée (×2) et à la concentration (×0,8). |
 | `compte : 1/2` | Pour un sac seulement, **obligatoire** : la part du poids de son contenu qui compte dans la charge (Q23 : `1/2` pour un sac ordinaire, `1/3` pour un beau sac). |
 | toute autre ligne | La **description**, celle qu'on lit en examinant l'objet. **Obligatoire.** Plusieurs lignes se mettent bout à bout. |
 | `# …` | Commentaire (ignoré). |
@@ -78,7 +79,7 @@ Un objet du type accepté va tout seul dans le sac tant qu'il reste de la place,
 
 ## Les préparations
 
-Une pâte, une teinture, un extrait n'ont pas de composants dans leur fiche : chaque exemplaire porte les siens dans sa **clé de pile**, en dixièmes de Ȼ, du plus concentré au moins concentré : `pate#varbulle=9+phillipenne=2` (Varbulle Ȼ 0,9, Phillipenne Ȼ 0,2). C'est cette clé qu'on écrit dans un coffre ou un `--give` de capture. Deux préparations égales s'empilent ; un exemplaire = une dose.
+Un extrait, une pâte, une potion, une huile n'ont pas de composants dans leur fiche : chaque exemplaire porte les siens dans sa **clé de pile**, en dixièmes de Ȼ, du plus concentré au moins concentré, après sa base : `pate#saindoux:varbulle=9+phillipenne=2` (Varbulle Ȼ 0,9, Phillipenne Ȼ 0,2, dans du saindoux) ; un extrait n'a pas de base : `extrait#varbulle=9`. C'est cette clé qu'on écrit dans un coffre ou un `--give` de capture. Deux préparations égales s'empilent ; un exemplaire = une dose.
 
 ## Pas encore lu
 

@@ -124,3 +124,78 @@ valeur : 2 piastres
 types : plante
 composants : virelle 0,5
 Une poignée de petites baies rouges, acides, cueillies sur un arbrisseau des sous-bois de montagne. Les chasseurs disent qu'elles font repartir les jambes.
+
+# Bases (M4-12a, alchimie-trois-phases.md § 3) : une dose de base lie une dose d'extrait.
+# La graisse de mouton et le beurre de coco viennent d'Antoine ; les autres, les prix et les textes sont proposés.
+
+== saindoux
+nom : Saindoux
+poids : 0,05
+valeur : 2 piastres
+types : base
+base : pate · durée 1 · force 1
+Une noix de graisse de porc fondue, blanche et ferme. La base la plus simple pour une pâte.
+
+== graisse_mouton
+nom : Graisse de mouton
+poids : 0,05
+valeur : 4 piastres
+types : base
+base : pate · durée 2 · force 0,8
+Une graisse jaune et tenace, qui sent la bergerie. La pâte tient deux fois plus longtemps, mais agit un peu moins fort.
+
+== beurre_coco
+nom : Beurre de coco
+poids : 0,05
+valeur : 1 denier
+types : base
+base : pate · durée 0,5 · force 1,3
+Une graisse blanche et parfumée venue de très loin. La peau la boit aussitôt : la pâte agit plus fort, deux fois moins longtemps.
+
+== eau
+nom : Eau
+poids : 0,05
+valeur : aucune
+types : base
+base : potion · durée 1 · force 1
+Une fiole d'eau claire tirée au puits. La base la plus simple pour une potion.
+
+== vin
+nom : Vin
+poids : 0,05
+valeur : 3 piastres
+types : base
+base : potion · durée 2 · force 0,8
+Un petit rouge des vallées, un peu âpre. La potion dure deux fois plus longtemps, mais agit un peu moins fort.
+
+== eau_de_vie
+nom : Eau-de-vie
+poids : 0,05
+valeur : 8 piastres
+types : base
+base : potion · durée 0,5 · force 1,3
+Une eau-de-vie de gentiane qui brûle la gorge. La potion agit plus fort, deux fois moins longtemps.
+
+== huile_lin
+nom : Huile de lin
+poids : 0,05
+valeur : 4 piastres
+types : base
+base : huile · durée 1 · force 1
+Une huile dorée qui sèche lentement. Le forgeron en frotte ses lames contre la rouille.
+
+== huile_poix
+nom : Huile de poix
+poids : 0,05
+valeur : 4 piastres
+types : base
+base : huile · durée 2 · force 0,8
+Une huile noire et collante, tirée de la résine. Elle tient deux fois plus longtemps sur l'objet, mais agit un peu moins fort.
+
+== huile_noix
+nom : Huile de noix
+poids : 0,05
+valeur : 8 piastres
+types : base
+base : huile · durée 0,5 · force 1,3
+Une huile fine et légère des moulins des vallées. Elle agit plus fort, deux fois moins longtemps.
