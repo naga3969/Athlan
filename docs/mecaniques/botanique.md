@@ -1,6 +1,6 @@
 # Botanique et cueillette *(validée, C-7a)*
 
-Version : 0.5.0 — 2026-12-17
+Version : 0.6.0 — 2026-12-30
 
 Première fiche de métier de C-7a : celle dont dépendent l'alchimie (les plantes en sont les ingrédients) et une part de la cuisine. Validée par la fusion de la PR #44 (2026-12-11) ; les réponses d'Antoine à Q31 y sont appliquées (2026-12-12). Les chiffres restent des réglages de départ.
 
@@ -45,7 +45,7 @@ Le botaniste **apprend à voir** : la même lisière n'offre au débutant que «
 - **On connaît une espèce une fois pour toutes** (Q31 a : « au global ») : reconnue une fois, elle porte son nom partout, sur toutes les cartes, et tous les exemplaires « inconnus » déjà dans le sac prennent leur nom. La connaissance vient **par paliers** : d'abord on **reconnaît** la plante (botaniste), **ensuite** on connaît ses **composants** (alchimiste, `docs/mecaniques/alchimiste.md` § 4).
 - **Reconnaître consomme l'ingrédient** (Q31 a) : on examine un exemplaire cueilli (on le froisse, le coupe, le goûte) ; réussie ou non, la tentative l'use. On ne peut donc pas identifier sur pied, ni sans l'avoir cueillie.
 - On l'**identifie** de quatre façons : un **jet de Botanique** sur un exemplaire cueilli, qu'il use (compétence + Intelligence − difficulté de la plante, règle de C-1 ; « Examiner » dans le sac) ; un **livre** (herbier imprimé, flore de Geberg) ; un **PNJ** qui l'enseigne (l'herboriste de Hauss, une vieille de Crest-Ogel) ; ou à force d'en cueillir (la difficulté baisse d'un point toutes les cinq cueillettes).
-- Ce qu'on sait s'écrit dans **l'herbier**, un onglet du carnet (à côté du journal des quêtes, touche J) : dessin, nom, milieu, saison, parties utiles, usages connus. Comme le carnet des quêtes, il est **à la première personne** (Q26) : « Trouvée au bord du lac, sous les aulnes. Le fruit est un poison : vingt suffisent à tuer un homme, m'a dit la servante. »
+- *(Depuis M4-11a, l'herbier est le **grand livre de la flore et de la faune**, touche L : `grands-livres.md`, qui note aussi les composants de chaque partie.)* Ce qu'on sait s'écrit dans **l'herbier**, un onglet du carnet (à côté du journal des quêtes, touche J) : dessin, nom, milieu, saison, parties utiles, usages connus. Comme le carnet des quêtes, il est **à la première personne** (Q26) : « Trouvée au bord du lac, sous les aulnes. Le fruit est un poison : vingt suffisent à tuer un homme, m'a dit la servante. »
 - L'herbier note les **usages** (cicatrisant, poison), pas les **composants** : connaître la Meloune et la mesurer en Ȼ, c'est le travail de l'alchimiste (fiche suivante de C-7a). Le botaniste sait *où* et *comment* ; l'alchimiste sait *ce qu'il y a dedans*.
 - C'est la récompense de l'exploration (pilier 2) : une page nouvelle pour chaque plante trouvée, un compte « 9 plantes sur 14 de Geberg » *(proposé)*.
 - **En jeu (M4-2)** *(proposé, D-061)* : chaque espèce a un **aspect** court (« clochettes blanches ») qui sert d'invite et de nom provisoire ; « à force d'en cueillir » : quand la difficulté, qui baisse d'un point toutes les cinq cueillettes, passe sous −2, on reconnaît la plante en la cueillant ; l'**arnica** et le **millepertuis** du paquetage sont connus dès le départ.

@@ -1,4 +1,4 @@
-# version 0.3.0
+# version 0.4.0
 class_name Alchemy
 extends RefCounted
 ## Composants et préparations (M4-5a, `docs/mecaniques/alchimiste.md` § 1 et § 4, D-066).
@@ -14,6 +14,9 @@ extends RefCounted
 ##   aucun : le héros est un pur débutant (Antoine, Q41) ; travailler les ingrédients (gestes,
 ##   M4-5b), l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
 ##   Dans le sac, un composant connu s'écrit en clair, les autres en « ? ».
+## - **À peu près, puis exact** (M4-11a, Q51) : la concentration ne se lit en chiffres (« Varbulle
+##   Ȼ 0,9 ») que si l'analyse l'a mesurée dans cette partie de cette plante ; sinon, « Varbulle,
+##   beaucoup ». Une préparation suit les plantes dont elle vient (`precision`).
 ## - Les **effets ressentis** (M4-5c) : pour chaque composant, le plus haut seuil dont on a senti
 ##   l'effet en usant d'une préparation (`Body`) ; le grimoire (M4-5e) les lit, seuil par seuil.
 ## - Le **grimoire** (M4-5e, fiche § 4, D-077) : chaque préparation faite garde sa **recette**, l'arbre
@@ -312,14 +315,50 @@ static func format_tenths(t: int) -> String:
 	return "%d,%d" % [t / 10, t % 10]
 
 
-## « Varbulle Ȼ 1 · ? » : les composants connus en clair avec leur concentration, les autres en « ? ».
-static func describe(comps: Dictionary) -> String:
+## Une concentration en mots, quand on ne l'a pas mesurée *(proposé)* : « une trace », « un peu »,
+## « pas mal », « beaucoup », « énormément ». `t` en dixièmes de Ȼ.
+static func about(t: int) -> String:
+	if t <= 2:
+		return "une trace"
+	if t <= 4:
+		return "un peu"
+	if t <= 8:
+		return "pas mal"
+	return "beaucoup" if t < 20 else "énormément"
+
+
+## Ce qu'on sait de la concentration de `comp` dans `key` : 0 (rien), `Books.ABOUT` ou `Books.EXACT`.
+## `node` : la recette de ce qu'on s'apprête à faire (aperçu d'un geste). Une préparation dont on
+## ignore la recette (achetée, trouvée) ne se connaît qu'à peu près *(proposé)*.
+static func precision(key: String, comp: String, node := {}) -> int:
+	if not is_known(comp):
+		return 0
+	if not is_prep(key):
+		var line := FloraBook.component_line(key, comp)
+		return Books.state_of(line) if not line.is_empty() else Books.ABOUT
+	var state := Books.EXACT
+	var found := false
+	for item: String in node_leaves(node if not node.is_empty() else origin(key)):
+		if FloraBook.raw_components(item).has(comp):
+			found = true
+			state = mini(state, Books.state_of(FloraBook.component_line(item, comp)))
+	if not found:
+		return Books.ABOUT
+	return state if not node.is_empty() else maxi(state, Books.ABOUT)
+
+
+## « Varbulle Ȼ 1 · Meloune, un peu · ? » : ce que contient `key`, selon ce qu'on en sait.
+static func describe(key: String, node := {}) -> String:
+	var comps := components_of(key)
 	var parts: PackedStringArray = []
 	for c: String in sorted_ids(comps):
-		if is_known(c):
-			parts.append("%s Ȼ %s" % [AlchemyDB.name_of(c), format_tenths(int(comps[c]))])
-		else:
-			parts.append("?")
+		match precision(key, c, node):
+			Books.EXACT:
+				parts.append("%s Ȼ %s" % [AlchemyDB.name_of(c), format_tenths(int(comps[c]))])
+			Books.ABOUT:
+				parts.append("%s, %s" % [AlchemyDB.name_of(c), about(int(comps[c]))])
+			_:
+				parts.append("?")
 	return " · ".join(parts)
 
 
@@ -329,7 +368,7 @@ static func short_label(key: String) -> String:
 	if not is_prep(key):
 		return ""
 	var comps := components_of(key)
-	return "vide" if comps.is_empty() else describe(comps)
+	return "vide" if comps.is_empty() else describe(key)
 
 
 ## Ligne de détail : « Composants : Varbulle Ȼ 1 · ? ». Rien pour une plante qu'on n'a pas encore
@@ -343,7 +382,7 @@ static func detail_lines(key: String) -> PackedStringArray:
 		if is_prep(key):
 			out.append("Composants : aucun")
 		return out
-	out.append("Composants : " + describe(comps))
+	out.append("Composants : " + describe(key))
 	return out
 
 

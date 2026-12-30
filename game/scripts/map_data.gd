@@ -1,4 +1,4 @@
-# version 0.21.0
+# version 0.22.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -376,6 +376,19 @@ func _check_contents() -> void:
 
 
 ## Un repère doit tomber sur une case où le héros peut se tenir.
+## Nom du lieu où se trouve la case `c` : le repère le plus proche, "" si la carte n'en a pas. Les
+## grands livres disent ainsi où pousse une plante (M4-11a).
+func place_name(c: Vector2i) -> String:
+	var best := ""
+	var best_d := INF
+	for l in landmarks:
+		var d := Vector2(l["cell"] - c).length()
+		if d < best_d:
+			best = l["name"]
+			best_d = d
+	return best
+
+
 func _check_landmarks() -> void:
 	for l in landmarks:
 		var c: Vector2i = l["cell"]

@@ -1,6 +1,6 @@
 # Mécaniques
 
-Version : 0.38.0 — 2026-12-30
+Version : 0.39.0 — 2026-12-30
 
 État : **en place** (dans `main`), **validée** (Antoine d'accord, pas encore codée), **proposée** (attend Antoine), **idée** (brute, issue de l'INBOX).
 
@@ -34,6 +34,7 @@ Version : 0.38.0 — 2026-12-30
 | Alchimie : user d'une préparation | dans le sac, **E Boire** (teinture, extrait) ou **E Appliquer** (pâte), une dose ; le sac se ferme, ce qu'on ressent s'annonce (texte du seuil, trois lignes) ; pour chaque composant, le plus haut seuil atteint (Q38), rien en dessous ; par la peau, les poisons n'entrent pas *(proposé)* ; une heure par dose (validé, Q47) ; **Varbulle** : la nuit s'éclaircit ; **Soladune** : on dort 8 h ; **Ignias, Virelle, Amérine** : pas léger (×1,15) ; **Maillilis** : une relance du prochain jet raté (examiner, apprendre en travaillant) ; **charge toxique** : poisons bus, Ȼ 1 de moins par heure, sans effet avant C-4 ; état du corps sous la mini-carte, avec le **temps restant** de chaque effet (« Yeux de nuit — 48 min », M4-5f) ; effets ressentis gardés pour le grimoire ; sauvegardé ; l'**airelle** (Virelle) dans le pré de la gorge (D-073, D-080) | `scripts/body.gd`, `scripts/inventory_screen.gd`, `scripts/day_night.gd`, `scripts/clock_hud.gd` | `test_user_preparation.gd` |
 | Alchimie : la table d'alchimiste | **table d'alchimiste** dans la cuisine de l'Aberu, contre le mur de devant (lettre `O`), prêtée par l'aubergiste *(proposé)* ; **E Travailler** ouvre la fenêtre de la trousse titrée « Table d'alchimiste », sans besoin de la trousse, avec trois gestes de plus : **réduire** (deux doses de teinture ou d'extrait → une, ×2 puis 10 % de perte à 30, 1 h par dose obtenue), **distiller** (teinture ou extrait → extrait du seul plus concentré, ×0,6 à 30, le reste au résidu ; rien à égalité ; 2 h par dose), **analyser** (partie déjà reconnue → l'exemplaire est usé, jet sous 30 + 30 − 10 × difficulté, entre 10 et 95 sur 100 ; une réussite fait connaître le plus concentré des composants qu'on ignore, avec sa concentration ; 1 h ; rien d'usé s'il n'y a rien à apprendre) ; braises du réchaud allumées jour et nuit (D-074) | `scripts/alchemy_kit.gd`, `scripts/alchemy_screen.gd`, `scripts/interaction.gd`, `maps/auberge_salle.txt` | `test_table_alchimiste.gd` |
 | Alchimie : le grimoire | chaque geste note la **recette** de ce qu'il donne (l'arbre des gestes depuis les plantes cueillies) ; une préparation dont on use et dont on **sent un effet** est réussie *(en attendant le livre de recettes, où le joueur choisira, Q49)* : sa recette s'écrit au grimoire ; onglet **Grimoire** du carnet (J) : composants connus (élément, usage, comment je l'ai appris, où je le trouve, effets par seuil, « ? » pour ceux pas encore sentis), préparations réussies (gestes dans l'ordre, ce qu'elles font) ; à la table, ligne **Refaire** : E refait tous les gestes d'un coup avec les plantes du sac (la première pile qui en a assez), rien n'est pris s'il en manque ; sauvegardé ; option de capture `--brew` (D-077) | `scripts/alchemy.gd`, `scripts/alchemy_kit.gd`, `scripts/alchemy_screen.gd`, `scripts/quest_journal.gd`, `scripts/body.gd` | `test_grimoire.gd` |
+| Grands livres : la flore | touche **L** (`BooksScreen`), temps arrêté ; livre **Flore et faune**, une page par plante, rangée par chapitre : **aperçue** (« Clochettes pourpres ? ») dès que la plante a été devant soi, **ouverte** quand on la reconnaît ; lignes : nom, milieu, notes, lieux de cueillette (repère de carte le plus proche), parties prises et leur outil, **composants par partie** ; un composant connu se lit **à peu près** en travaillant la partie (« Varbulle, beaucoup »), **exactement** à l'analyse (« Varbulle Ȼ 1 ») ; le sac, la table et le grimoire suivent la même règle ; « 5 pages ouvertes sur 10 » ; l'herbier a quitté le carnet ; sauvegarde (une partie d'avant garde plantes, parties et sources, à peu près) ; un livre se déclare (`Book`) | `scripts/book.gd`, `books.gd`, `flora_book.gd`, `books_screen.gd` | `test_livres.gd` |
 
 ## Validées
 
@@ -55,8 +56,8 @@ Les fiches de métier sont longues : chacune a son fichier (D-056).
 
 | Métier | Fiche | État |
 |---|---|---|
-| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place en partie** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître et herbier (M4-2) ; qualité, fraîcheur et séchoir à herbes (M4-3, PR claude/m4-qualite-fraicheur) ; à venir : plantes rares (M4-4) |
-| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | **validée** (fusion de la PR #45 ; réponses à Q33 et seuils du tableau des composants le 2026-12-17 ; Q38 le 2026-12-18 : le plus haut seuil remplace, les éléments attendent) ; M4-5a et M4-5b codées, M4-5c à M4-5e à coder ; ingrédients et composants : `docs/monde/alchimie.md` |
+| Botaniste (cueillette, herbier) | `docs/mecaniques/botanique.md` | **validée** (PR #44 fusionnée le 2026-12-11) ; **en place** : plantes au sol, cueillir, outil, repousse (M4-1) ; reconnaître (M4-2 ; l'herbier est devenu un grand livre, M4-11a) ; qualité, fraîcheur et séchoir à herbes (M4-3) ; plantes rares (M4-4) |
+| Alchimiste (gestes, concentration, grimoire) | `docs/mecaniques/alchimiste.md` | **validée** (fusion de la PR #45 ; réponses à Q33 et seuils du tableau des composants le 2026-12-17 ; Q38 le 2026-12-18 : le plus haut seuil remplace, les éléments attendent) ; M4-5a à M4-5f codées ; **refonte en trois phases** *proposée* : `docs/mecaniques/alchimie-trois-phases.md` (Q52, M4-12) ; ingrédients et composants : `docs/monde/alchimie.md` |
 | Pêcheur (lancer, flotteur et leurre, ferrer, ramener, poissons de Geberg) | `docs/mecaniques/peche.md` | **validée** (PR #66 fusionnée le 2026-12-30 ; Q50 : l'équipement et l'adresse d'abord, la compétence sert à fabriquer) ; à coder en M4-6 |
 | Cuisinier, chasseur, forgeron, mineur, bûcheron… | — | à rédiger (C-7a) |
 
@@ -206,7 +207,7 @@ Questions : Q26 (voix du journal, abandon), Q27 (repères précis ou zones).
 
 ### Les grands livres (C-9)
 
-Fiche : `docs/mecaniques/grands-livres.md`, *proposée* (2026-12-30, Q51) ; la fusion la valide et débloque M4-11. Chaque élément du monde a une fiche de caractéristiques, découverte ligne par ligne et notée dans un livre : alchimie, flore et faune, faune aquatique, recettes ; barre de progression, recherche. L'herbier et le grimoire du carnet y déménagent.
+Fiche : `docs/mecaniques/grands-livres.md`, **validée** (2026-12-30, Q51) ; le livre de la flore est en place (M4-11a). Chaque élément du monde a une fiche de caractéristiques, découverte ligne par ligne et notée dans un livre : alchimie, flore et faune, faune aquatique, recettes ; barre de progression, recherche. L'herbier et le grimoire du carnet y déménagent.
 
 ## Idées
 

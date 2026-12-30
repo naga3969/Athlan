@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name AlchemyScreen
 extends CanvasLayer
 ## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072). Elle
@@ -354,6 +354,8 @@ func do_gesture(all := false) -> void:
 	var said := "J'obtiens : %s." % ", ".join(made) if not made.is_empty() else "Il ne reste rien de bon."
 	if not str(res.get("learnt", "")).is_empty():
 		said += " J'y reconnais : %s." % AlchemyDB.name_of(res["learnt"])  # Q41 : apprendre en travaillant
+	if not (res["noted"] as Array).is_empty():  # M4-11a : ce qu'on connaissait et qu'on retrouve ici
+		said += " J'y retrouve : %s." % ", ".join(PackedStringArray(res["noted"].map(AlchemyDB.name_of)))
 	_say("%s (%s)" % [said, AlchemyKit.format_hours(float(res["hours"]))])
 	_fill_rows()
 	if res["out"].size() > 0:
@@ -639,7 +641,7 @@ func _draw_result(ci: CanvasItem) -> void:
 		y += 3
 	if gesture_id() == AlchemyKit.ANALYZE:
 		var lines: PackedStringArray = [
-			"J'y cherche un composant que j'ignore encore.",
+			"J'y cherche un composant que je n'ai pas encore mesuré.",
 			"Chance : %d sur 100" % int(res["chance"]),  # la police n'a pas de « % »
 			"L'exemplaire sera perdu, réussi ou non.",
 		]
@@ -648,10 +650,10 @@ func _draw_result(ci: CanvasItem) -> void:
 				UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("accent" if k == 1 else "text"))
 				y += lh
 			y += 3
-	for out: Dictionary in res["out"]:
+	for oi: int in res["out"].size():
+		var out: Dictionary = res["out"][oi]
 		var key: String = out["key"]
-		var comps := Alchemy.components_of(key)
-		if comps.is_empty():
+		if Alchemy.components_of(key).is_empty():
 			continue
 		var tex := ItemDB.icon(key)
 		if tex:
@@ -659,7 +661,7 @@ func _draw_result(ci: CanvasItem) -> void:
 		var title := ItemDB.name_of(key) + (" ×%d" % int(out["n"]) if int(out["n"]) > 1 else "")
 		UiStyle.draw_text(ci, Vector2(o.x + 20, y + 4 + asc - 1), title, UiStyle.color("accent"))
 		y += ROW_H
-		for l in UiStyle.wrap(Alchemy.describe(comps), w):
+		for l in UiStyle.wrap(Alchemy.describe(key, _out_node(oi)), w):
 			UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("text"))
 			y += lh
 		y += 4
@@ -672,6 +674,14 @@ func _draw_result(ci: CanvasItem) -> void:
 	for l in UiStyle.wrap(use + ", ".join(parts), w):
 		UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("dim"))
 		y += lh
+
+
+## Recette de la `k`-ième préparation montrée à droite : elle dit ce qu'on saura de sa concentration.
+func _out_node(k: int) -> Dictionary:
+	if redo_mode():
+		return Alchemy.recipes()[selected_recipe()]["node"]
+	var ab := operands()
+	return AlchemyKit.out_node(gesture_id(), ab[0], ab[1], k)
 
 
 func _draw_footer(ci: CanvasItem) -> void:

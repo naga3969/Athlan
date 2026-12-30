@@ -1,8 +1,8 @@
-# Les grands livres *(fiche proposée, C-9)*
+# Les grands livres (C-9, validée par la fusion de la PR #67 et les réponses à Q51 le 2026-12-30)
 
-Version : 0.1.0 — 2026-12-30
+Version : 0.2.0 — 2026-12-30
 
-Une façon unique de découvrir le monde et de s'en souvenir : tout élément du monde (plante, composant, poisson…) a une **fiche de caractéristiques**, qui se remplit ligne par ligne dans un **grand livre**. La fusion de la PR qui apporte cette fiche la valide et débloque M4-11. Ce qui n'est pas cité d'Antoine est *(proposé)*, chiffres compris.
+Une façon unique de découvrir le monde et de s'en souvenir : tout élément du monde (plante, composant, poisson…) a une **fiche de caractéristiques**, qui se remplit ligne par ligne dans un **grand livre**. Antoine l'a validée (« en phase avec ce que tu as fait pour les grands livres », INBOX ; Q51 : touche **L**, des livres qui ne sont **pas des objets** et ne se perdent pas, le chiffre exact à l'**analyse** seulement). Les chiffres restent des réglages de départ. **En jeu** : le livre de la flore et de la faune (M4-11a).
 
 **Ce qu'Antoine a demandé** (INBOX du 2026-12-30, réponse à Q49) :
 - des **« grands livres »** : des grimoires **que le joueur a**, et qui se remplissent au fur et à mesure qu'il découvre des éléments du monde ;
@@ -15,7 +15,7 @@ Une façon unique de découvrir le monde et de s'en souvenir : tout élément du
 - chaque livre a sa **barre de progression** ;
 - « par la suite », un **livre de recettes** : les recettes **que le joueur veut sauvegarder**, pour les refaire vite s'il a les ingrédients ou les composants dans son inventaire.
 
-Ce qui existe déjà et que les livres absorbent : l'**herbier** (M4-2) et le **grimoire** (M4-5e), deux onglets du carnet (J). Rien de ce que le joueur y a appris ne se perd.
+Ce que les livres absorbent : l'**herbier** (M4-2, fait en M4-11a) et le **grimoire** (M4-5e), deux onglets du carnet (J). Rien de ce que le joueur y a appris ne se perd.
 
 ## L'idée en une phrase
 
@@ -46,7 +46,7 @@ Un livre n'est pas une encyclopédie qu'on débloque : c'est **ce que le héros 
 | Un usage par ligne : **potion**, **pâte**, **huile** | pâte : agit ; potion : agit ; huile : ? | en l'essayant de cette façon |
 | Où je le trouve | racine de belladone Ȼ 1 | se remplit tout seul depuis le livre de la flore et de la faune |
 
-- L'**huile** est une base nouvelle : la fiche alchimiste laisse macérer dans « eau, vin ou huile », mais le jeu n'a que la teinture. La ligne attend cette préparation (§ 7) ; elle ne compte pas dans la barre avant.
+- Ces trois lignes viennent de la refonte de l'alchimie (`alchimie-trois-phases.md` § 4, *proposée*) : le livre d'alchimie attend M4-12b.
 
 ### Le grand livre de la flore et de la faune (une page par ingrédient)
 | Ligne | Exemple (belladone) | On l'apprend |
@@ -60,7 +60,7 @@ Un livre n'est pas une encyclopédie qu'on débloque : c'est **ce que le héros 
 | Notes du héros | « Haute comme un homme… » | en la reconnaissant |
 
 - Les **champignons**, les **roches** et les **produits d'animaux** y ont aussi leurs pages : c'est le livre de *tout ce qui sert d'ingrédient*. Ses chapitres : Flore, Champignons, Roches, Faune (ceux de `docs/monde/alchimie.md`).
-- **Un changement par rapport à aujourd'hui** : le grimoire montre d'un coup toutes les sources d'un composant connu, avec leur concentration exacte. Ici, chaque source se gagne, partie par partie : c'est le « graduellement » d'Antoine. Le sac suit la même règle.
+- **Un changement** (en jeu depuis M4-11a) : le grimoire montrait d'un coup toutes les sources d'un composant connu, avec leur concentration exacte. Ici, chaque source se gagne, partie par partie : c'est le « graduellement » d'Antoine. Le sac suit la même règle.
 
 ### Le grand livre de la faune aquatique (une page par poisson)
 | Ligne | Exemple (perche) | On l'apprend |
@@ -136,7 +136,7 @@ Tout nouvel élément arrive avec sa liste de lignes, et tout nouveau livre est 
 
 ## 7. Hors champ pour cette fiche
 
-- La **durée** d'une préparation selon ce qu'on y met (Antoine, Q47) et l'**huile** comme base : `alchimiste.md` § 3, à concevoir avec les réactions.
+- La **durée** d'une préparation selon sa base, et l'**huile** : `alchimie-trois-phases.md`.
 - La vente ou le vol d'un livre, les livres faux : commerce (C-3), réputation (C-2).
 
 ## Ce que M4 en tirerait (M4-11)

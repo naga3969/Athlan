@@ -1,22 +1,19 @@
 # Questions ouvertes
 
-Version : 0.39.0 — 2026-12-30
+Version : 0.40.0 — 2026-12-30
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q51 — Les grands livres (`docs/mecaniques/grands-livres.md`)
-J'ai mis ta demande en fiche. Quatre points où ton avis change le code de M4-11 :
-- **Où ils s'ouvrent** : une touche à eux (**L**), et le carnet (J) ne garde que les quêtes (j'ai pris ça) ? Ou des onglets du carnet, comme l'herbier et le grimoire aujourd'hui ?
-Leur propre touche L
-- **Des objets ou pas** : « des grimoires que le joueur a » : toujours avec soi, sans poids, impossibles à perdre (j'ai pris ça) ? Ou de vrais objets du sac, qu'on achète vides et qu'on peut se faire voler ?
-Non ce ne sont pas des objet le joueur ne peux pas les perdre.
-- **La concentration** : en travaillant une plante, on apprend « de la Varbulle, **beaucoup** » ; le chiffre exact (Ȼ 1) demande l'**analyse** à la table (j'ai pris ça). Aujourd'hui le chiffre s'affiche dès que le composant est connu : ce sera donc plus lent. D'accord ?
-oui
-- **La barre** ne compte que ce qu'on peut **vraiment** apprendre dans le jeu tel qu'il est (13 composants sur 46 aujourd'hui) ; elle peut donc redescendre quand j'ajoute des plantes. Ou tu préfères le total du grand livre, quitte à ce qu'elle reste longtemps basse ?
-oui 
-*Bloque : M4-11 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
+### Q52 — L'alchimie en trois phases (`docs/mecaniques/alchimie-trois-phases.md`)
+Ta refonte est en fiche, avec mon avis en tête. Cinq points où ta réponse change ce que je coderai (M4-12) :
+- **Concentrer** : ta liste ne l'a pas, je propose de le garder (2 doses → 1, deux fois plus fort) : sans lui, l'Alcyne (seuil Ȼ 2,3) ne soignerait jamais. D'accord ?
+- **Les deux noms** : **calciner** pour détruire le composant le plus fort, **conjoindre** (la conjonction) pour en fusionner deux. Ça te va ?
+- **Les bases** : « ce qui dure plus longtemps agit moins fort » (graisse de mouton : deux fois plus long, un peu plus faible ; beurre de coco : deux fois plus court, plus fort). Et trois bases par type pour commencer ?
+- **Une conjonction impossible** : il ne se passe rien et on garde son extrait (j'ai pris ça) ? Ou l'extrait est perdu ?
+- **Les effets par base** (§ 4) : 46 composants × 3 ; ceux que j'ai inventés ont une étoile. Corrige ceux qui ne te plaisent pas, directement dans la fiche ou ici ; le reste vaut validé à la fusion.
+*Bloque : M4-12, et le livre d'alchimie (M4-11b) qui en dépend. Pas la barre et la recherche (M4-11c), ni la pêche (M4-6).*
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
@@ -35,6 +32,10 @@ En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q51 — Les grands livres
+Réponse (dans QUESTIONS.md, 2026-12-30) : où ils s'ouvrent : « leur propre touche L » ; des objets ? « non, ce ne sont pas des objets, le joueur ne peut pas les perdre » ; la concentration exacte à l'analyse seulement : « oui » ; la barre : « oui ». Et dans l'INBOX : « en phase avec ce que tu as fait pour les grands livres ».
+→ `docs/mecaniques/grands-livres.md` 0.2.0, **validée** ; M4-11a codée. Pour la barre, la question offrait deux choix : je lis « oui » comme le premier (elle ne compte que ce qu'on peut apprendre dans le jeu tel qu'il est) ; à corriger avant M4-11c si c'était l'autre.
 
 ### Q50 — La fiche pêcheur
 Réponse (dans QUESTIONS.md, 2026-12-30) : le leurre qui touche le fond : « on perd le leurre » ; les appâts : « le joueur a le choix avec les deux, et il peut aussi y avoir les leurres, qui ne sont pas consommables » ; voir le poisson (l'ombre) : « très bien » ; la compétence : « non, le niveau de pêche ne doit pas trop jouer pour le coup, c'est l'équipement, l'adresse du joueur qui compte ; peut-être le niveau de pêcheur peut être pour la fabrication de leurres et la préparation d'appâts » ; les espèces : « très bien pour un début, à compléter bien sûr quand on fera d'autres endroits ».

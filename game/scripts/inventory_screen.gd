@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.8.1
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -340,7 +340,7 @@ func _may_open() -> bool:
 		var inter = main.get("interaction")
 		if inter != null and is_instance_valid(inter) and inter.showing != null:
 			return false
-		for k in ["container_screen", "alchemy_screen"]:
+		for k in ["container_screen", "alchemy_screen", "books_screen"]:
 			var cs = main.get(k)
 			if cs != null and is_instance_valid(cs) and cs.is_open:
 				return false
