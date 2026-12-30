@@ -1,11 +1,12 @@
-# version 0.3.0
+# version 0.3.1
 class_name ClockHud
 extends CanvasLayer
 ## Horloge affichée en jeu (M2-1) : « Jour 3 — 14 h », petite, en haut à droite (DA § Interface).
 ## Calque à part : la nuit ne l'assombrit pas. Le texte ne change qu'une fois par heure de jeu.
 ## Police pixel générée par assetgen (M2-2), avec un pixel d'ombre dessous (UiStyle).
 ## M4-5c : sous la mini-carte, l'état du corps (`Body.status_lines` : yeux de nuit, pas léger,
-## chance, charge toxique), une ligne par effet, rien quand rien n'agit.
+## chance, charge toxique), une ligne par effet, rien quand rien n'agit. M4-5f : avec le temps
+## restant, à la minute de jeu (une par seconde réelle).
 
 const MARGIN := 6
 ## Haut de l'état du corps : sous la mini-carte (MiniMap.FRAME_TOP + FRAME_SIZE.y).

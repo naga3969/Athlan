@@ -1,8 +1,8 @@
-# Pêche *(proposée, C-7a)*
+# Pêche (C-7a, validée par la fusion de la PR #66 ; réponse à Q50 le 2026-12-30)
 
-Version : 0.1.0 — 2026-12-30
+Version : 0.2.0 — 2026-12-30
 
-Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle reprend la mécanique décrite par Antoine (INBOX du 2026-12-05) et propose ce qu'il m'a laissé inventer : les espèces, leur rareté, les réglages. **Rien n'est codé avant la fusion** de la PR qui l'apporte ; la fusion la valide et débloque M4-6. Tout ce qui n'est pas cité d'Antoine est *(proposé)* ; les chiffres sont des réglages de départ, modifiables en une ligne.
+Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle reprend la mécanique décrite par Antoine (INBOX du 2026-12-05) et propose ce qu'il m'a laissé inventer : les espèces, leur rareté, les réglages. La fusion de la PR #66 l'a validée et débloque M4-6 ; les réponses d'Antoine à Q50 y sont appliquées. Tout ce qui n'est pas cité d'Antoine est *(proposé)* ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
 **Ce qu'Antoine a demandé** (INBOX du 2026-12-05, `MECANIQUES.md` § Idées « Pêche ») :
 - près de l'eau, canne équipée, **deux pêches** : **au flotteur** et **au leurre** ;
@@ -11,6 +11,13 @@ Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle rep
 - au leurre : on **ramène par appuis sur Espace**, plus ils sont rapprochés, plus on ramène vite ; **si le leurre touche le fond, il casse** ; une **résistance** signale une touche ;
 - puis **ferrer** (au moins **3 appuis rapides**) et **ramener** par appuis **sans casser la ligne**, en orientant la canne à gauche ou à droite (flèches ou ZQSD) **à l'opposé du poisson** pour le fatiguer sans trop de tension ;
 - les poissons diffèrent selon la **technique**, **rivière ou lac**, **jour ou nuit**, **pluie ou soleil**, la **région** ; **pêcheur** : « poissons selon le lieu, l'heure, le temps qu'il fait, l'appât ».
+
+**Ce qu'Antoine a tranché** (Q50, 2026-12-30) :
+- le leurre qui touche le fond : **on perd le leurre**, pas la ligne ;
+- au flotteur, le joueur **a le choix** : avec ou sans appât ; les **leurres ne se consomment pas** ;
+- l'**ombre** du poisson pendant le combat : oui ;
+- le niveau de pêche **ne doit pas trop jouer** : c'est **l'équipement et l'adresse du joueur** qui comptent ; la compétence peut servir à **fabriquer des leurres et préparer des appâts** ;
+- les espèces : très bien pour un début, à compléter avec les autres lieux.
 
 Ce qui existe déjà en jeu : la **canne à pêche** (objet tenu en main, « une ligne de crin et un flotteur de liège peint »), la **truite** (nourriture, « à manger dans la journée »), le **grand lac** à l'ouest de l'Aberu avec son **ponton**, sa **barque** et la **cabane du pêcheur** (dont le coffre contient trois truites), le **torrent** qui descend de la gorge au nord, le **casier à poissons** prévu par la fiche inventaire (Q20). Au grand livre : la **truite de verre** des torrents (écailles : Baremis Ȼ 0,5, `docs/monde/alchimie.md`), à pêcher en M4-6.
 
@@ -28,9 +35,9 @@ La pêche est un **geste d'adresse** court et lisible (lancer, attendre ou ramen
 ## 2. Le matériel
 
 - **La canne** se tient **en main** (comme prévu par la fiche inventaire : c'est l'outil qui a sa mécanique). Canne en main, au bord de l'eau, regard vers l'eau : l'invite dit « Espace Lancer ». La canne porte **un bout de ligne** à la fois :
-  - **le flotteur** (liège, fourni avec la canne, ne se perd que si la ligne casse) **et un appât** ;
-  - **le leurre** (une cuillère de cuivre, objet `leurre`) : pas d'appât, mais il **se perd** s'il touche le fond (Antoine) ou si la ligne casse.
-  On change de bout dans le sac : E **Monter** sur un leurre ou sur un appât (l'appât remonte le flotteur). La canne de départ est montée au flotteur, sans appât : « Il me faut un appât ».
+  - **le flotteur** (liège, fourni avec la canne, ne se perd que si la ligne casse), **avec ou sans appât** (Q50) : à l'hameçon nu, ça mord aussi, mais trois fois moins souvent, et surtout du petit poisson *(proposé)* ;
+  - **le leurre** (une cuillère de cuivre, objet `leurre`) : pas d'appât, et il **ressert** autant qu'on veut (Q50) ; il **se perd** seulement s'il touche le fond (Antoine) ou si la ligne casse.
+  On change de bout dans le sac : E **Monter** sur un leurre ou sur un appât (l'appât remonte le flotteur). La canne de départ est montée au flotteur, sans appât : on peut pêcher tout de suite.
 - **Les appâts** (un par lancer réussi ; un appât **mordu sans être ferré est perdu**, un lancer sans touche le garde) :
   | Appât | D'où il vient | Ce qu'il attire |
   |---|---|---|
@@ -40,6 +47,13 @@ La pêche est un **geste d'adresse** court et lisible (lancer, attendre ou ramen
   | **vif** (un petit poisson vivant) | un **vairon** pris au flotteur | les carnassiers (brochet, lotte, omble) |
   Les appâts sont des objets (étiquette `appat`) ; le ver et la sauterelle se gâtent en un jour, la mie ne se gâte pas *(simplification)*.
 - **La ligne** : quand elle casse, on perd le bout (flotteur et appât, ou leurre) et on la renoue en une minute de jeu, si l'on a du **crin** (une mèche de crin fait cinq nœuds ; le pêcheur et le palefrenier en ont). Sans crin, la canne ne lance plus.
+- **C'est l'équipement qui fait les marges** (Q50), pas la compétence *(proposé, les chiffres)* :
+  | Pièce | Ordinaire | Meilleure | Ce qu'elle change |
+  |---|---|---|---|
+  | **canne** | noisetier (au départ) | frêne, puis canne d'artisan | portée du lancer (8, 10, 12 cases) et tension supportée |
+  | **ligne** | crin simple | crin tressé | la zone rouge recule d'un quart ; il en faut une pour un brochet |
+  | **flotteur** | liège | plume | la touche se lit mieux : 0,8 s, puis 1 s |
+  | **leurre** | cuillère de cuivre | cuillère d'argent, mouche | les espèces attirées |
 - Le **casier à poissons** (sac spécialisé, Q20) allège les poissons et double leur fraîcheur.
 
 ## 3. Le geste
@@ -59,7 +73,7 @@ Tout se joue à **Espace** et aux **flèches gauche/droite** (ou Q et D en AZERT
 
 ### 3.3 Au leurre : ramener
 - Une fois le leurre à l'eau, il **coule** tant qu'on ne ramène pas (une case de profondeur toutes les **1,5 s**). Chaque appui sur **Espace** le ramène d'un bout et le **remonte** ; **plus les appuis sont rapprochés, plus il va vite** (Antoine) et plus il nage haut.
-- Une petite **jauge de profondeur** à côté de la ligne montre où nage le leurre par rapport au fond (calculé, § 1). S'il **touche le fond**, il **s'accroche et casse** (Antoine) : leurre perdu *(voir Q50 : on perd le leurre seul, ou aussi la ligne ?)*.
+- Une petite **jauge de profondeur** à côté de la ligne montre où nage le leurre par rapport au fond (calculé, § 1). S'il **touche le fond**, il **s'accroche et casse** (Antoine) : on perd **le leurre seul** (Q50) ; la ligne reste.
 - **La touche** : une **résistance** (Antoine) : la canne plie d'un coup, la ligne se tend, la manette vibre si l'on en a une. Fenêtre **0,6 s**.
 - Les poissons de fond (lotte, omble) se prennent au leurre **qui frôle le fond** : c'est le risque à prendre.
 
@@ -90,22 +104,24 @@ Geberg : lacs froids et clairs, torrents purs (`docs/monde/regions.md`). Les esp
 | **Lotte** | lac, au fond | flotteur (ver, vif) | **nuit** seulement | peu commune | 0,5 – 2 | lourd, lent | 14 piastres |
 | **Brochet** | lac, roseaux | leurre, vif | jour, crépuscule | rare | 1 – 6 | fort, longues rues | 1 denier 8 piastres |
 | **Truite de verre** | torrent, eaux les plus pures (le haut de la gorge) | leurre seulement, petit et vif | toute l'année, mieux au printemps (canon) ; jour | **rare** (canon) | 0,1 – 0,3 | très vif | 1 liard ; **écailles** : Baremis Ȼ 0,5 (canon) |
-| **Le vieux brochet** *(inventé)* | grand lac, roseaux de la rive ouest | leurre ou vif | crépuscule | **unique** | 12 | très fort : il casse la ligne d'un débutant | 2 liards, et une histoire : les pêcheurs le racontent depuis vingt ans |
+| **Le vieux brochet** *(inventé)* | grand lac, roseaux de la rive ouest | leurre ou vif | crépuscule | **unique** | 12 | très fort : il casse une ligne ordinaire | 2 liards, et une histoire : les pêcheurs le racontent depuis vingt ans |
 
 - **Rareté** et **chance** : à chaque touche, le jeu tire l'espèce parmi celles qui conviennent à l'eau, à l'heure, à la technique et à l'appât, avec des poids : très commun 40, commun 25, peu commun 10, rare 3. Un mauvais appât ne rend pas une espèce impossible, il la rend dix fois plus rare (on peut prendre une truite à la mie, par chance).
 - **Le temps qu'il fait** (« pluie ou soleil », Antoine) : le jeu **n'a pas encore de météo** (MECANIQUES.md, M2 : « hors champ ») ; la colonne « Quand » garde la place : par **temps couvert ou de pluie**, la truite et le brochet mordent aussi en plein jour, et les touches viennent plus vite. Codé avec la météo, pas avant.
 - **Les saisons** : comme pour les plantes, le jeu est toujours à la fin du printemps (`botanique.md` § 1) ; la truite de verre y est donc « au mieux ».
 - **La région** : ces espèces sont celles de Geberg. Les autres duchés auront les leurs (les côtes d'Ulten, `duches.md` : pêche en mer), avec la fiche de la région.
-- **Le vieux brochet** : une seule touche possible par soirée, et seulement si la compétence Pêche atteint 50 *(sinon, une rue au bout de la ligne et elle casse : on sait qu'il est là)*. Pris, il ne revient pas (sauvegardé) ; il peut ouvrir une petite quête chez le pêcheur.
+- **Le vieux brochet** : une seule touche possible par soirée, et seulement avec une **ligne de crin tressé** *(sinon, une rue au bout de la ligne et elle casse : on sait qu'il est là)*. Pris, il ne revient pas (sauvegardé) ; il peut ouvrir une petite quête chez le pêcheur.
 - **Composants** : les poissons sont des ingrédients d'**eau** (`alchimie.md`, règle pour inventer) ; seule la truite de verre en a au grand livre. Je n'en invente pas ici : à faire dans une séance d'invention (piste W) si l'alchimie en a besoin.
 
 ## 5. La compétence Pêche
 
-Même règle que les autres (C-1 : jet de 1 à 100 sous compétence + caractéristique − 10 × difficulté ; en attendant C-1, Pêche vaut **30** et les caractéristiques 0, comme pour la botanique). La pêche est d'abord **l'adresse du joueur** ; la compétence **élargit les marges**, elle ne joue pas à sa place :
-- **Pêche + Dextérité** : la **fenêtre de touche** (0,8 s au flotteur, 0,6 au leurre, +0,1 s par 10 points au-dessus de 30) et la **tension supportée** (la zone rouge recule) ;
-- **Pêche + Perception** : les **fausses touches** se distinguent mieux (le frémissement est plus marqué) et l'**ombre** du poisson se voit avant la touche *(proposé : à partir de 50)* ;
-- **la taille** : chaque prise tire sa taille dans la fourchette de l'espèce ; la compétence la pousse vers le haut (Pêche 30 : moyenne ; 80 : souvent dans le dernier tiers). La **qualité** d'un poisson (cinq paliers, comme les plantes) se lit sur sa taille : un brochet de 5 kg est « beau ».
-- **Apprendre en pêchant** : chaque prise donne une **chance d'apprendre** (comme les gestes de l'alchimiste, Q41, Q46), plus grande pour une espèce nouvelle ou plus difficile ; le **pêcheur** de la cabane peut aussi enseigner (§ 7).
+Même règle que les autres (C-1 : jet de 1 à 100 sous compétence + caractéristique − 10 × difficulté ; en attendant C-1, Pêche vaut **30** et les caractéristiques 0, comme pour la botanique). Antoine (Q50) : le niveau de pêche ne doit pas trop jouer ; ce sont **l'équipement et l'adresse du joueur** qui comptent. La compétence ne change donc **ni la fenêtre de touche, ni la tension, ni la taille des prises** : un débutant habile et bien équipé pêche comme un maître. Elle sert à **préparer** *(proposé, le détail)* :
+- **Fabriquer des leurres** (Pêche + **Dextérité**) : une cuillère dans un bout de cuivre, une mouche avec du crin et une plume ; la compétence ouvre les modèles plus difficiles et décide de la qualité, donc de l'attrait.
+- **Préparer des appâts** (Pêche + **Intelligence**) : une pâte de mie et de miel, un ver gardé frais plus longtemps, un appât fait pour une espèce.
+- **Monter une ligne** : tresser le crin.
+- **La taille** d'une prise se tire dans la fourchette de l'espèce, sans la compétence ; un meilleur leurre la pousse un peu. La **qualité** d'un poisson (cinq paliers, comme les plantes) se lit sur sa taille : un brochet de 5 kg est « beau ».
+- **L'ombre** du poisson se voit **pendant le combat**, pour tout le monde ; avant la touche, on ne voit rien : on lit l'eau *(proposé : je la réservais à une haute compétence, qui ne joue plus)*.
+- **Apprendre** : en fabriquant, et auprès du **pêcheur** de la cabane (§ 7). Ce qu'on sait des poissons s'écrit au **grand livre de la faune aquatique** (`grands-livres.md` § 2, *proposé*).
 
 ## 6. Le poisson pris
 
@@ -135,8 +151,8 @@ Son nom et son caractère attendent la partie « vie » (Q18) : « le pêcheur �
 ## Ce que M4 en tirerait (pour le découpage de M4-6)
 
 Dans l'ordre, chaque étape avec son test :
-1. **M4-6a Lancer et flotteur** : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; espèces simples (vairon, perche, gardon) ; ver de terre à la houlette ; capture d'une prise.
+1. **M4-6a Lancer et flotteur** : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; espèces simples (vairon, perche, gardon) ; hameçon nu ou ver de terre à la houlette ; capture d'une prise.
 2. **M4-6b Ramener** : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit).
 3. **M4-6c Le leurre** : profondeur calculée, leurre qui coule et casse au fond, cadence des appuis ; omble, brochet, truite de verre (écailles).
-4. **M4-6d Le pêcheur** : PNJ, emploi du temps, dialogue (leçons, conseils, vente des leurres et du crin, achat du poisson) ; le vieux brochet.
+4. **M4-6d Le pêcheur** : PNJ, meilleures cannes et lignes, fabriquer leurres et appâts, emploi du temps, dialogue (leçons, conseils, vente des leurres et du crin, achat du poisson) ; le vieux brochet.
 Dessins : canne en main (lancer, ramener), flotteur, leurre, ronds dans l'eau, ombre du poisson, jauges ; icônes de neuf poissons, du leurre, des appâts et du crin ; le pêcheur.

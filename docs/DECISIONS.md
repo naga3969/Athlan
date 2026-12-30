@@ -1,8 +1,24 @@
 # Journal des décisions
 
-Version : 0.61.0 — 2026-12-30
+Version : 0.62.0 — 2026-12-30
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-080 — Réponses à Q47, Q48, Q50 : le temps restant à la minute, la pêche se joue à l'équipement (M4-5f, 2026-12-30)
+- **Temps restant** (Q47) : à la suite de l'effet, en minutes de jeu (« Yeux de nuit — 48 min »). Une minute de jeu passe en une seconde : le compte à rebours se lit donc comme des secondes réelles. Pas de barre : deux barres sous la mini-carte prendraient plus de place que les mots. Trois composants lèvent la fatigue : une seule ligne, le plus long des trois.
+- **Seuls les effets qui jouent** y sont écrits. Un effet seulement ressenti (l'Alcyne qui soigne, sans santé en jeu) n'y paraît pas : afficher le temps restant d'un effet qui ne fait rien tromperait. Il y entrera avec son système (C-4).
+- **La base qui change la durée** (Q47) : une idée d'Antoine à concevoir (C-10), pas codée ; elle touche les bases, l'huile et les réactions.
+- **Pêche** (Q50) : la compétence n'élargit plus aucune marge, contrairement à D-078 ; ce rôle passe à l'équipement (canne, ligne, flotteur, leurre). Elle sert à fabriquer leurres et appâts, comme Antoine le suggère. Le vieux brochet demande une ligne de crin tressé au lieu d'une compétence de 50. Hameçon nu permis, trois fois moins de touches *(proposé)*.
+- **Remis en cause si** le compte à rebours distrait en jouant (une barre, ou les dix dernières minutes seulement).
+
+## D-079 — Les grands livres : livre, page, ligne ; la barre ne compte que ce qui peut s'apprendre (C-9, 2026-12-30)
+- **Pourquoi maintenant** : aucune PR en attente ; Antoine vient de demander les grands livres (INBOX) et y renvoie depuis Q49. Une mécanique nouvelle passe par une fiche avant le code (CLAUDE.md § 3) : la PR porte la fiche, et code seulement ce que Q47 demande clairement (D-080).
+- **Une seule forme pour tout** : livre → pages → lignes. Antoine veut « prévoir la place » pour d'autres éléments et d'autres livres : un livre se déclare, un seul écran les dessine tous. L'herbier et le grimoire, deux pages écrites à la main dans `quest_journal.gd` (781 lignes), y déménagent au lieu d'être suivis d'une troisième et d'une quatrième.
+- **Une page par élément** : la truite de verre est un poisson et un ingrédient ; deux pages diraient deux fois la même chose et compteraient double.
+- **La barre** compte les lignes qu'on peut apprendre dans le jeu tel qu'il est : 13 composants sur 46 ont aujourd'hui une plante en jeu ; sur 46, elle plafonnerait et laisserait croire qu'on a raté quelque chose.
+- **À peu près, puis exact** : la fiche alchimiste disait déjà qu'on apprend « de la Varbulle, beaucoup » en travaillant ; M4-5e montre pourtant le chiffre exact dès que le composant est connu. La fiche revient à la règle écrite, ce qui redonne son prix à l'analyse. → Q51.
+- **Avant la pêche** : M4-11a donne l'écran où s'écriront les poissons ; faire M4-6 d'abord obligerait à le faire deux fois. M4-6 est débloquée et peut passer devant si la fiche des livres attend.
+- **Remis en cause si** Antoine préfère des livres-objets, ou des onglets du carnet (Q51).
 
 ## D-078 — La fiche pêcheur : l'adresse du joueur d'abord, la compétence élargit les marges ; dix poissons de Geberg (C-7a, 2026-12-30)
 - **Pourquoi maintenant** : deux PR attendent une relecture (#64 O-4, #65 M4-5e, sans commentaire) : la limite est atteinte, donc une tâche indépendante. La piste W n'a rien de dû (W-10 attend les notes d'Antoine ; W-15 vient après M5 ou dix séances après W-11, il y en a eu trois). La fiche pêcheur ne touche à aucun fichier de code ni à aucune fiche que changent #64 et #65, et c'est elle qui bloque M4-6 (le JOURNAL du 29 la proposait).
@@ -13,9 +29,6 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Les espèces sont des poissons vrais des lacs alpins** (vairon, perche, gardon, truite, féra, omble, lotte, brochet), plus la truite de verre du grand livre ; une seule invention, le vieux brochet, unique, pour récompenser l'exploration et donner une histoire au pêcheur. Pas de composants inventés pour les poissons : ce serait une séance d'invention (W).
 - **Météo et saisons absentes du jeu** : la fiche leur garde une colonne, sans les coder.
 - **Remis en cause si** Antoine veut une pêche plus simple (sans appâts, ou sans profondeur), d'autres espèces, ou que la compétence décide davantage (Q50).
-Version : 0.61.0 — 2026-12-29
-
-Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
 ## D-077 — Le grimoire : une recette est l'arbre des gestes, une préparation réussie est celle qui fait son effet, Refaire est une ligne de la table (M4-5e, 2026-12-29)
 - **Pourquoi maintenant** : une seule PR attend une relecture (#64, O-4, sans commentaire) ; M4-5e est la dernière étape non faite de M4-5 et n'en dépend pas. D-076 est pris par #64.

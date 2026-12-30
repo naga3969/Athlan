@@ -1,43 +1,18 @@
 # Questions ouvertes
 
-Version : 0.38.0 — 2026-12-30
+Version : 0.39.0 — 2026-12-30
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q50 — La fiche pêcheur (`docs/mecaniques/peche.md`)
-J'ai repris ta mécanique telle que tu l'as décrite le 5 décembre et proposé le reste. Cinq points où ton avis change le code de M4-6 :
-- **Le leurre qui touche le fond** « casse » : on perd **le leurre seul** (j'ai pris ça : on le rachète au pêcheur), ou **la ligne** aussi (il faut la renouer avec du crin) ?
-on perd le leurre
-- **Les appâts** : ver (à la houlette), mie de pain, sauterelle, vif. Ça te va, ou tu préfères une pêche au flotteur **sans appât** pour commencer (plus simple, moins de choses à porter) ?
-Le joueur a le choix avec les deux et il peux aussi y avoir les leurre qui ne sont pas consomable. 
-- **Voir le poisson** : j'ai mis une **ombre** dans l'eau pendant le combat (pour savoir de quel côté orienter la canne), et avant la touche seulement si la compétence est haute. Ou tu veux deviner son côté **à la ligne seule** ?
-Tres bien
-- **La compétence** élargit les marges (fenêtre de touche, tension, taille des prises) mais ne fait pas le geste : c'est surtout ton adresse qui compte. D'accord, ou tu veux qu'elle pèse plus (par exemple, qu'un débutant décroche souvent) ?
-Non le niveau de peche ne doit pas trop jouer pour le coup c'est l'equipement/ l'adresse du joueur qui compte. peux-etre le niveau de pecheur peut etre pour la fabrication de leurre et préparation d'appat. 
-- **Les espèces** (§ 4) : vairon, perche, gardon, truite, féra, omble chevalier, lotte (la nuit), brochet, truite de verre, et **le vieux brochet** du grand lac, unique, que racontent les pêcheurs. À garder, à changer, à compléter ?
-*Bloque : M4-6 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
-Tres bien pour un debut a completer bien sur quand ont feras d'autre endroit. 
-
-### Q49 — Le grimoire : quand une préparation est-elle « réussie » ?
-La fiche dit que le grimoire garde les **préparations réussies**, qu'on refait d'un clic à la table. J'ai choisi (M4-5e) : une préparation est réussie quand on en **use** et qu'on **sent un effet** ; sa recette (tous les gestes depuis les plantes) s'écrit alors au grimoire. Une pâte de belladone appliquée, qui fait voir la nuit, s'écrit ; une teinture trop faible, qui ne fait rien, non. Un poison, qui ne se sent pas, ne s'écrit jamais.
-- Ça te va ? Ou toute préparation faite devrait s'écrire (au risque de noyer le grimoire sous les étapes intermédiaires) ? Ou c'est toi qui choisis, en jeu, de noter une recette (« Noter au grimoire » dans le sac) ?
-*Bloque : rien (une ligne dans `Body.use`).*
-Alors je vais te détailler ca dans l'inbox mais je veux bien un livre d'alchimie avec les composant a quoi il servent leur taux de concentration si il y en a plussieur leur utilisation (potion/ pate / huile). sachant que chacun de c'est element est a decouvrire graduellement meme pour un seul composant. Puis par la suite on auras un livre de recette avec le recette que le joueur veux sauvgarder pour les refaire rapidement si il a les ingredient ou composant dans son inventaire. 
-
-### Q48 — La table d'alchimiste : la chance d'analyser
-L'analyse (M4-5d) **use** l'exemplaire, réussie ou non. Avec la règle de la fiche (Alchimie 30 − 10 × difficulté), presque tous les composants (difficulté 3) auraient **0 %** de chance : j'ai ajouté **+30 pour les instruments** de la table, entre 10 et 95 : **60 sur 100** pour la Meloune, **30** pour la Varbulle et la plupart des autres, **10** pour le Lumel et l'Indurnette. Réduire et distiller, eux, **réussissent toujours** (pas de fiole brûlée pour l'instant).
-- Ça te va ? Ou une analyse plus sûre (par exemple 80 pour la plupart, puisqu'elle coûte l'ingrédient) ?
-- J'ai mis la table **contre le mur de devant**, à la place de la caisse, et non contre la cheminée comme le disait la fiche : la cuisine fait 4 × 4 cases, et devant la cheminée elle aurait pris la place de la servante. D'accord ?
-*Bloque : rien (deux nombres dans `AlchemyKit`, une lettre dans la carte).*
-oui tres bien apres cela va aussi dependre du niveau d'alchimie du joueur. 
-
-### Q47 — Combien de temps dure une préparation ?
-La fiche dit **une heure de jeu par dose** (et le tableau, pour la Virelle : « pendant une heure »). Codé ainsi en M4-5c. Mais une heure de jeu passe en **une minute** réelle : la pâte de belladone fait voir la nuit une minute, la Virelle allège le pas une minute.
-- On garde (c'est voulu : il faut doser et reprendre) ? Ou on compte plus long, par exemple **une heure par Ȼ** (une pâte de Varbulle Ȼ 1,5 : une heure et demie), ou **toute la nuit** pour la Varbulle ?
-*Bloque : rien (un nombre dans `Body`).*
-De base on met une heure (avec un affichage de l'etat en cours et du temps restant) il y auras de modification du temps de la potion grace a des composant (ou notament j'avais pensé que le temps pouvais être rallongé ou concentré en fonction dans quoi on melange la potion ou quelle est la basse de notre pate) 
+### Q51 — Les grands livres (`docs/mecaniques/grands-livres.md`)
+J'ai mis ta demande en fiche. Quatre points où ton avis change le code de M4-11 :
+- **Où ils s'ouvrent** : une touche à eux (**L**), et le carnet (J) ne garde que les quêtes (j'ai pris ça) ? Ou des onglets du carnet, comme l'herbier et le grimoire aujourd'hui ?
+- **Des objets ou pas** : « des grimoires que le joueur a » : toujours avec soi, sans poids, impossibles à perdre (j'ai pris ça) ? Ou de vrais objets du sac, qu'on achète vides et qu'on peut se faire voler ?
+- **La concentration** : en travaillant une plante, on apprend « de la Varbulle, **beaucoup** » ; le chiffre exact (Ȼ 1) demande l'**analyse** à la table (j'ai pris ça). Aujourd'hui le chiffre s'affiche dès que le composant est connu : ce sera donc plus lent. D'accord ?
+- **La barre** ne compte que ce qu'on peut **vraiment** apprendre dans le jeu tel qu'il est (13 composants sur 46 aujourd'hui) ; elle peut donc redescendre quand j'ajoute des plantes. Ou tu préfères le total du grand livre, quitte à ce qu'elle reste longtemps basse ?
+*Bloque : M4-11 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
@@ -56,6 +31,22 @@ En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q50 — La fiche pêcheur
+Réponse (dans QUESTIONS.md, 2026-12-30) : le leurre qui touche le fond : « on perd le leurre » ; les appâts : « le joueur a le choix avec les deux, et il peut aussi y avoir les leurres, qui ne sont pas consommables » ; voir le poisson (l'ombre) : « très bien » ; la compétence : « non, le niveau de pêche ne doit pas trop jouer pour le coup, c'est l'équipement, l'adresse du joueur qui compte ; peut-être le niveau de pêcheur peut être pour la fabrication de leurres et la préparation d'appâts » ; les espèces : « très bien pour un début, à compléter bien sûr quand on fera d'autres endroits ».
+→ `docs/mecaniques/peche.md` 0.2.0, **validée** (§ 2 : au flotteur avec ou sans appât, leurre réutilisable, l'équipement qui fait les marges ; § 3.3 : on perd le leurre seul ; § 5 : la compétence sert à fabriquer) ; D-080. M4-6 est débloquée.
+
+### Q49 — Le grimoire : quand une préparation est-elle « réussie » ?
+Réponse (dans QUESTIONS.md, 2026-12-30) : « je vais te détailler ça dans l'inbox, mais je veux bien un livre d'alchimie avec les composants, à quoi ils servent, leur taux de concentration s'il y en a plusieurs, leur utilisation (potion / pâte / huile), sachant que chacun de ces éléments est à découvrir graduellement, même pour un seul composant. Puis par la suite on aura un livre de recettes avec les recettes que le joueur veut sauvegarder, pour les refaire rapidement s'il a les ingrédients ou composants dans son inventaire. »
+→ `docs/mecaniques/grands-livres.md` (§ 2 : le livre d'alchimie, le livre de recettes) ; `ROADMAP.md` M4-11. L'écriture automatique de M4-5e reste jusqu'au livre de recettes (M4-11d), où c'est le joueur qui choisit.
+
+### Q48 — La table d'alchimiste : la chance d'analyser
+Réponse (dans QUESTIONS.md, 2026-12-30) : « oui, très bien ; après, cela va aussi dépendre du niveau d'alchimie du joueur ».
+→ validé, chances et place de la table : `docs/mecaniques/alchimiste.md` 0.8.0 (§ 2, § 4). La formule compte déjà la compétence Alchimie (30 pour tous en attendant C-1).
+
+### Q47 — Combien de temps dure une préparation ?
+Réponse (dans QUESTIONS.md, 2026-12-30) : « de base on met une heure (avec un affichage de l'état en cours et du temps restant) ; il y aura des modifications du temps de la potion grâce à des composants (ou notamment, j'avais pensé que le temps pouvait être rallongé ou concentré en fonction de dans quoi on mélange la potion, ou quelle est la base de notre pâte) ».
+→ une heure validée ; **temps restant** affiché sous la mini-carte (M4-5f, `game/scripts/body.gd`) ; la base qui change la durée : `docs/mecaniques/alchimiste.md` 0.8.0 § 3, `ROADMAP.md` C-10.
 
 ### Q46 — Apprendre en travaillant : la chance est trop basse
 Réponse (dans QUESTIONS.md, 2026-12-24) : « c'est les pourcentages de réussite ou d'apprentissage ? Cela me paraît bien pour l'apprentissage mais bas pour de la réussite, ça fait beaucoup de perte de composant, non ? »

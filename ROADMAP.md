@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.65.0 — 2026-12-29
+Version : 0.66.0 — 2026-12-30
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -249,10 +249,22 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 
     *Fait (PR claude/m4-grimoire) : chaque geste note la recette de ce qu'il donne (l'arbre des gestes depuis les plantes cueillies, `Alchemy.note_origin`) ; une préparation dont on use et dont on **sent un effet** est **réussie** *(proposé, Q49)* : sa recette s'écrit au grimoire (« Je note la recette dans mon grimoire ») ; onglet **Grimoire** du carnet (J) : composants connus (élément, usage, comment je l'ai appris, où je le trouve au grand livre, effets par seuil, « ? » pour ceux pas encore sentis), puis les préparations réussies (gestes dans l'ordre, ce qu'elles font), « 3 composants sur 46 » ; à la table, une ligne **Refaire** : la liste montre les recettes, E refait tous les gestes d'un coup avec les plantes du sac (rien n'est pris s'il en manque), le temps de tous les gestes passe ; seuils ressentis gardés un par un ; sauvegarde (les anciennes gardent leur plus haut seuil) ; option de capture `--brew` ; 6 tests (237) ; D-077 ; Q49. Reste pour plus tard : le livre et le maître qui apprennent composants et effets (`Alchemy.learn` est prêt) ; les réactions découvertes (Q38) ; refaire plusieurs doses d'un coup.*
     *Fin : tests (une préparation réussie s'inscrit, Refaire rejoue les gestes) ; capture de l'onglet.*
-- [ ] M4-6 **Pêche** (après la fusion de la fiche pêcheur, `docs/mecaniques/peche.md`, et Q50) : lancer chargé, ferrer, ramener, espèces du lac et du torrent ; en quatre étapes (fiche § « Ce que M4 en tirerait ») : M4-6a lancer et flotteur, M4-6b ramener, M4-6c le leurre, M4-6d le pêcheur.
+  - [x] M4-5f **Le temps qui reste** (Q47) : sous la mini-carte, chaque effet en cours dit combien de temps il agit encore.
+    *Fin : tests (temps restant, nouvelle dose, deux remèdes à la fatigue, la planche suit l'horloge et disparaît) ; captures.*
+    *Fait (PR claude/m4-grands-livres) : `Body.remaining`, « Yeux de nuit — 48 min », « Pas léger — 1 h » ; la chance et la charge toxique, sans durée, gardent leur ligne ; 2 tests (239 au total) ; D-080. À vérifier par Antoine : le compte à rebours, qui perd une minute de jeu par seconde.*
+- [ ] M4-6 **Pêche** (fiche `docs/mecaniques/peche.md`, **validée**, Q50 ; à faire de préférence après M4-11a, qui donne l'écran du livre des poissons) : lancer chargé, ferrer, ramener, espèces du lac et du torrent ; en quatre étapes (fiche § « Ce que M4 en tirerait ») : M4-6a lancer et flotteur, M4-6b ramener, M4-6c le leurre, M4-6d le pêcheur.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
 - [ ] M4-9 **Vendre** : un acheteur pour les plantes et les préparations (l'aubergiste, un herboriste de passage *(proposé)*), à prix simples en attendant le commerce (C-3).
+- [ ] M4-11 **Les grands livres** (après la fusion de la fiche `docs/mecaniques/grands-livres.md`, et Q51 ; à faire avant M4-6) : quatre étapes.
+  - [ ] M4-11a **Le cadre et la flore** : livres, pages, lignes, sauvegarde ; écran (L) avec le livre de la flore et de la faune ; l'herbier y déménage ; composants par partie, à peu près puis exacts.
+    *Fin : tests (une ligne s'apprend une fois et se sauvegarde ; une ancienne sauvegarde garde plantes et composants ; toute ligne comptée peut s'apprendre) ; captures d'une page aperçue, d'une page ouverte en partie.*
+  - [ ] M4-11b **L'alchimie** : le livre d'alchimie remplace les composants du grimoire ; usage par potion ou pâte ; renvois d'un livre à l'autre.
+    *Fin : tests (chaque caractéristique d'un composant se découvre à part ; un renvoi ouvre la bonne page) ; captures.*
+  - [ ] M4-11c **Barre et recherche** : barre par livre, recherche dans ce qu'on sait, annonce des lignes apprises.
+    *Fin : tests (la barre, la recherche sans accents, rien de trouvé qu'on ne sache) ; captures.*
+  - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
+    *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
 - [ ] M4-10 **Passe de DA de M4** (D-029) : plantes, invites, herbier relus contre `DA.md`.
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
@@ -279,6 +291,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *Alchimie (INBOX du 2026-12-07) : ingrédients (plantes du botaniste, parties d'animaux du chasseur) à un ou plusieurs composants, dont les effets dépendent de la concentration ; extraire, concentrer, combiner (`MECANIQUES.md` § Idées). La fiche alchimiste suit la fiche botaniste. Exemples d'ingrédients et de composants : `notes/alchemie` (W-6).*
   *Ressources au sol (Q24) : une plante, un champignon, une carcasse à dépecer ont leur propre dessin dans le monde, à l'échelle du décor (pas l'icône d'inventaire, qui reste pour les objets posés ou jetés).*
   *Pêche (INBOX du 2026-12-05) : la mécanique d'Antoine (lancer chargé, flotteur ou leurre, ferrer, fatiguer le poisson en tirant à l'opposé) est notée dans `MECANIQUES.md` § Idées ; la fiche pêcheur proposera les espèces et leur rareté (technique, eau, heure, temps, région).*
+- [x] C-9 **Les grands livres** (INBOX du 2026-12-30, Q49).
+  *Fait (PR claude/m4-grands-livres) : fiche proposée, `docs/mecaniques/grands-livres.md` (livre, page, ligne ; fiches de caractéristiques des composants, des ingrédients et des poissons ; livre de recettes ; barre qui ne compte que ce qu'on peut apprendre ; recherche ; touche L) ; découpage M4-11 ; D-079 ; Q51. La fusion la valide.*
+- [ ] C-10 **Ce qui change la durée d'une préparation** (Q47) : la base (eau, vin, huile ; base d'une pâte) et certains composants, qui rallongent ou concentrent l'effet ; avec les réactions (`alchimiste.md` § 7). Après M4-11.
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse). *Après C-6 et C-7 (demande d'Antoine, INBOX du 2026-12-07).*
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
