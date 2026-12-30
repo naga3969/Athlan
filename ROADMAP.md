@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.67.0 — 2026-12-30
+Version : 0.68.0 — 2026-12-30
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -19,7 +19,7 @@ Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au
 | **Phase II — Une région** (le duché de Geberg) | | |
 | **M7 — Crest-Ogel et la première histoire** | Le village complet (place, artisans, chapelle), ses habitants et leurs secrets ; une première grande histoire à plusieurs points d'entrée, avec des choix à conséquences (C-5) | — |
 | **M8 — Geberg d'un seul tenant** | Plusieurs zones reliées sans écran de transition (D-003), lacs, alpages, col, panoramas qui récompensent l'exploration ; une ville | — |
-| **M9 — Le camp et les compagnons** | Le camp, hub du jeu, qui grandit selon l'importance qu'on lui donne ; compagnons qui y restent (C-8) | — |
+| **M9 — Le camp et les compagnons** | Le camp, hub du jeu et « maison » du joueur : un lieu qui dure, qu'il agrandit et améliore avec des objets et des personnes, et qu'il déplace à un certain coût (INBOX du 2026-12-30) ; un set d'alchimie s'il l'a acheté ; le campement de route, où l'on sort ses ustensiles ; compagnons qui y restent (C-8) | — |
 | **M10 — Posséder** | Acheter une maison, un atelier, un commerce ; produire et vendre, employés, à la *La Guilde 2* (C-7) | — |
 | **Phase III — L'Empire** | | |
 | **M11 — Voyager** | Un deuxième duché aux mœurs différentes (W-2), le voyage entre les deux, routes commerciales et leurs dangers | — |
@@ -260,19 +260,22 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [x] M4-11a **Le cadre et la flore** : livres, pages, lignes, sauvegarde ; écran (L) avec le livre de la flore et de la faune ; l'herbier y déménage ; composants par partie, à peu près puis exacts.
     *Fin : tests (une ligne s'apprend une fois et se sauvegarde ; une ancienne sauvegarde garde plantes et composants ; toute ligne comptée peut s'apprendre) ; captures d'une page aperçue, d'une page ouverte en partie.*
     *Fait (PR claude/m4-livre-flore) : `Book` (un livre se déclare), `Books` (lignes sues, sauvegardées), `FloraBook`, `BooksScreen` (L) ; pages aperçues et ouvertes ; lieux, parties, composants par partie, à peu près puis exacts ; le sac, la table et le grimoire suivent ; l'analyse mesure aussi un composant connu ; l'herbier quitte le carnet ; conversion des anciennes sauvegardes ; `--books`, `--learn` en capture ; 6 tests ; D-082. Reste pour plus tard : la saison ; roches et produits d'animaux (avec leurs métiers) ; dire comment chaque ligne a été apprise (gardé dans `Books.how`, pas encore montré).*
-  - [ ] M4-11b **L'alchimie** (après M4-12b, qui donne les effets par base) : le livre d'alchimie remplace les composants du grimoire ; usage par potion, pâte ou huile ; renvois d'un livre à l'autre.
+  - [ ] M4-11b **L'alchimie** (débloqué : M4-12b a donné les effets par base) : le livre d'alchimie remplace les composants du grimoire ; usage par potion, pâte ou huile ; renvois d'un livre à l'autre.
     *Fin : tests (chaque caractéristique d'un composant se découvre à part ; un renvoi ouvre la bonne page) ; captures.*
   - [ ] M4-11c **Barre et recherche** : barre par livre, recherche dans ce qu'on sait, annonce des lignes apprises.
     *Fin : tests (la barre, la recherche sans accents, rien de trouvé qu'on ne sache) ; captures.*
   - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
     *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
-- [ ] M4-12 **L'alchimie en trois phases** (après la fusion de la fiche `docs/mecaniques/alchimie-trois-phases.md`, et Q52) : quatre étapes.
-  - [ ] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
+- [ ] M4-12 **L'alchimie en trois phases** (fiche `docs/mecaniques/alchimie-trois-phases.md`, **validée**) : quatre étapes.
+  - [x] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
     *Fin : tests (durée et force de chaque base, doses, ancienne sauvegarde) ; captures de la fenêtre.*
-  - [ ] M4-12b **L'effet selon la base** : la table de la fiche (§ 4) dans les fiches de composants ; appliquer une huile sur un objet.
+    *Fait (PR claude/m4-alchimie-bases) : neuf bases (fiches, icônes, champ `base` : type, durée, force) ; piler et macérer donnent un extrait ; « Mettre en base » dans la fenêtre (poser l'extrait, choisir la base, 1 à 3 doses) ; la durée et la base dans le sac ; eau au puits et à l'abreuvoir, saindoux, vin, eau-de-vie et huile de lin en vente, graisse de mouton et poix dans deux coffres ; format de sauvegarde 2 et sa conversion ; D-084. Reste pour plus tard : beurre de coco et huile de noix à trouver (M4-9).*
+  - [x] M4-12b **L'effet selon la base** : la table de la fiche (§ 4) dans les fiches de composants ; appliquer une huile sur un objet.
     *Fin : tests (chaque composant a ses trois colonnes ; la Varbulle bue ne fait rien, en pâte elle agit) ; captures.*
-  - [ ] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
+    *Fait (PR claude/m4-alchimie-bases) : trois seuils par composant dans `composants.txt` (une base oubliée fait échouer les tests), la Malerne d'Antoine comprise ; Boire, Appliquer, Enduire l'objet en main ; effets ressentis rangés par base au grimoire ; l'Albina n'est plus prise pour un poison ; D-085. Reste pour plus tard : ce qu'une huile fait au combat (C-4), ce que chaque effet fait en jeu (C-11).*
+  - [x] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
     *Fin : un test par geste ; captures.*
+    *Fait (PR claude/m4-alchimie-bases) : distiller en deux, calciner, concentrer (l'ancien « Réduire »), presser ; décanter et diluer retirés ; sur soi le minimum, le reste à la table (INBOX du 2026-12-30) ; D-085.*
   - [ ] M4-12d **La conjonction** : deux composants en donnent un troisième.
     *Fin : tests (chaque conjonction prévue, le reste, rien quand ce n'est pas prévu) ; capture.*
 - [x] M4-13 **La version web sans plantes, ni quêtes, ni composants** (bug trouvé le 2026-12-30).
@@ -310,7 +313,9 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *Fait (PR claude/m4-livre-flore) : fiche proposée, `docs/mecaniques/alchimie-trois-phases.md` (réduire, travailler, mettre en base ; neuf bases ; effet de chaque composant en potion, pâte et huile ; calciner, conjoindre ; six conjonctions ; mon avis) ; découpage M4-12 ; D-083 ; Q52. La fusion la valide.*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse). *Après C-6 et C-7 (demande d'Antoine, INBOX du 2026-12-07).*
-- [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).
+- [ ] C-11 **Les effets de l'alchimie en gameplay** (INBOX du 2026-12-30) : pour chaque effet de la table (`alchimie-trois-phases.md` § 4), ce qu'il fait vraiment dans le jeu, et le système dont il a besoin (santé et combat C-4, caractéristiques C-1, réputation C-2, discrétion, magie) ; regrouper ceux qui se ressemblent, écarter ceux qui ne se jouent pas. À faire avec C-1 et C-4.
+  *Fin : fiche proposée, un effet jouable ou « attend tel système » pour chaque ligne.*
+- [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9). ; INBOX du 2026-12-30 : le camp comme « maison » qu'on améliore et qu'on déplace à un coût, et le **campement** de route, où l'on sort ses ustensiles d'alchimie autour d'un feu ; `MECANIQUES.md` § Idées.
 
 ## W — Monde (structuration de `notes/`)
 

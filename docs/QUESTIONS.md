@@ -1,19 +1,18 @@
 # Questions ouvertes
 
-Version : 0.40.0 — 2026-12-30
+Version : 0.41.0 — 2026-12-30
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
-### Q52 — L'alchimie en trois phases (`docs/mecaniques/alchimie-trois-phases.md`)
-Ta refonte est en fiche, avec mon avis en tête. Cinq points où ta réponse change ce que je coderai (M4-12) :
-- **Concentrer** : ta liste ne l'a pas, je propose de le garder (2 doses → 1, deux fois plus fort) : sans lui, l'Alcyne (seuil Ȼ 2,3) ne soignerait jamais. D'accord ?
-- **Les deux noms** : **calciner** pour détruire le composant le plus fort, **conjoindre** (la conjonction) pour en fusionner deux. Ça te va ?
-- **Les bases** : « ce qui dure plus longtemps agit moins fort » (graisse de mouton : deux fois plus long, un peu plus faible ; beurre de coco : deux fois plus court, plus fort). Et trois bases par type pour commencer ?
-- **Une conjonction impossible** : il ne se passe rien et on garde son extrait (j'ai pris ça) ? Ou l'extrait est perdu ?
-- **Les effets par base** (§ 4) : 46 composants × 3 ; ceux que j'ai inventés ont une étoile. Corrige ceux qui ne te plaisent pas, directement dans la fiche ou ici ; le reste vaut validé à la fusion.
-*Bloque : M4-12, et le livre d'alchimie (M4-11b) qui en dépend. Pas la barre et la recherche (M4-11c), ni la pêche (M4-6).*
+### Q53 — L'alchimie jouable : quatre points à dire en jouant
+La refonte est en jeu (M4-12a à c). Rien ne bloque ; ta réponse change un réglage chacune :
+- **L'eau** se compte : on part avec trois fioles, on refait le plein au puits (jusqu'à six). Ça va, ou l'eau devrait être sans limite ?
+- **Une huile** s'enduit sur l'objet **tenu en main**. Ça va, ou tu veux choisir l'objet dans le sac ?
+- **La balance** : un ustensile de plus à acheter un jour, qui donnerait la concentration exacte d'une préparation. Bonne idée ?
+- **Le campement et le camp** : j'ai compris deux choses, un **campement** de route (un feu, on sort ses ustensiles, on repart) et **le camp**, ta « maison » qu'on améliore et qu'on déplace à un coût. C'est bien ça ?
+*Bloque : rien (le campement et le camp attendent C-8 et M9).*
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
@@ -32,6 +31,10 @@ En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :
 Réponse partielle (2026-12-07) : « oui je rajouterais au fur et à mesure, hésite pas à remonter si c'est bloquant ou si tu as un manque de vision ». Je garde la question ouverte comme pense-bête.
 
 ## Répondues
+
+### Q52 — L'alchimie en trois phases
+Réponse (fusion de la PR #68, correction dans la fiche et INBOX, 2026-12-30) : la Malerne en pâte « protège en partie des attaques magiques » ; la force, « j'aime bien que ce soit sur la concentration » ; les effets, « pour l'instant on garde comme ça, mais il va falloir les traduire en gameplay » ; le matériel : un minimum sur soi, un établi pour tout faire, ou un campement avec un feu, et la liste des ustensiles, où tu reprends **calciner**, **conjoindre** et **condenser** (que je lis comme mon « concentrer »).
+→ `alchimie-trois-phases.md` 0.2.0, **validée** ; M4-12a à c codées ; C-11 (les effets en gameplay). Les trois bases par type et la conjonction impossible (« il ne se passe rien ») n'ont pas eu de remarque : je les prends pour validées, comme le disait la question.
 
 ### Q51 — Les grands livres
 Réponse (dans QUESTIONS.md, 2026-12-30) : où ils s'ouvrent : « leur propre touche L » ; des objets ? « non, ce ne sont pas des objets, le joueur ne peut pas les perdre » ; la concentration exacte à l'analyse seulement : « oui » ; la barre : « oui ». Et dans l'INBOX : « en phase avec ce que tu as fait pour les grands livres ».

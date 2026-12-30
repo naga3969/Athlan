@@ -1,26 +1,33 @@
-# Préparations de l'alchimie (M4-5a, docs/mecaniques/alchimiste.md § 1 et § 2). Ce sont des objets
-# à état : leurs composants et leurs concentrations sont dans la clé de pile (scripts/alchemy.gd),
-# pas dans la fiche ; un exemplaire = une dose. Poids et descriptions proposés ; pas encore de
-# valeur (vendre : M4-9).
+# Préparations de l'alchimie (M4-5a, refaites en M4-12a, docs/mecaniques/alchimie-trois-phases.md).
+# Ce sont des objets à état : leur base, leurs composants et leurs concentrations sont dans la clé de
+# pile (scripts/alchemy.gd), pas dans la fiche ; un exemplaire = une dose. Poids et descriptions
+# proposés ; pas encore de valeur (vendre : M4-9).
 # Format : LISEZMOI.md
-
-== pate
-nom : Pâte
-poids : 0,02
-valeur : aucune
-types : preparation
-Une noix de pâte pilée au mortier, à appliquer sur la peau.
-
-== teinture
-nom : Teinture
-poids : 0,1
-valeur : aucune
-types : preparation, fiole
-Une petite fiole bouchée de cire, où une plante a macéré. On la boit.
 
 == extrait
 nom : Extrait
+poids : 0,05
+valeur : aucune
+types : preparation
+Ce qu'une plante a donné, prêt à être travaillé. Il ne sert pas tel quel : il lui faut une base.
+
+== pate
+nom : Pâte
+poids : 0,05
+valeur : aucune
+types : preparation
+Un extrait lié à une graisse. On l'applique sur la peau.
+
+== potion
+nom : Potion
 poids : 0,1
 valeur : aucune
 types : preparation, fiole
-Une fiole d'un liquide plus clair, tiré d'une teinture : un composant presque seul.
+Un extrait versé dans un liquide, dans une petite fiole bouchée de cire. On la boit.
+
+== huile
+nom : Huile
+poids : 0,1
+valeur : aucune
+types : preparation, fiole
+Un extrait mêlé à une huile, à passer au chiffon sur un objet : une lame, un outil.

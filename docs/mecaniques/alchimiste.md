@@ -1,8 +1,8 @@
 # Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22 ; réponse à Q46 le 2026-12-24 ; réponses à Q47, Q48, Q49 le 2026-12-30)
 
-Version : 0.9.0 — 2026-12-30
+Version : 0.10.0 — 2026-12-30
 
-**Cette fiche décrit le jeu tel qu'il est.** Antoine demande une refonte en trois phases (INBOX du 2026-12-30) : `alchimie-trois-phases.md`, *proposée* (Q52), remplacera les § 2, 3 et 7 quand elle sera validée et codée (M4-12).
+**Les § 2, 3 et 7 ne sont plus d'actualité** : la refonte en trois phases (`alchimie-trois-phases.md`, codée en M4-12a à c) les remplace, avec les effets du § 5 (désormais selon la base). Le reste vaut toujours : ce qu'on manipule (§ 1), connaître (§ 4), la règle des seuils (§ 5), la compétence (§ 6). Les deux fiches seront fondues à la fin de M4-12.
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -34,7 +34,7 @@ L'alchimiste **sépare** puis **assemble** : la racine de belladone donne à la 
 - **Tous les composants présents agissent** (Q33 a), chacun selon sa concentration (§ 5) : un mélange brut fait plusieurs choses à la fois, dont certaines non voulues ; purifier, c'est choisir.
 - On arrondit les concentrations au dixième de Ȼ *(proposé)* : les seuils du tableau d'Antoine sont au dixième (Ȼ 2,3, Ȼ 2,4) ; les préparations identiques s'empilent dans le sac.
 
-## 2. Les gestes
+## 2. Les gestes *(remplacé : `alchimie-trois-phases.md` § 1 et § 2)*
 
 | Geste | Où | Entrée → sortie | Effet sur la concentration | Temps de jeu |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ L'alchimiste **sépare** puis **assemble** : la racine de belladone donne à la 
 
 Exemple de bout en bout : 4 racines de belladone (Varbulle Ȼ 1, Phillipenne Ȼ 0,25) → macérer : 4 doses (Varbulle Ȼ 0,8, Phillipenne Ȼ 0,2) → distiller : 4 doses de Varbulle Ȼ 0,6 (bon alchimiste), sans Phillipenne → réduire : 2 doses de Varbulle Ȼ 1,1. Ou, sans atelier : piler une racine et s'en mettre sur la paupière (la Varbulle fait voir la nuit), avec un peu de Phillipenne qui passe si on s'y prend mal.
 
-## 3. User d'une préparation
+## 3. User d'une préparation *(remplacé : `alchimie-trois-phases.md` § 3 ; la charge toxique et le temps restant valent toujours)*
 
 - **Boire** (potion, teinture) : chaque composant agit **par la bouche**.
 - **Appliquer** (pâte, onguent) : sur soi (une plaie, la paupière) ; les composants agissent **par la peau**, sans passer par le ventre : la pâte de belladone fait voir la nuit sans empoisonner (canon : « réduit en pâte et appliqué sur la paupière »).
@@ -97,7 +97,7 @@ Elle s'appuie sur une caractéristique (règle de C-1 : jet de 1 à 100 sous com
 - **juger** une préparation inconnue (achetée, trouvée) : Alchimie + **Perception**, sans la consommer, révèle ses composants **déjà connus**.
 - On progresse en pratiquant (chaque geste réussi), en analysant, en lisant, auprès d'un maître ; sans niveaux (VISION § 7). Tant que C-1 n'est pas codé, M4 fait comme si la compétence valait 30 et chaque caractéristique 0, comme pour la botanique.
 
-## 7. Réactions et combinaisons
+## 7. Réactions et combinaisons *(remplacé : `alchimie-trois-phases.md` § 5)*
 
 Antoine (Q33 a) : « certains composants réagissent entre eux pour former d'autres composants ». C'est ce qui fait d'une recette une vraie suite de gestes.
 - *(Proposé)* Une **réaction** se produit au **mélange** quand deux composants précis s'y trouvent chacun au-dessus d'une concentration donnée : ils disparaissent (en tout ou en partie) et un troisième apparaît. Une réaction peut être voulue (un composant qu'aucune plante ne donne) ou un piège (un mélange brut qui tourne au poison).

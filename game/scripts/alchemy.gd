@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name Alchemy
 extends RefCounted
 ## Composants et préparations (M4-5a, `docs/mecaniques/alchimiste.md` § 1 et § 4, D-066).
@@ -6,10 +6,15 @@ extends RefCounted
 ## - Une **partie cueillie** contient les composants de sa fiche d'objet (`composants :`, le grand
 ##   livre), à une concentration multipliée par la **qualité** de la cueillette : ×0,5 à qualité 0,
 ##   ×1,5 à qualité 100 (`botanique.md` § 4). Un objet sans qualité garde la concentration écrite.
-## - Une **préparation** (pâte, teinture, extrait : `game/objets/preparations.txt`) est un objet à
-##   état : sa clé de pile porte ses composants en **dixièmes de Ȼ**, du plus concentré au moins
-##   concentré (« pate#varbulle=10+phillipenne=3 » : Varbulle Ȼ 1, Phillipenne Ȼ 0,3). Deux
+## - Une **préparation** (extrait, pâte, potion, huile : `game/objets/preparations.txt`) est un objet
+##   à état : sa clé de pile porte ses composants en **dixièmes de Ȼ**, du plus concentré au moins
+##   concentré (« extrait#varbulle=10+phillipenne=3 » : Varbulle Ȼ 1, Phillipenne Ȼ 0,3). Deux
 ##   préparations identiques ont la même clé, donc s'empilent ; une pile = des doses.
+## - **Trois phases** (M4-12, `docs/mecaniques/alchimie-trois-phases.md`) : une plante donne un
+##   **extrait**, qui se travaille et ne sert pas tel quel ; mis dans une **base** (graisse, liquide,
+##   huile : champ `base` des fiches d'objets), il devient une pâte, une potion ou une huile, dont
+##   la clé porte la base : « pate#saindoux:varbulle=10 ». Sans base écrite, c'est la plus simple
+##   (`DEFAULT_BASES`).
 ## - Le **savoir** : les composants connus, une fois pour toutes et partout (fiche § 4). Au départ,
 ##   aucun : le héros est un pur débutant (Antoine, Q41) ; travailler les ingrédients (gestes,
 ##   M4-5b), l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
@@ -17,27 +22,30 @@ extends RefCounted
 ## - **À peu près, puis exact** (M4-11a, Q51) : la concentration ne se lit en chiffres (« Varbulle
 ##   Ȼ 0,9 ») que si l'analyse l'a mesurée dans cette partie de cette plante ; sinon, « Varbulle,
 ##   beaucoup ». Une préparation suit les plantes dont elle vient (`precision`).
-## - Les **effets ressentis** (M4-5c) : pour chaque composant, le plus haut seuil dont on a senti
-##   l'effet en usant d'une préparation (`Body`) ; le grimoire (M4-5e) les lit, seuil par seuil.
+## - Les **effets ressentis** (M4-5c) : pour chaque composant et chaque base (M4-12b), les seuils dont
+##   on a senti l'effet en usant d'une préparation (`Body`) ; le grimoire (M4-5e) les lit.
 ## - Le **grimoire** (M4-5e, fiche § 4, D-077) : chaque préparation faite garde sa **recette**, l'arbre
 ##   des gestes qui l'ont donnée depuis les plantes cueillies (`origin`) ; une préparation dont on a
 ##   usé et dont on a **senti un effet** est une préparation **réussie** : sa recette s'écrit au
 ##   grimoire (`recipes`), et la table d'alchimiste sait la refaire (`AlchemyKit.redo`) *(proposé)*.
 ##   Une recette est un Dictionary : {i: objet} pour une plante cueillie ; {g: geste, a: recette,
-##   b: recette (mélanger), o: 0 ou 1 (décanter : l'extrait ou le reste)} pour un geste.
+##   b: recette (mélanger) ou base (mettre en base), o: 0 ou 1 (distiller : le plus fort ou le reste),
+##   d: doses tirées (mettre en base)} pour un geste.
 ## Comme Botany, cet état vit hors de la scène et la sauvegarde l'écrit.
 
 const PREP_SEP := "#"
+const BASE_SEP := ":"
 const PREP_CATEGORY := "preparations"
+const EXTRACT := "extrait"
+## Préparations finies → leur base la plus simple (celle d'une clé qui n'en dit rien).
+const DEFAULT_BASES := {"pate": "saindoux", "potion": "eau", "huile": "huile_lin"}
 ## Multiplicateur de concentration, en pour cent, à qualité 0 (×0,5) ; il monte d'un point par
 ## point de qualité, jusqu'à ×1,5 à qualité 100.
 const QUALITY_FACTOR_MIN_PCT := 50
 
 ## Composant → comment on l'a connu ("analyse", "livre", "maitre", "essai").
 static var _known: Dictionary = {}
-## Composant → indice du plus haut seuil dont on a ressenti l'effet (M4-5c).
-static var _seen: Dictionary = {}
-## Composant → seuils dont on a ressenti l'effet (indices), pour le grimoire (M4-5e).
+## Composant → {base ("potion", "pate", "huile"): seuils dont on a ressenti l'effet (indices)}.
 static var _felt: Dictionary = {}
 ## Clé de préparation → recette qui l'a faite (la dernière) ; on n'en garde que MAX_ORIGINS.
 static var _origins: Dictionary = {}
@@ -50,7 +58,6 @@ static var version := 0
 
 static func reset() -> void:
 	_known.clear()
-	_seen.clear()
 	_felt.clear()
 	_origins.clear()
 	_recipes.clear()
@@ -81,22 +88,23 @@ static func how_known(comp: String) -> String:
 	return str(_known.get(comp, ""))
 
 
-## Note qu'on a ressenti l'effet du seuil `lvl` de `comp`. Rend vrai si ce seuil est nouveau.
-static func see_effect(comp: String, lvl: int) -> bool:
-	if not AlchemyDB.has(comp) or lvl < 0 or felt_levels(comp).has(lvl):
+## Note qu'on a ressenti l'effet du seuil `lvl` de `comp` dans la base `type`. Vrai si c'est nouveau.
+static func see_effect(comp: String, type: String, lvl: int) -> bool:
+	if lvl < 0 or lvl >= AlchemyDB.thresholds(comp, type).size() or felt_levels(comp, type).has(lvl):
 		return false
-	_seen[comp] = maxi(lvl, int(_seen.get(comp, -1)))
-	var f: Array = _felt.get(comp, [])
+	var by_base: Dictionary = _felt.get(comp, {})
+	var f: Array = by_base.get(type, [])
 	f.append(lvl)
 	f.sort()
-	_felt[comp] = f
+	by_base[type] = f
+	_felt[comp] = by_base
 	version += 1
 	return true
 
 
-## Seuils de `comp` dont on a ressenti l'effet (indices, du plus bas au plus haut).
-static func felt_levels(comp: String) -> Array:
-	return (_felt.get(comp, []) as Array).duplicate()
+## Seuils de `comp` dont on a ressenti l'effet dans la base `type` (indices, du plus bas au plus haut).
+static func felt_levels(comp: String, type: String) -> Array:
+	return ((_felt.get(comp, {}) as Dictionary).get(type, []) as Array).duplicate()
 
 
 # --- Recettes (M4-5e) ------------------------------------------------------------------------
@@ -130,8 +138,14 @@ static func clean_node(node) -> Dictionary:
 		if b.is_empty():
 			return {}
 		out["b"] = b
+	if (g == AlchemyKit.MIX or g == AlchemyKit.BIND) and not out.has("b"):
+		return {}
+	if g == AlchemyKit.BIND and base_info(str(out["b"].get("i", ""))).is_empty():
+		return {}
 	if int(node.get("o", 0)) != 0:
 		out["o"] = int(node["o"])
+	if int(node.get("d", 1)) > 1:
+		out["d"] = mini(int(node["d"]), AlchemyKit.MAX_DOSES)
 	return out
 
 
@@ -140,7 +154,7 @@ static func clean_node(node) -> Dictionary:
 static func origin(key: String) -> Dictionary:
 	if is_prep(key):
 		return (_origins.get(key, {}) as Dictionary).duplicate(true)
-	if ItemDB.has(key) and not (ItemDB.item(key).get("components", {}) as Dictionary).is_empty():
+	if ItemDB.has(key) and (is_base(key) or not (ItemDB.item(key).get("components", {}) as Dictionary).is_empty()):
 		return {"i": ItemState.base(key)}
 	return {}
 
@@ -172,25 +186,16 @@ static func recipes() -> Array:
 	return _recipes.duplicate(true)
 
 
-## Type de ce que donne une recette : « pate », « teinture », « extrait » (ou l'objet d'une plante).
+## Type de ce que donne une recette : un extrait, ou ce que donne sa base (ou l'objet d'une plante).
 static func node_type(node: Dictionary) -> String:
 	if node.has("i"):
 		return str(node["i"])
-	match str(node.get("g", "")):
-		AlchemyKit.POUND:
-			return "pate"
-		AlchemyKit.MACERATE:
-			return "teinture"
-		AlchemyKit.DECANT:
-			return "extrait" if int(node.get("o", 0)) == 0 else "teinture"
-		AlchemyKit.DISTILL:
-			return "extrait"
-		AlchemyKit.MIX:
-			return AlchemyKit.mix_type(node_type(node.get("a", {})), node_type(node.get("b", {})))
-	return node_type(node.get("a", {}))
+	if str(node.get("g", "")) == AlchemyKit.BIND:
+		return str(base_info(str((node.get("b", {}) as Dictionary).get("i", ""))).get("type", EXTRACT))
+	return EXTRACT
 
 
-## Plantes d'une recette (objets, sans doublon, dans l'ordre où elles entrent).
+## Plantes et base d'une recette (objets, sans doublon, dans l'ordre où elles entrent).
 static func node_leaves(node: Dictionary) -> Array:
 	var out: Array = []
 	if node.has("i"):
@@ -204,7 +209,7 @@ static func node_leaves(node: Dictionary) -> Array:
 	return out
 
 
-## Nom d'une recette : « Pâte · racine de belladone », « Teinture · fleur de muguet, racine d'arnica ».
+## Nom d'une recette : « Pâte · racine de belladone, saindoux ».
 static func recipe_name(node: Dictionary) -> String:
 	var names: PackedStringArray = []
 	for l: String in node_leaves(node):
@@ -213,15 +218,16 @@ static func recipe_name(node: Dictionary) -> String:
 
 
 ## Les gestes d'une recette, dans l'ordre où on les fait, à la première personne :
-## « Je pile : racine de belladone. », « Je réduis la teinture. »
+## « Je pile : racine de belladone. », « Je concentre l'extrait. »
 static func recipe_steps(node: Dictionary) -> PackedStringArray:
 	var out: PackedStringArray = []
 	_steps(node, out)
 	return out
 
 
-const STEP_VERBS := {"piler": "Je pile", "macerer": "Je fais macérer", "decanter": "Je décante",
-	"melanger": "Je mélange", "diluer": "Je dilue", "reduire": "Je réduis", "distiller": "Je distille"}
+const STEP_VERBS := {"piler": "Je pile", "presser": "Je presse", "macerer": "Je fais macérer",
+	"melanger": "Je mélange", "distiller": "Je distille", "calciner": "Je calcine",
+	"concentrer": "Je concentre", "lier": "Je mets en base"}
 
 
 static func _steps(node: Dictionary, out: PackedStringArray) -> void:
@@ -231,27 +237,22 @@ static func _steps(node: Dictionary, out: PackedStringArray) -> void:
 		if node.has(side):
 			_steps(node[side], out)
 	var g := str(node.get("g", ""))
-	var what := _input_label(node.get("a", {}))
-	if node.has("b"):
-		what += " et " + _input_label(node["b"])
+	var a: Dictionary = node.get("a", {})
 	# une plante cueillie s'écrit comme dans le sac, après deux points (« Je pile : racine de belladone »)
-	var sep := " : " if (node.get("a", {}) as Dictionary).has("i") else " "
-	var line := "%s%s%s" % [STEP_VERBS.get(g, g), sep, what]
-	if g == AlchemyKit.DECANT:
-		line += " (j'en garde %s)" % ("l'extrait" if int(node.get("o", 0)) == 0 else "le reste")
+	var line := "%s%s" % [STEP_VERBS.get(g, g), (" : " + _leaf_label(a)) if a.has("i") else " l'extrait"]
+	match g:
+		AlchemyKit.MIX:
+			line = "Je mélange les deux extraits"
+		AlchemyKit.DISTILL:
+			line += " (j'en garde %s)" % ("le plus fort" if int(node.get("o", 0)) == 0 else "le reste")
+		AlchemyKit.BIND:
+			var d := int(node.get("d", 1))
+			line = "Je mets l'extrait en base : %s%s" % [_leaf_label(node.get("b", {})), " (%d doses)" % d if d > 1 else ""]
 	out.append(line + ".")
 
 
-static func _input_label(node: Dictionary) -> String:
-	if node.has("i"):
-		return ItemDB.name_of(str(node["i"])).to_lower()
-	var t := node_type(node)
-	return ("la " if t != "extrait" else "l'") + ItemDB.name_of(t).to_lower()
-
-
-## Plus haut seuil ressenti de `comp`, ou -1.
-static func seen_level(comp: String) -> int:
-	return int(_seen.get(comp, -1))
+static func _leaf_label(node: Dictionary) -> String:
+	return ItemDB.name_of(str(node.get("i", ""))).to_lower()
 
 
 ## Multiplicateur de concentration d'une qualité de 0 à 100, en pour cent (50 à 150).
@@ -259,20 +260,60 @@ static func quality_factor_pct(quality: int) -> int:
 	return QUALITY_FACTOR_MIN_PCT + clampi(quality, 0, 100)
 
 
-## La clé `key` est-elle une préparation (pâte, teinture, extrait) ?
+## La clé `key` est-elle une préparation (extrait, pâte, potion, huile) ?
 static func is_prep(key: String) -> bool:
 	return str(ItemDB.item(key).get("category", "")) == PREP_CATEGORY
 
 
-## Clé de pile d'une préparation de type `type` (« pate ») qui porte `comps` ({composant: dixièmes}).
+## Une préparation finie, mise en base : elle sert, et ne se travaille plus.
+static func is_final(key: String) -> bool:
+	return DEFAULT_BASES.has(ItemState.base(key))
+
+
+## L'objet `id` est-il une base (saindoux, eau, huile de lin…) ?
+static func is_base(id: String) -> bool:
+	return not base_info(id).is_empty()
+
+
+## {type, duration_pct, force_pct} d'une base ; {} pour un autre objet.
+static func base_info(id: String) -> Dictionary:
+	return ItemDB.item(id).get("base", {}) if not id.is_empty() else {}
+
+
+## Ce que fait une base, en court : « agit 2 h, force ×0,8 » ; "" pour un autre objet.
+static func base_label(id: String) -> String:
+	var info := base_info(id)
+	if info.is_empty():
+		return ""
+	return "agit %s, force ×%s" % [AlchemyKit.format_hours(Body.DOSE_HOURS * int(info["duration_pct"]) / 100.0),
+		format_tenths(int(info["force_pct"]) / 10)]
+
+
+## Base d'une préparation finie (« saindoux ») ; "" pour un extrait ou un autre objet.
+static func base_of(key: String) -> String:
+	if not is_final(key):
+		return ""
+	var i := key.find(PREP_SEP)
+	var j := key.find(BASE_SEP)
+	if i >= 0 and j > i and is_base(key.substr(i + 1, j - i - 1)):
+		return key.substr(i + 1, j - i - 1)
+	return DEFAULT_BASES[ItemState.base(key)]
+
+
+## Clé de pile d'une préparation de type `type` (« pate ») qui porte `comps` ({composant: dixièmes}),
+## dans la base `base` (la plus simple si on ne le dit pas ; sans objet pour un extrait).
 ## Les composants à 0 disparaissent ; l'ordre est fixe, pour que deux préparations égales s'empilent.
-static func make_prep(type: String, comps: Dictionary) -> String:
+static func make_prep(type: String, comps: Dictionary, base := "") -> String:
+	type = ItemState.base(type)
 	var parts: PackedStringArray = []
 	for c: String in sorted_ids(comps):
 		parts.append("%s=%d" % [c, int(comps[c])])
 	if parts.is_empty():
-		return ItemState.base(type)
-	return ItemState.base(type) + PREP_SEP + "+".join(parts)
+		return type
+	var head := ""
+	if DEFAULT_BASES.has(type):
+		head = (base if not base.is_empty() else str(DEFAULT_BASES[type])) + BASE_SEP
+	return type + PREP_SEP + head + "+".join(parts)
 
 
 ## Composants d'une clé, en dixièmes de Ȼ : ceux d'une préparation, ou ceux d'une partie cueillie
@@ -281,7 +322,7 @@ static func components_of(key: String) -> Dictionary:
 	var out := {}
 	var i := key.find(PREP_SEP)
 	if i >= 0 and is_prep(key):
-		for part in key.substr(i + 1).split("+", false):
+		for part in key.substr(maxi(i, key.find(BASE_SEP)) + 1).split("+", false):
 			var kv := part.split("=")
 			if kv.size() == 2 and kv[1].is_valid_int() and int(kv[1]) > 0:
 				out[kv[0]] = int(kv[1])
@@ -377,17 +418,25 @@ static func detail_lines(key: String) -> PackedStringArray:
 	var out: PackedStringArray = []
 	if Botany.is_unknown_item(key):
 		return out
+	if is_base(key):
+		out.append("Pour une %s : %s" % [ItemDB.name_of(str(base_info(key)["type"])).to_lower(), base_label(key)])
+		return out
 	var comps := components_of(key)
 	if comps.is_empty():
 		if is_prep(key):
 			out.append("Composants : aucun")
 		return out
 	out.append("Composants : " + describe(key))
+	if is_final(key):  # M4-12a
+		out.append("Base : %s" % ItemDB.name_of(base_of(key)).to_lower())
+		out.append("Agit : " + AlchemyKit.format_hours(Body.dose_hours(key)))
+	elif is_prep(key):
+		out.append("À mettre en base pour s'en servir")
 	return out
 
 
 static func to_dict() -> Dictionary:
-	return {"known": _known.duplicate(), "seen": _seen.duplicate(), "felt": _felt.duplicate(true),
+	return {"known": _known.duplicate(), "felt": _felt.duplicate(true),
 		"origins": _origins.duplicate(true), "recipes": _recipes.duplicate(true)}
 
 
@@ -397,23 +446,15 @@ static func from_dict(d) -> void:
 	reset()
 	if not d is Dictionary:
 		return
-	var sn = d.get("seen", {})
-	if sn is Dictionary:
-		for c in sn:
-			if AlchemyDB.has(str(c)):
-				_seen[str(c)] = int(sn[c])
-	var fl = d.get("felt", null)
+	var fl = d.get("felt", {})
 	if fl is Dictionary:
 		for c in fl:
-			if AlchemyDB.has(str(c)) and fl[c] is Array:
-				var lv: Array = []
-				for x in fl[c]:
-					lv.append(int(x))
-				lv.sort()
-				_felt[str(c)] = lv
-	else:  # sauvegarde d'avant le grimoire : on n'avait gardé que le plus haut seuil
-		for c: String in _seen:
-			_felt[c] = [_seen[c]]
+			if not fl[c] is Dictionary:
+				continue
+			for type in fl[c]:
+				if fl[c][type] is Array:
+					for x in fl[c][type]:
+						see_effect(str(c), str(type), int(x))
 	var og = d.get("origins", {})
 	if og is Dictionary:
 		for k in og:

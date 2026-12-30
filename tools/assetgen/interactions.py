@@ -1,4 +1,4 @@
-"""assetgen.interactions — version 0.9.0
+"""assetgen.interactions — version 0.10.0
 
 Ce qu'on peut faire avec un objet ou un personnage (M2-2, MECANIQUES § Interagir) :
 un verbe court (affiché dans l'invite « E Verbe ») et le texte montré dans la boîte.
@@ -8,6 +8,7 @@ un nouvel objet interactif, sans toucher au code du jeu (le manifeste porte l'en
 Textes *(proposés)* : écrits par Claude, à corriger librement par Antoine (une ligne chacun).
 Objet qui s'ouvre (coffre, M2-4) : `verb` sert tant qu'il est fermé, `open_verb` une fois ouvert ;
 `text` dit ce qu'il contient (une carte peut le remplacer coffre par coffre, section [contenus]).
+`fill` et `fill_to` (M4-12a) : un point d'eau, d'où l'on repart avec tant d'exemplaires de cet objet.
 `name` (facultatif) s'affiche en tête de la boîte, en couleur d'accent.
 Typographie : espace insécable (\u00a0) avant « : ; ! ? » et à l'intérieur des guillemets,
 pour que la boîte ne coupe jamais la ligne à cet endroit.
@@ -15,12 +16,16 @@ pour que la boîte ne coupe jamais la ligne à cet endroit.
 
 PROPS = {
     "well": {
-        "verb": "Examiner",
+        "verb": "Puiser",
         "text": "Un puits profond, à la margelle polie par les seaux. L'eau qu'on remonte est glacée, même en plein été.",
+        "fill": "eau",
+        "fill_to": 6,
     },
     "trough": {
-        "verb": "Examiner",
+        "verb": "Puiser",
         "text": "L'abreuvoir de pierre qui a donné son nom à l'auberge. Un filet d'eau y coule sans fin, et les chevaux du col y boivent.",
+        "fill": "eau",
+        "fill_to": 6,
     },
     "inn_sign": {
         "verb": "Lire",

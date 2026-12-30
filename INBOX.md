@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.18.0 — 2026-12-30
+Version : 0.19.0 — 2026-12-30
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,19 +10,12 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-Dans l'achemie j'ai des questions : 
-- ce que tu apppelle la force notament dans le calcule des basses ces un multiplicateur sur la concentration ? ou sur l'effet ? j'aime bien que ce soit sur la concentration (j'ai l'impression que c'est ce que tu as mis dans l'exemple)
-- Sur les effet des composants pour l'instant on garde comme ca mais il va falloir les traduire en gameplay car pour l'instant cela reste tres jeu de role mais difficilement codable.
-- Sur l'equipement d'alchimie a avoir pour moi on peux faire un minimum sur soit il faut un établie d'alchimie pour tout faire. ou alors lorsque l'on etablie un campement la on peut sortir tout les ustensile d'alchimie avec un feu notament. car il nous faut un pilon (piler), un chaudron et un feu (pour macerer), un linge (presser), un alambic (distiller), un creuset (calciner), un creuset avec condenseur (pour conjoindre), chaudron et feu (pour condenser) tu en voit d'autre ? 
-
--- 
-
-je ne sais plus si je l'ai deja dit mais a therme le joueur pourras établir un camps qu'il pourras agrandire et ameliorer avec des objet ou des personnes c'est un camps qui ne change pas tout les temps (un peu a la red dead redemption 2 ou baldur gate pour avoir des ref modeste bien sur) mais en gros c'est ca "maison" qu'il pourras bouger avec un certain cout bien sur. mais dedans il pourrais avoir un set d'alchemie par exemple (si il l'achete avant bien sur). c'est a mettre dans la road map bien plus loin le camps.
-
 *(rien pour l'instant)*
 
 ## Traité
 
+- 2026-12-30 — Alchimie : la force d'une base joue-t-elle sur la concentration ou sur l'effet ? → **sur la concentration**, comme tu le préfères (`alchimie-trois-phases.md` § 3, en jeu depuis M4-12a) ; garder les effets et les traduire plus tard en gameplay → `ROADMAP.md` C-11 ; le minimum sur soi, un établi ou un campement pour tout faire, liste des ustensiles → `alchimie-trois-phases.md` § 2 bis (codé pour la trousse et l'établi), `QUESTIONS.md` Q53 (« tu en vois d'autres ? » : une balance)
+- 2026-12-30 — Le camp, « maison » du joueur : durable, agrandi et amélioré avec des objets ou des personnes, déplacé à un certain coût, avec un set d'alchimie si on l'achète → `MECANIQUES.md` § Idées (« Le campement et le camp »), `ROADMAP.md` M9 et C-8
 - 2026-12-30 — « En phase avec ce que tu as fait pour les grands livres » → fiche `docs/mecaniques/grands-livres.md` validée, M4-11a faite (PR claude/m4-livre-flore)
 - 2026-12-30 — Revoir l'alchimie en trois phases (réduire l'ingrédient en extrait, travailler l'extrait, mettre en base) ; graisse → pâte (peau), liquide → potion (boire), huile → huile (objets) ; bases aux effets de temps ; distiller en deux, détruire le plus fort, mélanger, fusionner ; un effet par type de base pour chaque composant, parfois aucun (la Varbulle seulement en pâte) ; dis ce que tu en penses → `docs/mecaniques/alchimie-trois-phases.md` (fiche proposée, avec mon avis), `ROADMAP.md` C-10 et M4-12, `QUESTIONS.md` Q52, D-083
 - 2026-12-30 — Des « grands livres » que le joueur a et qui se remplissent au fil des découvertes : alchimie (composants), flore et faune (ingrédients), faune aquatique (poissons) ; une fiche de caractéristiques pour tout élément du monde, découverte petit à petit ; consulter, rechercher, une barre de progression par livre ; prévoir la place des prochains → `docs/mecaniques/grands-livres.md` (fiche proposée), `MECANIQUES.md` § Idées (« Grands livres »), `ROADMAP.md` C-9 et M4-11, `QUESTIONS.md` Q51, D-079
@@ -41,5 +34,3 @@ je ne sais plus si je l'ai deja dit mais a therme le joueur pourras établir un 
 - 2026-12-05 — Q17 : échelle 1 pour 1, la description du complexe convient, forgeron pas trop loin pour les fers, grande cheminée et cuisine pour le métier de cuisinier → QUESTIONS.md Q17 (répondue), ROADMAP.md M2-4c (cuisine en aile en L), M2-4d (forge), M2-6 (cuisine meublée)
 - 2026-12-05 — Agrandir la carte pour avoir un grand lac en limite de carte, avec une cabane de pêcheur (et Q14 : « on va aussi agrandir le lac, de beaucoup ») → ROADMAP.md M2-3b (faite dans la PR claude/m2-grand-lac)
 - 2026-12-05 — Agrandir l'auberge pour en faire un complexe ; taille des maisons cohérente avec leur intérieur et le reste → ROADMAP.md M2-4b (avant les intérieurs), proposition dans QUESTIONS.md Q17
-- 2026-12-05 — « que tu fasses de plus gros shifts, j'ai l'impression que tu ne fais qu'une tâche de la roadmap par shift » → QUESTIONS.md Q16 (la règle « une séance = une tâche = une PR » vient de CLAUDE.md § 3 ; propositions de séances plus longues)
-- 2026-12-05 — « possible que tu push toi-même en auto ? » → QUESTIONS.md Q15 (les règles actuelles l'interdisent ; trois options, à toi de choisir)

@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.9.0
 class_name SaveGame
 extends RefCounted
 ## Sauvegarde de la partie (M3-5, MECANIQUES § Sauvegarde) : tout l'état de jeu dans un fichier
@@ -16,8 +16,8 @@ extends RefCounted
 ## message, sans rien changer à la partie en cours.
 
 ## Numéro du format. À augmenter quand la forme du fichier change ; `read()` saura alors
-## convertir les anciens formats (aucun pour l'instant).
-const FORMAT := 1
+## convertit les anciens formats (`upgrade`). Format 2 : l'alchimie en trois phases (M4-12).
+const FORMAT := 2
 const GAME := "athlan"
 const MAP_DIR := "res://maps/"
 
@@ -103,6 +103,8 @@ static func parse(text: String, map_override: MapData = null) -> Dictionary:
 	if not (d["hero"] is Dictionary and d["facts"] is Array and d["npcs"] is Dictionary
 			and d["inventory"] is Dictionary and d["world"] is Dictionary):
 		return {"error": "Sauvegarde illisible : une partie du fichier est abîmée."}
+	if int(fmt) < 2:
+		d = upgrade(d)
 	var map_id := str(d["map"])
 	var m: MapData
 	if map_override != null and map_override.id == map_id:
@@ -114,6 +116,105 @@ static func parse(text: String, map_override: MapData = null) -> Dictionary:
 	if not m.errors.is_empty():
 		return {"error": "Sauvegarde illisible : la carte « %s » a des erreurs." % map_id}
 	return {"data": d, "map": m}
+
+
+## Format 1 → 2 (M4-12) : une pâte devient une pâte au saindoux, une teinture une potion à l'eau ;
+## un extrait reste un extrait. Les recettes prennent les gestes d'aujourd'hui et finissent par leur
+## base ; les effets ressentis se rangent par base.
+static func upgrade(d: Dictionary) -> Dictionary:
+	d = _upgrade_keys(d)
+	d["format"] = 2
+	var al = d.get("alchemy")
+	if not al is Dictionary:
+		return d
+	var origins := {}
+	if al.get("origins") is Dictionary:
+		for k: String in al["origins"]:
+			origins[k] = _upgrade_recipe(al["origins"][k], ItemState.base(k))
+	al["origins"] = origins
+	if al.get("recipes") is Array:
+		for r in al["recipes"]:
+			if r is Dictionary:
+				# une recette réussie a été bue ou appliquée : un extrait y devient une potion à l'eau
+				var key := str(r.get("key", ""))
+				if ItemState.base(key) == "extrait":
+					key = Alchemy.make_prep("potion", Alchemy.components_of(key))
+				r["key"] = key
+				r["node"] = _upgrade_recipe(r.get("node"), ItemState.base(key))
+	var old = al.get("felt")
+	if not old is Dictionary:  # d'avant le grimoire : on n'avait gardé que le plus haut seuil
+		old = {}
+		if al.get("seen") is Dictionary:
+			for c in al["seen"]:
+				old[c] = [al["seen"][c]]
+	var felt := {}
+	for c: String in old:
+		if not old[c] is Array:
+			continue
+		var by_base := {}
+		for x in old[c]:
+			var type := "potion"
+			var lvl := int(x)
+			if c == "arnide":  # appliquée (seuil 0) puis bue (seuil 1)
+				type = "pate" if lvl == 0 else "potion"
+				lvl = 0
+			elif AlchemyDB.thresholds(c, type).is_empty():
+				type = "pate"
+			lvl = mini(lvl, AlchemyDB.thresholds(c, type).size() - 1)
+			if lvl >= 0:
+				by_base[type] = by_base.get(type, []) + [lvl]
+		felt[c] = by_base
+	al["felt"] = felt
+	return d
+
+
+## Récrit partout les clés de préparations du format 1, dans les valeurs comme dans les clés.
+static func _upgrade_keys(v):
+	if v is String:
+		if v == "teinture":
+			return "potion"
+		if v.begins_with("pate#") or v.begins_with("teinture#"):
+			return Alchemy.make_prep("pate" if v.begins_with("pate") else "potion", _old_components(v))
+		return v
+	if v is Array:
+		return v.map(_upgrade_keys)
+	if v is Dictionary:
+		var out := {}
+		for k in v:
+			out[_upgrade_keys(k)] = _upgrade_keys(v[k])
+		return out
+	return v
+
+
+static func _old_components(key: String) -> Dictionary:
+	return Alchemy.components_of("extrait" + key.substr(key.find("#")))
+
+
+## Recette du format 1 : les gestes changés de nom, puis la base de ce qu'elle donne (`type`).
+static func _upgrade_recipe(node, type: String) -> Dictionary:
+	var n := _upgrade_gestures(node)
+	if n.is_empty() or n.has("i") or not Alchemy.DEFAULT_BASES.has(type):
+		return n
+	return {"g": AlchemyKit.BIND, "a": n, "b": {"i": Alchemy.DEFAULT_BASES[type]}}
+
+
+static func _upgrade_gestures(node) -> Dictionary:
+	if not node is Dictionary:
+		return {}
+	if node.has("i"):
+		return node
+	var a := _upgrade_gestures(node.get("a"))
+	match str(node.get("g", "")):
+		"diluer":  # la mise en base le fait
+			return a
+		"decanter":
+			node["g"] = AlchemyKit.DISTILL
+		"reduire":
+			node["g"] = AlchemyKit.REDUCE
+	node["a"] = a
+	if node.has("b"):
+		node["b"] = _upgrade_gestures(node["b"])
+	return node
 
 
 ## Remet en place l'état de partie gardé hors de la scène (faits, PNJ, inventaire, objets du

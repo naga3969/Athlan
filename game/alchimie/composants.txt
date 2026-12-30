@@ -1,6 +1,8 @@
 # Composants de l'alchimie (M4-5a). Source : docs/monde/alchimie.md § Les composants, tiré du
 # tableau d'Antoine (notes/Alchimie - Tableau des composant.xlsx). La difficulté d'analyse est
 # proposée (alchimiste.md § 6 : 0 pour la Meloune, 5 pour le Lumel et l'Indurnette, 3 sinon).
+# Effets selon la base (M4-12b) : docs/mecaniques/alchimie-trois-phases.md § 4, validée à la fusion de
+# la PR #68, retouchée par Antoine (Malerne en pâte). Un effet sans seuil au tableau vient à Ȼ 1.
 # Format : LISEZMOI.md
 
 == acide_deratique
@@ -8,8 +10,9 @@ nom : Acide Deratique
 élément : feu
 usage : dissolution
 analyse : 3
-seuil : 0,5 : mort à l'ingestion, odeur très forte
-seuil : 3,7 : dissout les métaux
+potion : 0,5 : mort
+pâte : 0,5 : brûle la peau
+huile : 3,7 : dissout les métaux
 Substance dangereuse, qui provoque de graves dégâts sur les tissus ; concentrée, elle peut dissoudre presque tous les matériaux.
 
 == acide_glanique
@@ -17,8 +20,10 @@ nom : Acide glanique
 élément : eau
 usage : dissolution
 analyse : 3
-seuil : 1 : on en sent le goût
-seuil : 3,5 : détachant efficace ; dégâts à l'ingestion niv. 1
+potion : 1 : goût acidulé
+potion : 3,5 : dégâts niv. 1
+pâte : rien
+huile : 3,5 : détache
 Substance inoffensive au goût acidulé.
 
 == acide_salemique
@@ -26,8 +31,10 @@ nom : Acide Salemique
 élément : air
 usage : dissolution
 analyse : 3
-seuil : 1 : dégâts à l'ingestion niv. 2 ; dissout les tissus
-seuil : 2,4 : dégâts au toucher niv. 1 ; rend aveugle
+potion : 1 : dégâts niv. 2
+pâte : 1 : dissout les tissus
+pâte : 2,4 : dégâts niv. 1 ; rend aveugle
+huile : 1 : la lame brûle la plaie
 Peut provoquer des brûlures quand il est concentré.
 
 == alcyne
@@ -35,8 +42,10 @@ nom : Alcyne
 élément : lumière
 usage : remède des maux internes
 analyse : 1
-seuil : 2,3 : soigne les douleurs internes (coups, hématomes…) niv. 1
-seuil : 3,1 : niv. 2
+potion : 2,3 : soigne les maux internes (coups, hématomes…) niv. 1
+potion : 3,1 : soigne les maux internes (coups, hématomes…) niv. 2
+pâte : 2,3 : calme les muscles
+huile : rien
 Très utile en médecine : soigne de nombreux maux internes (estomac, muscles, tête) ; c'est aussi un fortifiant.
 
 == belara
@@ -44,9 +53,11 @@ nom : Belara
 élément : air
 usage : remède, antidote
 analyse : 3
-seuil : 1,7 : purge les poisons niv. 1 ingérés depuis peu
-seuil : 2,3 : purge les poisons niv. 2 ; baisse toutes les caractéristiques niv. 3
-seuil : 2,4 : purge les poisons niv. 2 ; plonge dans le coma
+potion : 1,7 : purge les poisons niv. 1 ingérés depuis peu
+potion : 2,3 : purge les poisons niv. 2 ; baisse toutes les caractéristiques niv. 3
+potion : 2,4 : purge les poisons niv. 2 ; plonge dans le coma
+pâte : 1,7 : tire le poison d'une plaie
+huile : 1,7 : lave une lame de son poison
 Utilisée en médecine contre certaines maladies et poisons ; elle sollicite toutes les défenses du corps et fatigue, selon sa concentration.
 
 == debrumel
@@ -54,9 +65,11 @@ nom : Débrumel
 élément : feu
 usage : amélioration
 analyse : 3
-seuil : 0,5 : mémoire et réflexion niv. 1
-seuil : 0,7 : rend paranoïaque
-seuil : 1 : hallucinations
+potion : 0,5 : mémoire et réflexion
+potion : 0,7 : paranoïa
+potion : 1 : hallucinations
+pâte : rien
+huile : rien
 Augmente la concentration, donc l'intelligence et la sagesse.
 
 == ignias
@@ -64,8 +77,9 @@ nom : Ignias
 élément : feu
 usage : flamboiement, excitant
 analyse : 2
-seuil : 1,4 : annule les effets de la fatigue
-seuil : 2,3 : inflammable ; annule les effets de la fatigue
+potion : 1,4 : annule les effets de la fatigue
+pâte : rien
+huile : 2,3 : l'objet prend feu à la première étincelle
 Inflammable ; c'est aussi un très fort excitant.
 
 == sermocepte
@@ -73,8 +87,10 @@ nom : Sermocepte
 élément : aucun
 usage : amélioration
 analyse : 3
-seuil : 1,1 : charisme niv. 1
-seuil : 1,2 : rend ivre
+potion : 1,1 : charisme niv. 1
+potion : 1,2 : ivre
+pâte : rien
+huile : rien
 Surtout une drogue ; bien dosée, elle développe l'inspiration et l'éloquence : charisme et toute capacité de création.
 
 == virganilon
@@ -82,148 +98,166 @@ nom : Virganilon
 élément : terre
 usage : engrais
 analyse : 3
-seuil : 0,3 : fait pousser la pilosité
-seuil : 2,7 : fait pousser les plantes niv. 1
-seuil : 4,7 : niv. 2
+potion : rien
+pâte : 0,3 : fait pousser le poil
+huile : 2,7 : fait pousser les plantes niv. 1, sur un outil ou au pied
+huile : 4,7 : fait pousser les plantes niv. 2, sur un outil ou au pied
 Fait croître vite les plantes, mais les fait vieillir avant l'heure mêlée à des éléments magiques.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == albina
 nom : Albina
 élément : lumière
 usage : détection des poisons
 analyse : 3
-seuil : 1 : se colore en rouge au contact des poisons
+potion : rien
+pâte : rien
+huile : 1 : rougit au contact d'un poison (gobelet, lame)
 Se colore en rouge au contact des poisons.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == archistite
 nom : Archistite
 élément : feu
 analyse : 3
-seuil : 1 : ajoute un goût sucré
+potion : 1 : goût sucré : cache celui d'un poison
+pâte : rien
+huile : rien
 Ajoute un goût sucré.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == areltan
 nom : Areltan
 élément : aucun
 usage : amélioration
 analyse : 3
-seuil : 1 : améliore un peu toutes les caractéristiques
+potion : 1 : améliore un peu toutes les caractéristiques
+pâte : rien
+huile : rien
 Améliore un peu toutes les caractéristiques.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == aurisalt
 nom : Aurisalt
 élément : air
 analyse : 3
-seuil : 1 : neutralise toutes les odeurs
+potion : rien
+pâte : 1 : le corps n'a plus d'odeur : utile à la chasse
+huile : 1 : l'objet n'a plus d'odeur
 Neutralise toutes les odeurs.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == baremis
 nom : Baremis
 élément : eau
 usage : dissimulation
 analyse : 3
-seuil : 1 : rend la peau ou les objets légèrement translucides, ce qui aide à passer inaperçu
+potion : rien
+pâte : 1 : rend la peau un peu translucide
+huile : 1 : rend l'objet un peu translucide
 Rend la peau ou les objets légèrement translucides, ce qui aide à passer inaperçu.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == caeli
 nom : Caeli
 élément : air
 usage : légèreté
 analyse : 3
-seuil : 1 : rend les choses très légères
+potion : 1 : on retombe sans bruit
+pâte : rien
+huile : 1 : l'objet ne pèse presque plus
 Rend les choses très légères.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == caldrine
 nom : Caldrine
 élément : feu
 usage : réchauffement
 analyse : 3
-seuil : 1 : réchauffe aussitôt le corps ou un liquide ; utile contre le froid
+potion : 1 : réchauffe aussitôt le corps
+pâte : 1 : réchauffe les mains gelées
+huile : 1 : garde un objet chaud
 Réchauffe aussitôt le corps ou un liquide ; utile contre le froid.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == cholome
 nom : Cholome
 élément : air
 analyse : 3
-seuil : 1 : augmente la température au contact de l'air
+potion : 1 : donne la fièvre
+pâte : 1 : brûle un peu, à l'air
+huile : 1 : l'objet chauffe à l'air
 Augmente la température au contact de l'air.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == cladone
 nom : Cladone
 élément : eau
 usage : nettoyage
 analyse : 3
-seuil : 1 : nettoie et stérilise toute surface ou plaie, même sans eau claire
+potion : rien
+pâte : 1 : nettoie une plaie
+huile : 1 : nettoie et stérilise une surface
 Nettoie et stérilise toute surface ou plaie, même sans eau claire.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == elaman
 nom : Elaman
 élément : lumière
 usage : purification
 analyse : 3
-seuil : 1 : purifie l'eau de toute impureté
+potion : 1 : purifie l'eau où on le verse
+pâte : rien
+huile : rien
 Purifie l'eau de toute impureté.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == epharimine
 nom : Epharimine
 élément : aucun
 usage : poison par contact interne
 analyse : 4
-seuil : 1 : poison par ingestion ou au contact du sang : arrêt du cœur au bout de 30 minutes
+potion : 1 : arrêt du cœur en 30 minutes
+pâte : 1 : seulement sur une plaie : comme bue
+huile : 1 : la lame tue par le sang
 Poison par ingestion ou au contact du sang : arrêt du cœur au bout de 30 minutes.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == feruline
 nom : Féruline
 élément : terre
 usage : solidification
 analyse : 3
-seuil : 1 : durcit les matières molles (argile, tissu)
+potion : 1 : maux de ventre
+pâte : 1 : durcit la peau, comme un cuir
+huile : 1 : durcit l'argile, le tissu
 Durcit les matières molles (argile, tissu).
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == indurnette
 nom : Indurnette
 élément : feu
 usage : explosion
 analyse : 5
-seuil : 1 : instable et explosive ; sa cendre a des effets énergisants
+potion : 1 : blesse
+pâte : 1 : brûle
+huile : 1 : explose au choc
 Instable et explosive ; sa cendre a des effets énergisants.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == libron
 nom : Libron
 élément : terre
 usage : altération des sens
 analyse : 3
-seuil : 1 : rend sourd
+potion : 1 : rend sourd
+pâte : rien
+huile : rien
 Rend sourd.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == live
 nom : Livé
 élément : eau
 usage : changement de température
 analyse : 3
-seuil : 1 : baisse la température au contact de l'air
+potion : 1 : fait tomber la fièvre
+pâte : 1 : apaise une brûlure
+huile : 1 : l'objet refroidit à l'air
 Baisse la température au contact de l'air.
 
 == lumel
 nom : Lumel
 élément : air
 analyse : 5
-seuil : 1 : téléporte là où la substance a été créée
+potion : 1 : téléporte au pied de l'arbre
+pâte : rien
+huile : 1 : renvoie l'objet au pied de l'arbre
 Téléporte là où la substance a été créée ; ne se trouve que dans l'aubépine.
 
 == lumini
@@ -231,31 +265,38 @@ nom : Lumini
 élément : lumière
 usage : catalyseur de lumière
 analyse : 3
+potion : en attente
+pâte : en attente
+huile : en attente
 Un catalyseur : ce qu'il déclenche n'est pas encore connu.
 
 == maillilis
 nom : Maillilis
 élément : aucun
 analyse : 2
-seuil : 1 : donne de la chance : permet de relancer un prochain jet
+potion : 1 : donne de la chance : permet de relancer un prochain jet raté
+pâte : rien
+huile : rien
 Donne de la chance : permet de relancer un prochain jet.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == malerne
 nom : Malerne
 élément : aucun
 usage : altération magique
 analyse : 4
-seuil : 1 : bloque la magie en l'absorbant
+potion : 1 : bloque la magie de qui la boit
+pâte : 1 : protège en partie des attaques magiques
+huile : 1 : l'arme coupe la magie
 Bloque la magie en l'absorbant.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == meloune
 nom : Meloune
 élément : aucun
 usage : remède cicatrisant
 analyse : 0
-seuil : 1 : soigne les plaies ouvertes, évite les infections, cicatrise
+potion : rien
+pâte : 1 : soigne les plaies, évite l'infection
+huile : rien
 Soigne les plaies ouvertes, évite les infections, cicatrise.
 
 == obscuranti
@@ -263,42 +304,49 @@ nom : Obscuranti
 élément : obscurité
 usage : catalyseur d'obscurité
 analyse : 3
+potion : en attente
+pâte : en attente
+huile : en attente
 Un catalyseur : ce qu'il déclenche n'est pas encore connu.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == phillipenne
 nom : Phillipenne
 élément : obscurité
 usage : poison par ingestion
 analyse : 3
-seuil : 1 : mort par apoplexie deux à trois jours après l'ingestion ; premiers symptômes au bout de 4 à 6 heures
+potion : 1 : mort par apoplexie deux à trois jours après ; premiers symptômes au bout de 4 à 6 heures
+pâte : rien
+huile : 1 : dégâts de poison
 Mort par apoplexie deux à trois jours après l'ingestion ; premiers symptômes au bout de 4 à 6 heures.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == potensia
 nom : Potensia
 élément : aucun
 usage : amélioration
 analyse : 3
-seuil : 1 : augmente la concentration, donc la force et la constitution
+potion : 1 : force et constitution
+pâte : rien
+huile : rien
 Augmente la concentration, donc la force et la constitution.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == rasbau
 nom : Rasbau
 élément : ombre
 usage : pigmentation
 analyse : 3
-seuil : 1 : pigmente en sombre les membranes et les tissus
+potion : rien
+pâte : 1 : assombrit la peau : on se cache mieux la nuit
+huile : 1 : teint en sombre étoffe et cuir
 Pigmente en sombre les membranes et les tissus.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == silliane
 nom : Silliane
 élément : air
 usage : apaisement
 analyse : 3
-seuil : 1 : calme les émotions fortes et aide à se concentrer ; augmente la dextérité et la sagesse
+potion : 1 : calme, aide à se concentrer
+pâte : rien
+huile : rien
 Calme les émotions fortes et aide à se concentrer ; augmente la dextérité et la sagesse.
 
 == soladune
@@ -306,76 +354,86 @@ nom : Soladune
 élément : eau
 usage : sédatif
 analyse : 1
-seuil : 1 : sédatif puissant : fait dormir
+potion : 1 : sédatif puissant : fait dormir
+pâte : rien
+huile : 1 : la blessure engourdit
 Sédatif puissant : fait dormir.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == spesentine
 nom : Spesentine
 élément : aucun
 usage : altération de l'apparence
 analyse : 3
-seuil : 1 : change l'apparence des objets, voire des êtres vivants
+potion : rien
+pâte : 1 : change l'apparence du visage
+huile : 1 : change l'apparence de l'objet
 Change l'apparence des objets, voire des êtres vivants.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == suterne
 nom : Suterne
 élément : terre
 usage : altération magique
 analyse : 4
-seuil : 1 : devient lumineuse au contact de la magie ; augmente la magie de qui l'ingère
+potion : 1 : augmente la magie
+pâte : rien
+huile : 1 : s'éclaire au contact de la magie
 Devient lumineuse au contact de la magie ; augmente la magie de qui l'ingère.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == tacitine
 nom : Tacitine
 élément : terre
 analyse : 3
-seuil : 1 : rend insensible à la douleur
+potion : 1 : insensible à la douleur
+pâte : 1 : insensible à cet endroit seulement
+huile : 1 : la blessure ne se sent pas
 Rend insensible à la douleur.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == valherbe
 nom : Valherbe
 élément : eau
 analyse : 3
-seuil : 1 : au contact de l'eau, crée une déflagration d'air, un souffle
+potion : rien
+pâte : rien
+huile : 1 : au contact de l'eau, un souffle
 Au contact de l'eau, crée une déflagration d'air, un souffle.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == varbulle
 nom : Varbulle
 élément : aucun
 usage : vision nocturne
 analyse : 3
-seuil : 1 : permet aux yeux de voir dans le noir ; leur donne une brillance
+potion : rien
+pâte : 1 : permet aux yeux de voir dans le noir ; leur donne une brillance
+huile : rien
 Permet aux yeux de voir dans le noir ; leur donne une brillance.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == virelle
 nom : Virelle
 élément : air
 usage : allègement
 analyse : 3
-seuil : 1 : réduit la fatigue des muscles pendant une heure
+potion : 1 : réduit la fatigue des muscles
+pâte : rien
+huile : rien
 Réduit la fatigue des muscles pendant une heure.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == viscidite
 nom : Viscidite
 élément : terre
 usage : piégeage
 analyse : 3
-seuil : 1 : rend les surfaces collantes
+potion : rien
+pâte : 1 : mains qui collent : grimper
+huile : 1 : surface collante : piège
 Rend les surfaces collantes.
 
-# seuil à Ȼ 1 proposé (le tableau ne donne qu'une description, alchimiste.md § 5)
 == yenouki
 nom : Yenouki
 élément : air
 analyse : 3
-seuil : 1 : filtre d'amour
+potion : 1 : filtre d'amour
+pâte : rien
+huile : rien
 Filtre d'amour.
 
 # (proposé) : composant inventé, absent du tableau d'Antoine (alchimie.md § Ingrédients proposés)
@@ -384,8 +442,9 @@ nom : Arnide
 élément : aucun
 usage : remède des coups
 analyse : 1
-seuil : 0,5 : calme les coups et les foulures (appliquée)
-seuil : 1 : maux de ventre (bue)
+potion : 1 : maux de ventre
+pâte : 0,5 : calme coups et foulures
+huile : rien
 Calme les coups et les foulures quand on l'applique ; bue, elle donne des maux de ventre.
 
 # (proposé) : composant inventé, absent du tableau d'Antoine (alchimie.md § Ingrédients proposés)
@@ -394,7 +453,9 @@ nom : Amérine
 élément : aucun
 usage : tonique
 analyse : 1
-seuil : 1 : tonique : moins de fatigue
+potion : 1 : tonique, moins de fatigue
+pâte : rien
+huile : rien
 Un tonique amer, qui chasse la fatigue.
 
 # (proposé) : composant inventé, absent du tableau d'Antoine (alchimie.md § Ingrédients proposés)
@@ -403,5 +464,7 @@ nom : Pertuisine
 élément : aucun
 usage : apaisement
 analyse : 1
-seuil : 0,5 : apaise l'esprit ; nuit réparatrice
+potion : 0,5 : nuit réparatrice
+pâte : 1 : apaise la peau
+huile : rien
 Apaise l'esprit et rend la nuit réparatrice.

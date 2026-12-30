@@ -1,20 +1,28 @@
-# version 0.1.0
+# version 0.2.0
 class_name AlchemyDB
 extends RefCounted
 ## Fiches des composants de l'alchimie (M4-5a, `docs/mecaniques/alchimiste.md`, D-066) : lecture de
 ## `game/alchimie/composants.txt`. Format complet : `game/alchimie/LISEZMOI.md`.
 ##
 ##   == varbulle                       ouvre la fiche d'un composant (identifiant)
-##   nom : Varbulle                    champs : nom, élément, usage, analyse, seuil (répétable)
-##   seuil : 1 : voir dans le noir     à partir de cette concentration (Ȼ), cet effet
+##   nom : Varbulle                    champs : nom, élément, usage, analyse, et un effet par base
+##   potion : rien                     bu, il ne fait rien
+##   pâte : 1 : voir dans le noir      sur la peau, à partir de cette concentration (Ȼ), cet effet
+##   huile : 1 : …                     sur un objet (répétable : un seuil par ligne)
 ##   Permet aux yeux de voir…          toute autre ligne : la description
 ##
 ## Un composant est un Dictionary : {id, name, element, usage, difficulty, thresholds, description,
-## line}, `thresholds` étant une liste de {at (dixièmes de Ȼ, entier), effect}, du plus bas au plus haut.
+## line, waiting}. `thresholds` (M4-12b) donne pour chaque base ("potion", "pate", "huile") la liste de ses
+## seuils {at (dixièmes de Ȼ, entier), effect}, du plus bas au plus haut ; vide : le composant ne fait
+## rien dans cette base. `waiting` : ses effets attendent Antoine (« en attente »).
 ## Les concentrations se comptent partout en **dixièmes de Ȼ** (fiche § 1 : arrondi au dixième).
 
 const FILE := "res://alchimie/composants.txt"
-const FIELDS := ["nom", "élément", "usage", "analyse", "seuil"]
+const FIELDS := ["nom", "élément", "usage", "analyse", "potion", "pâte", "huile"]
+## Champ de la fiche → base (type de préparation) ; chaque fiche doit remplir les trois.
+const BASE_FIELDS := {"potion": "potion", "pâte": "pate", "huile": "huile"}
+const NOTHING := "rien"
+const WAITING := "en attente"
 const ELEMENTS := ["feu", "eau", "air", "terre", "lumière", "obscurité", "ombre", "aucun"]
 
 static var _comps: Dictionary = {}
@@ -61,6 +69,11 @@ static func name_of(id: String) -> String:
 	return str(component(id).get("name", id))
 
 
+## Seuils du composant `id` dans la base `type` ("potion", "pate", "huile") ; [] s'il n'y fait rien.
+static func thresholds(id: String, type: String) -> Array:
+	return (component(id).get("thresholds", {}) as Dictionary).get(type, [])
+
+
 ## Identifiants, dans l'ordre du fichier.
 static func ids() -> Array[String]:
 	load_all()
@@ -95,7 +108,7 @@ static func parse(text: String, file := "composants.txt") -> Dictionary:
 			_finish(cur, out, errors, file)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "line": n, "name": "", "element": "aucun", "usage": "", "difficulty": 3,
-				"thresholds": [], "description": "", "_fields": {}}
+				"thresholds": {"potion": [], "pate": [], "huile": []}, "waiting": false, "description": "", "_fields": {}}
 			if not id_re.search(id):
 				errors.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [file, n, id])
 				cur["_bad"] = true
@@ -114,10 +127,12 @@ static func parse(text: String, file := "composants.txt") -> Dictionary:
 			if not FIELDS.has(key):
 				errors.append("%s ligne %d : champ inconnu « %s » (%s)" % [file, n, key, ", ".join(FIELDS)])
 				continue
-			if key != "seuil" and cur["_fields"].has(key):
+			var is_base := BASE_FIELDS.has(key)
+			if cur["_fields"].has(key) and (not is_base or val == NOTHING or val == WAITING
+					or cur["_fields"][key] == NOTHING):
 				errors.append("%s ligne %d : champ « %s » déjà donné" % [file, n, key])
 				continue
-			cur["_fields"][key] = n
+			cur["_fields"][key] = NOTHING if is_base and (val == NOTHING or val == WAITING) else str(n)
 			match key:
 				"nom":
 					cur["name"] = val
@@ -132,14 +147,19 @@ static func parse(text: String, file := "composants.txt") -> Dictionary:
 						errors.append("%s ligne %d : difficulté d'analyse illisible « %s » (de 0 à 9)" % [file, n, val])
 					else:
 						cur["difficulty"] = int(val)
-				"seuil":
+				"potion", "pâte", "huile":
+					if val == NOTHING:
+						continue
+					if val == WAITING:
+						cur["waiting"] = true
+						continue
 					var colon := val.find(":")
 					var at := parse_hundredths(val.substr(0, colon)) if colon > 0 else -1
 					var effect := val.substr(colon + 1).strip_edges() if colon > 0 else ""
 					if at <= 0 or at % 10 != 0 or effect.is_empty():
-						errors.append("%s ligne %d : seuil illisible « %s » (« 2,3 : effet », au dixième de Ȼ)" % [file, n, val])
+						errors.append("%s ligne %d : seuil illisible « %s » (« 2,3 : effet », au dixième de Ȼ, ou « rien »)" % [file, n, val])
 						continue
-					var th: Array = cur["thresholds"]
+					var th: Array = cur["thresholds"][BASE_FIELDS[key]]
 					if not th.is_empty() and int(th[-1]["at"]) >= at / 10:
 						errors.append("%s ligne %d : les seuils vont du plus bas au plus haut" % [file, n])
 						continue
@@ -159,6 +179,9 @@ static func _finish(cur: Dictionary, out: Array, errors: PackedStringArray, file
 		missing.append("nom")
 	if not cur["_fields"].has("élément"):
 		missing.append("élément")
+	for b: String in BASE_FIELDS:
+		if not cur["_fields"].has(b):
+			missing.append(b)
 	if str(cur["description"]).is_empty():
 		missing.append("description")
 	if not missing.is_empty():

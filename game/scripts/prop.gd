@@ -1,4 +1,4 @@
-# version 0.10.1
+# version 0.11.0
 class_name Prop
 extends StaticBody2D
 ## Décor construit à partir de son entrée dans le manifeste :
@@ -191,6 +191,20 @@ func open() -> void:
 func on_activate() -> void:
 	refresh_owner()
 	open()
+	fill()
+
+
+## Un point d'eau (M4-12a : `fill` dans `interactions.py`) remplit les fioles : le héros repart avec
+## `fill_to` exemplaires de l'objet, sans plus. Rend le nombre pris.
+func fill() -> int:
+	var id := str(interact.get("fill", ""))
+	if id.is_empty():
+		return 0
+	var n := maxi(0, int(interact.get("fill_to", 1)) - Inventory.hero().count(id))
+	if n > 0:
+		Inventory.hero().add(id, n)
+		ExchangeNotice.announce({"gain": true, "id": id, "n": n, "piastres": 0})
+	return n
 
 
 ## Emprise au sol en coordonnées du monde (sert à la portée d'interaction).

@@ -1,4 +1,4 @@
-# version 0.4.0
+# version 0.5.0
 class_name QuestJournal
 extends CanvasLayer
 ## Journal des quêtes (M3-6, MECANIQUES § Quêtes, DA § Interface) : J l'ouvre et le ferme, Échap
@@ -625,11 +625,16 @@ func grimoire_lines(e: Dictionary) -> Array:
 		out.append(["text", "Je le trouve dans : " + (", ".join(where) if not where.is_empty() else "je ne sais pas encore quoi") + "."])
 		out.append(["gap", ""])
 		out.append(["text", "Ses effets :"])
-		var felt := Alchemy.felt_levels(c)
-		var th: Array = d.get("thresholds", [])
-		for i in th.size():
-			var known: bool = felt.has(i)
-			out.append(["text" if known else "dim", "Ȼ %s : %s" % [Alchemy.format_tenths(int(th[i]["at"])), str(th[i]["effect"]) if known else "?"]])
+		for type: String in ItemDB.BASE_TYPES:  # M4-12b : une base où il ne fait rien reste « ? », elle aussi
+			var felt := Alchemy.felt_levels(c, type)
+			var head := ItemDB.name_of(type)
+			if felt.is_empty():
+				out.append(["dim", "%s : ?" % head])
+			var th := AlchemyDB.thresholds(c, type)
+			for i: int in felt:
+				out.append(["text", "%s, Ȼ %s : %s" % [head, Alchemy.format_tenths(int(th[i]["at"])), str(th[i]["effect"])]])
+			if not felt.is_empty() and felt.size() < th.size():
+				out.append(["dim", "%s, à une autre force : ?" % head])
 		return out
 	var recs := Alchemy.recipes()
 	var ri := int(e["recipe"])

@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 extends TestCase
 ## User d'une préparation (M4-5c, docs/mecaniques/alchimiste.md § 3 et § 5, D-073) : boire,
 ## appliquer, seuils, durée, Varbulle, Soladune, fatigue, Maillilis, charge toxique, sauvegarde.
@@ -18,9 +18,9 @@ func _reset() -> void:
 func test_boire_ou_appliquer() -> void:
 	_reset()
 	var pate := Alchemy.make_prep("pate", {"varbulle": 15, "phillipenne": 4})
-	var teinture := Alchemy.make_prep("teinture", {"varbulle": 12, "phillipenne": 3})
+	var potion := Alchemy.make_prep("potion", {"varbulle": 12, "phillipenne": 3})
 	check_eq(Body.verb(pate), "Appliquer", "une pâte s'applique")
-	check_eq(Body.verb(teinture), "Boire", "une teinture se boit")
+	check_eq(Body.verb(potion), "Boire", "une potion se boit")
 	check_eq(Body.verb("pain_seigle"), "", "un pain n'est pas une préparation")
 	var inv := Inventory.hero()
 	inv.add(pate, 1)
@@ -31,19 +31,19 @@ func test_boire_ou_appliquer() -> void:
 	check_eq(Body.toxic(), 0, "par la peau, la Phillipenne n'entre pas (canon de la belladone)")
 	check(res["text"].contains("voir dans le noir"), "on le sent : %s" % res["text"])
 	check(not Body.use(inv, pate)["ok"], "plus de pâte, rien")
-	inv.add(teinture, 1)
-	Body.use(inv, teinture)
+	inv.add(potion, 1)
+	Body.use(inv, potion)
 	check_eq(Body.toxic(), 3, "bue, la Phillipenne s'ajoute à la charge (Ȼ 0,3 × 1 dose)")
 	_reset()
 
 
 func test_seuils() -> void:
 	_reset()
-	check_eq(Body.level_of("ignias", 13), -1, "sous Ȼ 1,4, l'Ignias ne fait rien")
-	check_eq(Body.level_of("ignias", 14), 0, "à Ȼ 1,4, premier seuil")
-	check_eq(Body.level_of("ignias", 30), 1, "au-delà de Ȼ 2,3, le plus haut remplace (Q38)")
+	check_eq(Body.level_of("ignias", "potion", 13), -1, "sous Ȼ 1,4, l'Ignias ne fait rien")
+	check_eq(Body.level_of("ignias", "potion", 14), 0, "à Ȼ 1,4, premier seuil")
+	check_eq(Body.level_of("belara", "potion", 23), 1, "le plus haut seuil atteint remplace (Q38)")
 	var inv := Inventory.hero()
-	var faible := Alchemy.make_prep("teinture", {"varbulle": 8})
+	var faible := Alchemy.make_prep("pate", {"varbulle": 8})
 	inv.add(faible, 1)
 	var res := Body.use(inv, faible)
 	check(res["ok"] and not Body.sees_in_dark(), "Varbulle Ȼ 0,8 : sous le seuil, rien")
@@ -71,7 +71,7 @@ func test_une_heure_par_dose() -> void:
 func test_soladune_fait_dormir() -> void:
 	_reset()
 	var inv := Inventory.hero()
-	var t := Alchemy.make_prep("teinture", {"soladune": 10})
+	var t := Alchemy.make_prep("potion", {"soladune": 10})
 	inv.add(t, 1)
 	var res := Body.use(inv, t)
 	check(res["slept"], "on s'endort")
@@ -83,7 +83,7 @@ func test_fatigue_et_marche() -> void:
 	_reset()
 	var inv := Inventory.hero()
 	check_eq(Body.speed_factor(), 1.0, "sans rien, la marche ordinaire")
-	var t := Alchemy.make_prep("teinture", {"virelle": 10})
+	var t := Alchemy.make_prep("potion", {"virelle": 10})
 	inv.add(t, 1)
 	Body.use(inv, t)
 	check(Body.speed_factor() > 1.0, "la Virelle lève la fatigue : le pas est plus léger")
@@ -109,15 +109,15 @@ func test_le_temps_qui_reste() -> void:
 	Body.use(inv, p)
 	check_eq(Array(Body.status_lines()), ["Yeux de nuit — 1 h"], "une nouvelle dose repart pour une heure")
 	# Deux remèdes à la fatigue : ils ne s'ajoutent pas, le plus long compte.
-	var v := Alchemy.make_prep("teinture", {"virelle": 10})
-	var i := Alchemy.make_prep("teinture", {"ignias": 14})
+	var v := Alchemy.make_prep("potion", {"virelle": 10})
+	var i := Alchemy.make_prep("potion", {"ignias": 14})
 	inv.add(v, 1)
 	inv.add(i, 1)
 	Body.use(inv, v)
 	Plants.manual_now = 0.7
 	Body.use(inv, i)
 	check(Array(Body.status_lines()).has("Pas léger — 1 h"), "le plus long des deux")
-	var maill := Alchemy.make_prep("teinture", {"maillilis": 10})
+	var maill := Alchemy.make_prep("potion", {"maillilis": 10})
 	inv.add(maill, 1)
 	Body.use(inv, maill)
 	check(Array(Body.status_lines()).has("Chance"), "la chance n'a pas d'heure : elle attend de servir")
@@ -155,7 +155,7 @@ func test_l_affichage_suit_l_horloge() -> void:
 func test_maillilis_relance_un_jet() -> void:
 	_reset()
 	var inv := Inventory.hero()
-	var t := Alchemy.make_prep("teinture", {"maillilis": 10})
+	var t := Alchemy.make_prep("potion", {"maillilis": 10})
 	inv.add(t, 1)
 	Body.use(inv, t)
 	check(Body.has_luck(), "la Maillilis donne de la chance")
@@ -170,7 +170,7 @@ func test_maillilis_relance_un_jet() -> void:
 func test_charge_toxique() -> void:
 	_reset()
 	var inv := Inventory.hero()
-	var t := Alchemy.make_prep("teinture", {"phillipenne": 25})
+	var t := Alchemy.make_prep("potion", {"phillipenne": 25})
 	inv.add(t, 1)
 	var res := Body.use(inv, t)
 	check(not res["text"].contains("apoplexie"), "le poison ne se sent pas (Q33 c)")
@@ -186,10 +186,13 @@ func test_charge_toxique() -> void:
 func test_sauvegarde() -> void:
 	_reset()
 	var inv := Inventory.hero()
-	var p := Alchemy.make_prep("teinture", {"varbulle": 10, "phillipenne": 20})
+	var p := Alchemy.make_prep("pate", {"varbulle": 10})
+	var q := Alchemy.make_prep("potion", {"phillipenne": 20})
 	inv.add(p, 1)
+	inv.add(q, 1)
 	Body.use(inv, p)
-	check_eq(Alchemy.seen_level("varbulle"), 0, "l'effet ressenti est noté (grimoire, M4-5e)")
+	Body.use(inv, q)
+	check_eq(Alchemy.felt_levels("varbulle", "pate"), [0], "l'effet ressenti est noté (grimoire, M4-5e)")
 	var d := Body.to_dict()
 	var a := Alchemy.to_dict()
 	Body.reset()
@@ -199,7 +202,7 @@ func test_sauvegarde() -> void:
 	Alchemy.from_dict(a)
 	check(Body.sees_in_dark(), "relu : la Varbulle agit encore")
 	check_eq(Body.toxic(), 20, "relu : la charge")
-	check_eq(Alchemy.seen_level("varbulle"), 0, "relu : l'effet ressenti")
+	check_eq(Alchemy.felt_levels("varbulle", "pate"), [0], "relu : l'effet ressenti")
 	Body.from_dict({})
 	check(not Body.sees_in_dark() and Body.toxic() == 0, "une sauvegarde plus ancienne : rien n'agit")
 	_reset()

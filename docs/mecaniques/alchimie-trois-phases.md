@@ -1,8 +1,8 @@
-# L'alchimie en trois phases *(fiche proposée, C-10)*
+# L'alchimie en trois phases (C-10, validée par la fusion de la PR #68 ; retours d'Antoine le 2026-12-30)
 
-Version : 0.1.0 — 2026-12-30
+Version : 0.2.0 — 2026-12-30
 
-Refonte de la fiche `alchimiste.md`, demandée par Antoine (INBOX du 2026-12-30). Elle change les gestes et les préparations déjà en jeu : rien n'est codé avant que cette fiche soit fusionnée, et `alchimiste.md` décrit le jeu tel qu'il est jusque-là. Ce qui n'est pas cité d'Antoine est *(proposé)*, chiffres compris.
+Refonte de la fiche `alchimiste.md`, demandée par Antoine (INBOX du 2026-12-30). **Cette fiche décrit le jeu tel qu'il est** pour les gestes, les bases et les effets (M4-12a à M4-12c codées ; reste la conjonction, § 5, M4-12d) ; elle remplace les § 2, 3 et 7 d'`alchimiste.md`, qui garde le reste (connaître, compétence). Les chiffres restent des réglages de départ, modifiables en une ligne.
 
 **Ce qu'Antoine a demandé** :
 - un ingrédient a plusieurs composants ; **trois phases** : on **réduit** l'ingrédient (au pilon, « ou autre ? ») en un **extrait** ; on **travaille** l'extrait ; on le **met en base** ;
@@ -11,6 +11,12 @@ Refonte de la fiche `alchimiste.md`, demandée par Antoine (INBOX du 2026-12-30)
 - travailler un extrait demande du **matériel spécial** (un alambic pour distiller) : parfois, on n'a pas le choix et on passe **du pilon à la potion** ;
 - **distiller** sépare le composant le plus fort du reste : on se retrouve **avec deux** préparations ; une action **à nommer** **détruit** le plus fort pour ne garder que les plus faibles, et peut se répéter ; **mélanger** réunit deux préparations, leurs composants et leurs effets ; **fusionner**, à nommer aussi, tire de deux composants un troisième, « seulement si c'est possible et prévu par les composants, sinon ne donne rien » ;
 - un composant n'a **pas le même effet selon la base** : un poison bu empoisonne, en huile sur une épée il fait des dégâts de poison ; parfois il ne fait **rien** : la Varbulle n'agit **qu'en pâte**, sur les yeux.
+
+**Ce qu'il a précisé en la relisant** (fiche corrigée et INBOX, 2026-12-30) :
+- la **force** d'une base multiplie la **concentration**, pas l'effet : c'est bien la règle du § 3 ;
+- la **Malerne en pâte** protège en partie des attaques magiques (§ 4) ;
+- les **effets des composants** restent tels quels pour l'instant, mais il faudra les **traduire en gameplay** : « cela reste très jeu de rôle, mais difficilement codable » (C-11) ;
+- le **matériel** : sur soi, le minimum ; pour tout faire, un **établi d'alchimie**, ou un **campement** où l'on sort tous ses ustensiles, avec un feu (§ 2 bis).
 
 ## Ce que j'en pense
 
@@ -25,12 +31,12 @@ Deux points à surveiller :
 
 ## 1. Réduire l'ingrédient → un extrait
 
-Un **extrait** porte les composants de la plante et ne sert pas tel quel. Trois façons, avec la trousse, donc partout :
+Un **extrait** porte les composants de la plante et ne sert pas tel quel. Trois façons :
 
 | Geste | Sur quoi | Ce qu'il donne | Temps | Pourquoi l'ajouter |
 |---|---|---|---|---|
 | **Piler** (mortier) | tout | 1 dose, tous les composants, sans perte | 10 min | le geste de base : tout passe, le bon et le mauvais |
-| **Macérer** (fiole) | plantes, champignons | 1 dose ×0,8 ; les **traces** (Ȼ 0,25 et moins au grand livre) restent dans la plante | une nuit | un premier tri sans alambic : la racine de belladone y laisse sa Phillipenne. On paie en temps et en force |
+| **Macérer** (chaudron, sur un feu : à l'établi) | plantes, champignons | 1 dose ×0,8 ; les **traces** (Ȼ 0,25 et moins au grand livre) restent dans la plante | une nuit | un premier tri sans alambic : la racine de belladone y laisse sa Phillipenne. On paie en temps et en force |
 | **Presser** (linge) | fruits, baies, sèves | 2 doses ×0,6 | 10 min | la quantité plutôt que la force : utile quand la plante est déjà bien au-dessus du seuil |
 
 ## 2. Travailler l'extrait
@@ -38,15 +44,33 @@ Un **extrait** porte les composants de la plante et ne sert pas tel quel. Trois 
 | Geste | Matériel | Entrée → sortie | Temps |
 |---|---|---|---|
 | **Mélanger** | trousse | 1 dose de chacun → 2 doses, à la moyenne (règle actuelle) | 5 min |
-| **Distiller** | alambic | 1 dose → **deux extraits** : le plus fort seul, ×0,5 à ×0,9 selon la compétence (×0,6 au début) ; le reste ×0,7 | 2 h |
-| **Calciner** | creuset, sur n'importe quel feu | 1 dose → 1 dose **sans son composant le plus fort**, détruit ; les autres intacts ; se répète | 30 min |
-| **Concentrer** | feu de l'atelier | 2 doses → 1, ×2 moins 10 % (l'actuel « Réduire ») | 1 h |
-| **Conjoindre** | creuset fermé, à l'atelier | 1 dose qui contient deux composants faits l'un pour l'autre → un troisième (§ 5) | 2 h |
+| **Distiller** | alambic (établi) | 1 dose → **deux extraits** : le plus fort seul, ×0,5 à ×0,9 selon la compétence (×0,6 au début) ; le reste ×0,7 | 2 h |
+| **Calciner** | creuset, sur un feu (établi) | 1 dose → 1 dose **sans son composant le plus fort**, détruit ; les autres intacts ; se répète | 30 min |
+| **Concentrer** | chaudron, sur un feu (établi) | 2 doses → 1, ×2 moins 10 % (l'actuel « Réduire ») | 1 h |
+| **Conjoindre** *(M4-12d)* | creuset avec condenseur (établi) | 1 dose qui contient deux composants faits l'un pour l'autre → un troisième (§ 5) | 2 h |
 
 - **Calciner** est le nom que je propose pour ton action sans nom : c'est la première opération des alchimistes, réduire par le feu. **Conjoindre** (la *conjonction*) est leur mot pour unir deux corps en un troisième ; « coaguler » irait aussi.
-- **Distiller ou calciner ?** Distiller garde les deux moitiés, mais chacune perd de sa force, et il faut un alambic. Calciner perd le plus fort pour de bon et garde le reste intact, avec un matériel qu'on peut emporter.
+- **Distiller ou calciner ?** Distiller garde les deux moitiés, mais chacune perd de sa force, et il faut un alambic. Calciner perd le plus fort pour de bon et garde le reste intact, quatre fois plus vite.
 - **À égalité** (le fruit de belladone, Varbulle Ȼ 1 et Phillipenne Ȼ 1), distiller ne sépare rien, comme aujourd'hui ; calciner détruirait les deux.
 - **Deux gestes disparaissent** : **décanter**, qui faisait la même chose que distiller en moins bien ; **diluer**, que la mise en base remplace (§ 3).
+
+## 2 bis. Où, et avec quoi
+
+D'après la liste d'Antoine (INBOX du 2026-12-30) :
+
+| Ustensile | Geste | Sur soi (trousse) | Établi, ou campement *(plus tard)* |
+|---|---|---|---|
+| pilon et mortier | piler | oui | oui |
+| linge | presser | oui | oui |
+| fioles et pots | mélanger, mettre en base | oui | oui |
+| chaudron et feu | macérer, concentrer | — | oui |
+| alambic | distiller | — | oui |
+| creuset | calciner | — | oui |
+| creuset avec condenseur | conjoindre | — | oui |
+
+- **Le minimum sur soi** mène d'une plante à une préparation, sans purifier : assez pour voir la nuit, pas assez pour un remède.
+- **« Tu en vois d'autres ? »** *(proposé, Q53)* : les **fioles et pots** (ajoutés au tableau : il faut bien contenir), et une **balance**, qu'on achèterait plus tard : elle dirait la concentration exacte de ce qu'on tient au lieu de « beaucoup » ou « un peu ». Pas de filtre : le linge le fait.
+- **Un établi** : aujourd'hui, celui de la cuisine de l'Aberu, complet et prêté. Acheter ses ustensiles un à un, et les sortir au campement ou les poser au camp, viendra avec eux (C-8, M9).
 
 ## 3. Mettre en base
 
@@ -56,16 +80,17 @@ Avec la trousse, 5 minutes : une dose d'extrait et une dose de base donnent la p
 
 | Base | Donne | Durée | Force | Où la trouver |
 |---|---|---|---|---|
-| **Saindoux** | pâte | ×1 | ×1 | cuisine de l'Aberu |
-| **Graisse de mouton** (Antoine) | pâte | ×2 | ×0,8 | bergers, boucher |
-| **Beurre de coco** (Antoine) | pâte | ×0,5 | ×1,3 | importé, cher |
-| **Eau** | potion | ×1 | ×1 | au puits, gratuite |
-| **Vin** | potion | ×2 | ×0,8 | l'aubergiste |
-| **Eau-de-vie** | potion | ×0,5 | ×1,3 | l'aubergiste |
-| **Huile de lin** | huile | ×1 | ×1 | la forge |
-| **Huile de poix** | huile | ×2 | ×0,8 | bûcherons : elle colle à la lame |
-| **Huile de noix** | huile | ×0,5 | ×1,3 | moulins des vallées |
+| **Saindoux** | pâte | ×1 | ×1 | la servante, dans la cuisine de l'Aberu (4 piastres les deux) ; trois au départ |
+| **Graisse de mouton** (Antoine) | pâte | ×2 | ×0,8 | le coffre du palefrenier ; plus tard, bergers et boucher |
+| **Beurre de coco** (Antoine) | pâte | ×0,5 | ×1,3 | importé, cher : pas encore en jeu (M4-9) |
+| **Eau** | potion | ×1 | ×1 | au puits et à l'abreuvoir, gratuite (on y refait le plein, jusqu'à six fioles) ; trois au départ |
+| **Vin** | potion | ×2 | ×0,8 | la servante (6 piastres les deux) |
+| **Eau-de-vie** | potion | ×0,5 | ×1,3 | la servante (1 denier les deux) |
+| **Huile de lin** | huile | ×1 | ×1 | le forgeron (8 piastres les deux) |
+| **Huile de poix** | huile | ×2 | ×0,8 | le coffre du pêcheur (pour sa barque) ; plus tard, bûcherons |
+| **Huile de noix** | huile | ×0,5 | ×1,3 | moulins des vallées : pas encore en jeu |
 
+- **Une huile** s'enduit sur **l'objet qu'on tient en main** ; elle y reste le temps de sa base, une autre la remplace *(proposé)*. Elle s'affiche (sac, mini-carte), mais n'a pas encore d'effet au combat.
 - Une base n'a **pas de composant** : elle ne change que la durée et la force. D'autres viendront avec les régions.
 - La durée d'une **huile sur une arme** se comptera peut-être en coups plutôt qu'en heures : à voir avec le combat (C-4).
 - Une **pâte** s'applique là où il faut sans qu'on choisisse l'endroit : la Varbulle sur les paupières, la Meloune sur la plaie.
@@ -109,7 +134,7 @@ Sans marque : l'effet de ton tableau, ou de ton message, mis dans la base qui lu
 | Lumel | téléporte au pied de l'arbre | — | renvoie l'objet au pied de l'arbre * |
 | Lumini | attend tes idées sur les éléments (Q38) | idem | idem |
 | Maillilis | relance un prochain jet raté | — | — |
-| Malerne | bloque la magie de qui la boit | Protege en partie des attaque magique | l'arme coupe la magie * |
+| Malerne | bloque la magie de qui la boit | protège en partie des attaques magiques | l'arme coupe la magie * |
 | Meloune | — | soigne les plaies, évite l'infection | — |
 | Obscuranti | attend tes idées sur les éléments (Q38) | idem | idem |
 | Pertuisine * | 0,5 : nuit réparatrice * | apaise la peau * | — |
@@ -129,7 +154,7 @@ Sans marque : l'effet de ton tableau, ou de ton message, mis dans la base qui lu
 | Viscidite | — | mains qui collent : grimper * | surface collante : piège |
 | Yenouki | filtre d'amour | — | — |
 
-- **Ce qui change en jeu** : la Varbulle **bue** ne fera plus voir la nuit.
+- **Ce qui a changé en jeu** : la Varbulle **bue** ne fait plus voir la nuit.
 - **Le premier lot jouable** : Varbulle (pâte) ; Soladune, Maillilis, Ignias, Virelle, Amérine (potion) ; la charge toxique. Les huiles se fabriquent et s'appliquent, mais attendent le combat (C-4) pour blesser.
 
 ## 5. La conjonction
@@ -152,7 +177,7 @@ Le Lumel n'en vient jamais : il ne se trouve que dans l'aubépine (Q32). Les él
 
 ## 6. Ce qui change pour le reste
 
-- **La trousse** : mortier, linge, fioles. Le **creuset** s'achète ou se trouve. **La table** de l'Aberu garde l'alambic et le feu.
+- **La trousse** : mortier, linge, fioles. **La table** de l'Aberu a tout le reste (§ 2 bis).
 - **Les grands livres** : les lignes « potion », « pâte », « huile » d'un composant sont celles du § 4, une ligne « — » comprise : savoir que ça ne fait rien s'apprend aussi. Les bases auront leur page au livre d'alchimie.
 - **Les recettes** : une recette reste une suite de gestes, et finit par sa base.
 - **Les parties commencées** : une pâte devient une pâte au saindoux, une teinture une potion à l'eau ; un extrait reste un extrait. Rien ne se perd.
@@ -160,9 +185,9 @@ Le Lumel n'en vient jamais : il ne se trouve que dans l'aubépine (Q32). Les él
 
 ## Ce que M4 en tirerait (M4-12)
 
-1. **M4-12a Les bases** : piler et macérer donnent un extrait ; saindoux, eau, huile de lin et leurs variantes ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
-2. **M4-12b L'effet selon la base** : la table du § 4 dans les fiches de composants ; appliquer une huile sur un objet.
-3. **M4-12c Travailler** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
+1. *(fait)* **M4-12a Les bases** : piler et macérer donnent un extrait ; saindoux, eau, huile de lin et leurs variantes ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
+2. *(fait)* **M4-12b L'effet selon la base** : la table du § 4 dans les fiches de composants ; appliquer une huile sur un objet.
+3. *(fait)* **M4-12c Travailler** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
 4. **M4-12d La conjonction**.
 
 Le livre d'alchimie (M4-11b) vient **après M4-12b** : ses lignes en dépendent. La barre et la recherche (M4-11c) n'en dépendent pas.

@@ -1,4 +1,4 @@
-# version 0.8.1
+# version 0.9.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -26,7 +26,7 @@ signal opened
 signal closed
 ## Un exemplaire de l'objet vient d'être jeté (M3-3) : à poser au sol.
 signal dropped(id: String)
-## E Boire (teinture, extrait) ou Appliquer (pâte) sur une préparation (M4-5c, `Body`) : une dose ;
+## E Boire (potion), Appliquer (pâte) ou Enduire (huile, sur l'objet en main) (M4-5c, M4-12b, `Body`) : une dose ;
 ## le sac se ferme et ce qu'on ressent s'annonce au coin de l'écran.
 ## E Ouvrir sur la trousse (M4-5b) : le sac se ferme, la fenêtre d'alchimie doit s'ouvrir.
 signal kit_requested
@@ -237,7 +237,7 @@ func do_primary() -> void:
 			_say(res["text"])
 			if res["ok"]:
 				Botany.announce(src["species"])
-		"Boire", "Appliquer":
+		"Boire", "Appliquer", "Enduire":
 			var res := Body.use(inventory, id)
 			if not res["ok"]:
 				_say(res["text"])
@@ -528,6 +528,7 @@ func _draw_detail(ci: CanvasItem) -> void:
 	var row := rows[selected]
 	facts.append_array(ItemState.detail_lines(id, inventory.is_herb_bag(str(row.get("where", "")))))
 	facts.append_array(Alchemy.detail_lines(id))  # M4-5a
+	facts.append_array(Body.coat_lines(id))  # M4-12b
 	if str(row.get("where", "")) != "":
 		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
 		facts.append("Rangé dans : %s (compte %s)" % [String(bag["name"]).to_lower(), _fraction(bag["bag"])])
