@@ -10,7 +10,14 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-*(rien pour l'instant)*
+en phase avec ce que tu a fais avec ce que tu a fais pour les grands livres. 
+
+tu met en remarque que il n'y a pas de basse d'huile. en effet il faut peut-etre un peut revoir l'alchemie en gros un ingredient a plusieur composant. ensuite il faut le réduire avec un pilon afin d'avoir un extrait d'ingredient.  ensuite plusieur action sont possible soit on la travaille en distillant l'extrait afin d'enlever des composants ou on melanger pour ajouter en composant soit on fini tout de suite et on le melange a la basse souaité (graisse pour une pate / liquide pour un potion / huile pour une huile). il y a donc trois fasse on reduit l'ingredient (pilon ou autre ? )/ on le travail (disstilation melange autre?) / on le met en basse (ajoute de graisse liquide huile). et en fonction du type de basse des effet de temps s'applique ( beurre de coco ou graisse de mouton par exemple). Sachant que pour travailler les extrait il faut du meteriel special (disstilation = alambique) donc parfois on a pas le choix de passer directement par pilon --> potion. 
+bien sur dit moi ce que tu en pense si tu veux rajouter des éléments comme des type d'extraction (autre que le pilon) et pourquoi. moi je vois trois action distillation extrait le composant le plus fort du reste du melange ( on ce retrouve donc avec deux potion) / "action dont je n'ai pas le nom" detruit le composant le plus fort pour ne garder les plus faible (peut etre fais plusieur fois) / melanger --> permet de faire un potion de deux potion donc avec plusieur composant et plusieur effet / fusionné (trouver un nom d'alchimie) permet de fussionne des composant pour en donner un autre (seulement si c'est possible et prevu par les composant sinon ne donne rien).
+et ensuite il va faloir trouver des type de graisse de liquide d'huile avec leur effet sachant que les pate son pour appliqué sur le peau. les potion (basse liquide) sont a boire. les huile son a appliquer sur des objets. 
+
+donc un composant ne pourrait pas s'utilisé de la meme facon si c'est dans une basse d'huile ou dans une basse de potion par exemple un poisson si il est bu en potion empoissone mais si il est en huile et appliqué sur une épee alors l'épée inflige des degat de poisson. 
+il faut donc prevoir un effet par type de basse pour les composant (attention parfois ce ne fait rien la varbulle qui permet de voir dans le noir en fonction que en pate applique sur le yeux. 
 
 ## Traité
 
