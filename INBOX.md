@@ -10,6 +10,15 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+Dans l'achemie j'ai des questions : 
+- ce que tu apppelle la force notament dans le calcule des basses ces un multiplicateur sur la concentration ? ou sur l'effet ? j'aime bien que ce soit sur la concentration (j'ai l'impression que c'est ce que tu as mis dans l'exemple)
+- Sur les effet des composants pour l'instant on garde comme ca mais il va falloir les traduire en gameplay car pour l'instant cela reste tres jeu de role mais difficilement codable.
+- Sur l'equipement d'alchimie a avoir pour moi on peux faire un minimum sur soit il faut un établie d'alchimie pour tout faire. ou alors lorsque l'on etablie un campement la on peut sortir tout les ustensile d'alchimie avec un feu notament. car il nous faut un pilon (piler), un chaudron et un feu (pour macerer), un linge (presser), un alambic (distiller), un creuset (calciner), un creuset avec condenseur (pour conjoindre), chaudron et feu (pour condenser) tu en voit d'autre ? 
+
+-- 
+
+je ne sais plus si je l'ai deja dit mais a therme le joueur pourras établir un camps qu'il pourras agrandire et ameliorer avec des objet ou des personnes c'est un camps qui ne change pas tout les temps (un peu a la red dead redemption 2 ou baldur gate pour avoir des ref modeste bien sur) mais en gros c'est ca "maison" qu'il pourras bouger avec un certain cout bien sur. mais dedans il pourrais avoir un set d'alchemie par exemple (si il l'achete avant bien sur). c'est a mettre dans la road map bien plus loin le camps.
+
 *(rien pour l'instant)*
 
 ## Traité
