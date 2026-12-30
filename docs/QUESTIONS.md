@@ -1,11 +1,19 @@
 # Questions ouvertes
 
-Version : 0.38.0 — 2026-12-29
+Version : 0.38.0 — 2026-12-30
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
 
+### Q50 — La fiche pêcheur (`docs/mecaniques/peche.md`)
+J'ai repris ta mécanique telle que tu l'as décrite le 5 décembre et proposé le reste. Cinq points où ton avis change le code de M4-6 :
+- **Le leurre qui touche le fond** « casse » : on perd **le leurre seul** (j'ai pris ça : on le rachète au pêcheur), ou **la ligne** aussi (il faut la renouer avec du crin) ?
+- **Les appâts** : ver (à la houlette), mie de pain, sauterelle, vif. Ça te va, ou tu préfères une pêche au flotteur **sans appât** pour commencer (plus simple, moins de choses à porter) ?
+- **Voir le poisson** : j'ai mis une **ombre** dans l'eau pendant le combat (pour savoir de quel côté orienter la canne), et avant la touche seulement si la compétence est haute. Ou tu veux deviner son côté **à la ligne seule** ?
+- **La compétence** élargit les marges (fenêtre de touche, tension, taille des prises) mais ne fait pas le geste : c'est surtout ton adresse qui compte. D'accord, ou tu veux qu'elle pèse plus (par exemple, qu'un débutant décroche souvent) ?
+- **Les espèces** (§ 4) : vairon, perche, gardon, truite, féra, omble chevalier, lotte (la nuit), brochet, truite de verre, et **le vieux brochet** du grand lac, unique, que racontent les pêcheurs. À garder, à changer, à compléter ?
+*Bloque : M4-6 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
 ### Q49 — Le grimoire : quand une préparation est-elle « réussie » ?
 La fiche dit que le grimoire garde les **préparations réussies**, qu'on refait d'un clic à la table. J'ai choisi (M4-5e) : une préparation est réussie quand on en **use** et qu'on **sent un effet** ; sa recette (tous les gestes depuis les plantes) s'écrit alors au grimoire. Une pâte de belladone appliquée, qui fait voir la nuit, s'écrit ; une teinture trop faible, qui ne fait rien, non. Un poison, qui ne se sent pas, ne s'écrit jamais.
 - Ça te va ? Ou toute préparation faite devrait s'écrire (au risque de noyer le grimoire sous les étapes intermédiaires) ? Ou c'est toi qui choisis, en jeu, de noter une recette (« Noter au grimoire » dans le sac) ?

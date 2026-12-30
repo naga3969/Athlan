@@ -1,5 +1,13 @@
 # Journal des séances
 
+Version : 0.61.0 — 2026-12-30
+
+Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-30 — C-7a La fiche pêcheur (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 29 à 1 h 31, avec sa PR #65) ; **deux PR en attente** (#64, #65), sans commentaire : limite atteinte, donc tâche indépendante ; INBOX vide, aucune réponse nouvelle dans `QUESTIONS.md` ni de note ; `main` vert (231 tests). Rien de dû sur la piste W (W-10 attend des notes, W-15 plus tard) : la fiche pêcheur (C-7a), qui débloque M4-6. `docs/mecaniques/peche.md` 0.1.0 ; `MECANIQUES.md`, `SOMMAIRE.md`, `ROADMAP.md` (M4-6 découpée en quatre) ; D-078 ; Q50. Séance de documentation : pas de capture (aucun rendu ne change).
+- Appris / piégeux : `tools/carte.sh` donne en une image où sont les eaux (le grand lac à l'ouest, le torrent de la gorge au nord) : utile pour une fiche qui pose des choses sur la carte. Le jeu n'a ni météo ni saisons : une fiche qui en dépend leur garde une colonne sans rien promettre. La légende des cartes n'a pas de profondeur : la calculer (distance au bord) évite un signe nouveau. À la fusion avec #64 et #65 : lignes de version de `JOURNAL.md`, `ROADMAP.md`, `DECISIONS.md`, `QUESTIONS.md` en conflit, garder les entrées des deux côtés et la version la plus haute.
+- Prochaine étape : attendre les relectures (trois PR). Si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR. Après la fusion de cette fiche : M4-6a.
 Version : 0.61.0 — 2026-12-29
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
@@ -13,6 +21,7 @@ Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 - Fait : aucune séance en cours (dernière branche poussée le 26 à 9 h 50, avec sa PR #63) ; **trois PR en attente** (#61, #62, #63), sans commentaire ni relecture ; les réponses d'Antoine du 24 (Q45, Q46, sous les questions) sont reprises par #61 ; INBOX vide ; `main` vert (218 tests). Plus de deux PR : tâche indépendante ; W-10 attend des notes, W-11 est dans #63 : O-4 (nouvelle). La cible factice non libérée de `test_interaction` ; `check.sh` 0.4.0 échoue sur toute fuite ; D-076. Pas de capture (aucun rendu ne change).
 - Appris / piégeux : un objet créé en argument d'appel (`pick(…, [FakeTarget.new(…)])`) n'a pas de nom pour être libéré ; Godot ne le dit qu'à la sortie, sans échec. Trouver le coupable : lancer chaque fichier seul (`run_tests.gd -- <fichier>`), puis chaque test, puis `--verbose` (« Leaked instance » et les StringName orphelins nomment la classe).
 - Prochaine étape : attendre les relectures (quatre PR). M4-5c à M4-5e après #61 et #62 ; si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR.
+
 ## 2026-12-26 — W-11 Rangement de la bible (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 26 à 1 h 30, avec sa PR #62) ; **deux PR en attente** (#61, #62), sans commentaire : limite atteinte, donc tâche indépendante, une W d'abord ; les réponses d'Antoine du 24 (Q41/Q46, Q45) sont déjà reprises par #61 ; INBOX vide ; `main` vert (218 tests). W-11 : relu `docs/monde/` en entier ; « province » = « duché » (`README.md` § Vocabulaire) ; la note a quatre groupes de duchés, pas cinq (`regions.md`) ; renvois vers `histoire.md` ; construction de Cathare alignée ; glossaire (Barabante, ordre, Aren, trois noms) ; D-075. Séance de documentation : pas de capture (aucun rendu ne change).
 - Appris / piégeux : pour trouver les graphies écartées, une liste tirée des parenthèses du glossaire et un `grep -i` sur `docs/` et `game/` suffisent ; les noms absents du glossaire se cherchent par script (mots à majuscule non trouvés), il en sort surtout des débuts de phrase. Git met en conflit deux changements sur des **lignes voisines** : j'ai laissé intactes les lignes de `docs/monde/` que #61 change, mais la ligne Barabante du glossaire touche la ligne « baie de Haudon » de #61, et les lignes de version (`regions.md`, glossaire, `SOMMAIRE.md`, `ROADMAP.md`, `JOURNAL.md`, `DECISIONS.md`) entreront en conflit : garder les deux côtés, la version la plus haute.
