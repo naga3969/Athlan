@@ -257,14 +257,27 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
 - [ ] M4-9 **Vendre** : un acheteur pour les plantes et les préparations (l'aubergiste, un herboriste de passage *(proposé)*), à prix simples en attendant le commerce (C-3).
 - [ ] M4-11 **Les grands livres** (après la fusion de la fiche `docs/mecaniques/grands-livres.md`, et Q51 ; à faire avant M4-6) : quatre étapes.
-  - [ ] M4-11a *(en cours, claude/m4-livre-flore)* **Le cadre et la flore** : livres, pages, lignes, sauvegarde ; écran (L) avec le livre de la flore et de la faune ; l'herbier y déménage ; composants par partie, à peu près puis exacts.
+  - [x] M4-11a **Le cadre et la flore** : livres, pages, lignes, sauvegarde ; écran (L) avec le livre de la flore et de la faune ; l'herbier y déménage ; composants par partie, à peu près puis exacts.
     *Fin : tests (une ligne s'apprend une fois et se sauvegarde ; une ancienne sauvegarde garde plantes et composants ; toute ligne comptée peut s'apprendre) ; captures d'une page aperçue, d'une page ouverte en partie.*
-  - [ ] M4-11b **L'alchimie** : le livre d'alchimie remplace les composants du grimoire ; usage par potion ou pâte ; renvois d'un livre à l'autre.
+    *Fait (PR claude/m4-livre-flore) : `Book` (un livre se déclare), `Books` (lignes sues, sauvegardées), `FloraBook`, `BooksScreen` (L) ; pages aperçues et ouvertes ; lieux, parties, composants par partie, à peu près puis exacts ; le sac, la table et le grimoire suivent ; l'analyse mesure aussi un composant connu ; l'herbier quitte le carnet ; conversion des anciennes sauvegardes ; `--books`, `--learn` en capture ; 6 tests ; D-082. Reste pour plus tard : la saison ; roches et produits d'animaux (avec leurs métiers) ; dire comment chaque ligne a été apprise (gardé dans `Books.how`, pas encore montré).*
+  - [ ] M4-11b **L'alchimie** (après M4-12b, qui donne les effets par base) : le livre d'alchimie remplace les composants du grimoire ; usage par potion, pâte ou huile ; renvois d'un livre à l'autre.
     *Fin : tests (chaque caractéristique d'un composant se découvre à part ; un renvoi ouvre la bonne page) ; captures.*
   - [ ] M4-11c **Barre et recherche** : barre par livre, recherche dans ce qu'on sait, annonce des lignes apprises.
     *Fin : tests (la barre, la recherche sans accents, rien de trouvé qu'on ne sache) ; captures.*
   - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
     *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
+- [ ] M4-12 **L'alchimie en trois phases** (après la fusion de la fiche `docs/mecaniques/alchimie-trois-phases.md`, et Q52) : quatre étapes.
+  - [ ] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
+    *Fin : tests (durée et force de chaque base, doses, ancienne sauvegarde) ; captures de la fenêtre.*
+  - [ ] M4-12b **L'effet selon la base** : la table de la fiche (§ 4) dans les fiches de composants ; appliquer une huile sur un objet.
+    *Fin : tests (chaque composant a ses trois colonnes ; la Varbulle bue ne fait rien, en pâte elle agit) ; captures.*
+  - [ ] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
+    *Fin : un test par geste ; captures.*
+  - [ ] M4-12d **La conjonction** : deux composants en donnent un troisième.
+    *Fin : tests (chaque conjonction prévue, le reste, rien quand ce n'est pas prévu) ; capture.*
+- [x] M4-13 **La version web sans plantes, ni quêtes, ni composants** (bug trouvé le 2026-12-30).
+  *Fin : le paquet exporté contient tous les textes du jeu ; un test l'empêche de revenir.*
+  *Fait (PR claude/m4-livre-flore) : filtre d'export `*.txt`, `test_export.gd`, D-081. À vérifier par Antoine sur la version publiée après la fusion.*
 - [ ] M4-10 **Passe de DA de M4** (D-029) : plantes, invites, herbier relus contre `DA.md`.
 
 ## C — Conception (docs, proposées à Antoine avant tout code)
@@ -293,7 +306,8 @@ Chaque tâche rédige une fiche « proposée » dans `docs/MECANIQUES.md` à par
   *Pêche (INBOX du 2026-12-05) : la mécanique d'Antoine (lancer chargé, flotteur ou leurre, ferrer, fatiguer le poisson en tirant à l'opposé) est notée dans `MECANIQUES.md` § Idées ; la fiche pêcheur proposera les espèces et leur rareté (technique, eau, heure, temps, région).*
 - [x] C-9 **Les grands livres** (INBOX du 2026-12-30, Q49).
   *Fait (PR claude/m4-grands-livres) : fiche proposée, `docs/mecaniques/grands-livres.md` (livre, page, ligne ; fiches de caractéristiques des composants, des ingrédients et des poissons ; livre de recettes ; barre qui ne compte que ce qu'on peut apprendre ; recherche ; touche L) ; découpage M4-11 ; D-079 ; Q51. La fusion la valide.*
-- [ ] C-10 *(en cours, claude/m4-livre-flore)* **Ce qui change la durée d'une préparation** (Q47) : la base (eau, vin, huile ; base d'une pâte) et certains composants, qui rallongent ou concentrent l'effet ; avec les réactions (`alchimiste.md` § 7). Après M4-11.
+- [x] C-10 **Ce qui change la durée d'une préparation** (Q47), devenue la **refonte de l'alchimie en trois phases** (INBOX du 2026-12-30) : la base (eau, vin, huile ; base d'une pâte) et certains composants, qui rallongent ou concentrent l'effet ; avec les réactions (`alchimiste.md` § 7).
+  *Fait (PR claude/m4-livre-flore) : fiche proposée, `docs/mecaniques/alchimie-trois-phases.md` (réduire, travailler, mettre en base ; neuf bases ; effet de chaque composant en potion, pâte et huile ; calciner, conjoindre ; six conjonctions ; mon avis) ; découpage M4-12 ; D-083 ; Q52. La fusion la valide.*
 - [ ] C-7b **Posséder et produire** (Q2, référence *La Guilde 2*) : atelier, commerce, employés, production, chaîne d'établissements (VISION § 5). Prépare M10.
 - [ ] C-2 **Réputation** par lieu et par classe sociale (artisans, commerçants, bandits, soldats, clergé, noblesse). *Après C-6 et C-7 (demande d'Antoine, INBOX du 2026-12-07).*
 - [ ] C-8 **Le camp et les compagnons** (VISION § 8 et 9).

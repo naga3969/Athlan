@@ -1,6 +1,6 @@
 # Écrire une fiche de plante
 
-Version : 0.3.0 — 2026-12-17
+Version : 0.3.1 — 2026-12-30
 
 Les plantes qu'on cueille (M4-1, `docs/mecaniques/botanique.md`). Un fichier `.txt` par région ou par milieu (`geberg.txt`), et dedans une petite fiche par **espèce**. Les tests vérifient chaque fichier : une faute fait échouer `tools/check.sh` avec le nom du fichier et le numéro de la ligne.
 
@@ -30,8 +30,8 @@ herbier : noires.
 | `aspect : clochettes pourpres` | Ce qu'on voit de la plante tant qu'on ne la connaît pas (M4-2) : l'invite dit « Cueillir — clochettes pourpres », ce qu'on cueille s'appelle « Fruit inconnu (clochettes pourpres) ». **Obligatoire.** |
 | `difficulte : 3` | Difficulté à la reconnaître, de 0 à 9 (fiche § 4) ; 2 si absente. Chance à l'examen : 30 − 10 × difficulté, en pour cent. |
 | `rare : 1` | Facultatif (M4-4). La plante est **rare** : elle n'a pas d'invite tant que le héros ne l'a pas **repérée**. Le nombre (0 à 9) est la difficulté à la repérer : chance à chaque essai, 30 − 10 × rareté, en pour cent ; un essai quand le héros passe à moins de 4 cases, puis toutes les demi-heures de jeu s'il reste ou revient. Repérée, elle l'est pour toujours. Un `danger` se cueille sans risque avec des gants (`gants`) dans le sac. |
-| `milieu : …` | Où elle pousse, pour la page d'herbier. |
-| `herbier : …` | La page d'herbier, à la première personne ; plusieurs lignes `herbier :` se mettent bout à bout. |
+| `milieu : …` | Où elle pousse, pour sa page au grand livre de la flore. |
+| `herbier : …` | Les notes de sa page au grand livre de la flore, à la première personne ; plusieurs lignes `herbier :` se mettent bout à bout. |
 | `# …` | Commentaire. |
 
 ## Les règles communes (dans `game/scripts/plant_db.gd`)

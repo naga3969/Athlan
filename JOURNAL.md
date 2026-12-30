@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.62.0 — 2026-12-30
+Version : 0.63.0 — 2026-12-30
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-30 — M4-11a Le livre de la flore, C-10 L'alchimie en trois phases, et la version web (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (dernière branche poussée à 11 h 12, PR #67 fusionnée) ; **aucune PR en attente** ; `main` vert (239 tests). Retours d'Antoine d'abord : Q51 reportée, INBOX triée (refonte de l'alchimie). **Bug de la version publiée** : ni quêtes, ni plantes, ni composants dans le paquet web (filtre d'export) ; corrigé, un test (D-081). M4-11a : grands livres (L), livre de la flore et de la faune, à peu près puis exact ; 6 tests (D-082). C-10 : fiche `alchimie-trois-phases.md`, découpée en M4-12a à d (D-083) ; Q52. 245 tests.
+- Appris / piégeux : les tests tournent depuis les sources et ne voient pas ce qui manque au paquet : `$GODOT --headless --path game --export-pack "Web" x.pck` marche sans les modèles d'export, et `--main-pack x.pck --script sonde.gd` dit ce qu'il contient. `Prop` a déjà une méthode `place` : une variable du même nom dans `Plant` empêche `main.gd` de compiler. Dans un test, le héros regarde vers le bas : le tourner (`sprite.direction`) pour qu'il voie la plante au-dessus de lui. `GODOT` ne survit pas d'une commande à l'autre : l'exporter à chaque fois.
+- Prochaine étape : M4-11c (barre et recherche) ou M4-6a (pêche), qui ne dépendent pas de Q52 ; si la fiche des trois phases est fusionnée, M4-12a d'abord.
 
 ## 2026-12-30 — C-9 Les grands livres, M4-5f Le temps qui reste, et réponses à Q47-Q50 (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (les deux branches poussées le matin même sont les fusions d'Antoine, PR #65 et #66) ; **aucune PR en attente** ; `main` vert (237 tests). Retours d'Antoine d'abord : Q47 à Q50 reportées et appliquées ; INBOX (les « grands livres ») triée. M4-5f : temps restant de chaque effet sous la mini-carte ; 2 tests (239). C-9 : fiche `docs/mecaniques/grands-livres.md`, découpée en M4-11a à d ; fiche pêcheur 0.2.0 (équipement et adresse, la compétence sert à fabriquer). D-079, D-080 ; Q51. En-têtes en double de ce journal et de `DECISIONS.md` (laissés par les fusions) retirés.

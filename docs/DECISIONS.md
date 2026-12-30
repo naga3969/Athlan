@@ -1,8 +1,31 @@
 # Journal des décisions
 
-Version : 0.62.0 — 2026-12-30
+Version : 0.63.0 — 2026-12-30
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-083 — L'alchimie en trois phases : une fiche à part, rien de codé (C-10, 2026-12-30)
+- **Une fiche à part** (`alchimie-trois-phases.md`), au lieu de réécrire `alchimiste.md` : celle-ci décrit le jeu tel qu'il est et reste vraie jusqu'à M4-12. Elle sera fondue avec la nouvelle à la fin de M4-12.
+- **Rien n'est codé**, pas même la Varbulle réduite à la pâte, pourtant claire dans le message d'Antoine : seule, elle ferait de la teinture de belladone une fiole inutile, sans les bases qui justifient la règle.
+- **Ajouté à la liste d'Antoine** : concentrer (sinon les seuils au-dessus de Ȼ 1,5 sont hors d'atteinte), presser et macérer (deux façons de réduire qui ont chacune leur raison). **Retiré** : décanter (double emploi avec distiller) et diluer (la mise en base le fait).
+- **Distiller contre calciner** : pour que les deux servent, distiller garde les deux moitiés en les affaiblissant, calciner garde le reste intact et perd le plus fort.
+- **Ordre** : M4-11c avant M4-11b, qui a besoin des effets par base.
+- **Remis en cause si** Antoine répond autrement à Q52.
+
+## D-082 — Le livre de la flore : un livre se déclare, le savoir reste où il est (M4-11a, 2026-12-30)
+- **`Book`** déclare pages et lignes, **`Books`** garde les lignes sues, **`BooksScreen`** dessine n'importe quel livre. `Botany` et `Alchemy` gardent ce qu'ils savaient : le livre les lit.
+- **Aperçue** = la plante a été devant le héros, avec son invite. Une plante rare n'a pas d'invite avant d'être repérée : sa page ne trahit donc rien.
+- **Le lieu** est le repère de carte le plus proche (« Forêt du sud ») : pas de zones à dessiner, et les noms sont déjà ceux de la grande carte.
+- **Précision d'une préparation** : elle suit les plantes dont elle vient (la recette notée depuis M4-5e). Sans recette (achetée, trouvée), à peu près seulement *(proposé)*. L'aperçu d'un geste n'en dit pas plus que ce qu'on sait déjà de la plante.
+- **L'analyse mesure** : elle vise aussi un composant déjà connu, si sa concentration dans cette partie ne l'est pas encore. Sinon une ligne « à peu près » ne pourrait jamais devenir exacte.
+- **Les mots** *(proposé)* : une trace (jusqu'à Ȼ 0,2), un peu (0,4), pas mal (0,8), beaucoup (1,9), énormément.
+- **La saison n'a pas de ligne** tant que le jeu n'a pas de saisons : un « ? » qu'on ne peut pas lever trompe.
+- **Remis en cause si** Antoine trouve le savoir trop lent à venir (les chiffres au dixième dès le premier travail).
+
+## D-081 — La version web exporte tous les textes du jeu (2026-12-30)
+- **Le bug** : le filtre d'export nommait les dossiers un à un et n'avait pas suivi : `quetes/`, `plantes/` et `alchimie/` manquaient au paquet. La version publiée n'avait donc ni quêtes, ni plantes, ni composants, alors que tout marchait depuis les sources et dans les tests. Vérifié en exportant le paquet avant et après.
+- **Le filtre** prend maintenant tous les `.txt` (`tests/` reste exclu) ; `test_export.gd` échoue si un texte du jeu n'y entre pas.
+- **Remis en cause si** un texte de travail ne doit pas être publié : le ranger hors de `game/`.
 
 ## D-080 — Réponses à Q47, Q48, Q50 : le temps restant à la minute, la pêche se joue à l'équipement (M4-5f, 2026-12-30)
 - **Temps restant** (Q47) : à la suite de l'effet, en minutes de jeu (« Yeux de nuit — 48 min »). Une minute de jeu passe en une seconde : le compte à rebours se lit donc comme des secondes réelles. Pas de barre : deux barres sous la mini-carte prendraient plus de place que les mots. Trois composants lèvent la fatigue : une seule ligne, le plus long des trois.
