@@ -1,10 +1,19 @@
 # Questions ouvertes
 
-Version : 0.37.0 — 2026-12-28
+Version : 0.38.0 — 2026-12-30
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q50 — La fiche pêcheur (`docs/mecaniques/peche.md`)
+J'ai repris ta mécanique telle que tu l'as décrite le 5 décembre et proposé le reste. Cinq points où ton avis change le code de M4-6 :
+- **Le leurre qui touche le fond** « casse » : on perd **le leurre seul** (j'ai pris ça : on le rachète au pêcheur), ou **la ligne** aussi (il faut la renouer avec du crin) ?
+- **Les appâts** : ver (à la houlette), mie de pain, sauterelle, vif. Ça te va, ou tu préfères une pêche au flotteur **sans appât** pour commencer (plus simple, moins de choses à porter) ?
+- **Voir le poisson** : j'ai mis une **ombre** dans l'eau pendant le combat (pour savoir de quel côté orienter la canne), et avant la touche seulement si la compétence est haute. Ou tu veux deviner son côté **à la ligne seule** ?
+- **La compétence** élargit les marges (fenêtre de touche, tension, taille des prises) mais ne fait pas le geste : c'est surtout ton adresse qui compte. D'accord, ou tu veux qu'elle pèse plus (par exemple, qu'un débutant décroche souvent) ?
+- **Les espèces** (§ 4) : vairon, perche, gardon, truite, féra, omble chevalier, lotte (la nuit), brochet, truite de verre, et **le vieux brochet** du grand lac, unique, que racontent les pêcheurs. À garder, à changer, à compléter ?
+*Bloque : M4-6 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
 
 ### Q48 — La table d'alchimiste : la chance d'analyser
 L'analyse (M4-5d) **use** l'exemplaire, réussie ou non. Avec la règle de la fiche (Alchimie 30 − 10 × difficulté), presque tous les composants (difficulté 3) auraient **0 %** de chance : j'ai ajouté **+30 pour les instruments** de la table, entre 10 et 95 : **60 sur 100** pour la Meloune, **30** pour la Varbulle et la plupart des autres, **10** pour le Lumel et l'Indurnette. Réduire et distiller, eux, **réussissent toujours** (pas de fiole brûlée pour l'instant).

@@ -1,8 +1,18 @@
 # Journal des décisions
 
-Version : 0.60.0 — 2026-12-28
+Version : 0.61.0 — 2026-12-30
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-078 — La fiche pêcheur : l'adresse du joueur d'abord, la compétence élargit les marges ; dix poissons de Geberg (C-7a, 2026-12-30)
+- **Pourquoi maintenant** : deux PR attendent une relecture (#64 O-4, #65 M4-5e, sans commentaire) : la limite est atteinte, donc une tâche indépendante. La piste W n'a rien de dû (W-10 attend les notes d'Antoine ; W-15 vient après M5 ou dix séances après W-11, il y en a eu trois). La fiche pêcheur ne touche à aucun fichier de code ni à aucune fiche que changent #64 et #65, et c'est elle qui bloque M4-6 (le JOURNAL du 29 la proposait).
+- **Un fichier à part** (`docs/mecaniques/peche.md`), comme les deux fiches de métier précédentes (D-056).
+- **La mécanique d'Antoine reprise telle quelle** (lancer chargé, flotteur qui s'enfonce, leurre ramené par appuis et qui casse au fond, résistance, ferrer en trois appuis, canne à l'opposé du poisson, tension) ; ce que j'ajoute est marqué *(proposé)* : jauge de lancer en va-et-vient, fausses touches, fenêtres de touche en secondes, jauge de profondeur, endurance, appâts.
+- **La compétence ne joue pas à la place du joueur** : elle élargit la fenêtre de touche et la tension supportée, montre l'ombre du poisson, pousse la taille des prises. Un mini-jeu d'adresse dont le résultat serait tiré au dé n'aurait pas de sens ; un débutant habile doit pouvoir prendre une truite.
+- **La profondeur est calculée** (distance au bord) plutôt qu'écrite dans la carte : aucun signe nouveau, et le lac de la carte actuelle suffit.
+- **Les espèces sont des poissons vrais des lacs alpins** (vairon, perche, gardon, truite, féra, omble, lotte, brochet), plus la truite de verre du grand livre ; une seule invention, le vieux brochet, unique, pour récompenser l'exploration et donner une histoire au pêcheur. Pas de composants inventés pour les poissons : ce serait une séance d'invention (W).
+- **Météo et saisons absentes du jeu** : la fiche leur garde une colonne, sans les coder.
+- **Remis en cause si** Antoine veut une pêche plus simple (sans appâts, ou sans profondeur), d'autres espèces, ou que la compétence décide davantage (Q50).
 
 ## D-075 — Rangement de la bible : « province » et « duché » synonymes, Geberg reste dans `regions.md` (W-11, 2026-12-26)
 - **Pourquoi maintenant** : deux PR attendent une relecture (#61, #62, sans commentaire) : la limite est atteinte, donc une tâche indépendante, et la piste W d'abord (D-064). Aucun rangement de la bible depuis la règle du 17 décembre (une dizaine de séances) : W-11 était due. Elle ne touche ni au code ni aux fiches de mécanique que changent #61 et #62 ; dans `docs/monde/`, j'ai laissé les lignes que #61 modifie (Haudon, la péninsule d'Aren, `alchimie.md`).
