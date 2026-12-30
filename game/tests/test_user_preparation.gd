@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## User d'une préparation (M4-5c, docs/mecaniques/alchimiste.md § 3 et § 5, D-073) : boire,
 ## appliquer, seuils, durée, Varbulle, Soladune, fatigue, Maillilis, charge toxique, sauvegarde.
@@ -87,9 +87,68 @@ func test_fatigue_et_marche() -> void:
 	inv.add(t, 1)
 	Body.use(inv, t)
 	check(Body.speed_factor() > 1.0, "la Virelle lève la fatigue : le pas est plus léger")
-	check(Array(Body.status_lines()).has("Pas léger"), "et ça se voit sous la mini-carte")
+	check(Array(Body.status_lines()).has("Pas léger — 1 h"), "et ça se voit sous la mini-carte")
 	Plants.manual_now = 1.0
 	check_eq(Body.speed_factor(), 1.0, "une heure après, fini")
+	_reset()
+
+
+func test_le_temps_qui_reste() -> void:
+	_reset()
+	var inv := Inventory.hero()
+	check_eq(Body.format_left(1.0), "1 h", "une heure pile")
+	check_eq(Body.format_left(0.8), "48 min", "moins d'une heure")
+	check_eq(Body.format_left(0.001), "1 min", "la dernière minute, entamée")
+	check_eq(Body.format_left(1.0 + 5.0 / 60.0), "1 h 05", "plus d'une heure (préparations qui durent, plus tard)")
+	check_eq(Body.remaining("varbulle"), 0.0, "rien n'agit")
+	var p := Alchemy.make_prep("pate", {"varbulle": 10})
+	inv.add(p, 2)
+	Body.use(inv, p)
+	Plants.manual_now = 0.2
+	check_eq(Array(Body.status_lines()), ["Yeux de nuit — 48 min"], "l'effet et le temps qui lui reste (Q47)")
+	Body.use(inv, p)
+	check_eq(Array(Body.status_lines()), ["Yeux de nuit — 1 h"], "une nouvelle dose repart pour une heure")
+	# Deux remèdes à la fatigue : ils ne s'ajoutent pas, le plus long compte.
+	var v := Alchemy.make_prep("teinture", {"virelle": 10})
+	var i := Alchemy.make_prep("teinture", {"ignias": 14})
+	inv.add(v, 1)
+	inv.add(i, 1)
+	Body.use(inv, v)
+	Plants.manual_now = 0.7
+	Body.use(inv, i)
+	check(Array(Body.status_lines()).has("Pas léger — 1 h"), "le plus long des deux")
+	var maill := Alchemy.make_prep("teinture", {"maillilis": 10})
+	inv.add(maill, 1)
+	Body.use(inv, maill)
+	check(Array(Body.status_lines()).has("Chance"), "la chance n'a pas d'heure : elle attend de servir")
+	_reset()
+
+
+func test_l_affichage_suit_l_horloge() -> void:
+	_reset()
+	var dn := DayNight.new()
+	var hud := ClockHud.new()
+	hud.setup(dn)
+	add_child(dn)
+	add_child(hud)
+	Plants.clock = dn
+	dn.time_speed = 0.0
+	dn.set_hour(22.0)
+	hud.refresh()
+	check(not hud.body_label.visible, "rien n'agit : pas de planche")
+	var inv := Inventory.hero()
+	var p := Alchemy.make_prep("pate", {"varbulle": 10})
+	inv.add(p, 1)
+	Body.use(inv, p)
+	dn.advance(0.25)
+	check_eq(hud.body_label.text, "Yeux de nuit — 45 min", "un quart d'heure plus tard, la planche a suivi")
+	dn.advance(0.75)
+	check(not hud.body_label.visible, "l'heure passée, la planche disparaît")
+	Plants.clock = null  # l'horloge d'un test précédent est déjà libérée : on n'en remet pas
+	hud.free()
+	if is_instance_valid(dn.sun) and not dn.sun.is_inside_tree():
+		dn.sun.free()
+	dn.free()
 	_reset()
 
 

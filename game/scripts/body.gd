@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 class_name Body
 extends RefCounted
 ## Le corps du héros et ce qu'il a pris (M4-5c, `docs/mecaniques/alchimiste.md` § 3 et § 5, D-073).
@@ -11,6 +11,8 @@ extends RefCounted
 ##   premier seuil, rien.
 ## - **Durée** : une heure de jeu par dose (fiche § 3) ; une nouvelle dose du même composant
 ##   repart pour une heure et garde le plus haut seuil des deux *(proposé)*.
+##   Validée par Antoine (Q47), qui veut voir l'état en cours **et le temps restant** :
+##   `status_lines` l'écrit (M4-5f, « Yeux de nuit — 48 min »).
 ## - Les effets qui ont déjà un sens en jeu (fiche § 5) :
 ##   **Varbulle** : voir dans le noir (la nuit s'éclaircit, `DayNight`) ;
 ##   **Soladune** : on s'endort, le temps avance de SLEEP_HOURS *(proposé)* ;
@@ -184,6 +186,27 @@ static func is_active(c: String) -> bool:
 	return _active.has(c) and Plants.now() < float(_active[c]["until"])
 
 
+## Heures de jeu pendant lesquelles l'effet de `c` agit encore (0 s'il n'agit pas).
+static func remaining(c: String) -> float:
+	return maxf(0.0, float(_active[c]["until"]) - Plants.now()) if _active.has(c) else 0.0
+
+
+## Le plus long temps restant parmi `comps` (la fatigue a trois remèdes, qui ne s'ajoutent pas).
+static func longest(comps: Array) -> float:
+	var h := 0.0
+	for c: String in comps:
+		h = maxf(h, remaining(c))
+	return h
+
+
+## Un temps restant, à la minute de jeu entamée : « 48 min », « 1 h », « 1 h 05 ».
+static func format_left(hours: float) -> String:
+	var m := int(ceil(hours * 60.0 - 0.001))  # 0,001 : une heure pile ne fait pas 61 minutes
+	if m < 60:
+		return "%d min" % m
+	return "%d h" % (m / 60) if m % 60 == 0 else "%d h %02d" % [m / 60, m % 60]
+
+
 ## Composants qui agissent encore, dans l'ordre du fichier des composants.
 static func active() -> Array:
 	return AlchemyDB.ids().filter(func(c: String) -> bool: return is_active(c))
@@ -214,13 +237,15 @@ static func spend_luck() -> bool:
 	return true
 
 
-## Lignes courtes de l'état du corps, pour l'affichage sous la mini-carte.
+## Lignes courtes de l'état du corps, pour l'affichage sous la mini-carte : ce qui agit et, quand
+## l'effet a une fin, le temps qu'il lui reste (Q47). La chance attend de servir ; la charge toxique
+## baisse sous nos yeux.
 static func status_lines() -> PackedStringArray:
 	var out: PackedStringArray = []
 	if sees_in_dark():
-		out.append("Yeux de nuit")
+		out.append("Yeux de nuit — " + format_left(remaining(NIGHT_SIGHT)))
 	if speed_factor() > 1.0:
-		out.append("Pas léger")
+		out.append("Pas léger — " + format_left(longest(FATIGUE)))
 	if has_luck():
 		out.append("Chance")
 	var tox := toxic()
