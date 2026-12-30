@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.67.0 — 2026-12-30
+Version : 0.68.0 — 2026-12-30
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -267,9 +267,9 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
     *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
 - [ ] M4-12 **L'alchimie en trois phases** (après la fusion de la fiche `docs/mecaniques/alchimie-trois-phases.md`, et Q52) : quatre étapes.
-  - [ ] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
+  - [ ] M4-12a **Les bases** *(en cours, claude/m4-alchimie-bases)* : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
     *Fin : tests (durée et force de chaque base, doses, ancienne sauvegarde) ; captures de la fenêtre.*
-  - [ ] M4-12b **L'effet selon la base** : la table de la fiche (§ 4) dans les fiches de composants ; appliquer une huile sur un objet.
+  - [ ] M4-12b **L'effet selon la base** *(en cours, claude/m4-alchimie-bases)* : la table de la fiche (§ 4) dans les fiches de composants ; appliquer une huile sur un objet.
     *Fin : tests (chaque composant a ses trois colonnes ; la Varbulle bue ne fait rien, en pâte elle agit) ; captures.*
   - [ ] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
     *Fin : un test par geste ; captures.*
