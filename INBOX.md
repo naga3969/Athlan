@@ -10,6 +10,13 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
+J'aimerais que l'on fasse des "grand livre" ce sont des grimoires que le joueur a et qui ce remplie au fur et a mesure qu'il decouvre des élément du monde. par exemple le grande livre d'alchimie recensera tout les composant et les caractéristique des composant que le joueur a découvert. 
+on aurras aussi le grand livre de la flaure et de la faune avec tout les ingredients possible et la caracteristique (ou on les trouves, les composant pour l'alchemie avec leur concentration etc.) 
+Le grande livre de la faune aquatique pour les pecheurs avec les poissont leur taille ou on les trouves etc. 
+
+il faut donc faire une "fiche de caracteristique" pour tout les element du monde ingredient, composant, poissont (et aussi prevoir la place pour les prochaine idée que ce soit d'element ou de livre) 
+chaque caractéristique de ces élément seras decouverte au fur et a mesure par le joueur et noté dans le grand livre. il pourras par la suite le consulté pour avoir les infos et rechercher dedans. il auras aussi un bar de progression de chaque grand livre. 
+
 ## Traité
 
 - 2026-12-17 — Bien documenter l'univers, synthétiser le gros document (tout n'est pas à garder ; à retravailler, à étouffer, à inventer) ; faire un sommaire ; prévoir dans la roadmap des séances de rangement et d'invention → `docs/SOMMAIRE.md` (W-8), `ROADMAP.md` § W (« Séances de documentation » : structurer, ranger tous les deux jalons, inventer ; W-9 ingrédients des composants orphelins, W-10 dieux, W-11 rangement), `CLAUDE.md` § 2 et § 3, D-064
