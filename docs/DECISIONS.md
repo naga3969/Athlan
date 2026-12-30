@@ -1,8 +1,16 @@
 # Journal des décisions
 
-Version : 0.60.0 — 2026-12-28
+Version : 0.61.0 — 2026-12-29
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-077 — Le grimoire : une recette est l'arbre des gestes, une préparation réussie est celle qui fait son effet, Refaire est une ligne de la table (M4-5e, 2026-12-29)
+- **Pourquoi maintenant** : une seule PR attend une relecture (#64, O-4, sans commentaire) ; M4-5e est la dernière étape non faite de M4-5 et n'en dépend pas. D-076 est pris par #64.
+- **La recette** : chaque geste note, pour chaque préparation qu'il donne, l'**arbre** des gestes qui y mène depuis les plantes cueillies (`{g, a, b, o}`, `{i}` pour une plante) ; on garde la dernière recette de chaque clé de pile, 64 au plus. Un arbre plutôt qu'une liste parce que mélanger a deux entrées et décanter deux sorties ; la fiche dit « une suite de gestes » : c'est ainsi que le grimoire l'écrit (gestes dans l'ordre où on les fait).
+- **Réussie = on a senti un effet** *(proposé, Q49)* : écrire toutes les préparations faites noierait le grimoire sous les étapes intermédiaires (chaque teinture avant de la réduire) ; attendre qu'on en use et qu'elle agisse colle au mot « réussie » et à l'essai sur soi de la fiche. Une même recette ne s'écrit qu'une fois et garde la dernière préparation faite.
+- **Refaire à la table** : une neuvième ligne sous les gestes de la table (après un filet), qui change la liste de gauche en recettes du grimoire. Pas d'action dans le carnet : le carnet s'ouvre partout, la fiche dit « à la table ». Le plan est vérifié avant de rien prendre (plantes par objet, quelle que soit la qualité : la première pile rangée qui en a assez) ; une dose, en faisant chaque geste autant de fois qu'il le faut (réduire : deux pour une). Avec d'autres plantes, la concentration change : un geste peut alors échouer en route (décanter à égalité), et la fenêtre le dit.
+- **Le grimoire** : composants connus (élément, usage, comment je l'ai appris, où je le trouve d'après les fiches d'objets, sans les plantes que je ne reconnais pas, effets par seuil et « ? »), puis les préparations. Les seuils ressentis se gardent maintenant un par un (le plus haut seul, gardé par M4-5c, ne disait pas si l'on avait senti les plus bas) ; une ancienne sauvegarde garde son plus haut seuil. La description du composant (tableau d'Antoine) n'est pas montrée : elle dit souvent l'effet, qu'on doit découvrir.
+- **Remettrait en cause** : la réponse à Q49 ; un livre ou un maître (qui apprendraient effets et recettes sans essai) ; les réactions (Q38), qui ajouteront une page.
 
 ## D-076 — Une fuite à la sortie des tests fait échouer `check.sh` (O-4, 2026-12-27)
 - **Pourquoi maintenant** : trois PR attendent une relecture (#61, #62, #63) : au-delà de deux, seulement une tâche indépendante (CLAUDE.md § 3). La piste W n'offrait rien de libre (W-10 attend les notes d'Antoine, W-11 est dans #63) ; une fiche de métier aurait ajouté de la lecture. Petite dette d'outillage à la place, sans rien à relire côté jeu. D-073 à D-075 sont pris par les PR ouvertes.

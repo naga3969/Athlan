@@ -1,6 +1,6 @@
 # Alchimie (C-7a, validée par la fusion de la PR #45 ; réponses à Q33 et tableau des composants le 2026-12-17 ; réponse à Q38 le 2026-12-18 ; réponse à Q41 le 2026-12-22 ; réponse à Q46 le 2026-12-24)
 
-Version : 0.6.0 — 2026-12-28
+Version : 0.7.0 — 2026-12-29
 
 Deuxième fiche de métier de C-7a, après la botanique (`docs/mecaniques/botanique.md`), dont elle reçoit les ingrédients. La fusion de la PR #45 a validé la fiche ; Antoine a répondu à Q33 et donné un tableau de 43 composants (`notes/Alchimie - Tableau des composant.xlsx`, structuré dans `docs/monde/alchimie.md` § Les composants). Ce qui reste *(proposé)* est marqué ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -67,6 +67,8 @@ La connaissance vient par paliers (Q31 a) : d'abord **reconnaître la plante** (
 - **Un composant connu l'est partout** : découvrir la Meloune dans la bruyère la fait apparaître en clair dans le miel rouge. De même qu'une plante reconnue l'est sur toutes les cartes.
 - **Les effets** d'un composant se découvrent seuil par seuil : en **essayant sur soi**, risqué, et qui ne montre que les effets **visibles** (Q33 c : la Phillipenne ne se sent pas avant des heures, la Suterne n'agit que sur la magie, l'Albina ne rougit qu'au contact d'un poison) ; par un **livre** ; ou par un **maître** (l'herboriste de Hauss, un alchimiste de passage) *(proposé)*. Ce qu'un essai sur soi n'a pas montré reste « ? » dans le grimoire.
 - **Le grimoire** est un onglet du carnet (avec le journal et l'herbier, touche J), à la première personne (Q26) : les composants connus, où on les trouve, leurs effets par seuil, les réactions découvertes, et les **préparations réussies** qu'on peut refaire d'un clic à la table si on a les ingrédients (« Refaire : pâte de bruyère »). Il n'y a pas de liste de recettes donnée d'avance : c'est le joueur qui les trouve, et une recette est une **suite de gestes** (Q33 a : « je prends l'ingrédient, je fais une distillation… puis je fais mon mélange »).
+  - *(Proposé, M4-5e, D-077, Q49)* Une préparation est **réussie** quand on en use et qu'on **sent un effet** : c'est alors que sa recette s'écrit (« Je note la recette dans mon grimoire »). Chaque geste retient d'où vient ce qu'il donne, jusqu'aux plantes cueillies ; une préparation achetée ou trouvée n'a pas de recette.
+  - *(Proposé)* **Refaire** à la table : tous les gestes de la recette, dans l'ordre, pour une dose (réduire en demande deux), avec les plantes du sac (pour chacune, la première pile rangée qui en a assez) ; le temps de tous les gestes passe ; rien n'est pris s'il manque une plante. Avec d'autres plantes (une autre qualité), on obtient la même suite de gestes, pas forcément la même concentration.
 
 ## 5. Effets selon la concentration
 

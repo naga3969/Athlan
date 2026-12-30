@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.60.0 — 2026-12-28
+Version : 0.61.0 — 2026-12-29
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-29 — M4-5e Le grimoire (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 28 à 8 h, avec sa PR #64) ; **une PR en attente** (#64, O-4, sans commentaire) ; #61, #62, #63 fusionnées le 28 ; INBOX vide, aucune réponse nouvelle ; `main` vert (231 tests). M4-5e : recettes notées par chaque geste (arbre `{g, a, b, o}`), préparation réussie = effet senti (Q49), onglet Grimoire du carnet (composants, où je les trouve, effets par seuil, préparations), ligne Refaire à la table, seuils ressentis un par un, sauvegarde, `--brew` ; 6 tests (237) ; D-077. M4-5 est terminée.
+- Appris / piégeux : une sauvegarde passe par JSON, les entiers en reviennent flottants : un arbre relu ne se compare plus à un neuf (`JSON.stringify` écrit « 0.0 ») ; d'où `Alchemy.clean_node`, qui remet les types au propre en relisant et en notant. En capture, les leçons des gestes tirent au hasard tant que `Botany.forced_roll` n'est pas posé : `--brew` le pose avant de travailler. Les noms des plantes pas encore reconnues restent ceux d'inconnues dans les recettes (« Je pile : racine inconnue (clochettes pourpres) »). À la fusion avec #64 : lignes de version de `JOURNAL.md`, `ROADMAP.md`, `DECISIONS.md` en conflit, garder les deux entrées et la version la plus haute.
+- Prochaine étape : M4-6 à M4-8 attendent leurs fiches (C-7a : pêcheur, bûcheron, mineur, cuisinier) ; M4-9 (vendre) peut se faire avant, ou la fiche pêcheur (C-7a) pour débloquer M4-6.
 
 ## 2026-12-27 — O-4 Fuites à la sortie des tests (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 26 à 9 h 50, avec sa PR #63) ; **trois PR en attente** (#61, #62, #63), sans commentaire ni relecture ; les réponses d'Antoine du 24 (Q45, Q46, sous les questions) sont reprises par #61 ; INBOX vide ; `main` vert (218 tests). Plus de deux PR : tâche indépendante ; W-10 attend des notes, W-11 est dans #63 : O-4 (nouvelle). La cible factice non libérée de `test_interaction` ; `check.sh` 0.4.0 échoue sur toute fuite ; D-076. Pas de capture (aucun rendu ne change).
