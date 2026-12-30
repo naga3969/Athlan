@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 extends TestCase
 ## Interagir (M2-2) : choix de la cible, invite, boîte de texte, police pixel.
 
@@ -54,9 +54,10 @@ func test_choix_de_la_cible() -> void:
 	check_eq(Interaction.pick(from, Vector2.UP, [trop_loin, loin_devant]), null,
 		"rien au-delà d'une case et demie (24 px)")
 	check_eq(Interaction.pick(from, Vector2.LEFT, [contact]), contact, "au contact, la cible compte même de côté")
-	check_eq(Interaction.pick(from, Vector2.RIGHT, [FakeTarget.new(Rect2(110, 60, 8, 8))]), null,
+	var en_biais := FakeTarget.new(Rect2(110, 60, 8, 8))
+	check_eq(Interaction.pick(from, Vector2.RIGHT, [en_biais]), null,
 		"trop en biais (plus de 60°) : pas de cible")
-	for t in [devant, loin_devant, derriere, trop_loin, contact]:
+	for t in [devant, loin_devant, derriere, trop_loin, contact, en_biais]:
 		t.free()
 
 
