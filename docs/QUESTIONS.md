@@ -9,9 +9,13 @@ Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro.
 ### Q51 — Les grands livres (`docs/mecaniques/grands-livres.md`)
 J'ai mis ta demande en fiche. Quatre points où ton avis change le code de M4-11 :
 - **Où ils s'ouvrent** : une touche à eux (**L**), et le carnet (J) ne garde que les quêtes (j'ai pris ça) ? Ou des onglets du carnet, comme l'herbier et le grimoire aujourd'hui ?
+Leur propre touche L
 - **Des objets ou pas** : « des grimoires que le joueur a » : toujours avec soi, sans poids, impossibles à perdre (j'ai pris ça) ? Ou de vrais objets du sac, qu'on achète vides et qu'on peut se faire voler ?
+Non ce ne sont pas des objet le joueur ne peux pas les perdre.
 - **La concentration** : en travaillant une plante, on apprend « de la Varbulle, **beaucoup** » ; le chiffre exact (Ȼ 1) demande l'**analyse** à la table (j'ai pris ça). Aujourd'hui le chiffre s'affiche dès que le composant est connu : ce sera donc plus lent. D'accord ?
+oui
 - **La barre** ne compte que ce qu'on peut **vraiment** apprendre dans le jeu tel qu'il est (13 composants sur 46 aujourd'hui) ; elle peut donc redescendre quand j'ajoute des plantes. Ou tu préfères le total du grand livre, quitte à ce qu'elle reste longtemps basse ?
+oui 
 *Bloque : M4-11 ne commence qu'à la fusion de la fiche ; chaque point est un réglage, aucun ne bloque seul.*
 
 ### Q42 — L'histoire de l'Empire : six points
