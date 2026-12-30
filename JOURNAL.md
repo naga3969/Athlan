@@ -1,16 +1,18 @@
 # Journal des séances
 
-Version : 0.61.0 — 2026-12-30
+Version : 0.62.0 — 2026-12-30
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-30 — C-9 Les grands livres, M4-5f Le temps qui reste, et réponses à Q47-Q50 (séance planifiée, lancée à la main)
+- Fait : aucune séance en cours (les deux branches poussées le matin même sont les fusions d'Antoine, PR #65 et #66) ; **aucune PR en attente** ; `main` vert (237 tests). Retours d'Antoine d'abord : Q47 à Q50 reportées et appliquées ; INBOX (les « grands livres ») triée. M4-5f : temps restant de chaque effet sous la mini-carte ; 2 tests (239). C-9 : fiche `docs/mecaniques/grands-livres.md`, découpée en M4-11a à d ; fiche pêcheur 0.2.0 (équipement et adresse, la compétence sert à fabriquer). D-079, D-080 ; Q51. En-têtes en double de ce journal et de `DECISIONS.md` (laissés par les fusions) retirés.
+- Appris / piégeux : `Plants.clock` est statique : dans la suite complète, il pointe sur l'horloge **libérée** d'un test d'avant ; la garder dans une variable pour la remettre fait échouer le test, qui passait seul. Finir par `Plants.clock = null`. En capture, `--use` puis `--brew=piler:muguet_feuille` fait passer dix minutes entre la dose et la photo. `--at` prend des pixels, pas des cases, et peut poser le héros sur le lac.
+- Prochaine étape : si la fiche des livres est fusionnée, M4-11a ; sinon M4-6a (lancer et flotteur), dont la fiche est validée.
 
 ## 2026-12-30 — C-7a La fiche pêcheur (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 29 à 1 h 31, avec sa PR #65) ; **deux PR en attente** (#64, #65), sans commentaire : limite atteinte, donc tâche indépendante ; INBOX vide, aucune réponse nouvelle dans `QUESTIONS.md` ni de note ; `main` vert (231 tests). Rien de dû sur la piste W (W-10 attend des notes, W-15 plus tard) : la fiche pêcheur (C-7a), qui débloque M4-6. `docs/mecaniques/peche.md` 0.1.0 ; `MECANIQUES.md`, `SOMMAIRE.md`, `ROADMAP.md` (M4-6 découpée en quatre) ; D-078 ; Q50. Séance de documentation : pas de capture (aucun rendu ne change).
 - Appris / piégeux : `tools/carte.sh` donne en une image où sont les eaux (le grand lac à l'ouest, le torrent de la gorge au nord) : utile pour une fiche qui pose des choses sur la carte. Le jeu n'a ni météo ni saisons : une fiche qui en dépend leur garde une colonne sans rien promettre. La légende des cartes n'a pas de profondeur : la calculer (distance au bord) évite un signe nouveau. À la fusion avec #64 et #65 : lignes de version de `JOURNAL.md`, `ROADMAP.md`, `DECISIONS.md`, `QUESTIONS.md` en conflit, garder les entrées des deux côtés et la version la plus haute.
 - Prochaine étape : attendre les relectures (trois PR). Si rien n'est relu à la prochaine séance, la terminer par un résumé plutôt qu'ajouter une PR. Après la fusion de cette fiche : M4-6a.
-Version : 0.61.0 — 2026-12-29
-
-Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
 
 ## 2026-12-29 — M4-5e Le grimoire (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 28 à 8 h, avec sa PR #64) ; **une PR en attente** (#64, O-4, sans commentaire) ; #61, #62, #63 fusionnées le 28 ; INBOX vide, aucune réponse nouvelle ; `main` vert (231 tests). M4-5e : recettes notées par chaque geste (arbre `{g, a, b, o}`), préparation réussie = effet senti (Q49), onglet Grimoire du carnet (composants, où je les trouve, effets par seuil, préparations), ligne Refaire à la table, seuils ressentis un par un, sauvegarde, `--brew` ; 6 tests (237) ; D-077. M4-5 est terminée.

@@ -1,6 +1,6 @@
 # INBOX — ton fichier de transfert
 
-Version : 0.16.0 — 2026-12-18
+Version : 0.17.0 — 2026-12-30
 
 Écris ici tout ce que tu veux, quand tu veux, sans mise en forme : idées de mécaniques, remarques de DA, bugs vus en jouant, réponses à mes questions.
 À chaque séance, je trie ce qui est sous « À traiter » et je note où c'est parti.
@@ -10,15 +10,11 @@ Exemples : « je veux un système de réputation par village », « les ombres s
 
 ## À traiter
 
-J'aimerais que l'on fasse des "grand livre" ce sont des grimoires que le joueur a et qui ce remplie au fur et a mesure qu'il decouvre des élément du monde. par exemple le grande livre d'alchimie recensera tout les composant et les caractéristique des composant que le joueur a découvert. 
-on aurras aussi le grand livre de la flaure et de la faune avec tout les ingredients possible et la caracteristique (ou on les trouves, les composant pour l'alchemie avec leur concentration etc.) 
-Le grande livre de la faune aquatique pour les pecheurs avec les poissont leur taille ou on les trouves etc. 
-
-il faut donc faire une "fiche de caracteristique" pour tout les element du monde ingredient, composant, poissont (et aussi prevoir la place pour les prochaine idée que ce soit d'element ou de livre) 
-chaque caractéristique de ces élément seras decouverte au fur et a mesure par le joueur et noté dans le grand livre. il pourras par la suite le consulté pour avoir les infos et rechercher dedans. il auras aussi un bar de progression de chaque grand livre. 
+*(rien pour l'instant)*
 
 ## Traité
 
+- 2026-12-30 — Des « grands livres » que le joueur a et qui se remplissent au fil des découvertes : alchimie (composants), flore et faune (ingrédients), faune aquatique (poissons) ; une fiche de caractéristiques pour tout élément du monde, découverte petit à petit ; consulter, rechercher, une barre de progression par livre ; prévoir la place des prochains → `docs/mecaniques/grands-livres.md` (fiche proposée), `MECANIQUES.md` § Idées (« Grands livres »), `ROADMAP.md` C-9 et M4-11, `QUESTIONS.md` Q51, D-079
 - 2026-12-17 — Bien documenter l'univers, synthétiser le gros document (tout n'est pas à garder ; à retravailler, à étouffer, à inventer) ; faire un sommaire ; prévoir dans la roadmap des séances de rangement et d'invention → `docs/SOMMAIRE.md` (W-8), `ROADMAP.md` § W (« Séances de documentation » : structurer, ranger tous les deux jalons, inventer ; W-9 ingrédients des composants orphelins, W-10 dieux, W-11 rangement), `CLAUDE.md` § 2 et § 3, D-064
 - 2026-12-17 — Réponses à Q32 à Q37, tableau des composants (`notes/Alchimie - Tableau des composant.xlsx`) et carte de l'Empire (`notes/CarteEmpire.jpg`), signalés dans `QUESTIONS.md` → `QUESTIONS.md` § Répondues, W-7 (`docs/monde/alchimie.md`, `docs/mecaniques/alchimiste.md`, `regions.md`, `cathare.md`, `croyances.md`, glossaire) ; Q38, Q39
 - 2026-12-07 — Une image par pièce dans l'inventaire : fer, bronze, argent, or, or et noir obsidienne → `ROADMAP.md` M3-3b, faite dans la PR claude/m3-pieces-echanges (`DA.md` § Interface « Pièces de l'Empire », `docs/monde/monnaie.md` : piastre en fer, tournoi d'or et d'obsidienne, D-048)
@@ -38,4 +34,3 @@ chaque caractéristique de ces élément seras decouverte au fur et a mesure par
 - 2026-12-05 — « possible que tu push toi-même en auto ? » → QUESTIONS.md Q15 (les règles actuelles l'interdisent ; trois options, à toi de choisir)
 - 2026-12-05 — Métiers : un métier = une ou plusieurs compétences avec une mécanique propre (botaniste, pêcheur, cuisinier, alchimiste, forgeron façon KCD2, mineur, tailleur, bijoutier, chasseur, d'autres à trouver) → MECANIQUES.md § Idées (« Métiers : une mécanique propre à chacun »), ROADMAP.md C-7a (précisions) ; l'alchimie attend ton texte (dépose-le dans `notes/`)
 - 2026-12-05 — Rendre le village plus organique, maisons moins carrées, différentes hauteurs → fait dans la PR claude/m1-village-organique (ROADMAP.md M1-8b, DA.md § Village organique, DECISIONS.md D-027)
-- 2026-12-05 — La roadmap est courte, la revoir avec une vision plus grande → ROADMAP.md refondue en trois phases jusqu'à M13 (DECISIONS.md D-028), dans la même PR
