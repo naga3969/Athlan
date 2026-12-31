@@ -276,7 +276,7 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [x] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
     *Fin : un test par geste ; captures.*
     *Fait (PR claude/m4-alchimie-bases) : distiller en deux, calciner, concentrer (l'ancien « Réduire »), presser ; décanter et diluer retirés ; sur soi le minimum, le reste à la table (INBOX du 2026-12-30) ; D-085.*
-  - [ ] M4-12d **La conjonction** : deux composants en donnent un troisième.
+  - [ ] M4-12d **La conjonction** *(en cours, claude/m4-conjonction)* : deux composants en donnent un troisième.
     *Fin : tests (chaque conjonction prévue, le reste, rien quand ce n'est pas prévu) ; capture.*
 - [x] M4-13 **La version web sans plantes, ni quêtes, ni composants** (bug trouvé le 2026-12-30).
   *Fin : le paquet exporté contient tous les textes du jeu ; un test l'empêche de revenir.*
