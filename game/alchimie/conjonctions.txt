@@ -1,0 +1,10 @@
+# Conjonctions de l'alchimie (M4-12d) : deux composants en donnent un troisième.
+# version 0.1.0
+# Source : docs/mecaniques/alchimie-trois-phases.md § 5 (validée, Q52). Format : LISEZMOI.md
+
+meloune + alcyne = belara : les deux remèdes font l'antidote
+caldrine + live = valherbe : le chaud et le froid font un souffle
+ignias + acide_glanique = indurnette : l'inflammable et l'acide font l'explosif
+maillilis + debrumel = areltan : la chance et l'esprit, un peu de tout
+rasbau + baremis = spesentine : l'ombre et la transparence changent l'apparence
+phillipenne + acide_salemique = acide_deratique : deux poisons lents en font un foudroyant

@@ -1,4 +1,4 @@
-# version 0.6.0
+# version 0.7.0
 class_name AlchemyKit
 extends RefCounted
 ## Les gestes de l'alchimie, en trois phases (M4-12, `docs/mecaniques/alchimie-trois-phases.md`,
@@ -10,13 +10,18 @@ extends RefCounted
 ## - **macérer** → 1 dose, ×0,8, sans les **traces** (Ȼ 0,25 et moins au grand livre), qui restent dans
 ##   la plante (une nuit, 8 h).
 ## **2. Travailler** l'extrait :
-## - **mélanger** deux extraits, une dose de chacun → 2 doses à la moyenne (5 min) ; pas encore de
-##   conjonction (M4-12d) ;
+## - **mélanger** deux extraits, une dose de chacun → 2 doses à la moyenne (5 min) ;
 ## - **distiller** → **deux** extraits : le composant le plus fort seul, ×0,5 à ×0,9 selon Alchimie +
 ##   Intelligence (×0,6 à 30), et le reste ×0,7 ; à égalité, rien ne se sépare (2 h par dose) ;
 ## - **calciner** → le même extrait sans son composant le plus fort, détruit (à égalité, les deux) ; le
 ##   reste intact (30 min) ;
-## - **concentrer** deux doses → une, ×2 puis 10 % de perte, 5 % pour un bon alchimiste (1 h).
+## - **concentrer** deux doses → une, ×2 puis 10 % de perte, 5 % pour un bon alchimiste (1 h) ;
+## - **conjoindre** (M4-12d, D-086) : deux composants du même extrait, à Ȼ 0,5 au moins chacun et
+##   faits l'un pour l'autre (`game/alchimie/conjonctions.txt`), disparaissent à parts égales et en
+##   donnent un troisième, en même quantité (2 h par dose). S'il y a plusieurs unions possibles, celle
+##   qui donne le plus se fait. Rien de prévu : l'extrait reste tel quel, seul le temps est perdu.
+##   Tant qu'on n'a pas essayé, l'aperçu ne dit rien (`unsure`) ; une union trouvée fait connaître ses
+##   trois composants *(proposé)* ; des paires déjà essayées pour rien ne se retentent pas.
 ## **3. Mettre en base** (`BIND`) : une dose d'extrait et une dose de base → 1, 2 ou 3 doses de pâte, de
 ## potion ou d'huile ; la concentration est multipliée par la **force** de la base et divisée par le
 ## nombre de doses (5 min). La **durée** de la base joue quand on en use (`Body.dose_hours`). Une
@@ -32,7 +37,7 @@ extends RefCounted
 ## Faire un geste sur **toute une pile** d'un coup (touche R de la fenêtre) : chaque dose prend son
 ## temps, sauf macérer, une seule nuit pour toutes les fioles *(proposé)*.
 ##
-## **Apprendre en travaillant** (Antoine, Q41 ; `alchimiste.md` § 4) : un geste fait sur une partie
+## **Apprendre en travaillant** (Antoine, Q41 ; fiche § 6) : un geste fait sur une partie
 ## **déjà reconnue** (piler, presser, macérer) est aussi une petite leçon : jet de 1 à 100 sous
 ## Alchimie (30) + Intelligence (0) − 10 × (difficulté du composant + 2), jamais moins de 5 % (Q46) ;
 ## une réussite fait connaître le composant le plus concentré de cette partie qu'on ignorait encore.
@@ -60,6 +65,7 @@ const MIX := "melanger"
 const DISTILL := "distiller"
 const CALCINE := "calciner"
 const REDUCE := "concentrer"
+const CONJOIN := "conjoindre"
 const BIND := "lier"
 const ANALYZE := "analyser"
 ## Refaire une recette du grimoire, à la table (M4-5e) : ce n'est pas un geste de la règle, mais la
@@ -67,14 +73,14 @@ const ANALYZE := "analyser"
 const REDO := "refaire"
 ## Ordre de la fenêtre : les gestes de la trousse, puis ceux de la table.
 const GESTURES := [POUND, PRESS, MIX, BIND]
-const TABLE_GESTURES := [MACERATE, DISTILL, CALCINE, REDUCE, ANALYZE]
+const TABLE_GESTURES := [MACERATE, DISTILL, CALCINE, REDUCE, CONJOIN, ANALYZE]
 const NAMES := {POUND: "Piler", PRESS: "Presser", MACERATE: "Macérer", MIX: "Mélanger", DISTILL: "Distiller",
-	CALCINE: "Calciner", REDUCE: "Concentrer", BIND: "Mettre en base", ANALYZE: "Analyser", REDO: "Refaire"}
+	CALCINE: "Calciner", REDUCE: "Concentrer", CONJOIN: "Conjoindre", BIND: "Mettre en base", ANALYZE: "Analyser", REDO: "Refaire"}
 ## Gestes qui demandent un second ingrédient : un autre extrait, ou une base.
 const PAIRED := [MIX, BIND]
 ## Temps d'un geste, en heures de jeu ; l'analyse : une heure *(proposé)*.
 const HOURS := {POUND: 1.0 / 6.0, PRESS: 1.0 / 6.0, MACERATE: 8.0, MIX: 1.0 / 12.0, DISTILL: 2.0,
-	CALCINE: 0.5, REDUCE: 1.0, BIND: 1.0 / 12.0, ANALYZE: 1.0}
+	CALCINE: 0.5, REDUCE: 1.0, CONJOIN: 2.0, BIND: 1.0 / 12.0, ANALYZE: 1.0}
 ## Gestes dont le temps ne se multiplie pas par le nombre de doses : les fioles reposent ensemble.
 const PARALLEL := [MACERATE]
 ## Facteurs, en pour cent (fiche § 1 et § 2).
@@ -84,10 +90,12 @@ const DISTILL_REST_PCT := 70
 ## Concentration du grand livre, en centièmes de Ȼ, sous laquelle un composant n'est qu'une trace :
 ## macérer la laisse dans la plante.
 const TRACE := 25
+## Concentration, en dixièmes de Ȼ, qu'il faut à chacun des deux composants pour s'unir.
+const CONJOIN_MIN := 5
 ## Ce qu'on peut tirer d'une dose d'extrait en la mettant en base.
 const MAX_DOSES := 3
 
-## Apprendre en travaillant (fiche § 4) : compétence et caractéristique en attendant C-1, et le
+## Apprendre en travaillant (fiche § 6) : compétence et caractéristique en attendant C-1, et le
 ## malus de la leçon (en points de difficulté).
 const SKILL := 30
 const INTELLIGENCE := 0
@@ -259,6 +267,22 @@ static func preview(g: String, a: String, b := "", n := 1, doses := 1) -> Dictio
 					return res
 				_add(res["out"], Alchemy.make_prep(Alchemy.EXTRACT, rest), n)
 			_add(res["use"], a, n)
+		CONJOIN:
+			if not is_extract(a):
+				res["why"] = _only_extract(a, "conjoint")
+				return res
+			var pairs := conjoinable_pairs(ca)
+			if pairs.is_empty():
+				res["why"] = "Il faut deux composants à Ȼ 0,5 au moins, dans le même extrait."
+				return res
+			var cj := best_conjunction(ca)
+			if cj.is_empty() and pairs.all(func(p: Array) -> bool: return Alchemy.pair_tried(p[0], p[1])):
+				res["why"] = "J'ai déjà essayé : ils ne s'unissent pas."
+				return res
+			res["conjunction"] = cj
+			res["unsure"] = cj.is_empty() or not Alchemy.pair_united(cj["a"], cj["b"])
+			_add(res["out"], a if cj.is_empty() else Alchemy.make_prep(Alchemy.EXTRACT, conjoined(ca, cj)), n)
+			_add(res["use"], a, n)
 		BIND:
 			if not is_extract(a):
 				res["why"] = _only_extract(a, "met en base")
@@ -297,6 +321,39 @@ static func preview(g: String, a: String, b := "", n := 1, doses := 1) -> Dictio
 	return res
 
 
+## Les paires de composants assez concentrés pour s'unir, du plus fort au plus faible.
+static func conjoinable_pairs(comps: Dictionary) -> Array:
+	var strong := Alchemy.sorted_ids(comps).filter(func(c: String) -> bool: return int(comps[c]) >= CONJOIN_MIN)
+	var out: Array = []
+	for i in strong.size():
+		for j in range(i + 1, strong.size()):
+			out.append([strong[i], strong[j]])
+	return out
+
+
+## La conjonction qui se fait dans `comps` : celle qui donne le plus, puis la première du fichier ; {}
+## s'il n'y en a pas.
+static func best_conjunction(comps: Dictionary) -> Dictionary:
+	var best := {}
+	var most := CONJOIN_MIN - 1
+	for cj: Dictionary in AlchemyDB.conjunctions():
+		var m := mini(int(comps.get(cj["a"], 0)), int(comps.get(cj["b"], 0)))
+		if m > most:
+			most = m
+			best = cj
+	return best
+
+
+## `comps` après la conjonction `cj` : les deux perdent autant l'un que l'autre, le troisième le gagne.
+static func conjoined(comps: Dictionary, cj: Dictionary) -> Dictionary:
+	var out := comps.duplicate()
+	var m := mini(int(comps.get(cj["a"], 0)), int(comps.get(cj["b"], 0)))
+	out[cj["a"]] = int(comps.get(cj["a"], 0)) - m
+	out[cj["b"]] = int(comps.get(cj["b"], 0)) - m
+	out[cj["gives"]] = int(comps.get(cj["gives"], 0)) + m
+	return out
+
+
 ## Pourquoi `key` ne se travaille pas comme un extrait.
 static func _only_extract(key: String, verb: String) -> String:
 	if Alchemy.is_final(key):
@@ -323,7 +380,8 @@ static func _add(list: Array, key: String, n: int) -> void:
 ## Rend le résultat de `preview`, avec ok = false (et rien de changé) si le geste ne se fait pas,
 ## s'il manque la trousse (ou la table, `at_table`) ou si le sac n'a pas assez de doses.
 ## `learnt` : le composant révélé par l'analyse ou la leçon ("" sinon) ; `noted` : ceux qu'on
-## connaissait et qu'on retrouve dans cette partie.
+## connaissait et qu'on retrouve dans cette partie. Conjoindre : `conjunction` dit l'union qui s'est
+## faite ({} : aucune, l'extrait n'a pas bougé).
 static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_table := false, doses := 1) -> Dictionary:
 	var res := preview(g, a, b, n, doses)
 	if not res["ok"]:
@@ -341,6 +399,13 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 			res["ok"] = false
 			res["why"] = "Je n'en ai pas assez."
 			return res
+	if g == CONJOIN and (res["conjunction"] as Dictionary).is_empty():
+		pass_time(float(res["hours"]))
+		for p: Array in conjoinable_pairs(Alchemy.components_of(a)):
+			Alchemy.note_pair(p[0], p[1], false)
+		res["learnt"] = ""
+		res["noted"] = []
+		return res
 	for u: Dictionary in res["use"]:
 		inv.remove(u["key"], int(u["n"]))
 	for o: Dictionary in res["out"]:
@@ -352,6 +417,12 @@ static func perform(inv: Inventory, g: String, a: String, b := "", n := 1, at_ta
 	res["learnt"] = ""
 	res["noted"] = []
 	_note_origins(g, a, b, res["out"], doses)
+	if g == CONJOIN:
+		var cj: Dictionary = res["conjunction"]
+		Alchemy.note_pair(cj["a"], cj["b"], true)
+		for c: String in [cj["a"], cj["b"], cj["gives"]]:
+			Alchemy.learn(c, "union")
+		return res
 	if g == ANALYZE:
 		var found := analysis_component(a)
 		if Botany.check(int(res["chance"])):

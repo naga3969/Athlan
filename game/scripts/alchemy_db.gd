@@ -1,7 +1,7 @@
-# version 0.2.0
+# version 0.3.0
 class_name AlchemyDB
 extends RefCounted
-## Fiches des composants de l'alchimie (M4-5a, `docs/mecaniques/alchimiste.md`, D-066) : lecture de
+## Fiches des composants de l'alchimie (M4-5a, `docs/mecaniques/alchimie-trois-phases.md`, D-066) : lecture de
 ## `game/alchimie/composants.txt`. Format complet : `game/alchimie/LISEZMOI.md`.
 ##
 ##   == varbulle                       ouvre la fiche d'un composant (identifiant)
@@ -15,9 +15,14 @@ extends RefCounted
 ## line, waiting}. `thresholds` (M4-12b) donne pour chaque base ("potion", "pate", "huile") la liste de ses
 ## seuils {at (dixièmes de Ȼ, entier), effect}, du plus bas au plus haut ; vide : le composant ne fait
 ## rien dans cette base. `waiting` : ses effets attendent Antoine (« en attente »).
-## Les concentrations se comptent partout en **dixièmes de Ȼ** (fiche § 1 : arrondi au dixième).
+## Les concentrations se comptent partout en **dixièmes de Ȼ** (fiche § 0 : arrondi au dixième).
+##
+## Les **conjonctions** (M4-12d) : `game/alchimie/conjonctions.txt`, une par ligne :
+##   meloune + alcyne = belara : pourquoi
+## Une conjonction est un Dictionary {a, b, gives, text, line}.
 
 const FILE := "res://alchimie/composants.txt"
+const CONJUNCTIONS_FILE := "res://alchimie/conjonctions.txt"
 const FIELDS := ["nom", "élément", "usage", "analyse", "potion", "pâte", "huile"]
 ## Champ de la fiche → base (type de préparation) ; chaque fiche doit remplir les trois.
 const BASE_FIELDS := {"potion": "potion", "pâte": "pate", "huile": "huile"}
@@ -27,6 +32,7 @@ const ELEMENTS := ["feu", "eau", "air", "terre", "lumière", "obscurité", "ombr
 
 static var _comps: Dictionary = {}
 static var _order: Array[String] = []
+static var _conjunctions: Array = []
 static var _errors: PackedStringArray = []
 static var _loaded := false
 
@@ -48,6 +54,14 @@ static func load_all(force := false) -> void:
 	for c: Dictionary in res["components"]:
 		_comps[c["id"]] = c
 		_order.append(c["id"])
+	_conjunctions = []
+	var fc := FileAccess.open(CONJUNCTIONS_FILE, FileAccess.READ)
+	if fc == null:
+		_errors.append("conjonctions.txt : illisible")
+		return
+	var cj := parse_conjunctions(fc.get_as_text(), _order)
+	_conjunctions = cj["conjunctions"]
+	_errors.append_array(cj["errors"])
 
 
 static func errors() -> PackedStringArray:
@@ -78,6 +92,50 @@ static func thresholds(id: String, type: String) -> Array:
 static func ids() -> Array[String]:
 	load_all()
 	return _order.duplicate()
+
+
+## Conjonctions prévues, dans l'ordre du fichier : [{a, b, gives, text, line}].
+static func conjunctions() -> Array:
+	load_all()
+	return _conjunctions
+
+
+## Lit les conjonctions. `known_ids` : les composants qui existent. Rend {conjunctions, errors}.
+static func parse_conjunctions(text: String, known_ids: Array, file := "conjonctions.txt") -> Dictionary:
+	var re := RegEx.create_from_string("^([a-z0-9_]+)\\s*\\+\\s*([a-z0-9_]+)\\s*=\\s*([a-z0-9_]+)\\s*:\\s*(.+)$")
+	var out: Array = []
+	var errors: PackedStringArray = []
+	var seen := {}
+	var n := 0
+	for raw in text.split("\n"):
+		n += 1
+		var line := raw.strip_edges()
+		if line.is_empty() or line.begins_with("#"):
+			continue
+		var m := re.search(line)
+		if m == null:
+			errors.append("%s ligne %d : conjonction illisible « %s » (« meloune + alcyne = belara : pourquoi »)" % [file, n, line])
+			continue
+		var ids := [m.get_string(1), m.get_string(2), m.get_string(3)]
+		var unknown := ids.filter(func(c: String) -> bool: return not known_ids.has(c))
+		if not unknown.is_empty():
+			errors.append("%s ligne %d : composant inconnu « %s »" % [file, n, ", ".join(PackedStringArray(unknown))])
+			continue
+		if ids[0] == ids[1] or ids[2] == ids[0] or ids[2] == ids[1]:
+			errors.append("%s ligne %d : il faut trois composants différents" % [file, n])
+			continue
+		var pair := pair_key(ids[0], ids[1])
+		if seen.has(pair):
+			errors.append("%s ligne %d : ces deux composants ont déjà une conjonction ligne %d" % [file, n, seen[pair]])
+			continue
+		seen[pair] = n
+		out.append({"a": ids[0], "b": ids[1], "gives": ids[2], "text": m.get_string(4).strip_edges(), "line": n})
+	return {"conjunctions": out, "errors": errors}
+
+
+## Clé d'une paire de composants, la même dans les deux sens : « alcyne+meloune ».
+static func pair_key(a: String, b: String) -> String:
+	return a + "+" + b if a < b else b + "+" + a
 
 
 ## Concentration écrite (« 0,5 », « 1 », « 0,05 ») en centièmes de Ȼ ; −1 si illisible.
