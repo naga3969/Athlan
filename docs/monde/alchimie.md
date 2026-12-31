@@ -1,6 +1,6 @@
 # Le grand livre des ingrédients
 
-Version : 0.5.2 — 2026-12-30
+Version : 0.5.3 — 2026-12-31
 
 Les ingrédients de l'alchimie et ce qu'ils contiennent, structurés à partir du « grand livre des ingrédients d'alchimie » d'Antoine. Règle du canon : voir `README.md`. Tout ce qui est écrit ici sans marque vient de la note ou a été validé par Antoine ; ce que j'en déduis ou ajoute sans validation est marqué *(proposé)*.
 Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composant.xlsx` (2026-12-17, le tableau des composants) ; réponses d'Antoine à Q29 à Q33 (`QUESTIONS.md`, 2026-12-11 et 2026-12-17) ; les **trente-trois ingrédients inventés en W-9** (séance d'invention du 2026-12-20, `ingredients-proposes.md`, fiche retirée depuis), **validés par Antoine** (Q43, 2026-12-22) et rangés ici à leur place ; Antoine ne les a **pas encore tous relus** et les retouchera au fur et à mesure (Q45, 2026-12-24 : « laisse-les dans le grand livre ») : de l'euphorbe des pierriers au gui en flore, le kalfé (importé) ; la vesse-de-loup et le coprin encreur ; le grès d'Épard, le soufre jaune, le sel blond ; l'ambre gris (importé), les fourmis rousses, le ver luisant, la truite de verre, le cerf, la grenouille jardinier, le miel de montagne ; et les composants donnés à l'hellebord, aux papouilles et à la plume d'alcyon.
@@ -9,7 +9,7 @@ Sources : `notes/alchemie` (2026-12-07) ; `notes/Alchimie - Tableau des composan
 
 - Un **ingrédient** (plante, champignon, roche, produit animal) se divise en **parties** (fleur, feuille, fruit, racine, sève, tige, plume, miel…), ou se prend **tout entier** (les champignons).
 - Chaque partie contient un ou plusieurs **composants**, chacun à une **concentration notée en Ȼ** (ex. « Soladune Ȼ 1 ») (Q30 : « c'est la concentration »).
-- Un composant a des **effets différents selon sa concentration** (Q30) : le tableau d'Antoine donne, pour certains, les **seuils** en Ȼ à partir desquels un effet apparaît (§ Les composants). On peut l'extraire, le concentrer, en combiner (`docs/mecaniques/alchimiste.md`).
+- Un composant a des **effets différents selon sa concentration** (Q30) : le tableau d'Antoine donne, pour certains, les **seuils** en Ȼ à partir desquels un effet apparaît (§ Les composants). On peut l'extraire, le concentrer, en combiner (`docs/mecaniques/alchimie-trois-phases.md`).
 - Chaque composant a un **élément** (feu, eau, air, terre, lumière, obscurité ou ombre) ; pour l'instant, **cela ne sert à rien** : Antoine a plusieurs pistes mais n'est pas encore décidé (Q38, 2026-12-18). On garde l'élément dans le tableau, sans règle qui en dépende.
 - **Milieu** et **saison** disent où et quand on le trouve ; ils serviront à la botanique (`docs/mecaniques/botanique.md`).
 
@@ -516,7 +516,7 @@ Treize des quarante-trois composants du tableau ont un ingrédient de la note d'
 
 ## Ce qui reste à savoir (questions à Antoine)
 
-- **En attente d'Antoine** (Q38, 2026-12-18) : le rôle des éléments (et donc si « obs. » et « ombre » sont la même chose) et des catalyseurs (Lumini, Obscuranti) ; une mécanique qui permettrait de cumuler les effets de plusieurs seuils. Rien n'en dépend avant les réactions.
+- **En attente d'Antoine** (Q38, 2026-12-18) : le rôle des éléments (et donc si « obs. » et « ombre » sont la même chose) et des catalyseurs (Lumini, Obscuranti) ; une mécanique qui permettrait de cumuler les effets de plusieurs seuils. Rien n'en dépend : les conjonctions (`alchimie-trois-phases.md` § 5) s'en passent.
 - Le **continent du Kalifa** est hors de l'Empire : le miel rouge et le kalfé, comme la plume d'alcyon et l'ambre gris (des côtes et de la mer), sont des ingrédients **importés** à Geberg, qu'on achète plutôt qu'on ne récolte.
 - **Épard** (le grès d'Épard) : Antoine ne l'a pas encore situé (Q43, « je sais pas encore ») ; le grès reste un ingrédient qu'on achète tant qu'on ne sait pas où sont ses carrières.
 - L'arnica, la gentiane et le millepertuis gardent leurs composants inventés (Arnide, Amérine, Pertuisine) *(proposés)* : Q43 ne portait que sur les ingrédients de W-9.

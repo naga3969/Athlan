@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.64.0 — 2026-12-30
+Version : 0.65.0 — 2026-12-31
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2026-12-31 — M4-12d La conjonction, et une seule fiche d'alchimie (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 30 à 15 h 34, PR #69 fusionnée) ; **aucune PR en attente** ; INBOX vide, aucune réponse ni note nouvelle ; `main` vert (252 tests). M4-12d : Conjoindre, `conjonctions.txt`, essais retenus et sauvegardés, unions au grimoire, la Belara contre la charge toxique ; 8 tests (260). M4-12 est terminée ; `alchimiste.md` fondue dans `alchimie-trois-phases.md` (renvoi avec les anciens numéros de paragraphe). D-086 ; Q54.
+- Appris / piégeux : `--map` veut le chemin complet (`res://maps/auberge_salle.txt`) ; un simple nom donne une carte vide, avec des erreurs mais une capture « OK ». `--kit-row` compte l'arnica et le millepertuis du départ : la première préparation donnée est en ligne 3. `preview` rend la vérité dans `out` même quand l'aperçu doit se taire : c'est la fenêtre qui lit `unsure`.
+- Prochaine étape : M4-11b (le livre d'alchimie, débloqué ; les unions y vont aussi), ou M4-6a (lancer et flotteur).
 
 ## 2026-12-30 — M4-12a à M4-12c L'alchimie en trois phases, jouable (séance planifiée, lancée à la main)
 - Fait : aucune séance en cours (dernière branche poussée à 12 h 11, PR #68 fusionnée) ; **aucune PR en attente** ; `main` vert (245 tests). Retours d'Antoine d'abord : INBOX (force, effets, matériel, le camp) et sa correction de la fiche ; Q52 répondue. M4-12a (neuf bases, mettre en base, sauvegarde au format 2), M4-12b (effet selon la base, enduire un objet), M4-12c (distiller en deux, calciner, concentrer, presser) ; D-084, D-085 ; Q53 ; C-11 ajoutée. 252 tests.
