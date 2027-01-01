@@ -31,7 +31,7 @@ poids : 0,8
 valeur : 2 deniers
 types : outil
 emplacement : main
-Une longue perche de noisetier, une ligne de crin et un flotteur de liège peint.
+Une longue perche de noisetier, une ligne de crin et un flotteur de liège peint. En main, au bord de l'eau : Espace pour lancer, puis quand le flotteur s'enfonce.
 
 == lanterne
 nom : Lanterne

@@ -1,4 +1,4 @@
-# version 0.32.0
+# version 0.33.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -30,7 +30,7 @@ extends Node2D
 ## --give=fer_a_cheval,pomme met ces objets dans le sac (M3-8). Faits, quêtes et objets sont posés avant
 ## --interact : un dialogue capturé peut en dépendre.
 ## --know=muguet,belladone : le héros reconnaît ces plantes (M4-2) ; --journal-row=2 choisit la ligne du carnet (1 = la première).
-## --books=belladone ouvre les grands livres (M4-11a, L) à cette page (sans valeur : la première) ;
+## --books=belladone ouvre les grands livres (M4-11a, L) à cette page, dans le livre qui l'a (sans valeur : la première) ;
 ## --learn="flore/belladone/racine;flore/belladone/racine/varbulle:1" y sait ces lignes (« :1 » : à peu près).
 ## --know-comp=varbulle,meloune : le héros connaît ces composants (M4-5a). Une préparation se donne
 ## par sa clé (« --give=pate#saindoux:varbulle=9+phillipenne=2 », `Alchemy.make_prep`).
@@ -43,6 +43,9 @@ extends Node2D
 ## --brew=macerer*2,concentrer,lier=eau_de_vie:airelle_baie@95:f0 (M4-5e) : fait ces gestes à la suite (à la table ; « *2 » :
 ## sur deux doses ; « =eau » : dans cette base) sur cet objet du sac, puis use la préparation obtenue : sa recette s'écrit au grimoire si on sent un effet.
 ## Plusieurs recettes se séparent par « ; ». --journal=grimoire ouvre le grimoire.
+## --fish=charge|wait|tremble|bite|strike|haul (M4-6a) : canne en main, le geste est figé à ce moment, devant le
+## héros (--at, --face) ; --fish=land : la prise est faite ; --fish=ready : seulement l'invite. --fish-power=0.5 : force du
+## lancer ; --fish-species=perche : le poisson.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -89,6 +92,8 @@ var books_screen: BooksScreen
 var autosave := true
 ## Fondu au noir des passages de porte : calque au-dessus de tout, gardé d'une carte à l'autre.
 var fader: ColorRect
+## La pêche au flotteur (M4-6a, Espace).
+var fishing_rod: FishingRod
 ## Vrai pendant un passage de porte (fondu, chargement) : une seconde porte est ignorée.
 var travelling := false
 
@@ -253,11 +258,15 @@ func load_map(m: MapData) -> void:
 	books_screen = BooksScreen.new()
 	books_screen.setup(hero, day_night)
 	add_child(books_screen)
-	# Dernier enfant : il lit les touches avant les autres écrans, et vérifie lui-même qu'aucun
+	# Il lit les touches avant les autres écrans, et vérifie lui-même qu'aucun
 	# n'est ouvert avant d'ouvrir la grande carte.
 	mini_map = MiniMap.new()
 	mini_map.setup(m, hero, day_night)
 	add_child(mini_map)
+	# Dernier enfant : la ligne à l'eau, il garde toutes les touches pour lui.
+	fishing_rod = FishingRod.new()
+	fishing_rod.setup(self)
+	add_child(fishing_rod)
 
 
 ## Pose une pile au sol (nœud GroundItem) ; `index` = rang de la pile sur sa case.
@@ -524,6 +533,8 @@ func _handle_capture_args(args: Dictionary) -> void:
 	if args.has("hide-quest"):
 		Quests.set_hidden(args["hide-quest"], true)
 		journal.tend()
+	if args.has("fish"):
+		_capture_fishing(args)
 	if args.has("interact"):
 		for i in 3:
 			await get_tree().physics_frame
@@ -589,7 +600,12 @@ func _handle_capture_args(args: Dictionary) -> void:
 	if args.has("books"):
 		await get_tree().process_frame
 		books_screen.open()
-		if not str(args["books"]).is_empty() and not books_screen.select_page(str(args["books"])):
+		var found := str(args["books"]).is_empty()
+		for i in books_screen.books.size():
+			if not found:
+				books_screen.set_tab(i)
+				found = books_screen.select_page(str(args["books"]))
+		if not found:
 			push_error("--books : pas de page « %s »" % args["books"])
 	if args.has("bigmap"):
 		await get_tree().process_frame
@@ -617,6 +633,42 @@ func _handle_capture_args(args: Dictionary) -> void:
 	var err := img.save_png(args["capture"])
 	print("capture %s -> %s" % [args["capture"], error_string(err)])
 	get_tree().quit(0 if err == OK else 1)
+
+
+## --fish : met la pêche dans l'état demandé et l'y arrête (M4-6a).
+func _capture_fishing(args: Dictionary) -> void:
+	var inv := Inventory.hero()
+	if not Fishing.has_rod(inv):
+		inv.equip(Fishing.ROD)
+	var rod := fishing_rod
+	var want := str(args["fish"])
+	if want == "ready":
+		return
+	rod.held = true
+	rod.press()
+	if want == "charge":
+		rod.step(FishingRod.CHARGE_TIME * 0.7)
+	else:
+		rod.cast(float(args.get("fish-power", "0.3")))
+		rod.step(FishingRod.FLY_TIME)
+		if not rod.is_fishing():
+			push_error("--fish : le flotteur est tombé à terre")
+			return
+		rod.fish = str(args.get("fish-species", "perche"))
+		rod.trembles.assign([1.0])
+		rod.bite_at = 3.0
+		rod.step(0.35)
+		if want == "tremble":
+			rod.step(0.7)
+		elif want != "wait":
+			rod.step(3.0)
+			rod.step(0.3)
+			if want != "bite":
+				rod.press()
+				rod.press()
+			if want in ["haul", "land"]:
+				rod.press()
+				rod.step(FishingRod.HAUL_TIME * (1.0 if want == "land" else 0.5))
 
 
 ## Photographie la carte entière : la caméra parcourt la carte vue par vue, chaque vue est

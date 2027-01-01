@@ -1,10 +1,16 @@
 # Questions ouvertes
 
-Version : 0.41.0 — 2026-12-30
+Version : 0.42.0 — 2027-01-01
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q55 — La pêche au flotteur : trois points à dire en jouant
+- **Le ferrage** : 0,8 s pour réagir quand le flotteur s'enfonce, puis trois appuis en une seconde. Trop dur, trop facile ?
+- **L'attente** : 10 à 40 secondes avec un ver, trois fois plus à l'hameçon nu. Trop long ?
+- **Ta partie en cours** n'a pas la canne (elle est dans le sac d'une nouvelle partie). Je la pose aussi quelque part sur la carte, ou tu recommences une partie ?
+*Bloque : rien.*
 
 ### Q53 — L'alchimie jouable : quatre points à dire en jouant
 La refonte est en jeu (M4-12a à c). Rien ne bloque ; ta réponse change un réglage chacune :

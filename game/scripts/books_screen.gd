@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.1.1
 class_name BooksScreen
 extends CanvasLayer
 ## L'écran des grands livres (M4-11a, `docs/mecaniques/grands-livres.md` § 5) : L l'ouvre et le
@@ -31,6 +31,8 @@ var canvas: Control
 var _veil: ColorRect
 var _tab_rects: Array[Rect2] = []
 var _close_rect := Rect2()
+## Dessins des pages, gardés ici : une texture libérée avant le rendu s'affiche en blanc.
+var _pictures: Dictionary = {}
 
 
 func setup(p_hero: Hero, dn: DayNight) -> void:
@@ -300,7 +302,7 @@ func _draw_page(ci: CanvasItem) -> void:
 	var tx := o.x
 	var pic_bottom := o.y
 	if not str(c["texture"]).is_empty() and ResourceLoader.exists(str(c["texture"])):
-		var tex: Texture2D = load(str(c["texture"]))
+		var tex := picture(str(c["texture"]))
 		var sz := tex.get_size() * 2.0
 		ci.draw_style_box(UiStyle.panel(), Rect2(o + Vector2(-2, -2), sz + Vector2(4, 4)))
 		ci.draw_texture_rect(tex, Rect2(o, sz), false)
@@ -324,6 +326,12 @@ func _draw_page(ci: CanvasItem) -> void:
 				return
 			UiStyle.draw_text(ci, Vector2(o.x, y), l, UiStyle.color(str(ln[0])))
 			y += lh
+
+
+func picture(path: String) -> Texture2D:
+	if not _pictures.has(path):
+		_pictures[path] = load(path)
+	return _pictures[path]
 
 
 func _draw_footer(ci: CanvasItem) -> void:

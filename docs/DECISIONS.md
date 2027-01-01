@@ -1,8 +1,20 @@
 # Journal des décisions
 
-Version : 0.64.0 — 2026-12-30
+Version : 0.65.0 — 2027-01-01
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-087 — La pêche au flotteur (M4-6a et M4-11e, 2027-01-01)
+- **La pêche avant le livre d'alchimie** : M4-11b touche aux mêmes fichiers que la PR #70 ; la pêche, validée (Q50), n'en dépend pas.
+- **Le livre des poissons avec les premiers poissons**, comme le dit `grands-livres.md` : sans lui, le poids d'une prise ne servirait à rien.
+- **Trois appuis en tout** pour ferrer, celui de la touche compris, le dernier dans la seconde qui suit le premier : la fiche se lisait de deux façons, c'est la plus douce.
+- **Pas d'invite quand le flotteur s'enfonce** : ce serait remplacer l'adresse par la lecture d'un mot. Une annonce explique le geste tant qu'on n'a rien pris ; les appuis, eux, se comptent à l'écran.
+- **La touche tirée au lancer** (espèce et délai), pas à chaque seconde : la règle se teste sans hasard, et changer d'endroit retire vraiment au sort.
+- **Le poisson vient à la main** dès qu'il est ferré, en attendant le combat (M4-6b).
+- **La canne au départ**, comme l'écrit la fiche (« noisetier (au départ) »). Une partie déjà commencée ne la reçoit pas.
+- **Six vers au plus** *(proposé)*, comme les six fioles du puits, au lieu d'épuiser chaque case de rive. On les cherche sur la terre, au bord de l'eau, avec la houlette.
+- **Ni taille ni fraîcheur sur l'objet** pour l'instant : deux perches s'empilent, le poids réel est au livre. Un état de poisson touche le sac, les coffres et le séchoir : tâche à part (M4-6e).
+- *Remettrait en cause* : un ferrage jugé trop dur ou des attentes trop longues (Q55) ; tous les chiffres sont des constantes de `fishing.gd` et `fishing_rod.gd`.
 
 ## D-085 — L'effet selon la base, les gestes de l'atelier (M4-12b et M4-12c, 2026-12-30)
 - **Trois tâches dans la même PR** : sans les effets par base, la base ne changerait que des chiffres ; et garder décanter et diluer un tour de plus aurait demandé de les adapter à l'extrait pour les retirer aussitôt.

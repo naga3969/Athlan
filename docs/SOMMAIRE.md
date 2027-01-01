@@ -1,6 +1,6 @@
 # Sommaire de la documentation
 
-Version : 0.8.0 — 2026-12-30
+Version : 0.9.0 — 2027-01-01
 
 Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À lire en début de séance, juste après `CLAUDE.md` ; à tenir à jour dans la même PR qu'un document créé, renommé ou qui change d'état. Les états : **canon** (Antoine l'a écrit ou validé), **validé** (fusionné), *proposé* (attend Antoine), **à faire**.
 
@@ -12,7 +12,7 @@ Où trouver quoi, sans tout relire (demande d'Antoine, INBOX du 2026-12-17). À 
 | ce qu'Antoine vient de dire | `INBOX.md` § À traiter, puis `docs/QUESTIONS.md` (réponses sous les questions ouvertes) |
 | ce qu'il reste à faire, dans quel ordre | `ROADMAP.md` (jalon en cours, pistes C, W, O) |
 | ce qui a été fait aux séances d'avant, et les pièges | `JOURNAL.md` (3 dernières entrées) |
-| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-085, les plus récentes en haut) |
+| pourquoi une chose est comme elle est | `docs/DECISIONS.md` (D-001 à D-087, les plus récentes en haut) |
 | comment une mécanique marche, et si elle est codée | `docs/MECANIQUES.md` (en place, validées, proposées, idées) ; fiches longues dans `docs/mecaniques/` |
 | à quoi doit ressembler une chose | `docs/DA.md` (format, lumière, couleurs, chaque famille d'assets, interface, à éviter) ; couleurs : `tools/assetgen/palette.json` |
 | un lieu, un peuple, un dieu, une date de l'univers | `docs/monde/` (§ 3 ci-dessous) ; l'orthographe d'un nom : `docs/monde/glossaire.md` |
@@ -62,8 +62,8 @@ Règle du canon : `docs/monde/README.md`. Les notes d'Antoine (`notes/`) ne sont
 | `docs/MECANIQUES.md` | tableau de tout ce qui est **en place** (avec code et test), les fiches **validées** et **proposées** courtes, les **idées** d'Antoine | à jour à chaque PR |
 | `docs/mecaniques/botanique.md` | plantes au sol, cueillir, reconnaître et herbier, compétence Botanique, fraîcheur et séchage, plantes de l'Aberu | validée, codée en M4-1 à M4-4 |
 | `docs/mecaniques/alchimiste.md` | composants et concentration, charge toxique, analyse et grimoire, règle des seuils, compétence (ses gestes et ses réactions sont remplacés par la fiche des trois phases) | validée (Q33, Q38 : le plus haut seuil remplace ; Q41 : pur débutant, qui apprend les composants en travaillant, chiffres *proposés*) ; éléments et réactions **en attente** d'Antoine ; M4-5a à M4-5f codées (composants et préparations ; la trousse, ses cinq gestes, apprendre en travaillant ; boire et appliquer, effets, charge toxique ; la table d'alchimiste : réduire, distiller, analyser ; le grimoire ; le temps restant) |
-| `docs/mecaniques/peche.md` | pêche au flotteur et au leurre : lancer chargé, touche, ferrer, ramener sans casser, appâts, équipement, poissons de Geberg (eau, heure, rareté), compétence Pêche (fabriquer), le pêcheur de la cabane | validée (Q50) ; à coder en M4-6 |
-| `docs/mecaniques/grands-livres.md` | ce que le héros apprend, ligne par ligne : fiches de caractéristiques des composants, des ingrédients et des poissons ; livre de recettes ; barre, recherche, écran | validée (Q51) ; livre de la flore codé (M4-11a), la suite en M4-11b à d |
+| `docs/mecaniques/peche.md` | pêche au flotteur et au leurre : lancer chargé, touche, ferrer, ramener sans casser, appâts, équipement, poissons de Geberg (eau, heure, rareté), compétence Pêche (fabriquer), le pêcheur de la cabane | validée (Q50) ; le flotteur est codé (M4-6a), la suite en M4-6b à e ; fiches d'espèces : `game/peche/` |
+| `docs/mecaniques/grands-livres.md` | ce que le héros apprend, ligne par ligne : fiches de caractéristiques des composants, des ingrédients et des poissons ; livre de recettes ; barre, recherche, écran | validée (Q51) ; livres de la flore (M4-11a) et de la faune aquatique (M4-11e) codés, la suite en M4-11b à d |
 | `docs/mecaniques/alchimie-trois-phases.md` | refonte demandée par Antoine : réduire l'ingrédient, travailler l'extrait, mettre en base ; graisses, liquides, huiles ; effet de chaque composant selon la base ; conjonctions | validée (Q52) ; M4-12a à c codées, reste la conjonction (M4-12d) ; à fondre alors avec `alchimiste.md` |
 
 Fiches de métier **à faire** (C-7a) : bûcheron, mineur, cuisinier, chasseur, forgeron… Fiches de conception **à faire** : C-1 compétences, C-2 réputation, C-3 commerce, C-4 combat, C-7b posséder et produire, C-8 camp et compagnons.

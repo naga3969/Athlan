@@ -25,3 +25,25 @@ poids : 0,4
 valeur : 8 piastres
 types : poisson
 Une truite de torrent, au dos piqueté de noir. À manger dans la journée.
+
+# Poissons pris au flotteur (M4-6a, docs/mecaniques/peche.md § 4).
+== vairon
+nom : Vairon
+poids : 0,02
+valeur : 1 piastre
+types : poisson
+Un petit poisson des eaux vives, pas plus long qu'un doigt. Il en faudrait vingt pour une friture.
+
+== perche
+nom : Perche
+poids : 0,3
+valeur : 4 piastres
+types : poisson
+Une perche rayée de sombre, aux nageoires rouges. Gare aux épines du dos en la prenant.
+
+== gardon
+nom : Gardon
+poids : 0,25
+valeur : 3 piastres
+types : poisson
+Un poisson blanc du lac, aux flancs d'argent et à l'œil rouge. Beaucoup d'arêtes, mais bon.

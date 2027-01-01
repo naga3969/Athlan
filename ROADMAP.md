@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.68.0 — 2026-12-30
+Version : 0.69.0 — 2027-01-01
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -253,11 +253,17 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
     *Fin : tests (temps restant, nouvelle dose, deux remèdes à la fatigue, la planche suit l'horloge et disparaît) ; captures.*
     *Fait (PR claude/m4-grands-livres) : `Body.remaining`, « Yeux de nuit — 48 min », « Pas léger — 1 h » ; la chance et la charge toxique, sans durée, gardent leur ligne ; 2 tests (239 au total) ; D-080. À vérifier par Antoine : le compte à rebours, qui perd une minute de jeu par seconde.*
 - [ ] M4-6 **Pêche** (fiche `docs/mecaniques/peche.md`, **validée**, Q50 ; à faire de préférence après M4-11a, qui donne l'écran du livre des poissons) : lancer chargé, ferrer, ramener, espèces du lac et du torrent ; en quatre étapes (fiche § « Ce que M4 en tirerait ») : M4-6a lancer et flotteur, M4-6b ramener, M4-6c le leurre, M4-6d le pêcheur.
-  - [ ] M4-6a **Lancer et flotteur** *(en cours, PR claude/m4-peche-flotteur)* : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; vairon, perche, gardon ; hameçon nu ou ver de terre à la houlette.
+  - [x] M4-6a **Lancer et flotteur** : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; vairon, perche, gardon ; hameçon nu ou ver de terre à la houlette.
     *Fin : tests (où l'on peut pêcher, portée du lancer, touche et ferrage, appât perdu ou gardé, espèces selon l'eau, l'heure et l'appât) ; captures du lancer, de la touche et d'une prise.*
-  - [ ] M4-6b **Ramener** : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit).
+    *Fait (PR claude/m4-peche-flotteur) : `FishDB` (fiches `game/peche/geberg.txt`, trois espèces, `LISEZMOI.md`), `Fishing` (eau, fond, ce qui mord, appât, prises ; sauvegardé), `FishingRod` (le geste, la canne, la ligne, le flotteur) ; canne de noisetier au départ ; vers à la houlette, six au plus ; `--fish` en capture ; 11 tests ; D-087 ; Q55. Reste pour plus tard : mie, sauterelle et vif (M4-6b) ; le héros qui tend les bras (M4-10).*
+  - [ ] M4-6b **Ramener** : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit) ; appâts : mie de pain, sauterelle, vif (le vairon).
+    *Fin : tests (tension et casse, fatigue selon le côté, truite et lotte à leur heure) ; captures du combat.*
   - [ ] M4-6c **Le leurre** : profondeur calculée, leurre qui coule et se perd au fond, cadence des appuis ; omble, brochet, truite de verre.
+    *Fin : tests (fond touché : leurre perdu, ligne gardée ; cadence ; écailles) ; captures.*
   - [ ] M4-6d **Le pêcheur** : PNJ, meilleures cannes et lignes, leurres et appâts à fabriquer, leçons, vente ; le vieux brochet.
+    *Fin : tests (emploi du temps, leçon, fabrication, brochet unique) ; captures.*
+  - [ ] M4-6e **Le poisson frais** (fiche § 6) : la taille d'une prise devient la qualité et le poids de l'objet ; il se gâte en un jour, comme les vers ; le casier à poissons double ce temps. *À faire avant de vendre (M4-9).*
+    *Fin : tests (deux tailles ne s'empilent pas, gâté au bout d'un jour, casier, sauvegarde) ; capture du sac.*
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
 - [ ] M4-9 **Vendre** : un acheteur pour les plantes et les préparations (l'aubergiste, un herboriste de passage *(proposé)*), à prix simples en attendant le commerce (C-3).
@@ -271,6 +277,9 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
     *Fin : tests (la barre, la recherche sans accents, rien de trouvé qu'on ne sache) ; captures.*
   - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
     *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
+  - [x] M4-11e **La faune aquatique** (avec M4-6a, comme le demande la fiche) : une page par poisson.
+    *Fin : tests (la première prise ouvre la page, heure et taille après trois prises, toute ligne comptée s'apprend) ; capture.*
+    *Fait (PR claude/m4-peche-flotteur) : `AquaBook`, second onglet des grands livres (L) ; ma plus belle prise ; dessins des pages gardés en mémoire (ils s'affichaient en blanc quand la plante n'était pas sur la carte) ; D-087. Reste pour plus tard : le combat (M4-6b), la page aperçue (M4-6d).*
 - [ ] M4-12 **L'alchimie en trois phases** (fiche `docs/mecaniques/alchimie-trois-phases.md`, **validée**) : quatre étapes.
   - [x] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
     *Fin : tests (durée et force de chaque base, doses, ancienne sauvegarde) ; captures de la fenêtre.*

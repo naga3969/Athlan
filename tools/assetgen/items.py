@@ -1,4 +1,4 @@
-"""assetgen.items — version 0.9.0
+"""assetgen.items — version 0.10.0
 
 Icônes d'objets (M3-1, D-045) : 16 × 16, dessinées au pixel près dans des grilles de lettres,
 une lettre = une couleur de la palette (légende `LEGEND`). La lumière vient du haut à gauche
@@ -824,6 +824,54 @@ ICONS = {
         "..qqPPqPqq",
         "....qqqq....q",
         ".............q",
+    ],
+    # --- pêche (M4-6a)
+    "vairon": [
+        "", "", "", "", "", "",
+        ".....KKK",
+        "...KKJKJKK.K",
+        "..KkjjRjRjKK",
+        "...jjjjjjJ.J",
+        ".....JJJ",
+    ],
+    "perche": [
+        "", "",
+        "......K.K",
+        ".....KJKJK",
+        "....KKKKKKK",
+        "...gKGgKGgKG..K",
+        "..ggKGggKGgKgKK",
+        ".gkgKGggKGgKgK",
+        "jjjjKjjjKjjJjKK",
+        ".jjjjjjjjjJJ.eE",
+        "..jjjjjjjJJ...E",
+        "....eE..eE",
+        ".....E...E",
+    ],
+    "gardon": [
+        "", "", "",
+        "......eE",
+        "....sSSSSS",
+        "..sssSSSSSSS..E",
+        ".sssssSSSSSSSeE",
+        "sksjjjsjsjsjSe",
+        "ejjjjjjjjjjjSeE",
+        ".jjjjjjjjjjS..E",
+        "..jjjjjjjSS",
+        "....eE..eE",
+    ],
+    "ver": [
+        "", "", "",
+        "........nn",
+        ".......nNNn",
+        ".......nz.NN",
+        "..nn..nN...Nz",
+        ".nNNn.nN...Nz",
+        ".Nz.nnNz...nz",
+        "nN...NNz...N",
+        "nz..........",
+        "Nz",
+        ".z",
     ],
     "minerai_fer": [
         "", "", "",

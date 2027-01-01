@@ -2,7 +2,7 @@
 
 Version : 0.2.0 — 2026-12-30
 
-Une façon unique de découvrir le monde et de s'en souvenir : tout élément du monde (plante, composant, poisson…) a une **fiche de caractéristiques**, qui se remplit ligne par ligne dans un **grand livre**. Antoine l'a validée (« en phase avec ce que tu as fait pour les grands livres », INBOX ; Q51 : touche **L**, des livres qui ne sont **pas des objets** et ne se perdent pas, le chiffre exact à l'**analyse** seulement). Les chiffres restent des réglages de départ. **En jeu** : le livre de la flore et de la faune (M4-11a).
+Une façon unique de découvrir le monde et de s'en souvenir : tout élément du monde (plante, composant, poisson…) a une **fiche de caractéristiques**, qui se remplit ligne par ligne dans un **grand livre**. Antoine l'a validée (« en phase avec ce que tu as fait pour les grands livres », INBOX ; Q51 : touche **L**, des livres qui ne sont **pas des objets** et ne se perdent pas, le chiffre exact à l'**analyse** seulement). Les chiffres restent des réglages de départ. **En jeu** : le livre de la flore et de la faune (M4-11a), celui de la faune aquatique (M4-11e).
 
 **Ce qu'Antoine a demandé** (INBOX du 2026-12-30, réponse à Q49) :
 - des **« grands livres »** : des grimoires **que le joueur a**, et qui se remplissent au fur et à mesure qu'il découvre des éléments du monde ;
