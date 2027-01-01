@@ -253,6 +253,11 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
     *Fin : tests (temps restant, nouvelle dose, deux remèdes à la fatigue, la planche suit l'horloge et disparaît) ; captures.*
     *Fait (PR claude/m4-grands-livres) : `Body.remaining`, « Yeux de nuit — 48 min », « Pas léger — 1 h » ; la chance et la charge toxique, sans durée, gardent leur ligne ; 2 tests (239 au total) ; D-080. À vérifier par Antoine : le compte à rebours, qui perd une minute de jeu par seconde.*
 - [ ] M4-6 **Pêche** (fiche `docs/mecaniques/peche.md`, **validée**, Q50 ; à faire de préférence après M4-11a, qui donne l'écran du livre des poissons) : lancer chargé, ferrer, ramener, espèces du lac et du torrent ; en quatre étapes (fiche § « Ce que M4 en tirerait ») : M4-6a lancer et flotteur, M4-6b ramener, M4-6c le leurre, M4-6d le pêcheur.
+  - [ ] M4-6a **Lancer et flotteur** *(en cours, PR claude/m4-peche-flotteur)* : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; vairon, perche, gardon ; hameçon nu ou ver de terre à la houlette.
+    *Fin : tests (où l'on peut pêcher, portée du lancer, touche et ferrage, appât perdu ou gardé, espèces selon l'eau, l'heure et l'appât) ; captures du lancer, de la touche et d'une prise.*
+  - [ ] M4-6b **Ramener** : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit).
+  - [ ] M4-6c **Le leurre** : profondeur calculée, leurre qui coule et se perd au fond, cadence des appuis ; omble, brochet, truite de verre.
+  - [ ] M4-6d **Le pêcheur** : PNJ, meilleures cannes et lignes, leurres et appâts à fabriquer, leçons, vente ; le vieux brochet.
 - [ ] M4-7 **Bois et pierre** (après les fiches bûcheron et mineur de C-7a) : abattre, débiter, casser la pierre.
 - [ ] M4-8 **Cuisine** (après la fiche cuisinier de C-7a) : la grande cheminée de la cuisine de l'auberge, premières recettes.
 - [ ] M4-9 **Vendre** : un acheteur pour les plantes et les préparations (l'aubergiste, un herboriste de passage *(proposé)*), à prix simples en attendant le commerce (C-3).
