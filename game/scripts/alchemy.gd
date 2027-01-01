@@ -1,7 +1,7 @@
-# version 0.5.0
+# version 0.6.0
 class_name Alchemy
 extends RefCounted
-## Composants et préparations (M4-5a, `docs/mecaniques/alchimiste.md` § 1 et § 4, D-066).
+## Composants et préparations (M4-5a, `docs/mecaniques/alchimie-trois-phases.md` § 0 et § 6, D-066).
 ##
 ## - Une **partie cueillie** contient les composants de sa fiche d'objet (`composants :`, le grand
 ##   livre), à une concentration multipliée par la **qualité** de la cueillette : ×0,5 à qualité 0,
@@ -15,7 +15,7 @@ extends RefCounted
 ##   huile : champ `base` des fiches d'objets), il devient une pâte, une potion ou une huile, dont
 ##   la clé porte la base : « pate#saindoux:varbulle=10 ». Sans base écrite, c'est la plus simple
 ##   (`DEFAULT_BASES`).
-## - Le **savoir** : les composants connus, une fois pour toutes et partout (fiche § 4). Au départ,
+## - Le **savoir** : les composants connus, une fois pour toutes et partout (fiche § 6). Au départ,
 ##   aucun : le héros est un pur débutant (Antoine, Q41) ; travailler les ingrédients (gestes,
 ##   M4-5b), l'analyse (M4-5d), un livre ou un maître les feront connaître (`learn`).
 ##   Dans le sac, un composant connu s'écrit en clair, les autres en « ? ».
@@ -24,13 +24,16 @@ extends RefCounted
 ##   beaucoup ». Une préparation suit les plantes dont elle vient (`precision`).
 ## - Les **effets ressentis** (M4-5c) : pour chaque composant et chaque base (M4-12b), les seuils dont
 ##   on a senti l'effet en usant d'une préparation (`Body`) ; le grimoire (M4-5e) les lit.
-## - Le **grimoire** (M4-5e, fiche § 4, D-077) : chaque préparation faite garde sa **recette**, l'arbre
+## - Le **grimoire** (M4-5e, fiche § 6, D-077) : chaque préparation faite garde sa **recette**, l'arbre
 ##   des gestes qui l'ont donnée depuis les plantes cueillies (`origin`) ; une préparation dont on a
 ##   usé et dont on a **senti un effet** est une préparation **réussie** : sa recette s'écrit au
 ##   grimoire (`recipes`), et la table d'alchimiste sait la refaire (`AlchemyKit.redo`) *(proposé)*.
 ##   Une recette est un Dictionary : {i: objet} pour une plante cueillie ; {g: geste, a: recette,
 ##   b: recette (mélanger) ou base (mettre en base), o: 0 ou 1 (distiller : le plus fort ou le reste),
 ##   d: doses tirées (mettre en base)} pour un geste.
+## - Les **unions essayées** (conjoindre, M4-12d, D-086) : chaque paire de composants qu'on a mise au
+##   creuset, et si elle a donné quelque chose. Une conjonction trouvée se lit au grimoire, sur les
+##   pages de ses trois composants ; une paire qui n'a rien donné ne se retente pas.
 ## Comme Botany, cet état vit hors de la scène et la sauvegarde l'écrit.
 
 const PREP_SEP := "#"
@@ -52,6 +55,8 @@ static var _origins: Dictionary = {}
 ## Préparations réussies : [{node, key, felt: [textes]}], dans l'ordre où on les a réussies.
 static var _recipes: Array = []
 const MAX_ORIGINS := 64
+## Paires essayées au creuset (`AlchemyDB.pair_key`) → vrai si elles se sont unies.
+static var _tried: Dictionary = {}
 ## Augmente à chaque composant appris : les écrans peuvent s'en servir pour se relire.
 static var version := 0
 
@@ -61,6 +66,7 @@ static func reset() -> void:
 	_felt.clear()
 	_origins.clear()
 	_recipes.clear()
+	_tried.clear()
 	version += 1
 
 
@@ -105,6 +111,34 @@ static func see_effect(comp: String, type: String, lvl: int) -> bool:
 ## Seuils de `comp` dont on a ressenti l'effet dans la base `type` (indices, du plus bas au plus haut).
 static func felt_levels(comp: String, type: String) -> Array:
 	return ((_felt.get(comp, {}) as Dictionary).get(type, []) as Array).duplicate()
+
+
+# --- Conjonctions (M4-12d) -------------------------------------------------------------------
+
+## Note que `a` et `b` ont été mis ensemble au creuset ; `united` : ils ont donné un composant.
+static func note_pair(a: String, b: String, united: bool) -> void:
+	_tried[AlchemyDB.pair_key(a, b)] = united
+	version += 1
+
+
+static func pair_tried(a: String, b: String) -> bool:
+	return _tried.has(AlchemyDB.pair_key(a, b))
+
+
+## A-t-on déjà vu `a` et `b` s'unir ?
+static func pair_united(a: String, b: String) -> bool:
+	return bool(_tried.get(AlchemyDB.pair_key(a, b), false))
+
+
+## Conjonctions trouvées où entre le composant `comp`, comme départ ou comme résultat.
+static func found_conjunctions(comp: String) -> Array:
+	return AlchemyDB.conjunctions().filter(func(cj: Dictionary) -> bool:
+		return [cj["a"], cj["b"], cj["gives"]].has(comp) and pair_united(cj["a"], cj["b"]))
+
+
+## « Meloune + Alcyne = Belara ».
+static func conjunction_label(cj: Dictionary) -> String:
+	return "%s + %s = %s" % [AlchemyDB.name_of(cj["a"]), AlchemyDB.name_of(cj["b"]), AlchemyDB.name_of(cj["gives"])]
 
 
 # --- Recettes (M4-5e) ------------------------------------------------------------------------
@@ -227,7 +261,7 @@ static func recipe_steps(node: Dictionary) -> PackedStringArray:
 
 const STEP_VERBS := {"piler": "Je pile", "presser": "Je presse", "macerer": "Je fais macérer",
 	"melanger": "Je mélange", "distiller": "Je distille", "calciner": "Je calcine",
-	"concentrer": "Je concentre", "lier": "Je mets en base"}
+	"concentrer": "Je concentre", "conjoindre": "Je conjoins", "lier": "Je mets en base"}
 
 
 static func _steps(node: Dictionary, out: PackedStringArray) -> void:
@@ -245,6 +279,8 @@ static func _steps(node: Dictionary, out: PackedStringArray) -> void:
 			line = "Je mélange les deux extraits"
 		AlchemyKit.DISTILL:
 			line += " (j'en garde %s)" % ("le plus fort" if int(node.get("o", 0)) == 0 else "le reste")
+		AlchemyKit.CONJOIN:
+			line = "Je conjoins les composants de l'extrait"
 		AlchemyKit.BIND:
 			var d := int(node.get("d", 1))
 			line = "Je mets l'extrait en base : %s%s" % [_leaf_label(node.get("b", {})), " (%d doses)" % d if d > 1 else ""]
@@ -379,13 +415,39 @@ static func precision(key: String, comp: String, node := {}) -> int:
 		return Books.state_of(line) if not line.is_empty() else Books.ABOUT
 	var state := Books.EXACT
 	var found := false
-	for item: String in node_leaves(node if not node.is_empty() else origin(key)):
-		if FloraBook.raw_components(item).has(comp):
-			found = true
-			state = mini(state, Books.state_of(FloraBook.component_line(item, comp)))
+	var recipe := node if not node.is_empty() else origin(key)
+	var leaves := node_leaves(recipe)
+	for c: String in _linked(recipe, leaves, comp):
+		for item: String in leaves:
+			if FloraBook.raw_components(item).has(c):
+				found = true
+				state = mini(state, Books.state_of(FloraBook.component_line(item, c)))
 	if not found:
 		return Books.ABOUT
 	return state if not node.is_empty() else maxi(state, Books.ABOUT)
+
+
+## Composants dont dépend la concentration de `comp` dans une recette : lui-même et, si on y a
+## conjoint, ceux de l'union (Belara : la Meloune et l'Alcyne des plantes de départ).
+static func _linked(recipe: Dictionary, leaves: Array, comp: String) -> Array:
+	var out := [comp]
+	if not node_has(recipe, AlchemyKit.CONJOIN):
+		return out
+	var there := func(c: String) -> bool:
+		return leaves.any(func(item: String) -> bool: return FloraBook.raw_components(item).has(c))
+	for cj: Dictionary in AlchemyDB.conjunctions():
+		if [cj["a"], cj["b"], cj["gives"]].has(comp) and there.call(cj["a"]) and there.call(cj["b"]):
+			for c: String in [cj["a"], cj["b"]]:
+				if not out.has(c):
+					out.append(c)
+	return out
+
+
+## Le geste `g` est-il quelque part dans la recette `node` ?
+static func node_has(node: Dictionary, g: String) -> bool:
+	if node.is_empty() or node.has("i"):
+		return false
+	return str(node.get("g", "")) == g or node_has(node.get("a", {}), g) or node_has(node.get("b", {}), g)
 
 
 ## « Varbulle Ȼ 1 · Meloune, un peu · ? » : ce que contient `key`, selon ce qu'on en sait.
@@ -437,7 +499,8 @@ static func detail_lines(key: String) -> PackedStringArray:
 
 static func to_dict() -> Dictionary:
 	return {"known": _known.duplicate(), "felt": _felt.duplicate(true),
-		"origins": _origins.duplicate(true), "recipes": _recipes.duplicate(true)}
+		"origins": _origins.duplicate(true), "recipes": _recipes.duplicate(true),
+		"tried": _tried.duplicate()}
 
 
 ## Relit l'état écrit par `to_dict()`. Une sauvegarde plus ancienne (sans alchimie) : on ne connaît
@@ -474,6 +537,12 @@ static func from_dict(d) -> void:
 				for t in r["felt"]:
 					felt.append(str(t))
 			_recipes.append({"node": n, "key": str(r.get("key", "")), "felt": felt})
+	var tr = d.get("tried", {})  # M4-12d ; absent : rien n'a été conjoint
+	if tr is Dictionary:
+		for p in tr:
+			var ab := str(p).split("+")
+			if ab.size() == 2 and AlchemyDB.has(ab[0]) and AlchemyDB.has(ab[1]):
+				_tried[AlchemyDB.pair_key(ab[0], ab[1])] = bool(tr[p])
 	var k = d.get("known", {})
 	if k is Dictionary:
 		for c in k:

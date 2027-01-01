@@ -1,6 +1,6 @@
 # Les grands livres (C-9, validée par la fusion de la PR #67 et les réponses à Q51 le 2026-12-30)
 
-Version : 0.2.0 — 2026-12-30
+Version : 0.2.1 — 2026-12-31
 
 Une façon unique de découvrir le monde et de s'en souvenir : tout élément du monde (plante, composant, poisson…) a une **fiche de caractéristiques**, qui se remplit ligne par ligne dans un **grand livre**. Antoine l'a validée (« en phase avec ce que tu as fait pour les grands livres », INBOX ; Q51 : touche **L**, des livres qui ne sont **pas des objets** et ne se perdent pas, le chiffre exact à l'**analyse** seulement). Les chiffres restent des réglages de départ. **En jeu** : le livre de la flore et de la faune (M4-11a), celui de la faune aquatique (M4-11e).
 
@@ -46,7 +46,7 @@ Un livre n'est pas une encyclopédie qu'on débloque : c'est **ce que le héros 
 | Un usage par ligne : **potion**, **pâte**, **huile** | pâte : agit ; potion : agit ; huile : ? | en l'essayant de cette façon |
 | Où je le trouve | racine de belladone Ȼ 1 | se remplit tout seul depuis le livre de la flore et de la faune |
 
-- Ces trois lignes viennent de la refonte de l'alchimie (`alchimie-trois-phases.md` § 4, *proposée*) : le livre d'alchimie attend M4-12b.
+- Ces trois lignes viennent de la refonte de l'alchimie (`alchimie-trois-phases.md` § 4, en jeu). Une ligne de plus par **conjonction** trouvée, sur les pages de ses trois composants (§ 5, déjà au grimoire).
 
 ### Le grand livre de la flore et de la faune (une page par ingrédient)
 | Ligne | Exemple (belladone) | On l'apprend |

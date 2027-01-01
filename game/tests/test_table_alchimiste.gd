@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.2.1
 extends TestCase
 ## La table d'alchimiste de l'Aberu (M4-5d, refaite en M4-12c : alchimie-trois-phases.md § 1 et § 2,
 ## D-074, D-085) : macérer, distiller en deux, calciner, concentrer, analyser ; la table dans la cuisine, qui ouvre sa fenêtre.
@@ -28,7 +28,7 @@ func _extract() -> String:
 
 func test_gestes_de_la_table() -> void:
 	check_eq(AlchemyKit.gestures(false), AlchemyKit.GESTURES, "avec la trousse : le minimum, quatre gestes")
-	check_eq(AlchemyKit.gestures(true).size(), 9, "à la table : cinq de plus")
+	check_eq(AlchemyKit.gestures(true).size(), 10, "à la table : six de plus")
 	for g in AlchemyKit.TABLE_GESTURES:
 		check(AlchemyKit.NAMES.has(g) and AlchemyKit.HOURS.has(g), "%s a un nom et une durée" % g)
 	check_eq(AlchemyKit.reduce_loss_pct(), 10, "concentrer : 10 % de perte à 30")

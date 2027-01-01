@@ -1,6 +1,6 @@
 # Composants de l'alchimie (M4-5a). Source : docs/monde/alchimie.md § Les composants, tiré du
 # tableau d'Antoine (notes/Alchimie - Tableau des composant.xlsx). La difficulté d'analyse est
-# proposée (alchimiste.md § 6 : 0 pour la Meloune, 5 pour le Lumel et l'Indurnette, 3 sinon).
+# proposée (alchimie-trois-phases.md § 8 : 0 pour la Meloune, 5 pour le Lumel et l'Indurnette, 3 sinon).
 # Effets selon la base (M4-12b) : docs/mecaniques/alchimie-trois-phases.md § 4, validée à la fusion de
 # la PR #68, retouchée par Antoine (Malerne en pâte). Un effet sans seuil au tableau vient à Ȼ 1.
 # Format : LISEZMOI.md

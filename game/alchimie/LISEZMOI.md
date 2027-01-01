@@ -1,8 +1,8 @@
-# Écrire une fiche de composant
+# Écrire une fiche de composant, une conjonction
 
-Version : 0.2.0 — 2026-12-30
+Version : 0.3.0 — 2026-12-31
 
-Les composants de l'alchimie (M4-5a, `docs/mecaniques/alchimiste.md`). Un seul fichier, `composants.txt`, recopié du grand livre (`docs/monde/alchimie.md` § Les composants, lui-même tiré du tableau d'Antoine). Les tests vérifient le fichier : une faute fait échouer `tools/check.sh` avec le numéro de la ligne.
+Les composants de l'alchimie (M4-5a, `docs/mecaniques/alchimie-trois-phases.md`). Un fichier, `composants.txt`, recopié du grand livre (`docs/monde/alchimie.md` § Les composants, lui-même tiré du tableau d'Antoine). Les tests vérifient le fichier : une faute fait échouer `tools/check.sh` avec le numéro de la ligne.
 
 ## Une fiche
 
@@ -26,10 +26,20 @@ Utilisée en médecine contre certaines maladies et poisons…
 | `nom : Belara` | Le nom affiché (orthographe du glossaire). **Obligatoire.** |
 | `élément : air` | `feu`, `eau`, `air`, `terre`, `lumière`, `obscurité`, `ombre` ou `aucun`. **Obligatoire.** Ne sert à rien pour l'instant (Q38). |
 | `usage : remède` | Facultatif : le mot du tableau (« sédatif », « poison par ingestion »). |
-| `analyse : 3` | Difficulté d'analyse, de 0 à 9 (fiche § 6 : 0 pour la Meloune, 5 pour le Lumel). Sans ce champ : 3. *(Proposé.)* |
+| `analyse : 3` | Difficulté d'analyse, de 0 à 9 (fiche § 8 : 0 pour la Meloune, 5 pour le Lumel). Sans ce champ : 3. *(Proposé.)* |
 | `potion : 1,7 : effet` | L'effet **bu**, à partir de cette concentration (en Ȼ, **au dixième**) ; `pâte :` sur la peau, `huile :` sur un objet (M4-12b, `alchimie-trois-phases.md` § 4). Plusieurs lignes par base, **du plus bas au plus haut** ; le plus haut atteint remplace les autres (Q38). **Les trois bases sont obligatoires** : `pâte : rien` quand il n'y fait rien, `en attente` quand Antoine n'a pas encore décidé (les catalyseurs). |
 | toute autre ligne | La **description**. **Obligatoire.** |
 | `# …` | Commentaire. Un composant inventé est marqué `# (proposé)`. |
+
+## Une conjonction
+
+Dans `conjonctions.txt` (M4-12d, fiche § 5), une par ligne : deux composants, celui qu'ils donnent, et pourquoi.
+
+```
+meloune + alcyne = belara : les deux remèdes font l'antidote
+```
+
+Trois identifiants différents, qui existent dans `composants.txt` ; une paire ne s'écrit qu'une fois, dans un sens ou dans l'autre. L'ordre compte à égalité : la première de la liste se fait.
 
 ## Concentrations
 

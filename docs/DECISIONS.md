@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Version : 0.65.0 — 2027-01-01
+Version : 0.66.0 — 2027-01-01
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
 
@@ -15,6 +15,15 @@ Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la reme
 - **Six vers au plus** *(proposé)*, comme les six fioles du puits, au lieu d'épuiser chaque case de rive. On les cherche sur la terre, au bord de l'eau, avec la houlette.
 - **Ni taille ni fraîcheur sur l'objet** pour l'instant : deux perches s'empilent, le poids réel est au livre. Un état de poisson touche le sac, les coffres et le séchoir : tâche à part (M4-6e).
 - *Remettrait en cause* : un ferrage jugé trop dur ou des attentes trop longues (Q55) ; tous les chiffres sont des constantes de `fishing.gd` et `fishing_rod.gd`.
+
+## D-086 — La conjonction : l'essayer pour la connaître (M4-12d, 2026-12-31)
+- **L'aperçu se tait** tant que l'union n'a pas été trouvée : la fenêtre montre d'habitude ce qu'un geste donnera, ce qui aurait livré toutes les réponses sans rien essayer. Un seul essai à la fois, puisque chacun coûte deux heures.
+- **Une paire essayée pour rien ne se retente pas** *(proposé)* : le héros s'en souvient ; reperdre deux heures n'apprend rien au joueur.
+- **Une union trouvée fait connaître ses trois composants** *(proposé)* : la fiche l'écrit sur leurs trois pages, il faut donc que ces pages existent. À peu près seulement ; le chiffre exact vient des plantes de départ, quand les deux y ont été analysées.
+- **Un fichier à part** (`conjonctions.txt`) plutôt qu'un champ des composants : une conjonction appartient à trois fiches ; en ajouter une tient en une ligne.
+- **La Belara fait tomber la charge toxique** (moitié, puis tout) : c'est la seule union à portée avec les plantes d'aujourd'hui, la règle était écrite (`alchimiste.md` § 3) et la charge existe ; sans cela elle annonçait « purge les poisons » sans rien purger. Les chiffres sont *proposés*, faute de niveaux de poison avant le combat.
+- **`alchimiste.md` devient un renvoi** : deux fiches qui se corrigeaient l'une l'autre se lisaient mal ; un tableau garde les anciens numéros de paragraphe, que tout l'historique cite.
+- **Remis en cause si** Antoine veut que les éléments décident des unions (Q38), ou qu'une union ratée abîme l'extrait (Q54).
 
 ## D-085 — L'effet selon la base, les gestes de l'atelier (M4-12b et M4-12c, 2026-12-30)
 - **Trois tâches dans la même PR** : sans les effets par base, la base ne changerait que des chiffres ; et garder décanter et diluer un tour de plus aurait demandé de les adapter à l'extrait pour les retirer aussitôt.
