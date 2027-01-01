@@ -1,8 +1,8 @@
-# version 0.4.0
+# version 0.5.0
 class_name Body
 extends RefCounted
-## Le corps du héros et ce qu'il a pris (M4-5c, `docs/mecaniques/alchimiste.md` § 5, D-073 ; M4-12,
-## `docs/mecaniques/alchimie-trois-phases.md` § 3 et § 4, D-084, D-085).
+## Le corps du héros et ce qu'il a pris (M4-5c, D-073 ; M4-12, D-084, D-085 ;
+## `docs/mecaniques/alchimie-trois-phases.md` § 3, § 4 et § 7).
 ##
 ## - **User d'une préparation** depuis le sac, une dose à la fois : on **boit** une potion, on
 ##   **applique** une pâte sur la peau, on **enduit** d'huile l'objet qu'on tient en main. Un extrait
@@ -16,16 +16,18 @@ extends RefCounted
 ##   deux *(proposé)*. `status_lines` écrit l'état en cours et le temps restant.
 ## - **Une huile** reste sur l'objet le temps de sa base ; une autre la remplace *(proposé)*. Elle se
 ##   garde et s'affiche, mais n'a pas encore d'effet au combat (C-4).
-## - Les effets qui ont déjà un sens en jeu (fiche § 5) :
+## - Les effets qui ont déjà un sens en jeu (fiche § 7) :
 ##   **Varbulle** : voir dans le noir (la nuit s'éclaircit, `DayNight`) ;
 ##   **Soladune** : on s'endort, le temps avance de SLEEP_HOURS *(proposé)* ;
 ##   **fatigue** (Ignias, Virelle, Amérine) : on marche plus vite (pas léger, ×FATIGUE_SPEED_PCT %)
 ##   *(proposé : il n'y a pas encore de fatigue, c'est la marche qui la montre)* ;
 ##   **Maillilis** : le prochain jet raté (examiner une plante, apprendre en travaillant) se relance
 ##   une fois (`Botany.check`) ; la chance se garde jusqu'à ce qu'elle serve *(proposé)*.
+##   **Belara** (M4-12d) : l'antidote, bu, fait tomber la charge toxique : de moitié au premier
+##   seuil, toute à partir du second *(proposé, en attendant les niveaux de poison, C-4)*.
 ##   Les autres effets sont seulement **ressentis** : on les lit en prenant la préparation.
 ## - La **charge toxique** : chaque poison pris ajoute sa concentration × la dose ; elle baisse de
-##   Ȼ 1 par heure de jeu (fiche § 3) et s'affiche sous la mini-carte. Rien n'en meurt encore (C-4).
+##   Ȼ 1 par heure de jeu (fiche § 7) et s'affiche sous la mini-carte. Rien n'en meurt encore (C-4).
 ##   Les poisons ne se sentent pas en les prenant (Q33 c : la Phillipenne agit des heures après).
 ##
 ## Les concentrations sont en dixièmes de Ȼ, l'heure en heures de jeu depuis le début de la partie
@@ -47,6 +49,9 @@ const FATIGUE_SPEED_PCT := 115
 const NIGHT_SIGHT := "varbulle"
 const SLEEP := "soladune"
 const LUCK := "maillilis"
+const ANTIDOTE := "belara"
+## Part de la charge toxique qui reste après l'antidote, en pour cent, par seuil atteint.
+const PURGE_LEFT_PCT := [50, 0, 0]
 ## Baisse de la charge toxique, en dixièmes de Ȼ par heure de jeu.
 const TOXIC_DECAY := 10
 
@@ -134,6 +139,7 @@ static func use(inv: Inventory, key: String) -> Dictionary:
 	if route == COAT:
 		_coats[held] = {"key": key, "until": until}
 	var sleep := false
+	var purge := -1
 	for c: String in Alchemy.sorted_ids(comps):
 		var t := int(comps[c])
 		if is_poison(c):  # par la peau, il n'entre pas ; bu, il ne se sent pas (Q33 c) ; sur un objet, rien ne se voit
@@ -152,8 +158,12 @@ static func use(inv: Inventory, key: String) -> Dictionary:
 			var old: Dictionary = _active[c] if is_active(c) else {}
 			_active[c] = {"level": maxi(lvl, int(old.get("level", -1))),
 				"until": maxf(until, float(old.get("until", 0.0)))}
+		if c == ANTIDOTE and route == DRINK:
+			purge = lvl
 		Alchemy.see_effect(c, type, lvl)
 		res["felt"].append(effect_text(c, type, lvl))
+	if purge >= 0:  # après la boucle : les poisons de la même potion comptent aussi
+		_toxic = _toxic * int(PURGE_LEFT_PCT[mini(purge, PURGE_LEFT_PCT.size() - 1)]) / 100
 	version += 1
 	# M4-5e : une préparation qui a fait son effet est réussie ; sa recette s'écrit au grimoire.
 	res["recipe"] = not res["felt"].is_empty() and Alchemy.note_success(key, res["felt"])

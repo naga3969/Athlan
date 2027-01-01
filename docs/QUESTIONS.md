@@ -1,6 +1,6 @@
 # Questions ouvertes
 
-Version : 0.41.0 — 2026-12-30
+Version : 0.42.0 — 2026-12-31
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
@@ -13,6 +13,12 @@ La refonte est en jeu (M4-12a à c). Rien ne bloque ; ta réponse change un rég
 - **La balance** : un ustensile de plus à acheter un jour, qui donnerait la concentration exacte d'une préparation. Bonne idée ?
 - **Le campement et le camp** : j'ai compris deux choses, un **campement** de route (un feu, on sort ses ustensiles, on repart) et **le camp**, ta « maison » qu'on améliore et qu'on déplace à un coût. C'est bien ça ?
 *Bloque : rien (le campement et le camp attendent C-8 et M9).*
+
+### Q54 — La conjonction : deux points à dire en jouant
+La conjonction est en jeu (M4-12d), à la table de la cuisine :
+- **Une union qui ne donne rien** ne coûte que deux heures, l'extrait reste intact. Ça va, ou un essai raté devrait l'abîmer ?
+- **La Belara** bue fait tomber la charge toxique : de moitié dès Ȼ 1,7, toute dès Ȼ 2,3. L'affaiblissement (Ȼ 2,3) et le coma (Ȼ 2,4) s'annoncent, mais ne se jouent pas encore. Ces chiffres te vont en attendant le combat ?
+*Bloque : rien.*
 
 ### Q42 — L'histoire de l'Empire : six points
 En structurant ta chronologie (`docs/monde/histoire.md`, W-4) :

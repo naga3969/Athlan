@@ -1,4 +1,4 @@
-# version 0.5.0
+# version 0.6.0
 class_name QuestJournal
 extends CanvasLayer
 ## Journal des quêtes (M3-6, MECANIQUES § Quêtes, DA § Interface) : J l'ouvre et le ferme, Échap
@@ -20,7 +20,7 @@ extends CanvasLayer
 ##
 ## L'herbier (M4-2) est devenu le grand livre de la flore et de la faune (M4-11a, L, `BooksScreen`).
 ##
-## M4-5e : quatrième onglet, le **grimoire** (`docs/mecaniques/alchimiste.md` § 4) : les composants
+## M4-5e : quatrième onglet, le **grimoire** (`docs/mecaniques/alchimie-trois-phases.md` § 6) : les composants
 ## connus (élément, comment je l'ai appris, où je le trouve, ses effets par seuil, « ? » pour ceux
 ## que je n'ai pas encore sentis), puis les préparations réussies (leurs gestes dans l'ordre, ce
 ## qu'elles font) ; on les refait à la table d'alchimiste.
@@ -43,7 +43,8 @@ const TAB_NAMES := {"en_cours": "En cours", "masquees": "Masquées", "terminees"
 	"grimoire": "Grimoire"}
 ## Comment on a connu un composant, à la première personne (grimoire).
 const HOW_KNOWN := {"analyse": "en l'analysant à la table", "geste": "en travaillant une plante",
-	"maitre": "auprès d'un maître", "livre": "dans un livre", "essai": "en l'essayant sur moi"}
+	"maitre": "auprès d'un maître", "livre": "dans un livre", "essai": "en l'essayant sur moi",
+	"union": "en unissant deux composants"}
 
 var hero: Hero
 var day_night: DayNight
@@ -623,6 +624,8 @@ func grimoire_lines(e: Dictionary) -> Array:
 		out.append(["gap", ""])
 		var where := component_sources(c)
 		out.append(["text", "Je le trouve dans : " + (", ".join(where) if not where.is_empty() else "je ne sais pas encore quoi") + "."])
+		for cj: Dictionary in Alchemy.found_conjunctions(c):  # M4-12d
+			out.append(["text", "Union : %s." % Alchemy.conjunction_label(cj)])
 		out.append(["gap", ""])
 		out.append(["text", "Ses effets :"])
 		for type: String in ItemDB.BASE_TYPES:  # M4-12b : une base où il ne fait rien reste « ? », elle aussi

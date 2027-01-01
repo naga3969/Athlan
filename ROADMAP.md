@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.68.0 — 2026-12-30
+Version : 0.69.0 — 2026-12-31
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -266,7 +266,7 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
     *Fin : tests (la barre, la recherche sans accents, rien de trouvé qu'on ne sache) ; captures.*
   - [ ] M4-11d **Le livre de recettes** : garder, nommer, effacer, ce qu'il me manque ; remplace l'écriture automatique (Q49).
     *Fin : tests (garder, effacer, manque d'après le sac, Refaire) ; captures.*
-- [ ] M4-12 **L'alchimie en trois phases** (fiche `docs/mecaniques/alchimie-trois-phases.md`, **validée**) : quatre étapes.
+- [x] M4-12 **L'alchimie en trois phases** (fiche `docs/mecaniques/alchimie-trois-phases.md`, **validée**) : quatre étapes.
   - [x] M4-12a **Les bases** : piler et macérer donnent un extrait ; bases (graisses, liquides, huiles) ; mettre en base, 1 à 3 doses ; durée et force ; conversion des sauvegardes.
     *Fin : tests (durée et force de chaque base, doses, ancienne sauvegarde) ; captures de la fenêtre.*
     *Fait (PR claude/m4-alchimie-bases) : neuf bases (fiches, icônes, champ `base` : type, durée, force) ; piler et macérer donnent un extrait ; « Mettre en base » dans la fenêtre (poser l'extrait, choisir la base, 1 à 3 doses) ; la durée et la base dans le sac ; eau au puits et à l'abreuvoir, saindoux, vin, eau-de-vie et huile de lin en vente, graisse de mouton et poix dans deux coffres ; format de sauvegarde 2 et sa conversion ; D-084. Reste pour plus tard : beurre de coco et huile de noix à trouver (M4-9).*
@@ -276,8 +276,9 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [x] M4-12c **Travailler l'extrait** : distiller en deux, calciner, concentrer, presser ; décanter et diluer disparaissent.
     *Fin : un test par geste ; captures.*
     *Fait (PR claude/m4-alchimie-bases) : distiller en deux, calciner, concentrer (l'ancien « Réduire »), presser ; décanter et diluer retirés ; sur soi le minimum, le reste à la table (INBOX du 2026-12-30) ; D-085.*
-  - [ ] M4-12d **La conjonction** : deux composants en donnent un troisième.
+  - [x] M4-12d **La conjonction** : deux composants en donnent un troisième.
     *Fin : tests (chaque conjonction prévue, le reste, rien quand ce n'est pas prévu) ; capture.*
+    *Fait (PR claude/m4-conjonction) : geste Conjoindre à la table ; `conjonctions.txt` (les six de la fiche) ; on ne sait pas d'avance ce qu'une union donne, trouvée elle s'écrit au grimoire ; la Belara bue fait tomber la charge toxique ; `alchimiste.md` fondue dans la fiche des trois phases ; 8 tests (260) ; D-086. Une seule union est à portée avec les plantes d'aujourd'hui (la Belara) : les autres attendent leurs ingrédients.*
 - [x] M4-13 **La version web sans plantes, ni quêtes, ni composants** (bug trouvé le 2026-12-30).
   *Fin : le paquet exporté contient tous les textes du jeu ; un test l'empêche de revenir.*
   *Fait (PR claude/m4-livre-flore) : filtre d'export `*.txt`, `test_export.gd`, D-081. À vérifier par Antoine sur la version publiée après la fusion.*

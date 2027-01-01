@@ -1,7 +1,7 @@
-# version 0.6.0
+# version 0.7.0
 class_name AlchemyScreen
 extends CanvasLayer
-## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimiste.md` § 2, D-072). Elle
+## Fenêtre de la trousse d'alchimiste (M4-5b, `docs/mecaniques/alchimie-trois-phases.md` § 1 à § 3, D-072). Elle
 ## s'ouvre par E Ouvrir sur la trousse, dans le sac ; Échap ou Tab la ferment. Comme le sac, elle
 ## arrête le temps du monde et le héros ; un geste, lui, fait passer d'un coup le temps qu'il prend.
 ##
@@ -21,7 +21,8 @@ extends CanvasLayer
 ##
 ## À la **table d'alchimiste** (M4-5d, `open_table`) : la même fenêtre, titrée « Table
 ## d'alchimiste », avec les gestes qui demandent un feu ou un alambic (`AlchemyKit.TABLE_GESTURES`) ; la trousse n'y est pas
-## nécessaire. Analyser montre la chance de réussite et ce que l'analyse consomme.
+## nécessaire. Analyser montre la chance de réussite et ce que l'analyse consomme. Conjoindre
+## (M4-12d) ne dit pas d'avance ce qu'une union jamais essayée donnerait, et n'en tente qu'une à la fois.
 ##
 ## M4-5e : à la table, une dernière ligne, **Refaire** : la liste de gauche montre alors les
 ## préparations réussies du grimoire ; E refait la recette choisie d'un coup (`AlchemyKit.redo`).
@@ -290,6 +291,8 @@ func pile_count() -> int:
 		n /= 2  # deux doses pour une
 	elif gesture_id() == AlchemyKit.ANALYZE:
 		n = 1
+	elif gesture_id() == AlchemyKit.CONJOIN and current_preview().get("unsure", false):
+		n = 1  # un essai à la fois : chaque dose coûte deux heures
 	return maxi(n, 1)
 
 
@@ -379,6 +382,13 @@ func do_gesture(all := false) -> void:
 	if gesture_id() == AlchemyKit.ANALYZE:
 		_after_analysis(res)
 		return
+	if gesture_id() == AlchemyKit.CONJOIN and (res["conjunction"] as Dictionary).is_empty():
+		inventory.age_to(Plants.now())
+		_say("Rien ne se passe : l'extrait n'a pas changé. (%s)" % AlchemyKit.format_hours(float(res["hours"])))
+		_fill_rows()
+		if day_night:
+			day_night.apply_lights()
+		return
 	for u: Dictionary in res["use"]:
 		ExchangeNotice.announce({"gain": false, "id": u["key"], "n": int(u["n"]), "piastres": 0})
 	var made: PackedStringArray = []
@@ -391,6 +401,8 @@ func do_gesture(all := false) -> void:
 	pinned = ""
 	doses = 1
 	var said := "J'obtiens : %s." % ", ".join(made) if not made.is_empty() else "Il ne reste rien de bon."
+	if res.has("conjunction"):  # M4-12d : l'union se dit, avec ses trois noms
+		said = "Ils s'unissent : %s." % Alchemy.conjunction_label(res["conjunction"])
 	if not str(res.get("learnt", "")).is_empty():
 		said += " J'y reconnais : %s." % AlchemyDB.name_of(res["learnt"])  # Q41 : apprendre en travaillant
 	if not (res["noted"] as Array).is_empty():  # M4-11a : ce qu'on connaissait et qu'on retrouve ici
@@ -706,6 +718,14 @@ func _draw_result(ci: CanvasItem) -> void:
 				UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("accent" if k == 1 else "text"))
 				y += lh
 			y += 3
+	if res.get("unsure", false):  # M4-12d : on ne sait pas d'avance ce qu'une union donnera
+		for t: String in ["Je n'ai pas encore essayé de les unir.", "S'ils ne sont pas faits l'un pour l'autre, l'extrait reste tel quel : seul le temps est perdu."]:
+			for l in UiStyle.wrap(t, w):
+				UiStyle.draw_text(ci, Vector2(o.x, y + asc), l, UiStyle.color("text"))
+				y += lh
+			y += 3
+		UiStyle.draw_text(ci, Vector2(o.x, y + asc), "Prend : " + AlchemyKit.format_hours(float(res["hours"])), UiStyle.color("dim"))
+		return
 	for oi: int in res["out"].size():
 		var out: Dictionary = res["out"][oi]
 		var key: String = out["key"]
