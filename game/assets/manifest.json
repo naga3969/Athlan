@@ -1,5 +1,5 @@
 {
-  "version": "0.17.0",
+  "version": "0.18.0",
   "palette_version": "0.16.0",
   "cell": 16,
   "terrain_texture": 128,
@@ -2698,6 +2698,91 @@
       "firefly_glow": "#a9c95a"
     }
   },
+  "fishing": {
+    "rods": {
+      "side": {
+        "texture": "res://assets/fx/rod_side.png",
+        "offset": [
+          -27,
+          -34
+        ],
+        "size": [
+          34,
+          27
+        ],
+        "tips": [
+          [
+            -21,
+            -32
+          ],
+          [
+            -25,
+            -19
+          ]
+        ]
+      },
+      "down": {
+        "texture": "res://assets/fx/rod_down.png",
+        "offset": [
+          -11,
+          -19
+        ],
+        "size": [
+          9,
+          31
+        ],
+        "tips": [
+          [
+            -9,
+            4
+          ],
+          [
+            -7,
+            9
+          ]
+        ]
+      },
+      "up": {
+        "texture": "res://assets/fx/rod_up.png",
+        "offset": [
+          4,
+          -39
+        ],
+        "size": [
+          12,
+          33
+        ],
+        "tips": [
+          [
+            9,
+            -37
+          ],
+          [
+            13,
+            -32
+          ]
+        ]
+      }
+    },
+    "float": {
+      "texture": "res://assets/fx/float.png",
+      "frame": 9,
+      "frames": 3,
+      "pivot": [
+        4,
+        6
+      ]
+    },
+    "rings": {
+      "texture": "res://assets/fx/rings.png",
+      "frame": [
+        25,
+        13
+      ],
+      "frames": 3
+    },
+    "line": "#ad9c75"
+  },
   "ui": {
     "font": "res://assets/ui/pixel_font.fnt",
     "font_size": 11,
@@ -2837,6 +2922,10 @@
     "buche": "res://assets/items/buche.png",
     "cuir": "res://assets/items/cuir.png",
     "laine": "res://assets/items/laine.png",
+    "vairon": "res://assets/items/vairon.png",
+    "perche": "res://assets/items/perche.png",
+    "gardon": "res://assets/items/gardon.png",
+    "ver": "res://assets/items/ver.png",
     "minerai_fer": "res://assets/items/minerai_fer.png"
   },
   "coins": {

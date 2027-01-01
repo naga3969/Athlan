@@ -36,3 +36,10 @@ accepte : plante
 contenance : 3
 compte : 1/2
 Une petite besace de toile cirée, à compartiments cousus, qui se porte à la ceinture. Les plantes y restent à plat et ne se froissent pas.
+
+== ver
+nom : Ver de terre
+poids : 0,005
+valeur : aucune
+types : appat
+Un ver rose et bien vif, tiré de la terre mouillée. Au bout d'un hameçon, presque tous les poissons en veulent.

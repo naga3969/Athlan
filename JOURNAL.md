@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.65.0 — 2026-12-31
+Version : 0.66.0 — 2027-01-01
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2027-01-01 — M4-6a La pêche au flotteur, M4-11e Le livre de la faune aquatique (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée la veille, avec sa PR #70) ; une PR en attente (#70, sans commentaire), INBOX vide ; `main` vert (252 tests). Tâche indépendante de #70 : M4-6a (lancer, touche, ferrage, trois poissons, vers) et M4-11e (livre des poissons) ; M4-6e ajoutée ; D-087, Q55. 263 tests.
+- Appris / piégeux : une texture chargée dans `_draw` sans être gardée s'affiche en **blanc** ; les grands livres l'avaient pour toute page dont la plante n'est pas sur la carte. Le nœud qui doit garder les touches est le **dernier enfant** de `Main` (`_input` va du dernier au premier). En capture, arrêter `_process` fige aussi l'interface, placée avant que la caméra se cale : `held` n'arrête que le geste. Torrent : se tenir en 78,7 (`--at=1256,127`).
+- Prochaine étape : M4-6b (ramener sans casser, truite et lotte), ou M4-11b si #70 est fusionnée.
 
 ## 2026-12-31 — M4-12d La conjonction, et une seule fiche d'alchimie (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée le 30 à 15 h 34, PR #69 fusionnée) ; **aucune PR en attente** ; INBOX vide, aucune réponse ni note nouvelle ; `main` vert (252 tests). M4-12d : Conjoindre, `conjonctions.txt`, essais retenus et sauvegardés, unions au grimoire, la Belara contre la charge toxique ; 8 tests (260). M4-12 est terminée ; `alchimiste.md` fondue dans `alchimie-trois-phases.md` (renvoi avec les anciens numéros de paragraphe). D-086 ; Q54.

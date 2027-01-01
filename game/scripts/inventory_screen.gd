@@ -1,4 +1,4 @@
-# version 0.9.0
+# version 0.10.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -211,6 +211,8 @@ func primary_verb() -> String:
 		return "Ouvrir"
 	if not Body.verb(id).is_empty():
 		return Body.verb(id)
+	if Fishing.is_bait(id):
+		return Fishing.verb(id)  # M4-6a
 	if inventory.can_use(id):
 		return "Manger"
 	if ItemDB.item(id).get("slot", "") != "":
@@ -247,6 +249,8 @@ func do_primary() -> void:
 			if day_night:
 				day_night.set_hour(day_night.hour)  # Varbulle : la nuit s'éclaircit tout de suite
 			return
+		"Monter", "Décrocher":
+			_say(Fishing.toggle_bait(id, inventory))
 		"Ouvrir":
 			close()
 			kit_requested.emit()
@@ -529,6 +533,7 @@ func _draw_detail(ci: CanvasItem) -> void:
 	facts.append_array(ItemState.detail_lines(id, inventory.is_herb_bag(str(row.get("where", "")))))
 	facts.append_array(Alchemy.detail_lines(id))  # M4-5a
 	facts.append_array(Body.coat_lines(id))  # M4-12b
+	facts.append_array(Fishing.detail_lines(id, inventory))  # M4-6a
 	if str(row.get("where", "")) != "":
 		var bag: Dictionary = ItemDB.item(inventory.bags[row["where"]]["id"])
 		facts.append("Rangé dans : %s (compte %s)" % [String(bag["name"]).to_lower(), _fraction(bag["bag"])])

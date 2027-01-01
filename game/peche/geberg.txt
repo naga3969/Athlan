@@ -1,0 +1,34 @@
+# Poissons de Geberg — version 0.1.0 (M4-6a, docs/mecaniques/peche.md § 4). Tout est *(proposé)* et validé par la PR #66.
+# Format : LISEZMOI.md
+
+== vairon
+objet : vairon
+eau : torrent, lac
+fond : 1-2
+quand : jour
+appats : ver, mie, nu
+rarete : tres_commun
+poids : 0,01-0,03
+notes : Le plus petit, et le plus hardi : il mord même à l'hameçon nu. On le prend dans le torrent
+notes : et tout près du bord. Un plus gros que lui le goberait volontiers.
+
+== perche
+objet : perche
+eau : lac
+fond : 1-5
+quand : jour
+appats : ver, vif
+coin : oui
+rarete : commun
+poids : 0,1-0,6
+notes : Elle se tient à l'ombre des pontons et des roseaux, et prend le ver d'un coup franc.
+
+== gardon
+objet : gardon
+eau : lac
+fond : 1-5
+quand : jour
+appats : mie, ver
+rarete : commun
+poids : 0,1-0,4
+notes : Il va en bande dans l'eau calme et goûte longtemps avant de mordre. Patience.

@@ -1,6 +1,6 @@
 # Pêche (C-7a, validée par la fusion de la PR #66 ; réponse à Q50 le 2026-12-30)
 
-Version : 0.2.0 — 2026-12-30
+Version : 0.3.0 — 2027-01-01
 
 Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle reprend la mécanique décrite par Antoine (INBOX du 2026-12-05) et propose ce qu'il m'a laissé inventer : les espèces, leur rareté, les réglages. La fusion de la PR #66 l'a validée et débloque M4-6 ; les réponses d'Antoine à Q50 y sont appliquées. Tout ce qui n'est pas cité d'Antoine est *(proposé)* ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -20,6 +20,8 @@ Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle rep
 - les espèces : très bien pour un début, à compléter avec les autres lieux.
 
 Ce qui existe déjà en jeu : la **canne à pêche** (objet tenu en main, « une ligne de crin et un flotteur de liège peint »), la **truite** (nourriture, « à manger dans la journée »), le **grand lac** à l'ouest de l'Aberu avec son **ponton**, sa **barque** et la **cabane du pêcheur** (dont le coffre contient trois truites), le **torrent** qui descend de la gorge au nord, le **casier à poissons** prévu par la fiche inventaire (Q20). Au grand livre : la **truite de verre** des torrents (écailles : Baremis Ȼ 0,5, `docs/monde/alchimie.md`), à pêcher en M4-6.
+
+**En jeu** (M4-6a, D-087) : la canne de noisetier, le lancer, le flotteur, le ferrage en trois appuis (celui de la touche compris) ; vairon, perche et gardon ; l'hameçon nu et le ver, cherché à la houlette sur la rive (six au plus). Le reste suit, de M4-6b à M4-6e.
 
 ## L'idée en une phrase
 

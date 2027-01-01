@@ -1,4 +1,4 @@
-# version 0.9.0
+# version 0.10.0
 class_name SaveGame
 extends RefCounted
 ## Sauvegarde de la partie (M3-5, MECANIQUES § Sauvegarde) : tout l'état de jeu dans un fichier
@@ -52,6 +52,7 @@ static func capture(main: Node) -> Dictionary:
 		"racks": HerbRack.to_dict(),  # M4-3 ; absent : les séchoirs sont vides
 		"alchemy": Alchemy.to_dict(),  # M4-5a ; absent : aucun composant connu
 		"books": Books.to_dict(),  # M4-11a ; absent : repris de l'herbier et du grimoire
+		"fishing": Fishing.to_dict(),  # M4-6a ; absent : hameçon nu, aucune prise
 		"body": Body.to_dict(),  # M4-5c ; absent : rien n'agit, aucune charge toxique
 	}
 
@@ -237,6 +238,7 @@ static func restore_state(d: Dictionary) -> PackedStringArray:
 	Alchemy.from_dict(d.get("alchemy", {}))
 	Books.from_dict(d.get("books"))  # après Botany et Alchemy : une ancienne sauvegarde en est convertie
 	Body.from_dict(d.get("body", {}))
+	Fishing.from_dict(d.get("fishing"))
 	return dropped
 
 

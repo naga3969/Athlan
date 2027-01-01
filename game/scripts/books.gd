@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Books
 extends RefCounted
 ## Les grands livres (M4-11a, `docs/mecaniques/grands-livres.md`) : ce que le héros a appris, ligne
@@ -41,7 +41,7 @@ static func reset() -> void:
 
 ## Les livres du héros, dans l'ordre des onglets.
 static func all() -> Array[Book]:
-	return [FloraBook.new()]
+	return [FloraBook.new(), AquaBook.new()]
 
 
 ## Apprend la ligne `line`. Rend vrai si on en sait plus qu'avant.
