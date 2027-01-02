@@ -31,8 +31,8 @@ Une truite de torrent, au dos piqueté de noir. À manger dans la journée.
 nom : Vairon
 poids : 0,02
 valeur : 1 piastre
-types : poisson
-Un petit poisson des eaux vives, pas plus long qu'un doigt. Il en faudrait vingt pour une friture.
+types : poisson, appat
+Un petit poisson des eaux vives, pas plus long qu'un doigt. Il en faudrait vingt pour une friture. Vif, à l'hameçon, il tente les carnassiers.
 
 == perche
 nom : Perche
@@ -47,3 +47,10 @@ poids : 0,25
 valeur : 3 piastres
 types : poisson
 Un poisson blanc du lac, aux flancs d'argent et à l'œil rouge. Beaucoup d'arêtes, mais bon.
+
+== lotte
+nom : Lotte
+poids : 1
+valeur : 14 piastres
+types : poisson
+Un long poisson brun marbré, sans écailles qui se voient, avec un seul barbillon au menton. Son foie est un régal, dit-on.

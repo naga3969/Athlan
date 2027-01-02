@@ -2704,11 +2704,11 @@
         "texture": "res://assets/fx/rod_side.png",
         "offset": [
           -27,
-          -34
+          -39
         ],
         "size": [
           34,
-          27
+          38
         ],
         "tips": [
           [
@@ -2718,17 +2718,25 @@
           [
             -25,
             -19
+          ],
+          [
+            -20,
+            -37
+          ],
+          [
+            -25,
+            -4
           ]
         ]
       },
       "down": {
         "texture": "res://assets/fx/rod_down.png",
         "offset": [
-          -11,
+          -23,
           -19
         ],
         "size": [
-          9,
+          39,
           31
         ],
         "tips": [
@@ -2739,17 +2747,25 @@
           [
             -7,
             9
+          ],
+          [
+            -21,
+            3
+          ],
+          [
+            13,
+            4
           ]
         ]
       },
       "up": {
         "texture": "res://assets/fx/rod_up.png",
         "offset": [
-          4,
+          -15,
           -39
         ],
         "size": [
-          12,
+          43,
           33
         ],
         "tips": [
@@ -2760,6 +2776,14 @@
           [
             13,
             -32
+          ],
+          [
+            -13,
+            -29
+          ],
+          [
+            25,
+            -21
           ]
         ]
       }
@@ -2780,6 +2804,18 @@
         13
       ],
       "frames": 3
+    },
+    "shadow": {
+      "texture": "res://assets/fx/fish_shadow.png",
+      "frame": 17
+    },
+    "grasshopper": {
+      "texture": "res://assets/fx/grasshopper.png",
+      "frames": 2,
+      "pivot": [
+        5,
+        6
+      ]
     },
     "line": "#ad9c75"
   },
@@ -2805,7 +2841,8 @@
       "shadow": "#241913",
       "key_text": "#241913",
       "dim": "#a3926f",
-      "danger": "#d9694f"
+      "danger": "#d9694f",
+      "good": "#7f8649"
     },
     "minimap": {
       "void": "#120e0d",
@@ -2926,6 +2963,10 @@
     "perche": "res://assets/items/perche.png",
     "gardon": "res://assets/items/gardon.png",
     "ver": "res://assets/items/ver.png",
+    "lotte": "res://assets/items/lotte.png",
+    "mie": "res://assets/items/mie.png",
+    "sauterelle": "res://assets/items/sauterelle.png",
+    "crin": "res://assets/items/crin.png",
     "minerai_fer": "res://assets/items/minerai_fer.png"
   },
   "coins": {

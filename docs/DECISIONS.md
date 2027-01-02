@@ -1,8 +1,19 @@
 # Journal des décisions
 
-Version : 0.66.0 — 2027-01-01
+Version : 0.67.0 — 2027-01-02
 
 Une décision par entrée : ce qui a été décidé, pourquoi, et ce qui la remettrait en cause. Les plus récentes en haut.
+
+## D-088 — Ramener un poisson (M4-6b, 2027-01-02)
+- **Les règles à part** (`FishFight`, sans dessin ni touches) : les tests jouent des combats entiers et vérifient que l'adresse paie (bien mené, il est toujours pris ; marteler Espace casse la ligne sur une truite ou une lotte).
+- **La canne en travers de la ligne** : la fiche dit « gauche ou droite », mais face au lac à l'ouest le poisson part vers le haut ou le bas de l'écran. Haut et bas penchent la canne comme on la voit ; gauche et droite marchent aussi, comptées depuis le héros.
+- **Pas de sortie de l'eau sans fatigue** *(proposé)* : sinon un lancer court rendrait le combat inutile.
+- **Pas de jauge d'endurance** : la fatigue se lit sur l'ombre (elle bat plus lentement) et sur ce qu'on ramène, comme la fiche le décrit.
+- **Le vairon sans combat** : la fiche le dit « pris au ferrage ». L'absence de `force` dans une fiche d'espèce le décide.
+- **Le crin au départ et chez le palefrenier** *(proposé)* : sans crin la canne ne lance plus ; il fallait qu'aucune partie, même ancienne, ne reste bloquée.
+- **Le « vif » est le vairon** lui-même, pas un objet de plus : pris, il se monte à l'hameçon ; il ne se mange plus.
+- **Les sauterelles posées sur la carte**, et non tirées au hasard : on apprend où elles sont, comme les plantes ; leur état est dans la sauvegarde de la pêche.
+- *Remettrait en cause* : un combat jugé trop dur ou trop mou (Q56) ; les chiffres sont des constantes de `fish_fight.gd` et trois lignes par espèce.
 
 ## D-087 — La pêche au flotteur (M4-6a et M4-11e, 2027-01-01)
 - **La pêche avant le livre d'alchimie** : M4-11b touche aux mêmes fichiers que la PR #70 ; la pêche, validée (Q50), n'en dépend pas.

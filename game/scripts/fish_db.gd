@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name FishDB
 extends RefCounted
 ## Fiches de poissons (M4-6a, docs/mecaniques/peche.md § 4) : lecture de `game/peche/*.txt`.
@@ -6,8 +6,9 @@ extends RefCounted
 ##
 ## Une espèce est un Dictionary : {id, item (objet de game/objets/), waters (PackedStringArray),
 ## depth (Vector2i : du bord au large), times (moments de la journée), baits (appâts qui lui
-## plaisent ; « nu » : l'hameçon nu), corner (se tient près des pontons et des roseaux), weight
-## (poids du tirage), grams (Vector2i), notes, file, line}.
+## plaisent ; « nu » : l'hameçon nu), corner (se tient près des pontons et des roseaux), mouth (dans
+## le lac, seulement au débouché d'un torrent), weight (poids du tirage), grams (Vector2i), strength,
+## endurance, turns (combat, M4-6b : `FishFight` ; force 0 : il vient à la main), notes, file, line}.
 
 const FOLDER := "res://peche"
 const WATERS := ["lac", "torrent"]
@@ -15,7 +16,9 @@ const WATERS := ["lac", "torrent"]
 const TIMES := ["jour", "crepuscule", "nuit", "aube"]
 ## Poids du tirage selon la rareté (fiche § 4).
 const RARITY := {"tres_commun": 40, "commun": 25, "peu_commun": 10, "rare": 3}
-const FIELDS := ["objet", "eau", "fond", "quand", "appats", "coin", "rarete", "poids", "notes"]
+const FIELDS := ["objet", "eau", "fond", "quand", "appats", "coin", "rarete", "poids", "force", "endurance", "change", "notes"]
+## Le combat : les trois, ou aucun.
+const FIGHT := ["force", "endurance", "change"]
 const REQUIRED := ["objet", "eau", "fond", "quand", "appats", "rarete", "poids"]
 const MAX_DEPTH := 5
 
@@ -71,8 +74,8 @@ static func parse(text: String, file := "poissons.txt") -> Dictionary:
 			_finish(cur, out, errs, file)
 			var id := line.trim_prefix("==").strip_edges()
 			cur = {"id": id, "item": "", "waters": PackedStringArray(), "depth": Vector2i(1, MAX_DEPTH),
-				"times": PackedStringArray(), "baits": PackedStringArray(), "corner": false, "weight": 0,
-				"grams": Vector2i.ZERO, "notes": "", "file": file, "line": n, "_seen": {}, "_bad": false}
+				"times": PackedStringArray(), "baits": PackedStringArray(), "corner": false, "mouth": false, "weight": 0,
+				"grams": Vector2i.ZERO, "strength": 0.0, "endurance": 0.0, "turns": Vector2.ZERO, "notes": "", "file": file, "line": n, "_seen": {}, "_bad": false}
 			if not id_re.search(id):
 				errs.append("%s ligne %d : identifiant invalide « %s » (minuscules sans accent, chiffres, _)" % [file, n, id])
 				cur["_bad"] = true
@@ -106,6 +109,9 @@ static func _field(cur: Dictionary, key: String, val: String) -> String:
 			return _unknown(cur["times"], TIMES, "moment inconnu")
 		"appats":
 			cur["baits"] = _words(val)
+			for b: String in cur["baits"]:
+				if b != "nu" and not Array(ItemDB.item(b).get("tags", [])).has("appat"):
+					return "appât inconnu « %s » (« nu », ou un objet de type appat)" % b
 		"fond":
 			var d := _range(val, 1)
 			if d.x < 1 or d.y > MAX_DEPTH:
@@ -120,7 +126,20 @@ static func _field(cur: Dictionary, key: String, val: String) -> String:
 				return "rareté inconnue « %s » (%s)" % [val, ", ".join(RARITY.keys())]
 			cur["weight"] = RARITY[val]
 		"coin":
+			if not val in ["oui", "embouchure"]:
+				return "coin inconnu « %s » (oui, embouchure)" % val
 			cur["corner"] = val == "oui"
+			cur["mouth"] = val == "embouchure"
+		"force", "endurance":
+			var f := float(val.replace(",", ".")) if val.replace(",", ".").is_valid_float() else 0.0
+			if f <= 0.0:
+				return "%s illisible « %s » (un nombre : « 0,5 »)" % [key, val]
+			cur["strength" if key == "force" else "endurance"] = f
+		"change":
+			var s := Vector2(_range(val, 10)) / 10.0
+			if s.x <= 0.0:
+				return "changement de côté illisible « %s » (en secondes : « 1-2,5 »)" % val
+			cur["turns"] = s
 		"notes":
 			cur["notes"] = (str(cur["notes"]) + " " + val).strip_edges()
 		_:
@@ -152,6 +171,9 @@ static func _finish(cur: Dictionary, out: Array, errs: PackedStringArray, file: 
 	if cur.is_empty():
 		return
 	var missing := REQUIRED.filter(func(k: String) -> bool: return not cur["_seen"].has(k))
+	var fight := FIGHT.filter(func(k: String) -> bool: return cur["_seen"].has(k))
+	if not fight.is_empty() and fight.size() < FIGHT.size():
+		missing.append_array(FIGHT.filter(func(k: String) -> bool: return not fight.has(k)))
 	if not missing.is_empty():
 		errs.append("%s ligne %d : poisson « %s » sans %s" % [file, cur["line"], cur["id"], ", ".join(missing)])
 	elif not cur["_bad"]:

@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 extends TestCase
 ## La pêche au flotteur (M4-6a, docs/mecaniques/peche.md) et le grand livre de la faune aquatique
 ## (M4-11e) : fiches, eau et fond, ce qui mord, lancer, touche et ferrage, appât, vers, sauvegarde.
@@ -64,7 +64,7 @@ func _lancer(rod: FishingRod, at := 5.0, sp := "perche") -> void:
 
 func test_fiches_de_poissons() -> void:
 	check(FishDB.errors().is_empty(), "les fiches se lisent : %s" % "; ".join(FishDB.errors()))
-	check_eq(FishDB.ids(), ["vairon", "perche", "gardon"], "trois espèces simples")
+	check_eq(FishDB.ids(), ["vairon", "perche", "gardon", "truite", "lotte"], "cinq espèces")
 	for id: String in FishDB.ids():
 		check(Array(ItemDB.item(FishDB.species(id)["item"])["tags"]).has("poisson"), "%s donne un poisson" % id)
 	check_eq(FishDB.species("perche")["grams"], Vector2i(100, 600), "poids en grammes")
@@ -78,6 +78,9 @@ quand : midi
 rarete : introuvable
 poids : lourd
 couleur : vert
+coin : peut-être
+force : fort
+change : vite
 == Mauvais
 == perche
 objet : perche
@@ -85,7 +88,7 @@ objet : perche
 	var errs := "\n".join(bad["errors"])
 	check(bad["species"].is_empty(), "aucune fiche fautive n'est gardée")
 	for part in ["ligne 2 : ligne illisible", "ligne 4 : objet inconnu « baleine »", "eau inconnue « mer »", "fond illisible",
-			"moment inconnu « midi »", "rareté inconnue", "poids illisible", "champ inconnu « couleur »", "« brochet » sans appats",
+			"moment inconnu « midi »", "rareté inconnue", "poids illisible", "champ inconnu « couleur »", "coin inconnu", "force illisible", "changement de côté illisible", "sans appats, endurance",
 			"identifiant invalide « Mauvais »", "« perche » sans eau"]:
 		check(errs.contains(part), "signalé : %s (%s)" % [part, errs])
 
@@ -214,9 +217,13 @@ func test_touche_et_ferrage() -> void:
 	rod.step(5.0)
 	for i in 3:
 		rod.press()
-	check_eq(rod.state, FishingRod.State.HAUL, "trois appuis : ferré")
+	check_eq(rod.state, FishingRod.State.FIGHT, "trois appuis : ferré, il se défend")
 	rod._input(_touche("ui_cancel"))
-	check_eq(rod.state, FishingRod.State.HAUL, "on ne lâche pas un poisson ferré")
+	check_eq(rod.state, FishingRod.State.FIGHT, "on ne lâche pas un poisson ferré")
+	rod.fight.stamina = 0.0
+	rod.fight.dist = FishFight.LAND
+	rod.step(0.01)
+	check_eq(rod.state, FishingRod.State.HAUL, "épuisé, au bord : il sort de l'eau")
 	rod.step(FishingRod.HAUL_TIME)
 	check(inv.count("perche") == 1 and inv.count("ver") == 1, "une perche, un ver de moins")
 	check(not main.hero.frozen and Facts.has("peche:perche"), "le héros est libre, le fait retenu")
@@ -226,9 +233,9 @@ func test_touche_et_ferrage() -> void:
 	check_eq(Fishing.current_bait(inv), "", "plus de ver")
 	# une heure où rien ne mord
 	main.day_night.set_hour(0.0)
-	rod.cast(0.5)
+	rod.cast(0.0)
 	rod.step(FishingRod.FLY_TIME)
-	check(rod.bite_at == INF and rod.trembles.is_empty(), "la nuit, rien ne vient goûter")
+	check(rod.bite_at == INF and rod.trembles.is_empty(), "la nuit, près du bord, rien ne vient goûter")
 	rod.step(Fishing.GIVE_UP)
 	check_eq(rod.state, FishingRod.State.IDLE, "une minute et demie, on ramène")
 	await _fin(main)
@@ -317,7 +324,7 @@ func test_le_livre_des_poissons() -> void:
 	_reset()
 	var book := AquaBook.new()
 	check(book.pages().is_empty(), "aucun poisson encore")
-	check_eq(book.count_text(), "0 page ouverte sur 3", "trois à trouver")
+	check_eq(book.count_text(), "0 page ouverte sur 5", "cinq à trouver")
 	Fishing.note_catch("gardon", 200)
 	AquaBook.note_catch("gardon", "ver")
 	check_eq(book.pages().map(func(p): return p["id"]), ["gardon"], "la première prise ouvre la page")

@@ -1,4 +1,4 @@
-# version 0.22.0
+# version 0.23.0
 class_name MapData
 extends RefCounted
 ## Carte au format texte (game/maps/*.txt) : une lettre = une case de 16 px.
@@ -19,6 +19,7 @@ extends RefCounted
 ## touche le plancher (dedans) ; son seuil est la case franchissable voisine.
 ## Section facultative [plantes] (M4-1) : une ligne « x,y : espèce » par plante qu'on cueille
 ## (`game/plantes/`), sur une case franchissable, sans objet ni autre plante.
+## Section facultative [sauterelles] (M4-6b) : une ligne « x,y » par endroit où l'on en prend.
 ##
 ## Intérieurs (M2-5) : `_` = plancher, `X` = mur (infranchissable), `F` = mur percé d'une
 ## fenêtre (M2-6 : le jour entre par là, selon l'heure). Une carte qui a du plancher est un
@@ -110,6 +111,7 @@ var landmarks: Array[Dictionary] = []  ## repères nommés de la section [repere
 var contents := {}  ## section [contenus] : case (Vector2i) → {identifiant: nombre}
 var ground_items := {}  ## section [au_sol] : case (Vector2i) → {identifiant: nombre}
 var plants := {}  ## section [plantes] (M4-1) : case (Vector2i) → espèce (identifiant de game/plantes/)
+var hoppers: Array[Vector2i] = []  ## section [sauterelles] (M4-6b) : cases où l'on en prend, le jour
 var owners := {}  ## section [proprietaires] : case (Vector2i) → qui (texte)
 var id := ""  ## nom de la carte (fichier sans « .txt ») : sert aux faits retenus (coffre ouvert)
 var errors: PackedStringArray = []
@@ -147,6 +149,12 @@ static func parse(text: String) -> MapData:
 			m._parse_owner(line)
 		elif current == "plantes" and line != "":
 			m._parse_plant(line)
+		elif current == "sauterelles" and line != "":
+			var hc := _parse_cell(line)
+			if hc.x < 0:
+				m.errors.append("Sauterelle mal écrite : « %s » (écrire « x,y »)" % line)
+			else:
+				m.hoppers.append(hc)
 		elif current == "portes" and line != "":
 			m._parse_door(line)
 		elif current in layers and line != "":
@@ -370,6 +378,9 @@ func _check_contents() -> void:
 	for c: Vector2i in plants:
 		if not bounds.has_point(c) or is_blocked(c) or is_occupied(c) or props_at.has(c) or c == spawn:
 			errors.append("Plante en %s : case hors de la carte, infranchissable ou déjà prise" % c)
+	for c in hoppers:
+		if not bounds.has_point(c) or is_blocked(c) or is_occupied(c) or props_at.has(c) or plants.has(c):
+			errors.append("Sauterelle en %s : case hors de la carte, infranchissable ou déjà prise" % c)
 	for c: Vector2i in owners:
 		if not is_container(c) and not ground_items.has(c):
 			errors.append("Propriétaire en %s : ni coffre ni objet au sol sur cette case" % c)

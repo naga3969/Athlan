@@ -1,4 +1,4 @@
-# version 0.10.0
+# version 0.11.0
 class_name InventoryScreen
 extends CanvasLayer
 ## Écran d'inventaire (M3-2, MECANIQUES § L'écran d'inventaire, DA § Interface) : Tab ou I
@@ -220,6 +220,17 @@ func primary_verb() -> String:
 	return ""
 
 
+## Second geste (R) pour la ligne choisie : émietter un pain (M4-6b). "" s'il n'y en a pas.
+func second_verb() -> String:
+	return "Émietter" if tabs[tab] != TAB_EQUIPPED and selected_id() == Fishing.BREAD else ""
+
+
+func do_second() -> void:
+	if not second_verb().is_empty():
+		_say(Fishing.crumble(inventory))
+		_after_change()
+
+
 func can_drop_selected() -> bool:
 	var id := selected_id()
 	return tabs[tab] != TAB_EQUIPPED and not id.is_empty() and inventory.can_drop(id)
@@ -325,6 +336,8 @@ func _input(event: InputEvent) -> void:
 		move_selection(1)
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		do_primary()
+	elif event.is_action_pressed("take_all"):
+		do_second()
 	elif event.is_action_pressed("drop_item"):
 		do_drop()
 
@@ -367,6 +380,9 @@ func _click(event: InputEventMouseButton) -> void:
 			return
 	if _action_rects.has("primary") and (_action_rects["primary"] as Rect2).has_point(p):
 		do_primary()
+		return
+	if _action_rects.has("second") and (_action_rects["second"] as Rect2).has_point(p):
+		do_second()
 		return
 	if _action_rects.has("drop") and (_action_rects["drop"] as Rect2).has_point(p):
 		do_drop()
@@ -567,6 +583,13 @@ func _draw_detail(ci: CanvasItem) -> void:
 		var rw := kw + 3 + UiStyle.text_width(verb)
 		_action_rects["primary"] = Rect2(ax - 2, ay - 2, rw + 4, 15)
 		ax += rw + 14
+	var second := second_verb()
+	if not second.is_empty():
+		var kw3 := UiStyle.draw_key_label(ci, Vector2(ax, ay), "R")
+		UiStyle.draw_text(ci, Vector2(ax + kw3 + 3, ay + 9), second, UiStyle.color("text"))
+		var sw := kw3 + 3 + UiStyle.text_width(second)
+		_action_rects["second"] = Rect2(ax - 2, ay - 2, sw + 4, 15)
+		ax += sw + 14
 	if can_drop_selected():
 		var kw2 := UiStyle.draw_key_label(ci, Vector2(ax, ay), "X")
 		UiStyle.draw_text(ci, Vector2(ax + kw2 + 3, ay + 9), "Jeter", UiStyle.color("text"))
