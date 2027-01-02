@@ -1,8 +1,13 @@
 # Journal des séances
 
-Version : 0.66.0 — 2027-01-01
+Version : 0.67.0 — 2027-01-02
 
 Les entrées les plus récentes en haut. Format : voir CLAUDE.md § 8.
+
+## 2027-01-02 — M4-6b Ramener sans casser (séance planifiée)
+- Fait : aucune séance en cours (dernière branche poussée le 1er à 14 h 09, PR #71 fusionnée) ; **aucune PR en attente**, aucun commentaire ; INBOX vide, aucune réponse ni note nouvelle ; `main` vert (271 tests). M4-6b : combat (tension, côté, fatigue, ligne qui casse et se renoue), truite et lotte, mie, sauterelle, vif ; D-088 ; Q56. 278 tests.
+- Appris / piégeux : régler un combat se fait d'abord hors du jeu (une simulation de quelques lignes, 200 combats par façon de jouer), puis un test garde les promesses. Un menu de dialogue ne montre pas plus de quatre réponses : le crin du palefrenier est sous « Qui loge à l'écurie ». Une petite bête verte sur l'herbe ne se voit pas du tout : la regarder agrandie. Une case libre de la carte peut être cachée par le feuillage d'un arbre planté plus bas. En capture, `--give` ne prend pas de quantité.
+- Prochaine étape : M4-6c (le leurre), si cette PR est fusionnée ; sinon M4-11b (le livre d'alchimie), indépendant.
 
 ## 2027-01-01 — M4-6a La pêche au flotteur, M4-11e Le livre de la faune aquatique (séance planifiée)
 - Fait : aucune séance en cours (dernière branche poussée la veille, avec sa PR #70) ; une PR en attente (#70, sans commentaire), INBOX vide ; `main` vert (252 tests). Tâche indépendante de #70 : M4-6a (lancer, touche, ferrage, trois poissons, vers) et M4-11e (livre des poissons) ; M4-6e ajoutée ; D-087, Q55. 263 tests.

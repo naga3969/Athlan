@@ -1,12 +1,15 @@
-"""assetgen.fishing — version 0.1.0
+"""assetgen.fishing — version 0.2.0
 
-La pêche au flotteur (M4-6a, docs/mecaniques/peche.md § 3) :
+La pêche (M4-6a, M4-6b, docs/mecaniques/peche.md § 3) :
 
-- `fx/rod_side.png`, `fx/rod_down.png`, `fx/rod_up.png` : la canne tenue par le héros, deux images
-  côte à côte (tenue, pliée par le poisson). De profil, elle est tournée vers la gauche ; le jeu
+- `fx/rod_side.png`, `fx/rod_down.png`, `fx/rod_up.png` : la canne tenue par le héros, quatre
+  images côte à côte (tenue, pliée par le poisson, penchée vers le haut ou la gauche, vers le bas ou la droite). De profil, elle est tournée vers la gauche ; le jeu
   la retourne pour la droite.
 - `fx/float.png` : le flotteur de liège, trois images (il flotte, il frémit, il s'enfonce).
 - `fx/rings.png` : les ronds dans l'eau, trois images de plus en plus larges et lâches.
+- `fx/fish_shadow.png` : l'ombre du poisson qui se défend, cernée de remous ; en colonnes, petit (deux battements de
+  queue) puis gros (deux) ; en lignes, tourné vers la droite, puis vers le bas.
+- `fx/grasshopper.png` : la sauterelle, posée puis en l'air, tournée vers la gauche.
 
 Les points du manifeste (`offset`, `tip`) sont comptés depuis les pieds du héros ; la ligne est
 tracée par le jeu, de la pointe de la canne au flotteur. Pas de normal map : ces dessins d'un
@@ -19,10 +22,14 @@ from core import BAYER, grid, hx, save_png
 # Talon, point de courbure et pointe de la canne, depuis les pieds du héros (voir characters.py :
 # la main est à 13 px du sol).
 RODS = {
-    "side": {"hold": [(4, -10), (-10, -22), (-21, -32)], "bend": [(4, -10), (-15, -28), (-25, -19)]},
-    "down": {"hold": [(-5, -17), (-8, -6), (-9, 4)], "bend": [(-5, -17), (-10, -3), (-7, 9)]},
-    "up": {"hold": [(6, -9), (8, -24), (9, -37)], "bend": [(6, -9), (7, -30), (13, -32)]},
+    "side": {"hold": [(4, -10), (-10, -22), (-21, -32)], "bend": [(4, -10), (-15, -28), (-25, -19)],
+             "neg": [(4, -10), (-7, -36), (-20, -37)], "pos": [(4, -10), (-19, -17), (-25, -4)]},
+    "down": {"hold": [(-5, -17), (-8, -6), (-9, 4)], "bend": [(-5, -17), (-10, -3), (-7, 9)],
+             "neg": [(-5, -17), (-17, -10), (-21, 3)], "pos": [(-5, -17), (7, -9), (13, 4)]},
+    "up": {"hold": [(6, -9), (8, -24), (9, -37)], "bend": [(6, -9), (7, -30), (13, -32)],
+           "neg": [(6, -9), (-5, -31), (-13, -29)], "pos": [(6, -9), (20, -28), (25, -21)]},
 }
+FRAMES = ["hold", "bend", "neg", "pos"]
 MARGIN = 2
 
 
@@ -41,12 +48,12 @@ def _curve(points):
 def rods():
     entries = {}
     for name, poses in RODS.items():
-        curves = [_curve(poses["hold"]), _curve(poses["bend"])]
+        curves = [_curve(poses[k]) for k in FRAMES]
         every = [p for c in curves for p in c]
         x0, y0 = min(p[0] for p in every) - MARGIN, min(p[1] for p in every) - MARGIN
         w = max(p[0] for p in every) - x0 + MARGIN + 1
         h = max(p[1] for p in every) - y0 + MARGIN + 1
-        sheet = np.zeros((h, w * 2, 4), dtype=np.uint8)
+        sheet = np.zeros((h, w * len(FRAMES), 4), dtype=np.uint8)
         for f, curve in enumerate(curves):
             n = len(curve)
             # ombre d'abord (dessous et à droite), sur la moitié épaisse ; puis le bois
@@ -58,7 +65,7 @@ def rods():
                 sheet[y - y0, f * w + x - x0, :] = [*hx(col).astype(int), 255]
         save_png(f"fx/rod_{name}.png", sheet)
         entries[name] = {"texture": f"res://assets/fx/rod_{name}.png", "offset": [x0, y0], "size": [w, h],
-                         "tips": [list(poses["hold"][2]), list(poses["bend"][2])]}
+                         "tips": [list(poses[k][2]) for k in FRAMES]}
     return entries
 
 
@@ -99,6 +106,56 @@ def rings():
     return {"texture": "res://assets/fx/rings.png", "frame": [w, h], "frames": n}
 
 
+# Ombres, tournées vers la droite, 17 × 17 : rangs centrés, de haut en bas.
+SHADOWS = [
+    ["..#...####", "..##.######.", "...#########", "..##.######.", "..#...####"],
+    ["...##.####", "..##.######.", "...#########", ".##..######.", ".....####"],
+    ["#.....#####", "##..#########", ".#.###########", "..#############", ".#.###########", "##..#########", "#.....#####"],
+    ["..##..#####", ".##.#########", "..############", "..#############", ".#.###########", "#...#########", "......#####"],
+]
+
+
+def shadows():
+    n = 17
+    sheet = np.zeros((n * 2, n * len(SHADOWS), 4), dtype=np.uint8)
+    for f, rows in enumerate(SHADOWS):
+        cell = np.zeros((n, n), dtype=bool)
+        y0, x0 = (n - len(rows)) // 2, (n - max(len(r) for r in rows)) // 2
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                cell[y0 + y, x0 + x] = ch == "#"
+        for r, m in enumerate((cell, cell.T)):  # vers la droite, puis vers le bas
+            # remous : l'eau brisée autour du dos, sans quoi l'ombre se perd la nuit
+            edge = np.zeros_like(m)
+            edge[1:-1, 1:-1] = (m[2:, 1:-1] | m[:-2, 1:-1] | m[1:-1, 2:] | m[1:-1, :-2]) & ~m[1:-1, 1:-1]
+            yy, xx = np.indices(edge.shape)
+            edge &= (xx + yy * 2) % 5 < 3
+            sheet[r * n:(r + 1) * n, f * n:(f + 1) * n][edge] = [*hx("water_glint").astype(int), 255]
+            sheet[r * n:(r + 1) * n, f * n:(f + 1) * n][m] = [*hx("outline").astype(int), 255]
+    save_png("fx/fish_shadow.png", sheet)  # une ombre : pas de relief
+    return {"texture": "res://assets/fx/fish_shadow.png", "frame": n}
+
+
+# Claire et cernée : verte sur l'herbe, on ne la verrait pas.
+HOPPER_LEGEND = {"g": "item_flower_yellow_light", "G": "leaf_5", "v": "outline", "k": "outline"}
+HOPPERS = [
+    ["", "....vv", "v..gvGv", ".vggGGGv", "gkgGGGGGv", ".v.v..v.v"],
+    ["v", ".v.....gG", "..ggGGGGv", ".gkGGGvv", "..v.v..vvv", ".........v"],
+]
+
+
+def grasshopper():
+    w, h = 11, 7
+    sheet = np.zeros((h, w * 2, 4), dtype=np.uint8)
+    for f, rows in enumerate(HOPPERS):
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    sheet[y, f * w + x] = [*hx(HOPPER_LEGEND[ch]).astype(int), 255]
+    save_png("fx/grasshopper.png", sheet)
+    return {"texture": "res://assets/fx/grasshopper.png", "frames": 2, "pivot": [5, 6]}
+
+
 def build():
-    return {"rods": rods(), "float": floats(), "rings": rings(),
+    return {"rods": rods(), "float": floats(), "rings": rings(), "shadow": shadows(), "grasshopper": grasshopper(),
             "line": "#%02x%02x%02x" % tuple(int(v) for v in hx("item_parchment_shade"))}

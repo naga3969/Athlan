@@ -43,3 +43,17 @@ poids : 0,005
 valeur : aucune
 types : appat
 Un ver rose et bien vif, tiré de la terre mouillée. Au bout d'un hameçon, presque tous les poissons en veulent.
+
+== mie
+nom : Boulette de mie
+poids : 0,01
+valeur : aucune
+types : appat
+De la mie de seigle pétrie entre les doigts. Les poissons blancs du lac en raffolent.
+
+== sauterelle
+nom : Sauterelle
+poids : 0,002
+valeur : aucune
+types : appat
+Une grosse sauterelle verte, prise dans le pré. Posée sur l'eau vive, elle fait monter les truites.

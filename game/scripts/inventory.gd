@@ -1,4 +1,4 @@
-# version 0.8.0
+# version 0.8.1
 class_name Inventory
 extends RefCounted
 ## Ce que porte le héros (M3-2, MECANIQUES § Inventaire et objets, Q20, Q23) :
@@ -68,11 +68,11 @@ static func reset_hero() -> void:
 ## Paquetage de départ *(proposé)* : de quoi manger, se couper, s'éclairer, et le sac à herbes
 ## à la ceinture avec quelques plantes cueillies en route, séchées, ordinaires (M4-3), et la trousse
 ## d'alchimiste (M4-5b) avec de quoi lier trois pâtes et trois potions (M4-12a), et la canne de
-## noisetier (M4-6a, peche.md § 2).
+## noisetier (M4-6a, peche.md § 2) avec une mèche de crin pour renouer la ligne (M4-6b).
 static func starting_kit() -> Inventory:
 	var inv := Inventory.new()
 	for pair in [["lanterne", 1], ["couteau", 1], ["sac_herbes", 1], ["pain_seigle", 2], ["fromage", 1],
-			["pomme", 3], ["couverture", 1], ["corde", 1], ["chandelle", 2], ["trousse", 1], ["canne_peche", 1], ["saindoux", 3], ["eau", 3],
+			["pomme", 3], ["couverture", 1], ["corde", 1], ["chandelle", 2], ["trousse", 1], ["canne_peche", 1], ["crin", 1], ["saindoux", 3], ["eau", 3],
 			[ItemState.make("arnica", 35, ItemState.DRY), 3],
 			[ItemState.make("millepertuis", 35, ItemState.DRY), 2], ["lettre_cachetee", 1]]:
 		inv.add(pair[0], pair[1])

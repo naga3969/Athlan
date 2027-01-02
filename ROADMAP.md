@@ -1,6 +1,6 @@
 # Feuille de route
 
-Version : 0.70.0 — 2027-01-01
+Version : 0.71.0 — 2027-01-02
 
 Chaque jalon donne une version jouable. Les jalons sont découpés en tâches au moment où on les attaque. Une séance = un lot d'une à trois tâches = une PR (Q16) ; chaque tâche a un critère de fin vérifiable.
 
@@ -256,8 +256,9 @@ Fiches : `docs/mecaniques/botanique.md` (**validée**, PR #44), puis les autres 
   - [x] M4-6a **Lancer et flotteur** : canne en main, invite au bord de l'eau, jauge du lancer, point de chute, flotteur qui dérive, frémissements et touche, ferrage à 3 appuis ; vairon, perche, gardon ; hameçon nu ou ver de terre à la houlette.
     *Fin : tests (où l'on peut pêcher, portée du lancer, touche et ferrage, appât perdu ou gardé, espèces selon l'eau, l'heure et l'appât) ; captures du lancer, de la touche et d'une prise.*
     *Fait (PR claude/m4-peche-flotteur) : `FishDB` (fiches `game/peche/geberg.txt`, trois espèces, `LISEZMOI.md`), `Fishing` (eau, fond, ce qui mord, appât, prises ; sauvegardé), `FishingRod` (le geste, la canne, la ligne, le flotteur) ; canne de noisetier au départ ; vers à la houlette, six au plus ; `--fish` en capture ; 11 tests ; D-087 ; Q55. Reste pour plus tard : mie, sauterelle et vif (M4-6b) ; le héros qui tend les bras (M4-10).*
-  - [ ] M4-6b **Ramener** *(en cours, claude/m4-ramener)* : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit) ; appâts : mie de pain, sauterelle, vif (le vairon).
+  - [x] M4-6b **Ramener** : tension, côté du poisson, orientation de la canne, endurance, ligne qui casse, crin ; truite et lotte (la nuit) ; appâts : mie de pain, sauterelle, vif (le vairon).
     *Fin : tests (tension et casse, fatigue selon le côté, truite et lotte à leur heure) ; captures du combat.*
+    *Fait (PR claude/m4-ramener) : `FishFight` (les règles du combat, sans dessin), ombre du poisson, canne penchée, jauge de tension ; ligne cassée et renouée au crin ; truite et lotte ; mie, sauterelle (`[sauterelles]` des cartes, `Grasshopper`), vairon vif ; ligne « combat » au livre ; `--fish=fight` en capture ; 7 tests (278) ; D-088 ; Q56. Reste pour plus tard : lignes et cannes meilleures (M4-6d) ; la truite en plein jour par temps couvert (avec la météo) ; le héros qui tend les bras (M4-10).*
   - [ ] M4-6c **Le leurre** : profondeur calculée, leurre qui coule et se perd au fond, cadence des appuis ; omble, brochet, truite de verre.
     *Fin : tests (fond touché : leurre perdu, ligne gardée ; cadence ; écailles) ; captures.*
   - [ ] M4-6d **Le pêcheur** : PNJ, meilleures cannes et lignes, leurres et appâts à fabriquer, leçons, vente ; le vieux brochet.

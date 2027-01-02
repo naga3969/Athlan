@@ -34,3 +34,9 @@ valeur : 2 deniers
 types : fer
 Un fer neuf, encore noir de la forge, percé de six trous pour les clous.
 Le forgeron de Crest-Ogel en garde toujours quelques-uns d'avance.
+
+== crin
+nom : Mèche de crin
+poids : 0,02
+valeur : 3 piastres
+Une longue mèche de crin de cheval, lisse et solide. De quoi refaire cinq fois le nœud d'une ligne de pêche.

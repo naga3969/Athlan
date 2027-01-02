@@ -1,4 +1,4 @@
-# version 0.33.0
+# version 0.34.0
 extends Node2D
 ## Scène principale : construit le monde à partir d'une carte texte.
 ##
@@ -45,7 +45,8 @@ extends Node2D
 ## Plusieurs recettes se séparent par « ; ». --journal=grimoire ouvre le grimoire.
 ## --fish=charge|wait|tremble|bite|strike|haul (M4-6a) : canne en main, le geste est figé à ce moment, devant le
 ## héros (--at, --face) ; --fish=land : la prise est faite ; --fish=ready : seulement l'invite. --fish-power=0.5 : force du
-## lancer ; --fish-species=perche : le poisson.
+## lancer ; --fish-species=perche : le poisson. --fish=fight (M4-6b) : le combat ; --fish-side=-1|1 : le côté du
+## poisson, --fish-lean=-1|0|1 : la canne, --fish-tension=0.6, --fish-dist=60 : longueur de ligne ; --fish=broken : ligne cassée.
 ## --spot : les plantes rares de la carte sont repérées (M4-4) ; sans lui, en capture, aucune ne l'est
 ## (pas de tirage au hasard : la capture montre la plante cachée, sans invite).
 ## --hour règle une heure précise (0 à 24) au lieu d'un moment ; --no-ambience coupe les effets d'ambiance ; --debug ouvre le menu de débogage (B) ; --collisions affiche les formes de collision.
@@ -196,6 +197,11 @@ func load_map(m: MapData) -> void:
 		pl.grows_at = m.place_name(c)
 		pl.position = m.cell_to_feet(c)
 		world.add_child(pl)
+	for c in m.hoppers:  # M4-6b : un appât qui saute
+		var gh := Grasshopper.new()
+		gh.setup(m.id, c)
+		gh.position = m.cell_to_feet(c)
+		world.add_child(gh)
 	# Objets au sol (M3-3) : ceux de la carte et ceux qu'on a jetés, tels que la partie les a laissés.
 	var per_cell := {}
 	for pile: Dictionary in WorldItems.ground(m.id):
@@ -642,7 +648,9 @@ func _capture_fishing(args: Dictionary) -> void:
 		inv.equip(Fishing.ROD)
 	var rod := fishing_rod
 	var want := str(args["fish"])
-	if want == "ready":
+	if want == "broken":
+		Fishing.broken = true
+	if want in ["ready", "broken"]:
 		return
 	rod.held = true
 	rod.press()
@@ -666,9 +674,32 @@ func _capture_fishing(args: Dictionary) -> void:
 			if want != "bite":
 				rod.press()
 				rod.press()
+			if want == "fight":
+				_capture_fight(rod, args)
 			if want in ["haul", "land"]:
 				rod.press()
+				if rod.state == FishingRod.State.FIGHT:
+					rod.fight.stamina = 0.0
+					rod.fight.dist = FishFight.LAND
+					rod.step(0.01)
 				rod.step(FishingRod.HAUL_TIME * (1.0 if want == "land" else 0.5))
+
+
+func _capture_fight(rod: FishingRod, args: Dictionary) -> void:
+	while rod.state == FishingRod.State.STRIKE:
+		rod.press()
+	var f := rod.fight
+	if f == null:
+		push_error("--fish=fight : ce poisson ne se défend pas")
+		return
+	f.side = int(args.get("fish-side", "1"))
+	f.turn_in = 99.0
+	f.lean = int(args.get("fish-lean", str(-f.side)))
+	f.dist = float(args.get("fish-dist", str(f.dist)))
+	for i in 30:  # il gagne son côté
+		rod.step(0.02)
+		f.tension = float(args.get("fish-tension", "0.4"))
+		f.red_t = 0.0
 
 
 ## Photographie la carte entière : la caméra parcourt la carte vue par vue, chaque vue est

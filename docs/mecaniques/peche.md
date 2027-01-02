@@ -1,6 +1,6 @@
 # Pêche (C-7a, validée par la fusion de la PR #66 ; réponse à Q50 le 2026-12-30)
 
-Version : 0.3.0 — 2027-01-01
+Version : 0.4.0 — 2027-01-02
 
 Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle reprend la mécanique décrite par Antoine (INBOX du 2026-12-05) et propose ce qu'il m'a laissé inventer : les espèces, leur rareté, les réglages. La fusion de la PR #66 l'a validée et débloque M4-6 ; les réponses d'Antoine à Q50 y sont appliquées. Tout ce qui n'est pas cité d'Antoine est *(proposé)* ; les chiffres sont des réglages de départ, modifiables en une ligne.
 
@@ -21,7 +21,17 @@ Troisième fiche de métier de C-7a, après la botanique et l'alchimie. Elle rep
 
 Ce qui existe déjà en jeu : la **canne à pêche** (objet tenu en main, « une ligne de crin et un flotteur de liège peint »), la **truite** (nourriture, « à manger dans la journée »), le **grand lac** à l'ouest de l'Aberu avec son **ponton**, sa **barque** et la **cabane du pêcheur** (dont le coffre contient trois truites), le **torrent** qui descend de la gorge au nord, le **casier à poissons** prévu par la fiche inventaire (Q20). Au grand livre : la **truite de verre** des torrents (écailles : Baremis Ȼ 0,5, `docs/monde/alchimie.md`), à pêcher en M4-6.
 
-**En jeu** (M4-6a, D-087) : la canne de noisetier, le lancer, le flotteur, le ferrage en trois appuis (celui de la touche compris) ; vairon, perche et gardon ; l'hameçon nu et le ver, cherché à la houlette sur la rive (six au plus). Le reste suit, de M4-6b à M4-6e.
+**En jeu** (M4-6a, D-087) : la canne de noisetier, le lancer, le flotteur, le ferrage en trois appuis (celui de la touche compris) ; vairon, perche et gardon ; l'hameçon nu et le ver, cherché à la houlette sur la rive (six au plus). 
+
+**En jeu** (M4-6b, D-088) : le combat (§ 3.5), la ligne qui casse et se renoue, la truite et la lotte, la mie, la sauterelle et le vairon vif. Ce qui s'est précisé en le codant *(proposé)* :
+- la canne penche **en travers de la ligne** : face au lac à gauche ou à droite de l'écran, **haut et bas** la penchent comme on le voit ; gauche et droite marchent aussi, comptées depuis le héros ;
+- un poisson ramené au bord **avant d'être fatigué** (moins de 30 % d'endurance) y reste et se débat : sinon un lancer de deux cases se gagnerait en trois appuis ;
+- **ferrer** : un quatrième appui dès 700 g, un cinquième dès 2 kg, avec un quart de seconde de plus chacun ;
+- **renouer** : Espace au bord de l'eau ; une mèche de crin au départ, d'autres au coffre du palefrenier et à celui du pêcheur, ou 3 piastres chez le palefrenier ; le flotteur de liège n'est pas compté ;
+- **R Émietter** un pain dans le sac ; six endroits à **sauterelles** dans les prés, une par jour chacun ;
+- la truite ne mord dans le lac qu'à moins de cinq cases d'un torrent qui s'y jette.
+
+Le reste suit, de M4-6c à M4-6e.
 
 ## L'idée en une phrase
 

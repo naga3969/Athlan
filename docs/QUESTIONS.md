@@ -1,10 +1,16 @@
 # Questions ouvertes
 
-Version : 0.43.0 — 2027-01-01
+Version : 0.44.0 — 2027-01-02
 
 Réponds directement sous la question, ou dans `INBOX.md` en citant son numéro. Une question non répondue ne bloque que ce qui en dépend.
 
 ## Ouvertes
+
+### Q56 — Ramener un poisson : trois points à dire en jouant
+- **Les touches** : face au lac à gauche ou à droite de l'écran, le poisson part vers le haut ou le bas ; j'ai donc pris haut et bas pour pencher la canne (gauche et droite marchent aussi, vues du héros). Naturel, ou déroutant ?
+- **La difficulté** : bien mené, un combat dure quelques secondes pour une perche, six à huit pour une truite ou une lotte (le double, canne droite) ; marteler Espace casse la ligne. Trop dur, trop facile ?
+- **Le crin** : 3 piastres la mèche, cinq nœuds. Casser doit-il coûter plus cher ?
+*Bloque : rien.*
 
 ### Q55 — La pêche au flotteur : trois points à dire en jouant
 - **Le ferrage** : 0,8 s pour réagir quand le flotteur s'enfonce, puis trois appuis en une seconde. Trop dur, trop facile ?

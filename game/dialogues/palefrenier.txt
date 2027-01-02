@@ -1,4 +1,4 @@
-# version 0.2.0
+# version 0.3.0
 # Le palefrenier de l'Aberu (M2-8).
 # Répliques *(proposées)* par Claude (Q14) : à réécrire librement.
 # Format : voir LISEZMOI.md dans ce dossier.
@@ -24,10 +24,18 @@ Palefrenier : Toujours à pied ? Courageux.
 == chevaux
 Palefrenier : Deux mules d'un roulier qui monte au col, et la vieille jument du patron.
 Palefrenier : Elle mord, la jument. Pas méchamment. Juste un peu.
--> menu
+# Crin pour renouer une ligne de pêche (M4-6b) *(proposé)*.
+* Tu me vendrais une mèche de crin, pour ma ligne ? 3 piastres. [si a canne_peche] [si a 3 piastres] -> crin
+* Je vois. -> menu
 
 == foin
 Palefrenier : Et comment ! C'est plus chaud que le dortoir, et personne n'y ronfle. Sauf les mules.
+-> menu
+
+== crin
+~ prends 3 piastres
+~ donne crin
+Palefrenier : De la queue d'une mule, c'est le plus solide. Elle a rien senti. Presque.
 -> menu
 
 == jument

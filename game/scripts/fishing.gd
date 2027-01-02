@@ -1,4 +1,4 @@
-# version 0.1.0
+# version 0.2.0
 class_name Fishing
 extends RefCounted
 ## Les règles de la pêche (M4-6a, docs/mecaniques/peche.md) : où l'on pêche, quel poisson mord, et
@@ -27,6 +27,19 @@ const TORRENT_WAIT := 0.6
 ## Un poisson de ponton ou de roseaux, loin d'eux, est cinq fois plus rare *(proposé)*.
 const AWAY := 0.2
 const CORNER_CELLS := 5
+## Ligne cassée (M4-6b) : on la renoue avec du crin, en une minute de jeu ; une mèche fait cinq nœuds.
+const HAIR := "crin"
+const KNOTS := 5
+const KNOT_HOURS := 1.0 / 60.0
+## Un pain s'émiette en six boulettes.
+const BREAD := "pain_seigle"
+const CRUMB := "mie"
+const CRUMBS := 6
+const HOPPER := "sauterelle"
+## Une sauterelle prise, il en revient une au même endroit le lendemain.
+const HOPPER_HOURS := 24.0
+## Appuis pour ferrer : trois, et un de plus dès ces poids, en grammes (fiche § 3.4).
+const MORE_PRESSES := [700, 2000]
 ## Attente avant une touche, en secondes réelles (fiche § 3.2) ; au-delà de GIVE_UP, rien ne mordra.
 const WAIT_MIN := 10.0
 const WAIT_MAX := 40.0
@@ -38,11 +51,19 @@ const KNOWN_AFTER := 3
 static var bait := ""
 ## Espèce → {n: prises, best: la plus lourde en grammes}.
 static var catches: Dictionary = {}
+## Ligne cassée, pas encore renouée ; nœuds qui restent dans la mèche entamée.
+static var broken := false
+static var knots := 0
+## « carte:x,y » → heure de jeu où l'on y a pris une sauterelle.
+static var hoppers: Dictionary = {}
 
 
 static func reset() -> void:
 	bait = ""
 	catches = {}
+	broken = false
+	knots = 0
+	hoppers = {}
 
 
 # --- L'eau -----------------------------------------------------------------------------------
@@ -83,6 +104,15 @@ static func near_corner(map: MapData, c: Vector2i) -> bool:
 	return false
 
 
+## Un torrent se jette-t-il dans le lac près de cette case ?
+static func near_mouth(map: MapData, c: Vector2i) -> bool:
+	for y in range(c.y - CORNER_CELLS, c.y + CORNER_CELLS + 1):
+		for x in range(c.x - CORNER_CELLS, c.x + CORNER_CELLS + 1):
+			if water_kind(map, Vector2i(x, y)) == "torrent":
+				return true
+	return false
+
+
 # --- Ce qui mord -----------------------------------------------------------------------------
 
 ## Espèces qui peuvent mordre en `c` à l'heure `hour` avec `with` ("" : hameçon nu) : {espèce : poids}.
@@ -97,6 +127,8 @@ static func candidates(map: MapData, c: Vector2i, hour: float, with: String) -> 
 	for id: String in FishDB.ids():
 		var sp := FishDB.species(id)
 		if not sp["waters"].has(kind) or not sp["times"].has(time) or d < sp["depth"].x or d > sp["depth"].y:
+			continue
+		if sp["mouth"] and kind == "lac" and not near_mouth(map, c):
 			continue
 		var w := float(sp["weight"])
 		if not sp["baits"].has(BARE if with.is_empty() else with):
@@ -139,6 +171,11 @@ static func roll_grams(sp: String, roll: float) -> int:
 	return w if w < 100 else roundi(w / 10.0) * 10
 
 
+## Appuis qu'il faut pour ferrer un poisson de ce poids.
+static func strike_presses(grams: int) -> int:
+	return 3 + MORE_PRESSES.filter(func(g: int) -> bool: return grams >= g).size()
+
+
 # --- Le bout de la ligne -----------------------------------------------------------------------
 
 static func is_bait(id: String) -> bool:
@@ -155,6 +192,28 @@ static func lose_bait(inv: Inventory) -> void:
 	var b := current_bait(inv)
 	if not b.is_empty():
 		inv.remove(b, 1)
+
+
+## La ligne casse : l'appât part avec elle.
+static func break_line(inv: Inventory) -> void:
+	lose_bait(inv)
+	broken = true
+
+
+static func can_mend(inv: Inventory) -> bool:
+	return broken and (knots > 0 or inv.count(HAIR) > 0)
+
+
+## Renoue la ligne : un nœud de la mèche entamée, ou d'une mèche neuve. Faux sans crin.
+static func mend(inv: Inventory) -> bool:
+	if not can_mend(inv):
+		return false
+	if knots == 0:
+		inv.remove(HAIR, 1)
+		knots = KNOTS
+	knots -= 1
+	broken = false
+	return true
 
 
 static func has_rod(inv: Inventory) -> bool:
@@ -183,8 +242,30 @@ static func toggle_bait(id: String, inv: Inventory) -> String:
 static func detail_lines(id: String, inv: Inventory) -> PackedStringArray:
 	if id != ROD:
 		return PackedStringArray()
+	if broken:
+		return PackedStringArray(["Ligne cassée : à renouer avec du crin"])
 	var b := current_bait(inv)
 	return PackedStringArray(["Au bout : flotteur, " + ("hameçon nu" if b.is_empty() else ItemDB.name_of(b).to_lower())])
+
+
+# --- La mie et les sauterelles ------------------------------------------------------------------
+
+## Émiette un pain du sac ; rend la phrase à afficher.
+static func crumble(inv: Inventory) -> String:
+	if inv.remove(BREAD, 1) < 1:
+		return ""
+	inv.add(CRUMB, CRUMBS)
+	return "J'ai pétri %d boulettes de mie." % CRUMBS
+
+
+## Y a-t-il une sauterelle à cet endroit (le jour seulement) ?
+static func hopper_out(k: String, hour: float) -> bool:
+	return FishDB.TIMES[DayNight.nearest_phase(hour)] == "jour" and (not hoppers.has(k) or Plants.now() >= float(hoppers[k]) + HOPPER_HOURS)
+
+
+static func take_hopper(k: String, inv: Inventory) -> void:
+	hoppers[k] = Plants.now()
+	inv.add(HOPPER, 1)
 
 
 # --- Les vers ----------------------------------------------------------------------------------
@@ -225,7 +306,7 @@ static func best(sp: String) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"bait": bait, "catches": catches.duplicate(true)}
+	return {"bait": bait, "catches": catches.duplicate(true), "broken": broken, "knots": knots, "hoppers": hoppers.duplicate()}
 
 
 static func from_dict(d) -> void:
@@ -234,6 +315,11 @@ static func from_dict(d) -> void:
 		return
 	var b := str(d.get("bait", ""))
 	bait = b if is_bait(b) else ""
+	broken = d.get("broken") == true
+	knots = clampi(int(d.get("knots", 0)), 0, KNOTS)
+	if d.get("hoppers") is Dictionary:
+		for k in d["hoppers"]:
+			hoppers[str(k)] = float(d["hoppers"][k])
 	if d.get("catches") is Dictionary:
 		for sp: String in d["catches"]:
 			var c = d["catches"][sp]

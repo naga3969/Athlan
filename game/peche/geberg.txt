@@ -1,4 +1,4 @@
-# Poissons de Geberg — version 0.1.0 (M4-6a, docs/mecaniques/peche.md § 4). Tout est *(proposé)* et validé par la PR #66.
+# Poissons de Geberg — version 0.2.0 (M4-6a, M4-6b, docs/mecaniques/peche.md § 4). Tout est *(proposé)* et validé par la PR #66.
 # Format : LISEZMOI.md
 
 == vairon
@@ -17,10 +17,13 @@ objet : perche
 eau : lac
 fond : 1-5
 quand : jour
-appats : ver, vif
+appats : ver, vairon
 coin : oui
 rarete : commun
 poids : 0,1-0,6
+force : 0,4
+endurance : 4
+change : 2-4
 notes : Elle se tient à l'ombre des pontons et des roseaux, et prend le ver d'un coup franc.
 
 == gardon
@@ -31,4 +34,37 @@ quand : jour
 appats : mie, ver
 rarete : commun
 poids : 0,1-0,4
+force : 0,35
+endurance : 3,5
+change : 2-3,5
 notes : Il va en bande dans l'eau calme et goûte longtemps avant de mordre. Patience.
+
+# Le combat (M4-6b). Par temps couvert, la truite mordra aussi le jour : avec la météo.
+== truite
+objet : truite
+eau : torrent, lac
+fond : 1-5
+quand : aube, crepuscule
+appats : ver, sauterelle
+coin : embouchure
+rarete : commun
+poids : 0,2-1,5
+force : 0,75
+endurance : 8
+change : 1-2,2
+notes : Vive et méfiante. Elle se poste dans le courant à l'aube et au crépuscule, et une sauterelle
+notes : la fait monter mieux qu'un ver. Ferrée, elle part d'un bord à l'autre sans prévenir.
+
+== lotte
+objet : lotte
+eau : lac
+fond : 3-5
+quand : nuit
+appats : ver, vairon
+rarete : peu_commun
+poids : 0,5-2
+force : 0,95
+endurance : 11
+change : 3-5
+notes : Un long poisson brun du fond, qui dort le jour sous les pierres et chasse la nuit. Elle ne
+notes : file pas, elle pèse.
